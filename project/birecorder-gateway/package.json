@@ -1,0 +1,18 @@
+{
+  "name": "birecorder-secure-gateway",
+  "version": "0.1.0",
+  "private": true,
+  "license": "GPL-3.0",
+  "type": "module",
+  "description": "Loopback-only security gateway for the official BililiveRecorder CLI",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "start": "node gateway.js",
+    "test": "node test/selftest.js",
+    "test:unit": "node --test test/file-index.test.mjs test/security.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

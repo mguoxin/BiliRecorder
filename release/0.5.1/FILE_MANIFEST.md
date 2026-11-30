@@ -1,0 +1,35 @@
+# 0.5.1 发布文件清单
+
+- `README.md`
+- `RELEASE_NOTES.md`
+- `GITHUB_RELEASE.md`
+- `UPLOAD_MANIFEST.md`
+- `FILE_MANIFEST.md`
+- `SHA256SUMS.txt`
+- `assets/app.svg`
+- `assets/app.ico`
+- `assets/app-256.png`
+- `screenshots/brand-rooms.png`
+- `screenshots/brand-history.png`
+- `screenshots/brand-library.png`
+- `screenshots/brand-logs.png`
+- `screenshots/brand-settings.png`
+- `screenshots/brand-room-dialog.png`
+- `screenshots/ui-settings-dark.png`
+- `screenshots/setup-welcome.png`
+- `screenshots/setup-paths.png`
+- `screenshots/setup-finish.png`
+- `UPSTREAM_AND_MODIFICATIONS.md`
+- `../../final-delivery/BiliRecorder-Setup-0.5.1.exe`
+- `../../final-delivery/BiliRecorder-0.5.1-win-x64.zip`
+- `../../final-delivery/BiliRecorder-0.5.1-win-x64.tar`
+- `../../final-delivery/BiliRecorder-0.5.1-source.zip`
+- `../../final-delivery/BiliRecorder-0.5.1-source-setup.zip`
+- `../../final-delivery/FFmpeg-d59078794d80f5256d5def27e10bb5400a13195c.tar.gz`
+- `../../final-delivery/BiliRecorder-0.5.1-licenses.zip`
+- `../../final-delivery/UPSTREAM_AND_MODIFICATIONS.md`
+- `../../final-delivery/licenses/THIRD_PARTY_NOTICES.md`
+- `../../final-delivery/licenses/LICENSE_COMPLIANCE.md`
+- `../../final-delivery/licenses/THIRD_PARTY_DEPENDENCIES.md`
+- `../../final-delivery/licenses/FFMPEG_SOURCE_AND_RELINK.md`
+- `../../final-delivery/relink-ffmpeg.ps1`

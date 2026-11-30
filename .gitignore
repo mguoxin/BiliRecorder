@@ -1,0 +1,48 @@
+# Build and experiment artifacts
+experiments/
+project/BililiveRecorder/
+project/BililiveRecorder-lifecycle/
+project/BililiveRecorder-npm-worktree/
+project/BililiveRecorder-reliability/
+project/prototypes/pyside/.runtime/
+project/prototypes/lifecycle/runs/
+tests/stage-2/lifecycle/runs/
+project/prototypes/npm-upgrade/
+**/bin/
+**/obj/
+**/node_modules/
+**/.npm-cache/
+**/.nuget/
+**/.nuget-packages/
+**/publish/
+**/dist/
+**/__pycache__/
+**/.pytest_cache/
+**/.venv/
+**/.dotnet-home/
+
+# Local runtime data
+runtime/
+**/.runtime/
+**/.env
+*.tmp
+
+# Generated Stage 2 browser/build artifacts
+research/stage-2/logs/**/chrome-profile/
+research/stage-2/logs/ui-browser-profile/
+research/stage-3/logs/**/chrome-profile/
+tests/stage-2/npm-ui/dist-*/
+tests/stage-2/npm-ui/npm-final-chrome-profile/
+
+# Release audit and generated candidates
+artifacts/
+final-delivery/*.zip
+final-delivery/*.tar
+final-delivery/*.exe
+final-delivery/BiliRecorder-0.5.1-win-x64/
+final-delivery/history/
+research/stage-9/release-audit/
+**/.artifacts/
+tests/**/runs/
+tests/**/results/
+tests/integration-runs/

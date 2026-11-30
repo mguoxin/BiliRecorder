@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>BiliRecorder.Shell</AssemblyName>
+    <RootNamespace>BiliRecorder.Shell</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <ApplicationIcon>assets/app.ico</ApplicationIcon>
+    <Version>0.5.1</Version>
+    <Description>BiliRecorder Windows desktop shell; UI process is independent from the gateway.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="test-fixtures/**/*.cs" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4370.26" />
+    <ProjectReference Include="test-fixtures/MockGateway/MockGateway.csproj" />
+    <EmbeddedResource Include="assets/app.ico" LogicalName="BiliRecorder.Shell.app.ico" />
+    <Content Include="assets/app.ico" Link="app.ico" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <!-- The SDK package also references its unused WPF assembly; remove it to avoid a WindowsBase version conflict. -->
+  <Target Name="RemoveUnusedWebView2WpfReference" BeforeTargets="ResolveAssemblyReferences">
+    <ItemGroup>
+      <Reference Remove="@(Reference)" Condition="'%(Reference.Filename)' == 'Microsoft.Web.WebView2.Wpf'" />
+    </ItemGroup>
+  </Target>
+</Project>
