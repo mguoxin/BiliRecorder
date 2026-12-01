@@ -2,6 +2,11 @@
 
 BiliRecorder 是一款面向 Windows 的 B 站直播录播桌面软件，基于官方 BililiveRecorder v2.20.0 构建，提供独立桌面界面、房间管理、录制控制、录制库和媒体修复能力。
 
+- 正式发布：2026-12-01
+- 仓库：https://github.com/mguoxin/BiliRecorder
+- 标签：`v0.5.1`
+- 本 Release 为正式稳定版，不是预发布。
+
 ## 主要功能
 
 - 直播间添加、编辑、删除与状态查看。
@@ -45,11 +50,15 @@ BiliRecorder 是一款面向 Windows 的 B 站直播录播桌面软件，基于�
 - `BiliRecorder-0.5.1-win-x64.zip`：Windows x64 ZIP 备用包。
 - `BiliRecorder-0.5.1-win-x64.tar`：Windows x64 TAR 补充包。
 - `BiliRecorder-0.5.1-source-setup.zip`：精确对应源码、构建脚本、测试和许可证。
+- `FFmpeg-d59078794d80f5256d5def27e10bb5400a13195c.tar.gz`：FFmpeg 精确对应源码归档。
+- `BiliRecorder-0.5.1-licenses.zip`：许可证、第三方声明、依赖清单、FFmpeg 材料和重链接脚本。
 - `SHA256SUMS.txt`：发布资产 SHA-256 校验清单。
 
 ## 已知限制
 
-- 真实 B 站账号、Cookie、直播间和真实直播录制尚未验证。
+- 真实 B 站账号、Cookie、直播间和真实直播录制尚未验证，状态为 `WAITING_FOR_USER_AUTHORIZATION`。
 - 长期稳定性、多屏多 DPI、真实磁盘耗尽和断电场景尚未验证。
 - 主程序、BackendHost 和 FFmpeg 未做 Authenticode 签名。
 - 自动更新尚未实现。
+- 干净机器从源码包逐字节重建尚未声明完成。
+- 本次发布由项目负责人授权；GPL/LGPL 组合作品、LGPL 重链接和 Windows Installation Information 尚未获得专业法律意见，公开发布不代表相关法律问题已经解决。

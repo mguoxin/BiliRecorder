@@ -1,7 +1,11 @@
 # BiliRecorder 0.5.1 Release Notes
 
 发布日期：2026-11-30
-状态：本地最终交付，未公开发布
+公开发布：2026-12-01
+状态：已通过 GitHub 正式公开发布
+仓库：https://github.com/mguoxin/BiliRecorder
+Release：https://github.com/mguoxin/BiliRecorder/releases/tag/v0.5.1
+标签：`v0.5.1`
 
 ## 修复与改进
 
@@ -37,8 +41,8 @@
 - 真实 B 站账号、Cookie、直播间和真实直播：`WAITING_FOR_USER_AUTHORIZATION`。
 - 长期稳定性、多屏多 DPI、真实磁盘耗尽、断电、Authenticode 签名。
 - 无 WebView2 的干净系统自动下载/安装：未实测。
-- 干净机器从源码包重建，以及 GPL/LGPL/Installation Information 法律确认。
-- 公开发布操作待完成。
+- 干净机器从源码包重建，以及 GPL/LGPL/Installation Information 专业法律确认。
+- 本次公开发布由项目负责人授权；发布完成不代表上述法律问题已经获得专业结论。
 
 ## 上游
 
