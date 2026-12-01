@@ -61,4 +61,5 @@ BiliRecorder 是一款面向 Windows 的 B 站直播录播桌面软件，基于�
 - 主程序、BackendHost 和 FFmpeg 未做 Authenticode 签名。
 - 自动更新尚未实现。
 - 干净机器从源码包逐字节重建尚未声明完成。
+- 源码包内的构建时文档保留了 `ffmpeg.exe` SHA-256 的字符笔误；正确值为 `13b9730a9a87ec17003dcaef572a42c753346f22ce6007300b5494c97769be93`，以实际二进制和 `SHA256SUMS.txt` 为准。许可证材料包中的对应文本已修正。
 - 本次发布由项目负责人授权；GPL/LGPL 组合作品、LGPL 重链接和 Windows Installation Information 尚未获得专业法律意见，公开发布不代表相关法律问题已经解决。

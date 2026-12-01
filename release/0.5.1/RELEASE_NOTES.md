@@ -42,6 +42,7 @@ Release：https://github.com/mguoxin/BiliRecorder/releases/tag/v0.5.1
 - 长期稳定性、多屏多 DPI、真实磁盘耗尽、断电、Authenticode 签名。
 - 无 WebView2 的干净系统自动下载/安装：未实测。
 - 干净机器从源码包重建，以及 GPL/LGPL/Installation Information 专业法律确认。
+- 源码包内的构建时文档保留了 `ffmpeg.exe` SHA-256 的字符笔误；正确值为 `13b9730a9a87ec17003dcaef572a42c753346f22ce6007300b5494c97769be93`。许可证材料包中的对应文本已修正。
 - 本次公开发布由项目负责人授权；发布完成不代表上述法律问题已经获得专业结论。
 
 ## 上游

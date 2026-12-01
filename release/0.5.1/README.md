@@ -18,7 +18,7 @@
 - 当前源码包：`BiliRecorder-0.5.1-source-setup.zip`
 - 当前源码包 SHA-256：`48351591469414c5f5aa10e51545fda0a819e783b9898c23e8a84a9ac104089d`
 - FFmpeg 精确源码 SHA-256：`0225d764da866fa9bb8412eebb64a1123fc870e50f949dac5a99ca47093baf68`
-- 许可证材料包 SHA-256：`bb09630edadb60a28cf83d18a0a2bf37de9ae1b4a0cbd43d2491fc8ab114b2fd`
+- 许可证材料包 SHA-256：`a12a38b0e5974e09da6e5959ef8a4447c5a8872679e9df556e2d9e200eea60c7`
 - 历史源码包：`BiliRecorder-0.5.1-source.zip`
 
 ## 验证
