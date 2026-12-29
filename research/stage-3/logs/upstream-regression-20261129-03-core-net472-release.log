@@ -1,0 +1,12 @@
+UTC_START=2026-11-29T07:56:23Z
+COMMAND="C:/Users/kglpl/Desktop/BiliRecorder/experiments/tools/dotnet/dotnet.exe" build BililiveRecorder.Core/BililiveRecorder.Core.csproj -c Release -f net472 --no-restore --nologo
+  BililiveRecorder.Flv -> C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder\BililiveRecorder.Flv\bin\Release\netstandard2.0\BililiveRecorder.Flv.dll
+  BililiveRecorder.Core -> C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder\BililiveRecorder.Core\bin\Release\net472\BililiveRecorder.Core.dll
+
+已成功生成。
+    0 个警告
+    0 个错误
+
+已用时间 00:00:07.42
+EXIT_CODE=0
+UTC_END=2026-11-29T07:56:30Z

@@ -1,0 +1,2 @@
+b9eace03c8471717e3f98873527005dbd9a92367b954f8c48484d2b7b78efbac *C:/Users/kglpl/Desktop/BiliRecorder/experiments/tools/dotnet/dotnet.exe
+e8b873e18a81e5c4cd8ab69d84dac8fead291d50b3c44633cd7fddad709a13d6 *C:/Users/kglpl/Desktop/BiliRecorder/experiments/tools/dotnet-install.ps1

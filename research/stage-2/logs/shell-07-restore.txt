@@ -1,0 +1,3 @@
+  正在确定要还原的项目…
+  已还原 C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-shell\test-fixtures\MockGateway\MockGateway.csproj (用时 76 ms)。
+  已还原 C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-shell\BiliRecorder.Shell.csproj (用时 157 ms)。

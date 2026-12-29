@@ -1,0 +1,9 @@
+=== formal source ===
+birecorder/stage-1
+a27640a33bcc35e09c76111c14e1d3627805e483
+=== lifecycle worktree ===
+experiment/synthetic-stream
+ M BililiveRecorder.Core/Api/Http/HttpApiClient.cs
+=== root ===
+stage-1
+7d04903 chore: establish stage 1 workspace and fixed upstream baseline

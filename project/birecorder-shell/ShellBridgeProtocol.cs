@@ -8,13 +8,38 @@ internal enum ShellAction
 {
     None,
     Minimize,
+    Maximize,
+    Restore,
+    ToggleMaximize,
     Close,
+    Drag,
+    Resize,
+    GetWindowState,
     Settings,
     Ready,
-    State
+    State,
+    Notify
 }
 
-internal readonly record struct ShellMessage(ShellAction Action, bool? CloseToTray = null, bool? MinimizeToTray = null);
+internal enum NativeResizeEdge
+{
+    Left,
+    Right,
+    Top,
+    Bottom,
+    TopLeft,
+    TopRight,
+    BottomLeft,
+    BottomRight
+}
+
+internal readonly record struct ShellMessage(
+    ShellAction Action,
+    bool? CloseToTray = null,
+    bool? MinimizeToTray = null,
+    string? Title = null,
+    string? Body = null,
+    NativeResizeEdge? Edge = null);
 
 internal static class ShellBridgeProtocol
 {
@@ -32,12 +57,31 @@ internal static class ShellBridgeProtocol
             var action = type.GetString() switch
             {
                 "shell:minimize" => ShellAction.Minimize,
+                // Kept as a toggle for 0.8.1 compatibility; newer clients use shell:toggleMaximize.
+                "shell:maximize" => ShellAction.Maximize,
+                "shell:toggleMaximize" => ShellAction.ToggleMaximize,
+                "shell:restore" => ShellAction.Restore,
                 "shell:close" => ShellAction.Close,
+                "shell:drag" => ShellAction.Drag,
+                "shell:resize" => ShellAction.Resize,
+                "shell:getWindowState" => ShellAction.GetWindowState,
                 "shell:settings" => ShellAction.Settings,
                 "shell:ready" => ShellAction.Ready,
                 "shell:state" => ShellAction.State,
+                "shell:notify" => ShellAction.Notify,
                 _ => ShellAction.None
             };
+            if (action == ShellAction.Notify)
+            {
+                var title = ReadText(root, "title", 120);
+                if (string.IsNullOrWhiteSpace(title)) return new ShellMessage(ShellAction.None);
+                return new ShellMessage(action, Title: title, Body: ReadText(root, "body", 400));
+            }
+            if (action == ShellAction.Resize)
+            {
+                if (!TryReadEdge(root, out var edge)) return new ShellMessage(ShellAction.None);
+                return new ShellMessage(action, Edge: edge);
+            }
             return action == ShellAction.Settings
                 ? new ShellMessage(action, ReadBool(root, "closeToTray"), ReadBool(root, "minimizeToTray"))
                 : new ShellMessage(action);
@@ -50,7 +94,7 @@ internal static class ShellBridgeProtocol
         var platform = RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ? "windows" :
             RuntimeInformation.IsOSPlatform(OSPlatform.Linux) ? "linux" :
             RuntimeInformation.IsOSPlatform(OSPlatform.OSX) ? "macos" : "unknown";
-        var info = JsonSerializer.Serialize(new { available = true, version, platform, dpi });
+        var info = JsonSerializer.Serialize(new { available = true, version, platform, dpi, frameless = true, windowControls = true });
         return $$"""
             (() => {
               if (window.__BILIRECORDER_SHELL__) return;
@@ -62,6 +106,9 @@ internal static class ShellBridgeProtocol
     }
 
     public static string BuildStateJson(ShellSettings settings, int dpi, string version, ShellWindowBounds? bounds, FormWindowState windowState)
+        => BuildStateJson(settings, dpi, version, bounds, windowState, windowState != FormWindowState.Minimized);
+
+    public static string BuildStateJson(ShellSettings settings, int dpi, string version, ShellWindowBounds? bounds, FormWindowState windowState, bool visible)
     {
         return JsonSerializer.Serialize(new
         {
@@ -69,13 +116,31 @@ internal static class ShellBridgeProtocol
             available = true,
             version,
             platform = "windows",
+            frameless = true,
             dpi,
             closeToTray = settings.CloseToTray,
             minimizeToTray = settings.MinimizeToTray,
             windowState = windowState.ToString().ToLowerInvariant(),
+            maximized = windowState == FormWindowState.Maximized,
+            minimized = windowState == FormWindowState.Minimized || !visible,
+            visible,
             window = bounds is null ? null : new { left = bounds.Left, top = bounds.Top, width = bounds.Width, height = bounds.Height }
         });
     }
+
+    public static bool TryGetResizeHitTest(NativeResizeEdge edge, out int hitTest) =>
+        (hitTest = edge switch
+        {
+            NativeResizeEdge.Left => 10,      // HTLEFT
+            NativeResizeEdge.Right => 11,     // HTRIGHT
+            NativeResizeEdge.Top => 12,       // HTTOP
+            NativeResizeEdge.TopLeft => 13,   // HTTOPLEFT
+            NativeResizeEdge.TopRight => 14,  // HTTOPRIGHT
+            NativeResizeEdge.Bottom => 15,    // HTBOTTOM
+            NativeResizeEdge.BottomLeft => 16,// HTBOTTOMLEFT
+            NativeResizeEdge.BottomRight => 17,// HTBOTTOMRIGHT
+            _ => 0
+        }) != 0;
 
     public static ShellWindowBounds? RestoreBounds(ShellWindowBounds? saved, Size minimum)
     {
@@ -102,7 +167,34 @@ internal static class ShellBridgeProtocol
         return new ShellWindowBounds(bounds.Left, bounds.Top, bounds.Width, bounds.Height);
     }
 
+    private static bool TryReadEdge(JsonElement root, out NativeResizeEdge edge)
+    {
+        edge = default;
+        if (!root.TryGetProperty("edge", out var value) || value.ValueKind != JsonValueKind.String) return false;
+        switch (value.GetString())
+        {
+            case "left": edge = NativeResizeEdge.Left; return true;
+            case "right": edge = NativeResizeEdge.Right; return true;
+            case "top": edge = NativeResizeEdge.Top; return true;
+            case "bottom": edge = NativeResizeEdge.Bottom; return true;
+            case "topleft": edge = NativeResizeEdge.TopLeft; return true;
+            case "topright": edge = NativeResizeEdge.TopRight; return true;
+            case "bottomleft": edge = NativeResizeEdge.BottomLeft; return true;
+            case "bottomright": edge = NativeResizeEdge.BottomRight; return true;
+            default: return false;
+        }
+    }
+
     private static bool? ReadBool(JsonElement root, string name) =>
         root.TryGetProperty(name, out var value) && value.ValueKind is JsonValueKind.True or JsonValueKind.False
             ? value.GetBoolean() : null;
+
+    private static string? ReadText(JsonElement root, string name, int maxLength)
+    {
+        if (!root.TryGetProperty(name, out var value) || value.ValueKind != JsonValueKind.String) return null;
+        var text = value.GetString();
+        if (string.IsNullOrWhiteSpace(text)) return null;
+        text = text.Trim();
+        return text.Length <= maxLength ? text : text[..maxLength];
+    }
 }

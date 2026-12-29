@@ -1,0 +1,13 @@
+UTC_START=2026-11-29T07:58:22Z
+COMMAND="C:/Users/kglpl/Desktop/BiliRecorder/experiments/tools/dotnet/dotnet.exe" build BililiveRecorder.WPF/BililiveRecorder.WPF.csproj -c Release --no-restore --nologo
+C:\Users\kglpl\Desktop\BiliRecorder\experiments\tools\dotnet\sdk\8.0.100\Microsoft.Common.CurrentVersion.targets(1241,5): error MSB3644: 找不到 .NETFramework,Version=v4.7.2 的引用程序集。要解决此问题，请为此框架版本安装开发人员工具包(SDK/目标包)或者重新定向应用程序。可在 https://aka.ms/msbuild/developerpacks 处下载 .NET Framework 开发人员工具包 [C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder\BililiveRecorder.WPF\BililiveRecorder.WPF.csproj]
+
+生成失败。
+
+C:\Users\kglpl\Desktop\BiliRecorder\experiments\tools\dotnet\sdk\8.0.100\Microsoft.Common.CurrentVersion.targets(1241,5): error MSB3644: 找不到 .NETFramework,Version=v4.7.2 的引用程序集。要解决此问题，请为此框架版本安装开发人员工具包(SDK/目标包)或者重新定向应用程序。可在 https://aka.ms/msbuild/developerpacks 处下载 .NET Framework 开发人员工具包 [C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder\BililiveRecorder.WPF\BililiveRecorder.WPF.csproj]
+    0 个警告
+    1 个错误
+
+已用时间 00:00:00.23
+EXIT_CODE=1
+UTC_END=2026-11-29T07:58:22Z

@@ -3,14 +3,14 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const defaultBackendHost = path.join(projectRoot, 'BackendHost', 'bin', 'Release', 'net8.0', 'BackendHost.exe');
+const defaultBackendHost = path.join(projectRoot, 'BackendHost', 'bin', 'Release', 'net10.0', 'BackendHost.exe');
 const maxPathCharacters = 32_767;
 const defaultMaxInputBytes = 65_536;
 const localDrivePath = /^[A-Za-z]:[\\/]/;
 const reservedName = /^(?:CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:[ .]|$)/i;
 const controlCharacters = /[\u0000-\u001f]/;
 const invalidFileNameCharacters = /["<>|]/;
-const operations = new Set(['file-open', 'file-recycle', 'file-play']);
+const operations = new Set(['file-open', 'file-recycle', 'file-play', 'file-closed-check']);
 
 export const FILE_OPS_LIMITS = Object.freeze({
   maxPathCharacters,
@@ -117,6 +117,13 @@ function parseResult(operation, text) {
     return { operation, targetType: value.targetType, opened: value.opened, selected: value.selected };
   }
 
+  if (operation === 'file-closed-check') {
+    if (value.targetType !== 'file' || typeof value.closed !== 'boolean') {
+      throw safeFailure('FILE_OPS_INVALID_RESPONSE', 'BackendHost returned an invalid result.');
+    }
+    return { operation, targetType: 'file', closed: value.closed, reason: value.closed ? 'NO_WRITER' : 'WRITER_OPEN' };
+  }
+
   if (operation === 'file-recycle') {
     if (value.recycled !== true) {
       throw safeFailure('FILE_OPS_INVALID_RESPONSE', 'BackendHost returned an invalid result.');
@@ -152,6 +159,10 @@ export class BackendHostFileOps {
 
   async play(input) {
     return this.#run('file-play', input);
+  }
+
+  async checkClosed(input) {
+    return this.#run('file-closed-check', input);
   }
 
   #run(operation, input) {

@@ -62,7 +62,7 @@ function exportLogs(): void {
   const content = filtered.value
     .map((entry) => `${entry.timestamp} [${entry.level.toUpperCase()}] [${entry.source}] ${sanitize(entry.message)}`)
     .join('\n')
-  const blob = new Blob([`# BiliRecorder UI 原型日志导出\n# 已对常见凭证字段做本地脱敏\n${content}\n`], { type: 'text/plain;charset=utf-8' })
+  const blob = new Blob([`# BiliRecorder 运行日志导出\n# 已对常见凭证字段做本地脱敏\n${content}\n`], { type: 'text/plain;charset=utf-8' })
   const url = URL.createObjectURL(blob)
   const anchor = document.createElement('a')
   anchor.href = url

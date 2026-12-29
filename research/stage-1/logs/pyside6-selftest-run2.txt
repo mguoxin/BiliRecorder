@@ -1,0 +1,16 @@
+=== BiliRecorder PySide6 方案 C self-test ===
+{"python": "3.12.16", "pyside6": "6.12.0", "qt": "6.12.0", "pyside6_installation": {"path": "C:\\Users\\kglpl\\Desktop\\DouyinLiveRecorder-Desktop\\.venv\\Lib\\site-packages\\PySide6", "files": 2516, "bytes": 219002370, "mib": 208.86, "method": "os.walk followlinks=False; regular non-symlink files; st_size", "errors": []}}
+[PASS] cli_process_started: {'pid': 38848, 'port': 14138}
+[PASS] api_version: {'semVer': '2.20.0', 'majorMinorPatch': '2.20.0', 'sha': 'a27640a33bcc35e09c76111c14e1d3627805e483'}
+[PASS] api_room_empty_list: {'room_count': 0}
+[PASS] buttons_disabled_without_room: {'start': False, 'stop': False, 'split': False}
+[PASS] window_visible: {'visible': True}
+[PASS] window_close_hides: {'visible': False, 'close_count': 1}
+[PASS] close_keeps_cli_alive: {'pid': 38848, 'alive': True}
+[PASS] api_alive_after_close: {'port': 14138, 'rooms_after_close': []}
+[PASS] window_reopen_restores_api: {'visible': True, 'connection': '已连接', 'reopen_count': 1}
+[PASS] exit_reason_recorded: {'reason': 'self_test_exit'}
+[PASS] exit_stops_cli: {'reason': 'self_test_exit', 'cli_stopped': True, 'cli_return_code': 0, 'shutdown_method': 'ctrl_break', 'shutdown_seconds': 3.046, 'port_closed_after_exit': True, 'port': 14138}
+[PASS] exit_port_closed: {'port': 14138, 'closed': True}
+JSON_METRICS=research\stage-1\logs\pyside6-selftest-run2.json
+OVERALL=PASS

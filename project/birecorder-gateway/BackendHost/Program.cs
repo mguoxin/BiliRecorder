@@ -14,7 +14,7 @@ if (!OperatingSystem.IsWindows())
     return 3;
 }
 
-if (args.Length == 1 && args[0] is "file-open" or "file-recycle" or "file-play")
+if (args.Length == 1 && args[0] is "file-open" or "file-recycle" or "file-play" or "file-closed-check")
 {
     return await FileOperations.RunAsync(args[0]).ConfigureAwait(false);
 }
@@ -116,16 +116,22 @@ if (string.IsNullOrWhiteSpace(shutdownSecret) || shutdownSecret.Length > 256)
 // never the desktop shell, gateway, or unrelated processes in the user's console.
 // Detach from any inherited console before allocating the private one.
 _ = FreeConsole();
-if (!AllocConsole())
+var privateConsole = AllocConsole();
+if (privateConsole)
 {
-    Console.Error.WriteLine($"AllocConsole failed: {Marshal.GetLastWin32Error()}");
-    return 4;
+    _ = ShowWindow(GetConsoleWindow(), 0);
+    if (!SetConsoleCtrlHandler(IgnoreConsoleControl, true))
+    {
+        Console.Error.WriteLine($"SetConsoleCtrlHandler failed: {Marshal.GetLastWin32Error()}");
+        return 4;
+    }
 }
-_ = ShowWindow(GetConsoleWindow(), 0);
-if (!SetConsoleCtrlHandler(IgnoreConsoleControl, true))
+else
 {
-    Console.Error.WriteLine($"SetConsoleCtrlHandler failed: {Marshal.GetLastWin32Error()}");
-    return 4;
+    // Session 0 / headless hosts may deny AllocConsole. Continuing without a
+    // private console keeps recording available; the child runs without a
+    // window and shutdown falls back to a bounded wait and process-tree kill.
+    Event("console-unavailable", "win32Error", Marshal.GetLastWin32Error());
 }
 
 Process? gateway = null;
@@ -152,7 +158,7 @@ var startInfo = new ProcessStartInfo
 {
     FileName = args[7],
     UseShellExecute = false,
-    CreateNoWindow = false,
+    CreateNoWindow = !privateConsole,
     RedirectStandardOutput = true,
     RedirectStandardError = true,
     WorkingDirectory = Environment.CurrentDirectory,
@@ -288,12 +294,19 @@ if (!child.HasExited && reason == "gateway-exit")
 }
 else if (!child.HasExited && reason != "pipe-rejected")
 {
-    signalSent = GenerateConsoleCtrlEvent(1u, 0u); // CTRL_BREAK_EVENT
-    Event("ctrl-break", "reason", reason, "signalSent", signalSent,
-        "win32Error", signalSent ? 0 : Marshal.GetLastWin32Error());
+    if (privateConsole)
+    {
+        signalSent = GenerateConsoleCtrlEvent(1u, 0u); // CTRL_BREAK_EVENT
+        Event("ctrl-break", "reason", reason, "signalSent", signalSent,
+            "win32Error", signalSent ? 0 : Marshal.GetLastWin32Error());
+    }
+    else
+    {
+        Event("ctrl-break-unavailable", "reason", reason, "headless", true);
+    }
 }
 
-using var gracefulTimeout = new CancellationTokenSource(TimeSpan.FromSeconds(20));
+using var gracefulTimeout = new CancellationTokenSource(TimeSpan.FromSeconds(privateConsole ? 20 : 2));
 if (!child.HasExited)
 {
     try

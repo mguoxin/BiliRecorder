@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 440" width="1500" height="440">
+  <image x="30" y="40" width="360" height="360" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDI0IDEwMjQiIHdpZHRoPSIxMDI0IiBoZWlnaHQ9IjEwMjQiPgogIDxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZCNzI5OSIgc3Ryb2tlLXdpZHRoPSI1OCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KICAgIDxwYXRoIGQ9Ik00MDQgMzIyIEwzNTYgMjE0Ii8+CiAgICA8cGF0aCBkPSJNNjIwIDMyMiBMNjY4IDIxNCIvPgogIDwvZz4KICA8cmVjdCB4PSIxNTAiIHk9IjMwMCIgd2lkdGg9IjcyNCIgaGVpZ2h0PSI1MDIiIHJ4PSIxMTgiIGZpbGw9IiNGQjcyOTkiLz4KICA8cmVjdCB4PSIyMzgiIHk9IjM4NCIgd2lkdGg9IjU0OCIgaGVpZ2h0PSIzMTgiIHJ4PSI2OCIgZmlsbD0iI0ZGRkZGRiIvPgogIDxwYXRoIGQ9Ik00NjAuMSA0NzkuMCBMNDYwLjEgNjExLjAgTDU3Ni43IDU0NS4wIFoiIGZpbGw9IiNGQjcyOTkiIHN0cm9rZT0iI0ZCNzI5OSIgc3Ryb2tlLXdpZHRoPSIyMi4wIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iODI0IiBjeT0iMjk2IiByPSI4MCIgZmlsbD0iI0ZGRkZGRiIvPgogIDxjaXJjbGUgY3g9IjgyNCIgY3k9IjI5NiIgcj0iNTEiIGZpbGw9IiNFODRBNzQiLz4KPC9zdmc+"/>
+  <text x="440" y="226" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="168"
+        font-weight="700" dominant-baseline="middle">
+    <tspan fill="#FFFFFF">Bili</tspan><tspan fill="#FB7299">Recorder</tspan>
+  </text>
+</svg>

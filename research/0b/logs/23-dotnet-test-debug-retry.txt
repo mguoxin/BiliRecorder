@@ -1,0 +1,50 @@
+  正在确定要还原的项目…
+  未能从“https://api.nuget.org/v3-flatcontainer/microsoft.codecoverage/17.3.0/microsoft.codecoverage.17.3.0.nupkg”下载包“Microsoft.CodeCoverage.17.3.0”。
+  Received an unexpected EOF or 0 bytes from the transport stream.
+  未能从“https://api.nuget.org/v3-flatcontainer/microsoft.netframework.referenceassemblies.net48/1.0.3/microsoft.netframework.referenceassemblies.net48.1.0.3.nupkg”下载包“Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.3”。
+  Received an unexpected EOF or 0 bytes from the transport stream.
+  未能从“https://api.nuget.org/v3-flatcontainer/microsoft.netcore.targets/1.0.1/microsoft.netcore.targets.1.0.1.nupkg”下载包“Microsoft.NETCore.Targets.1.0.1”。
+  An error occurred while sending the request.
+    Unable to write data to the transport connection: 你的主机中的软件中止了一个已建立的连接。.
+    你的主机中的软件中止了一个已建立的连接。
+  未能从“https://api.nuget.org/v3-flatcontainer/system.runtime/4.1.0/system.runtime.4.1.0.nupkg”下载包“System.Runtime.4.1.0”。
+  Received an unexpected EOF or 0 bytes from the transport stream.
+  未能从“https://api.nuget.org/v3-flatcontainer/microsoft.netframework.referenceassemblies.net48/1.0.3/microsoft.netframework.referenceassemblies.net48.1.0.3.nupkg”下载包“Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.3”。
+  Received an unexpected EOF or 0 bytes from the transport stream.
+  未能从“https://api.nuget.org/v3-flatcontainer/sentry/3.26.0/sentry.3.26.0.nupkg”下载包“Sentry.3.26.0”。
+  Received an unexpected EOF or 0 bytes from the transport stream.
+  未能从“https://api.nuget.org/v3-flatcontainer/microsoft.netframework.referenceassemblies.net472/1.0.0/microsoft.netframework.referenceassemblies.net472.1.0.0.nupkg”下载包“Microsoft.NETFramework.ReferenceAssemblies.net472.1.0.0”。
+  Received an unexpected EOF or 0 bytes from the transport stream.
+  未能从“https://api.nuget.org/v3-flatcontainer/microsoft.codecoverage/17.3.0/microsoft.codecoverage.17.3.0.nupkg”下载包“Microsoft.CodeCoverage.17.3.0”。
+  Received an unexpected EOF or 0 bytes from the transport stream.
+  已还原 C:\Users\kglpl\Desktop\BiliRecorder\experiments\0b-v2.20.0\test\BililiveRecorder.Flv.Tests\BililiveRecorder.Flv.Tests.csproj (用时 9.23 min)。
+  已还原 C:\Users\kglpl\Desktop\BiliRecorder\experiments\0b-v2.20.0\test\BililiveRecorder.Web.Tests\BililiveRecorder.Web.Tests.csproj (用时 9.23 min)。
+  已还原 C:\Users\kglpl\Desktop\BiliRecorder\experiments\0b-v2.20.0\test\BililiveRecorder.Core.UnitTests\BililiveRecorder.Core.UnitTests.csproj (用时 10.55 min)。
+  已还原 C:\Users\kglpl\Desktop\BiliRecorder\experiments\0b-v2.20.0\BililiveRecorder.WPF\BililiveRecorder.WPF.csproj (用时 15.14 min)。
+  5 个项目(共 9 个)是最新的，无法还原。
+  由于 I/O 错误，不能使用程序包资产缓存。如果多次并行生成同样的项目，也可能出现这种情况。可能会降低性能，但是不影响生成结果。
+  BililiveRecorder.Flv -> C:\Users\kglpl\Desktop\BiliRecorder\experiments\0b-v2.20.0\BililiveRecorder.Flv\bin\Debug\netstandard2.0\BililiveRecorder.Flv.dll
+  BililiveRecorder.Core -> C:\Users\kglpl\Desktop\BiliRecorder\experiments\0b-v2.20.0\BililiveRecorder.Core\bin\Debug\net8.0\BililiveRecorder.Core.dll
+  BililiveRecorder.Core -> C:\Users\kglpl\Desktop\BiliRecorder\experiments\0b-v2.20.0\BililiveRecorder.Core\bin\Debug\net8.0\BililiveRecorder.Core.dll
+  BililiveRecorder.Web -> C:\Users\kglpl\Desktop\BiliRecorder\experiments\0b-v2.20.0\BililiveRecorder.Web\bin\Debug\net8.0\BililiveRecorder.Web.dll
+CSC : error CS2012: 无法打开“C:\Users\kglpl\Desktop\BiliRecorder\experiments\0b-v2.20.0\BililiveRecorder.Core\obj\Debug\net472\BililiveRecorder.Core.dll”进行写入 --“The process cannot access the file 'C:\Users\kglpl\Desktop\BiliRecorder\experiments\0b-v2.20.0\BililiveRecorder.Core\obj\Debug\net472\BililiveRecorder.Core.dll' because it is being used by another process.” [C:\Users\kglpl\Desktop\BiliRecorder\experiments\0b-v2.20.0\BililiveRecorder.Core\BililiveRecorder.Core.csproj::TargetFramework=net472]
+  BililiveRecorder.Core -> C:\Users\kglpl\Desktop\BiliRecorder\experiments\0b-v2.20.0\BililiveRecorder.Core\bin\Debug\net472\BililiveRecorder.Core.dll
+  BililiveRecorder.Web.Tests -> C:\Users\kglpl\Desktop\BiliRecorder\experiments\0b-v2.20.0\test\BililiveRecorder.Web.Tests\bin\Debug\net8.0\BililiveRecorder.Web.Tests.dll
+C:\Users\kglpl\Desktop\BiliRecorder\experiments\0b-v2.20.0\test\BililiveRecorder.Web.Tests\bin\Debug\net8.0\BililiveRecorder.Web.Tests.dll (.NETCoreApp,Version=v8.0)的测试运行
+  BililiveRecorder.Core.UnitTests -> C:\Users\kglpl\Desktop\BiliRecorder\experiments\0b-v2.20.0\test\BililiveRecorder.Core.UnitTests\bin\Debug\net8.0\BililiveRecorder.Core.UnitTests.dll
+Microsoft (R) 测试执行命令行工具版本 17.8.0 (x64)
+版权所有 (C) Microsoft Corporation。保留所有权利。
+
+正在启动测试执行，请稍候...
+总共 1 个测试文件与指定模式相匹配。
+  BililiveRecorder.Flv.Tests -> C:\Users\kglpl\Desktop\BiliRecorder\experiments\0b-v2.20.0\test\BililiveRecorder.Flv.Tests\bin\Debug\net8.0\BililiveRecorder.Flv.Tests.dll
+C:\Users\kglpl\Desktop\BiliRecorder\experiments\0b-v2.20.0\test\BililiveRecorder.Flv.Tests\bin\Debug\net8.0\BililiveRecorder.Flv.Tests.dll (.NETCoreApp,Version=v8.0)的测试运行
+Microsoft (R) 测试执行命令行工具版本 17.8.0 (x64)
+版权所有 (C) Microsoft Corporation。保留所有权利。
+
+正在启动测试执行，请稍候...
+总共 1 个测试文件与指定模式相匹配。
+
+已通过! - 失败:     0，通过:    51，已跳过:     0，总计:    51，持续时间: 790 ms - BililiveRecorder.Flv.Tests.dll (net8.0)
+
+已通过! - 失败:     0，通过:     7，已跳过:     0，总计:     7，持续时间: 3 ms - BililiveRecorder.Web.Tests.dll (net8.0)

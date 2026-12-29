@@ -1,0 +1,101 @@
+TAP version 13
+# Subtest: file-open opens the parent directory and selects a file inside root
+ok 1 - file-open opens the parent directory and selects a file inside root
+  ---
+  duration_ms: 820.3631
+  type: 'test'
+  ...
+# Subtest: file-recycle sends an existing file inside root to the Recycle Bin
+ok 2 - file-recycle sends an existing file inside root to the Recycle Bin
+  ---
+  duration_ms: 731.1345
+  type: 'test'
+  ...
+# Subtest: file-open rejects an existing target outside root without leaking its path
+ok 3 - file-open rejects an existing target outside root without leaking its path
+  ---
+  duration_ms: 399.6409
+  type: 'test'
+  ...
+# Subtest: file-open rejects parent traversal even when it normalizes outside root
+ok 4 - file-open rejects parent traversal even when it normalizes outside root
+  ---
+  duration_ms: 443.6321
+  type: 'test'
+  ...
+# Subtest: file-open rejects a junction that points outside root
+ok 5 - file-open rejects a junction that points outside root
+  ---
+  duration_ms: 549.9649
+  type: 'test'
+  ...
+# Subtest: file-open rejects a file symlink that points outside root
+ok 6 - file-open rejects a file symlink that points outside root
+  ---
+  duration_ms: 400.381
+  type: 'test'
+  ...
+# fs.symlink reported ENOENT after creating the file symlink; verified via lstat
+# Subtest: file-play rejects an existing target outside root without leaking its path
+ok 7 - file-play rejects an existing target outside root without leaking its path
+  ---
+  duration_ms: 301.3189
+  type: 'test'
+  ...
+# Subtest: file-open requires the target to exist
+ok 8 - file-open requires the target to exist
+  ---
+  duration_ms: 377.8961
+  type: 'test'
+  ...
+# Subtest: BackendHost rejects invalid JSON without echoing sensitive input
+ok 9 - BackendHost rejects invalid JSON without echoing sensitive input
+  ---
+  duration_ms: 256.2596
+  type: 'test'
+  ...
+# Subtest: BackendHost rejects duplicate and unknown JSON properties
+ok 10 - BackendHost rejects duplicate and unknown JSON properties
+  ---
+  duration_ms: 990.7447
+  type: 'test'
+  ...
+# Subtest: BackendHost rejects paths longer than the documented limit
+ok 11 - BackendHost rejects paths longer than the documented limit
+  ---
+  duration_ms: 570.9569
+  type: 'test'
+  ...
+# Subtest: Node wrapper validates containment and never includes sensitive paths in errors
+ok 12 - Node wrapper validates containment and never includes sensitive paths in errors
+  ---
+  duration_ms: 51.0636
+  type: 'test'
+  ...
+# Subtest: Node wrapper enforces its timeout
+ok 13 - Node wrapper enforces its timeout
+  ---
+  duration_ms: 156.7733
+  type: 'test'
+  ...
+# Subtest: Node wrapper enforces the output limit and discards native stderr
+ok 14 - Node wrapper enforces the output limit and discards native stderr
+  ---
+  duration_ms: 490.7048
+  type: 'test'
+  ...
+# Subtest: permanent deletion has no BackendHost mode or Node API
+ok 15 - permanent deletion has no BackendHost mode or Node API
+  ---
+  duration_ms: 369.1003
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7194.2152

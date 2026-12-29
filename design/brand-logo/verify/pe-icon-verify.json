@@ -1,0 +1,49 @@
+[
+  {
+    "file": "BiliRecorder.Shell.exe",
+    "requested": 256,
+    "png": "shell-exe-256.png",
+    "visible": 24175,
+    "darkPct": 0.0,
+    "bluePct": 52.4,
+    "redPx": 545
+  },
+  {
+    "file": "BiliRecorder.Shell.exe",
+    "requested": 32,
+    "png": "shell-exe-32.png",
+    "visible": 408,
+    "darkPct": 0.0,
+    "bluePct": 60.3,
+    "redPx": 0
+  },
+  {
+    "file": "BiliRecorder.Setup.exe",
+    "requested": 256,
+    "png": "setup-exe-256.png",
+    "visible": 24175,
+    "darkPct": 0.0,
+    "bluePct": 52.4,
+    "redPx": 545
+  },
+  {
+    "file": "BiliRecorder.Setup.exe",
+    "requested": 32,
+    "png": "setup-exe-32.png",
+    "visible": 408,
+    "darkPct": 0.0,
+    "bluePct": 60.3,
+    "redPx": 0
+  },
+  {
+    "file": "shortcut",
+    "requested": 0,
+    "png": "",
+    "visible": 0,
+    "darkPct": 0,
+    "bluePct": 0,
+    "redPx": 0,
+    "iconLocation": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-shell\\assets\\app.ico,0",
+    "targetExists": true
+  }
+]

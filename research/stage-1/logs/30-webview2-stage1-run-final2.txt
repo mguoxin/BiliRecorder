@@ -1,0 +1,3 @@
+2026-11-28T19:39:24.3734189+08:00 gateway-start {"pid":13300,"script":"C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\prototypes\\security-gateway\\secure-gateway.mjs"}
+2026-11-28T19:39:55.8115648+08:00 fatal {"message":"gateway session timeout","stack":"System.Exception: gateway session timeout\r\n   at Program.\u003C\u003Ec__DisplayClass4_0.\u003C\u003CRunAsync\u003Eg__WaitSessionAsync|1\u003Ed.MoveNext() in C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\prototypes\\webview2\\Program.cs:line 64\r\n--- End of stack trace from previous location ---\r\n   at Program.RunAsync(String[] args) in C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\prototypes\\webview2\\Program.cs:line 158"}
+2026-11-28T19:39:55.8157612+08:00 elapsed {"milliseconds":31486}

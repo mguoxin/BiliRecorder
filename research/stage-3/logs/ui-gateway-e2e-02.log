@@ -1,0 +1,5 @@
+
+> birecorder-ui-prototype@0.1.0 test:gateway
+> node tests/gateway-ui-e2e.mjs
+
+Evidence: C:/Users/kglpl/Desktop/BiliRecorder/research/stage-3/logs/ui-gateway-e2e-result-02.json

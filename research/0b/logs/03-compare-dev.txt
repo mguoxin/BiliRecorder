@@ -1,0 +1,105 @@
+=== v2.20.0 vs dev research commit ===
+ .config/dotnet-tools.json                          |   11 +-
+ .github/workflows/build.yml                        |   46 +-
+ .github/workflows/codeql.yml                       |    8 +-
+ .github/workflows/package-desktop-release.yml      |    2 +-
+ .github/workflows/release.yml                      |   50 +-
+ .github/workflows/update-copyright-years.yml       |    4 +-
+ .node-version                                      |    1 +
+ BililiveRecorder.Cli/BililiveRecorder.Cli.csproj   |   25 +-
+ BililiveRecorder.Cli/Program.cs                    |   10 +-
+ BililiveRecorder.Core/Api/Http/HttpApiClient.cs    |    5 +-
+ BililiveRecorder.Core/Api/Http/Wbi.cs              |   11 +-
+ BililiveRecorder.Core/BililiveRecorder.Core.csproj |   27 +-
+ .../DependencyInjectionExtensions.cs               |    3 +-
+ .../RecyclableMemoryStreamProvider.cs              |   11 +-
+ BililiveRecorder.Core/Scripting/Runtime/JintWbi.cs |   91 ++
+ .../Scripting/UserScriptRunner.cs                  |    9 +
+ BililiveRecorder.Flv/BililiveRecorder.Flv.csproj   |   22 +-
+ .../Pipeline/Rules/RemoveDuplicatedChunkRule.cs    |   10 +-
+ BililiveRecorder.Flv/Tag.cs                        |    6 +-
+ .../BililiveRecorder.ToolBox.csproj                |    6 +-
+ .../RecyclableMemoryStreamProvider.cs              |   11 +-
+ BililiveRecorder.WPF/BililiveRecorder.WPF.csproj   |   72 +-
+ BililiveRecorder.Web/BililiveRecorder.Web.csproj   |   26 +-
+ .../Models/Graphql/RecorderVersionType.cs          |    8 -
+ BililiveRecorder.Web/Models/RecorderVersion.cs     |    8 -
+ BililiveRecorder.Web/Startup.cs                    |    2 +-
+ Directory.Build.props                              |    5 +-
+ Dockerfile                                         |    4 +-
+ Dockerfile.GitHubActions                           |    4 +-
+ GitVersion.yml                                     |    7 +-
+ config_gen/generators/code.ts                      |    9 +-
+ config_gen/package-lock.json                       | 1488 +++++++++++++++++---
+ config_gen/package.json                            |   14 +-
+ config_gen/validate.ts                             |    6 +-
+ global.json                                        |    2 +-
+ lgtm.yml                                           |    5 -
+ .../BililiveRecorder.Core.UnitTests.csproj         |   22 +-
+ .../Config/ConfigTests.cs                          |    1 -
+ .../Danmaku/ManualTests.cs                         |    2 +-
+ .../Scripting/JintWbiTests.cs                      |  120 ++
+ .../AmfTests/AmfSerializerTests.cs                 |    6 +-
+ test/BililiveRecorder.Flv.Tests/AssertTags.cs      |    6 +-
+ .../BililiveRecorder.Flv.Tests.csproj              |   22 +-
+ .../FlvTests/GroupingTests.cs                      |    4 +-
+ .../FlvTests/ParserTest.cs                         |    7 +-
+ .../FlvTests/WriterTests.cs                        |    3 +-
+ .../RuleTests/IntegratedBadTests.cs                |    5 +-
+ .../RuleTests/IntegratedGoodTests.cs               |    9 +-
+ test/BililiveRecorder.Flv.Tests/TestData.cs        |    1 -
+ .../TestRecyclableMemoryStreamProvider.cs          |   11 +-
+ .../BililiveRecorder.Web.Tests.csproj              |   10 +-
+ 51 files changed, 1784 insertions(+), 474 deletions(-)
+=== changed paths ===
+M	.config/dotnet-tools.json
+M	.github/workflows/build.yml
+M	.github/workflows/codeql.yml
+M	.github/workflows/package-desktop-release.yml
+M	.github/workflows/release.yml
+M	.github/workflows/update-copyright-years.yml
+A	.node-version
+M	BililiveRecorder.Cli/BililiveRecorder.Cli.csproj
+M	BililiveRecorder.Cli/Program.cs
+M	BililiveRecorder.Core/Api/Http/HttpApiClient.cs
+M	BililiveRecorder.Core/Api/Http/Wbi.cs
+M	BililiveRecorder.Core/BililiveRecorder.Core.csproj
+M	BililiveRecorder.Core/DependencyInjectionExtensions.cs
+M	BililiveRecorder.Core/RecyclableMemoryStreamProvider.cs
+A	BililiveRecorder.Core/Scripting/Runtime/JintWbi.cs
+M	BililiveRecorder.Core/Scripting/UserScriptRunner.cs
+M	BililiveRecorder.Flv/BililiveRecorder.Flv.csproj
+M	BililiveRecorder.Flv/Pipeline/Rules/RemoveDuplicatedChunkRule.cs
+M	BililiveRecorder.Flv/Tag.cs
+M	BililiveRecorder.ToolBox/BililiveRecorder.ToolBox.csproj
+M	BililiveRecorder.ToolBox/RecyclableMemoryStreamProvider.cs
+M	BililiveRecorder.WPF/BililiveRecorder.WPF.csproj
+M	BililiveRecorder.Web/BililiveRecorder.Web.csproj
+M	BililiveRecorder.Web/Models/Graphql/RecorderVersionType.cs
+M	BililiveRecorder.Web/Models/RecorderVersion.cs
+M	BililiveRecorder.Web/Startup.cs
+M	Directory.Build.props
+M	Dockerfile
+M	Dockerfile.GitHubActions
+M	GitVersion.yml
+M	config_gen/generators/code.ts
+M	config_gen/package-lock.json
+M	config_gen/package.json
+M	config_gen/validate.ts
+M	global.json
+D	lgtm.yml
+M	test/BililiveRecorder.Core.UnitTests/BililiveRecorder.Core.UnitTests.csproj
+M	test/BililiveRecorder.Core.UnitTests/Config/ConfigTests.cs
+M	test/BililiveRecorder.Core.UnitTests/Danmaku/ManualTests.cs
+A	test/BililiveRecorder.Core.UnitTests/Scripting/JintWbiTests.cs
+M	test/BililiveRecorder.Flv.Tests/AmfTests/AmfSerializerTests.cs
+M	test/BililiveRecorder.Flv.Tests/AssertTags.cs
+M	test/BililiveRecorder.Flv.Tests/BililiveRecorder.Flv.Tests.csproj
+M	test/BililiveRecorder.Flv.Tests/FlvTests/GroupingTests.cs
+M	test/BililiveRecorder.Flv.Tests/FlvTests/ParserTest.cs
+M	test/BililiveRecorder.Flv.Tests/FlvTests/WriterTests.cs
+M	test/BililiveRecorder.Flv.Tests/RuleTests/IntegratedBadTests.cs
+M	test/BililiveRecorder.Flv.Tests/RuleTests/IntegratedGoodTests.cs
+M	test/BililiveRecorder.Flv.Tests/TestData.cs
+M	test/BililiveRecorder.Flv.Tests/TestRecyclableMemoryStreamProvider.cs
+M	test/BililiveRecorder.Web.Tests/BililiveRecorder.Web.Tests.csproj

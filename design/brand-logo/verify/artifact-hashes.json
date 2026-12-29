@@ -1,0 +1,62 @@
+[
+  {
+    "文件": "design\\brand-logo\\ico\\bili-recorder.ico",
+    "SHA256_16": "4CCFBA2C7D082E21",
+    "字节": 35632
+  },
+  {
+    "文件": "design\\brand-logo\\svg\\mark-full.svg",
+    "SHA256_16": "F47816ABCF80B52E",
+    "字节": 1767
+  },
+  {
+    "文件": "design\\brand-logo\\svg\\mark-small.svg",
+    "SHA256_16": "1C72F27042E73292",
+    "字节": 1629
+  },
+  {
+    "文件": "design\\brand-logo\\svg\\lockup-light.svg",
+    "SHA256_16": "59A790B99B679ED8",
+    "字节": 2317
+  },
+  {
+    "文件": "design\\brand-logo\\svg\\lockup-dark.svg",
+    "SHA256_16": "C02088B110809656",
+    "字节": 2316
+  },
+  {
+    "文件": "project\\birecorder-brand\\assets\\app.ico",
+    "SHA256_16": "4CCFBA2C7D082E21",
+    "字节": 35632
+  },
+  {
+    "文件": "project\\birecorder-brand\\assets\\app.svg",
+    "SHA256_16": "F47816ABCF80B52E",
+    "字节": 1767
+  },
+  {
+    "文件": "project\\birecorder-shell\\assets\\app.ico",
+    "SHA256_16": "4CCFBA2C7D082E21",
+    "字节": 35632
+  },
+  {
+    "文件": "project\\birecorder-ui\\public\\brand\\app.ico",
+    "SHA256_16": "4CCFBA2C7D082E21",
+    "字节": 35632
+  },
+  {
+    "文件": "project\\birecorder-ui\\src\\assets\\brand\\about-mark.svg",
+    "SHA256_16": "F47816ABCF80B52E",
+    "字节": 1767
+  },
+  {
+    "文件": "project\\birecorder-shell\\bin\\Release\\net8.0-windows\\BiliRecorder.Shell.exe",
+    "SHA256_16": "58E47A02D7C6D721",
+    "字节": 188416
+  },
+  {
+    "文件": "project\\birecorder-setup\\bin\\Release\\net8.0-windows\\win-x64\\BiliRecorder.Setup.exe",
+    "SHA256_16": "21DBE633DC3D8FA3",
+    "字节": 9680896
+  }
+]

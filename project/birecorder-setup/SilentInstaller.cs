@@ -30,7 +30,7 @@ internal static class SilentInstaller
             if (exitCode != 0) throw new InvalidOperationException($"安装脚本返回退出码 {exitCode}。");
             if (!args.Any(arg => arg.Equals("/nolaunch", StringComparison.OrdinalIgnoreCase)))
                 InstallerService.LaunchInstalled(installRoot, dataDir);
-            Log("BiliRecorder 0.5.1 安装完成。");
+            Log("BiliRecorder 0.8.3 安装完成。");
             return 0;
         }
         catch (Exception ex)

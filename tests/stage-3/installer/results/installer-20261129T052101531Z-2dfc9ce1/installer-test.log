@@ -1,0 +1,41 @@
+﻿**********************
+Windows PowerShell 脚本开始
+开始时间: 20261129132101
+用户名: REDMIBOOKPRO202\kglpl
+RunAs 用户: REDMIBOOKPRO202\kglpl
+配置名称: 
+计算机: REDMIBOOKPRO202 (Microsoft Windows NT 10.0.26300.0)
+主机应用程序: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command [Console]::OutputEncoding=[Text.UTF8Encoding]::new(); & "C:\Users\kglpl\Desktop\BiliRecorder\tests\stage-3\installer\run-installer-test.ps1" -PackageV1 "C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-installer\dist\BiliRecorder-0.3.0-win-x64.zip" -PackageV2 "C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-installer\dist\BiliRecorder-0.3.1-win-x64.zip"
+进程 ID: 47688
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Installer test run: installer-20261129T052101531Z-2dfc9ce1
+Sandbox: C:\Users\kglpl\Desktop\BiliRecorder\tests\project\birecorder-installer\.runtime\installer-20261129T052101531Z-2dfc9ce1
+[FAIL] package-preflight
+PS>TerminatingError(run-installer-test.ps1):“无法将“Write-BirecorderJson”项识别为 cmdlet、函数、脚本文件或可运行程序的名称。请检查名称的拼写，如果包括路径，请确保路径正确，然后再试一次。”
+C:\Users\kglpl\Desktop\BiliRecorder\tests\stage-3\installer\run-installer-test.ps1 : 无法将“Write-BirecorderJson”项识别为 cmdle
+t、函数、脚本文件或可运行程序的名称。请检查名称的拼写，如果包括路径，请确保路径正确，然后再试一次。
+所在位置 行:1 字符: 55
++ ... ng]::new(); & "C:\Users\kglpl\Desktop\BiliRecorder\tests\stage-3\inst ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (Write-BirecorderJson:String) [run-installer-test.ps1], CommandNotFoundExc
+eption
+    + FullyQualifiedErrorId : CommandNotFoundException,run-installer-test.ps1
+C:\Users\kglpl\Desktop\BiliRecorder\tests\stage-3\installer\run-installer-test.ps1 : 无法将“Write-BirecorderJson”项识别为 cmdl
+et、函数、脚本文件或可运行程序的名称。请检查名称的拼写，如果包括路径，请确保路径正确，然后再试一次。
+所在位置 行:1 字符: 55
++ ... ng]::new(); & "C:\Users\kglpl\Desktop\BiliRecorder\tests\stage-3\inst ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (Write-BirecorderJson:String) [run-installer-test.ps1], CommandNotFoundE
+   xception
+    + FullyQualifiedErrorId : CommandNotFoundException,run-installer-test.ps1
+
+PS>$global:?
+False

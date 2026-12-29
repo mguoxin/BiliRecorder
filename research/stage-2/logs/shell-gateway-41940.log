@@ -1,0 +1,17 @@
+2026-11-28T21:56:14.1335087+08:00 {"time":"2026-11-28T13:56:14.1236346+00:00","name":"mock-gateway-ready","gatewayPid":40156,"data":{"origin":"http://127.0.0.1:4257","backendPid":30324,"shutdownPipe":"birecorder-shell-test-40156-b14747ea6c0647a08e930e2c90eba76e","sessionPath":"C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-shell\\.runtime\\selftest-05\\gateway-session.json"}}
+2026-11-28T21:56:14.1956230+08:00 [mock-backend] {"name":"mock-backend-ready","backendPid":30324}
+2026-11-28T21:56:14.9945255+08:00 {"time":"2026-11-28T13:56:14.9921425+00:00","name":"http-request","gatewayPid":40156,"data":{"path":"/ui/"}}
+2026-11-28T21:56:15.0362312+08:00 {"time":"2026-11-28T13:56:15.0348315+00:00","name":"http-request","gatewayPid":40156,"data":{"path":"/favicon.ico"}}
+2026-11-28T21:56:15.6377352+08:00 {"time":"2026-11-28T13:56:15.6369666+00:00","name":"http-request","gatewayPid":40156,"data":{"path":"/health"}}
+2026-11-28T21:56:15.7558174+08:00 {"time":"2026-11-28T13:56:15.7550438+00:00","name":"http-request","gatewayPid":40156,"data":{"path":"/health"}}
+2026-11-28T21:56:16.4473562+08:00 {"time":"2026-11-28T13:56:16.4463891+00:00","name":"http-request","gatewayPid":40156,"data":{"path":"/ui/__shell_missing__"}}
+2026-11-28T21:56:17.2468522+08:00 {"time":"2026-11-28T13:56:17.2461303+00:00","name":"http-request","gatewayPid":40156,"data":{"path":"/health"}}
+2026-11-28T21:56:17.2525117+08:00 {"time":"2026-11-28T13:56:17.2516636+00:00","name":"http-request","gatewayPid":40156,"data":{"path":"/ui/"}}
+2026-11-28T21:56:18.7630168+08:00 {"time":"2026-11-28T13:56:18.7616459+00:00","name":"http-request","gatewayPid":40156,"data":{"path":"/health"}}
+2026-11-28T21:56:20.2482351+08:00 {"time":"2026-11-28T13:56:20.2472796+00:00","name":"http-request","gatewayPid":40156,"data":{"path":"/health"}}
+2026-11-28T21:56:20.6765806+08:00 {"time":"2026-11-28T13:56:20.6755477+00:00","name":"http-request","gatewayPid":40156,"data":{"path":"/ui/"}}
+2026-11-28T21:56:20.7736948+08:00 {"time":"2026-11-28T13:56:20.7728646+00:00","name":"http-request","gatewayPid":40156,"data":{"path":"/favicon.ico"}}
+2026-11-28T21:56:21.7468052+08:00 {"time":"2026-11-28T13:56:21.7460031+00:00","name":"http-request","gatewayPid":40156,"data":{"path":"/health"}}
+2026-11-28T21:56:22.9751283+08:00 {"time":"2026-11-28T13:56:22.9728186+00:00","name":"mock-gateway-shutdown-received","gatewayPid":40156,"data":{"requestId":"fc3645eb21e54a328076a617e0947e68"}}
+2026-11-28T21:56:22.9822963+08:00 [mock-backend] {"name":"mock-backend-graceful-stop","backendPid":30324,"command":"shutdown"}
+2026-11-28T21:56:22.9943127+08:00 {"time":"2026-11-28T13:56:22.9912202+00:00","name":"mock-gateway-stopped","gatewayPid":40156,"data":{"backendExitCode":0}}

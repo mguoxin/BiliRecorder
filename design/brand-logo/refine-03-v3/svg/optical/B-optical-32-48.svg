@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <rect x="202" y="326" width="148" height="348" rx="74" fill="#FB7299"/>
+  <rect x="674" y="326" width="148" height="348" rx="74" fill="#FB7299"/>
+  <defs>
+    <mask id="b-hole-s" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+      <rect x="0" y="0" width="1024" height="1024" fill="black"/>
+      <rect x="414" y="236" width="196" height="528" rx="98" fill="white"/>
+      <path d="M432 430 L432 570 L656 500 Z" fill="black" stroke="black" stroke-width="28"
+            stroke-linejoin="round" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect x="414" y="236" width="196" height="528" rx="98"
+        fill="#E84A74" mask="url(#b-hole-s)"/></svg>

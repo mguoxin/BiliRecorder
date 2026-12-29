@@ -8,7 +8,9 @@ import type {
   BirecorderApi,
   ConnectionState,
   LogEntry,
+  NotificationItem,
   RecordingCommand,
+  RemuxJob,
   Room,
   RoomDraft,
 } from '../types'
@@ -20,6 +22,11 @@ interface ShellState {
   closeToTray: boolean
   minimizeToTray: boolean
   windowState: string
+  frameless?: boolean
+  maximized?: boolean
+  minimized?: boolean
+  visible?: boolean
+  dpi?: number
 }
 
 declare global {
@@ -49,6 +56,12 @@ export function useAppState(service: BirecorderApi = api) {
   const settings = ref<AppSettings>({ ...defaultSettings })
   const credentials = ref({ configured: false, updatedAt: '', requiresRestart: true })
   const status = ref<AppStatus>({ ...initialStatus })
+  const remuxJobs = ref<RemuxJob[]>([])
+  const notifications = ref<NotificationItem[]>([])
+  const unreadNotifications = ref(0)
+  const historyCounts = ref<Record<string, number>>({})
+  const remuxCounts = ref<Record<string, number>>({})
+  const fileIndexStatus = ref<AppSnapshot['fileIndexStatus']>({})
   const loading = ref(true)
   const refreshing = ref(false)
   const busyKey = ref('')
@@ -61,9 +74,13 @@ export function useAppState(service: BirecorderApi = api) {
   const shellState = ref<ShellState | null>(null)
   const shellAvailable = ref(Boolean(window.__BILIRECORDER_SHELL__?.available && window.chrome?.webview))
 
+  const knownNotificationIds = new Set<string>()
   let retryTimer: number | undefined
   let countdownTimer: number | undefined
   let pollTimer: number | undefined
+  let eventRefreshTimer: number | undefined
+  let unsubscribeEvents: (() => void) | undefined
+  let onVisibilityChange: (() => void) | undefined
   let toastSequence = 0
   let disposed = false
 
@@ -108,6 +125,7 @@ export function useAppState(service: BirecorderApi = api) {
   function applyShellState(value: ShellState): void {
     if (!value || value.type !== 'shell:state' || value.available !== true ||
         typeof value.closeToTray !== 'boolean' || typeof value.minimizeToTray !== 'boolean') return
+    if (!['normal', 'maximized', 'minimized'].includes(value.windowState)) return
     shellState.value = value
     shellAvailable.value = true
     settings.value = { ...settings.value, closeToTray: value.closeToTray, minimizeToTray: value.minimizeToTray }
@@ -117,10 +135,19 @@ export function useAppState(service: BirecorderApi = api) {
   function applySnapshot(snapshot: AppSnapshot): void {
     const initialLoad = !lastUpdated.value
     const previousTheme = settings.value.theme
+    const incomingNotifications = snapshot.notifications ?? []
+    const freshNotifications = incomingNotifications.filter((item) => !item.readAt && !knownNotificationIds.has(item.id))
+    for (const item of incomingNotifications) knownNotificationIds.add(item.id)
     rooms.value = snapshot.rooms
     recordings.value = snapshot.recordings
     files.value = snapshot.files
     logs.value = snapshot.logs
+    remuxJobs.value = snapshot.remuxJobs ?? []
+    notifications.value = incomingNotifications
+    unreadNotifications.value = snapshot.unreadNotifications ?? notifications.value.filter((item) => !item.readAt).length
+    historyCounts.value = snapshot.historyCounts ?? {}
+    remuxCounts.value = snapshot.remuxCounts ?? {}
+    fileIndexStatus.value = snapshot.fileIndexStatus ?? {}
     // 本地主题偏好由 useTheme 持久化。首次服务快照不得覆盖它；
     // 后续仅在服务端主题确实变化时同步，避免轮询打断未保存的预览。
     settings.value = initialLoad ? { ...snapshot.settings, theme: themeMode.value } : snapshot.settings
@@ -134,6 +161,10 @@ export function useAppState(service: BirecorderApi = api) {
     connection.value = service.mode === 'mock' ? 'mock' : 'connected'
     connectionError.value = ''
     retryAttempt.value = 0
+    if (!initialLoad && freshNotifications.length && snapshot.settings.notificationsEnabled !== false) {
+      const newest = freshNotifications[0]
+      postShellMessage({ type: 'shell:notify', title: newest.title, body: newest.message })
+    }
     if (!initialLoad && previousTheme !== snapshot.settings.theme) {
       setMode(snapshot.settings.theme)
     }
@@ -232,11 +263,23 @@ export function useAppState(service: BirecorderApi = api) {
   }
 
   function recordingCommand(room: Room, command: RecordingCommand['action']): Promise<boolean> {
-    const labels = { start: '已开始录制', stop: '已停止录制并安全收尾', segment: '已创建新分段' }
+    const labels = { start: '已开始录制', stop: '已停止录制并安全收尾', split: '已创建新分段' }
     return perform(
       `record-${room.id}`,
       () => service.runRecordingCommand(room.id, { action: command }),
       labels[command],
+      (updated) => {
+        rooms.value = rooms.value.map((item) => (item.id === updated.id ? updated : item))
+      },
+    )
+  }
+
+  function toggleMockLive(room: Room): Promise<boolean> {
+    if (!service.toggleMockLive) return Promise.resolve(false)
+    return perform(
+      `mock-live-${room.id}`,
+      () => service.toggleMockLive!(room.id),
+      room.liveStatus === 'live' ? '已模拟下播（Mock）' : '已模拟开播（Mock）',
       (updated) => {
         rooms.value = rooms.value.map((item) => (item.id === updated.id ? updated : item))
       },
@@ -271,6 +314,10 @@ export function useAppState(service: BirecorderApi = api) {
     return perform(`play-file-${id}`, () => service.playFile(id), isMockMode ? 'mock 模式：未启动真实播放器' : '已请求默认播放器打开文件')
   }
 
+  function verifyFile(id: string): Promise<boolean> {
+    return perform(`verify-file-${id}`, () => service.verifyFile(id), '完整性校验已完成')
+  }
+
   function repairFile(id: string): Promise<boolean> {
     return perform(`repair-file-${id}`, () => service.repairFile(id), '修复完成，已生成新文件；原始文件保留')
   }
@@ -289,6 +336,14 @@ export function useAppState(service: BirecorderApi = api) {
 
   function minimizeWindow(): void {
     postShellMessage({ type: 'shell:minimize' })
+  }
+
+  function maximizeWindow(): void {
+    if (!postShellMessage({ type: 'shell:toggleMaximize' })) return
+  }
+
+  function restoreWindow(): void {
+    postShellMessage({ type: 'shell:restore' })
   }
 
   function closeWindow(): void {
@@ -312,22 +367,94 @@ export function useAppState(service: BirecorderApi = api) {
     settings.value = { ...settings.value, theme: next }
   }
 
+  function scheduleEventRefresh(): void {
+    if (eventRefreshTimer !== undefined) window.clearTimeout(eventRefreshTimer)
+    eventRefreshTimer = window.setTimeout(() => {
+      eventRefreshTimer = undefined
+      if (!disposed && connection.value === 'connected' && document.visibilityState === 'visible') void loadSnapshot(false)
+    }, 250)
+  }
+
+  function retryJob(id: string): Promise<boolean> {
+    return perform(`retry-job-${id}`, () => service.retryJob(id), '已重新排队封装任务')
+  }
+
+  function cancelJob(id: string): Promise<boolean> {
+    return perform(`cancel-job-${id}`, () => service.cancelJob(id), '封装任务已取消；原始文件保留')
+  }
+
+  function createRemuxJob(artifactId: string, container: 'mp4' | 'mkv' = 'mp4'): Promise<boolean> {
+    return perform(`remux-${artifactId}`, () => service.createRemuxJob(artifactId, container), '已创建封装任务')
+  }
+
+  function markNotificationRead(id: string): void {
+    const target = notifications.value.find((item) => item.id === id)
+    if (target && !target.readAt) {
+      target.readAt = new Date().toISOString()
+      unreadNotifications.value = Math.max(0, unreadNotifications.value - 1)
+    }
+    void service.markNotificationRead(id).catch(() => {})
+  }
+
+  function markAllNotificationsRead(): Promise<boolean> {
+    return perform('read-all-notifications', () => service.markAllNotificationsRead(), '全部通知已标记为已读')
+  }
+
+  function clearNotifications(): Promise<boolean> {
+    return perform('clear-notifications', () => service.clearNotifications(), '已清空通知')
+  }
+
+  function deleteNotification(id: string): Promise<boolean> {
+    return perform(`delete-notification-${id}`, () => service.deleteNotification(id), '通知已删除')
+  }
+
+  function backupDatabase(): Promise<boolean> {
+    return perform('backup-database', () => service.backupDatabase(), '数据库备份已生成并通过完整性检查', undefined)
+  }
+
+  function relinkFile(fileId: string, candidatePath: string): Promise<boolean> {
+    return perform(`relink-${fileId}`, () => service.relinkFile(fileId, candidatePath), '文件已重新定位并通过 SHA-256 校验')
+  }
+
+  function associateFile(fileId: string, historyId: string): Promise<boolean> {
+    return perform(`associate-${fileId}`, () => service.associateFile(fileId, historyId), '孤儿文件已关联到录制记录；原文件未修改')
+  }
+
+  function exportDiagnostics(): Promise<boolean> {
+    return perform('export-diagnostics', () => service.exportDiagnostics(), '脱敏诊断报告已导出', (result) => {
+      pushToast('info', '诊断报告位置', isMockMode ? 'mock 模式仅模拟导出' : result.path, 8000)
+    })
+  }
+
   onMounted(() => {
     const onShellMessage = (event: MessageEvent<ShellState>) => applyShellState(event.data)
+    const onVisibilityChangeHandler = () => {
+      if (document.visibilityState === 'visible' && !disposed && connection.value === 'connected') void loadSnapshot(false)
+    }
+    onVisibilityChange = onVisibilityChangeHandler
     window.chrome?.webview?.addEventListener('message', onShellMessage)
+    document.addEventListener('visibilitychange', onVisibilityChangeHandler)
     postShellMessage({ type: 'shell:ready' })
     void loadSnapshot(!isMockMode)
     if (!isMockMode) {
+      unsubscribeEvents = service.subscribeEvents((event) => {
+        if (event.type === 'notification.created' && !String(event.data?.title || '')) return
+        scheduleEventRefresh()
+      })
       pollTimer = window.setInterval(() => {
+        if (document.visibilityState !== 'visible') return
         if (connection.value === 'connected') void loadSnapshot(false)
-      }, 10_000)
+      }, 15_000)
     }
   })
 
   onBeforeUnmount(() => {
     disposed = true
     clearRetryTimers()
+    unsubscribeEvents?.()
+    if (eventRefreshTimer !== undefined) window.clearTimeout(eventRefreshTimer)
     if (pollTimer !== undefined) window.clearInterval(pollTimer)
+    if (onVisibilityChange) document.removeEventListener('visibilitychange', onVisibilityChange)
   })
 
   return {
@@ -338,6 +465,12 @@ export function useAppState(service: BirecorderApi = api) {
     settings,
     credentials,
     status,
+    remuxJobs,
+    notifications,
+    unreadNotifications,
+    historyCounts,
+    remuxCounts,
+    fileIndexStatus,
     loading,
     refreshing,
     busyKey,
@@ -358,19 +491,35 @@ export function useAppState(service: BirecorderApi = api) {
     pushToast,
     reconnectNow,
     toggleMonitoring,
+    toggleMockLive,
     recordingCommand,
     createRoom,
     updateRoom,
     removeRoom,
     removeFile,
     playFile,
+    verifyFile,
     repairFile,
+    retryJob,
+    cancelJob,
+    createRemuxJob,
+    markNotificationRead,
+    markAllNotificationsRead,
+    clearNotifications,
+    deleteNotification,
+    backupDatabase,
+    relinkFile,
+    associateFile,
+    exportDiagnostics,
     openDirectory,
     saveSettings,
     saveCredential,
     clearCredential,
     applyTheme,
     minimizeWindow,
+    maximizeWindow,
+    restoreWindow,
     closeWindow,
+    postShellMessage,
   }
 }

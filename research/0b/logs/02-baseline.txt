@@ -1,0 +1,29 @@
+=== baseline ===
+a27640a33bcc35e09c76111c14e1d3627805e483
+v2.20.0
+experiment/0b-v2.20.0
+upstream	https://github.com/BililiveRecorder/BililiveRecorder.git (fetch)
+upstream	https://github.com/BililiveRecorder/BililiveRecorder.git (push)
+ 28aa6c68ae6abf3242e42db703ef1676ecbb22fd test/data (heads/main)
+ 08fd0be31c7d4a496f9202199ff3b4a9e05e8d56 webui/source (08fd0be)
+=== latest commit ===
+commit a27640a33bcc35e09c76111c14e1d3627805e483
+Author:     Skimige <me@xyx.moe>
+AuthorDate: Sun Sep 13 02:27:58 2026 +0800
+Commit:     Genteure <genteure@gmail.com>
+CommitDate: Mon Sep 14 19:50:59 2026 +0800
+
+    feat(core): support SEND_GIFT_V2 gift messages
+    
+    Gift messages are increasingly delivered as SEND_GIFT_V2, where the gift
+    payload is a base64-encoded protobuf in data.pb instead of plain JSON
+    fields. Add a minimal protobuf wire-format reader and a parser for the
+    SendGiftBroadcast message, map the result to DanmakuMsgType.GiftSend, and
+    write one <gift> element per gift item so that multi-gift messages are
+    fully recorded.
+    
+    Following the web client, messages with switch=false are ignored.
+    Anonymous senders are recorded as delivered; decrypting the real identity
+    requires the streamer's room key and is out of scope.
+    
+    Resolves #804

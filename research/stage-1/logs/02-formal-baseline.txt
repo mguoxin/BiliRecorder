@@ -1,0 +1,19 @@
+=== root repo ===
+stage-1
+7d049039951ff2edcafc6f909fad73e0f9e5558e
+=== source repo ===
+birecorder/stage-1
+a27640a33bcc35e09c76111c14e1d3627805e483
+v2.20.0
+stage0b-source	C:/Users/kglpl/Desktop/BiliRecorder/experiments/0b-v2.20.0 (fetch)
+stage0b-source	C:/Users/kglpl/Desktop/BiliRecorder/experiments/0b-v2.20.0 (push)
+upstream	https://github.com/BililiveRecorder/BililiveRecorder.git (fetch)
+upstream	https://github.com/BililiveRecorder/BililiveRecorder.git (push)
+ 28aa6c68ae6abf3242e42db703ef1676ecbb22fd test/data (heads/main)
+ 08fd0be31c7d4a496f9202199ff3b4a9e05e8d56 webui/source (08fd0be)
+=== source status ===
+=== toolchain ===
+8.0.100
+v24.22.3
+11.19.1
+git version 2.56.1.windows.1

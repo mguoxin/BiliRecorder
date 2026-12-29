@@ -1,0 +1,14 @@
+{"at":"2026-11-28T13:50:01.682Z","method":"GET","path":"/x/web-interface/nav","query":""}
+{"at":"2026-11-28T13:50:01.719Z","method":"GET","path":"/xlive/web-room/v1/index/getInfoByRoom","query":"?room_id=987654321&web_location=444.8&w_rid=48fc8b959dcd55ea9ee95244546efca5&wts=1795873801"}
+{"at":"2026-11-28T13:50:01.852Z","method":"GET","path":"/xlive/web-room/v1/index/getInfoByRoom","query":"?room_id=987654321&web_location=444.8&w_rid=48fc8b959dcd55ea9ee95244546efca5&wts=1795873801"}
+{"at":"2026-11-28T13:50:01.861Z","method":"GET","path":"/xlive/web-room/v1/index/getDanmuInfo","query":"?id=987654321&type=0&web_location=444.8&w_rid=540550218f61a6b120bc5723144e7e5a&wts=1795873801"}
+{"at":"2026-11-28T13:50:01.867Z","method":"GET","path":"/xlive/web-room/v2/index/getRoomPlayInfo","query":"?room_id=987654321&no_playurl=0&mask=1&qn=10000&platform=web&protocol=0,1&format=0,1,2&codec=0,1,2&dolby=5&panorama=1&hdr_type=0,1&web_location=444.8&w_rid=44480e7109247f05bdd3daea91f0de38&wts=1795873801"}
+{"at":"2026-11-28T13:50:01.896Z","method":"GET","path":"/synthetic.flv","query":""}
+{"at":"2026-11-28T13:50:08.375Z","method":"GET","path":"/__pause","query":""}
+{"at":"2026-11-28T13:50:10.193Z","method":"GET","path":"/__resume","query":""}
+{"at":"2026-11-28T13:50:22.238Z","method":"GET","path":"/x/web-interface/nav","query":""}
+{"at":"2026-11-28T13:50:22.274Z","method":"GET","path":"/xlive/web-room/v1/index/getInfoByRoom","query":"?room_id=987654321&web_location=444.8&w_rid=7f2c2a932763330d11fb8e223dac7113&wts=1795873822"}
+{"at":"2026-11-28T13:50:22.389Z","method":"GET","path":"/xlive/web-room/v1/index/getInfoByRoom","query":"?room_id=987654321&web_location=444.8&w_rid=7f2c2a932763330d11fb8e223dac7113&wts=1795873822"}
+{"at":"2026-11-28T13:50:22.396Z","method":"GET","path":"/xlive/web-room/v1/index/getDanmuInfo","query":"?id=987654321&type=0&web_location=444.8&w_rid=8993fbbf476ff14bdf489253d26da326&wts=1795873822"}
+{"at":"2026-11-28T13:50:22.400Z","method":"GET","path":"/xlive/web-room/v2/index/getRoomPlayInfo","query":"?room_id=987654321&no_playurl=0&mask=1&qn=10000&platform=web&protocol=0,1&format=0,1,2&codec=0,1,2&dolby=5&panorama=1&hdr_type=0,1&web_location=444.8&w_rid=772c73b912e4c4568dd9cbd4e6a7cbf1&wts=1795873822"}
+{"at":"2026-11-28T13:50:22.421Z","method":"GET","path":"/synthetic.flv","query":""}

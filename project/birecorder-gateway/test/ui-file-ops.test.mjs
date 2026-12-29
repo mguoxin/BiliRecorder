@@ -17,7 +17,7 @@ async function fixture(t) {
   await adapter.initialize();
   adapter.scanFiles = adapter.fileIndex.scan.bind(adapter.fileIndex);
   adapter.fileIndex.stableMs = 0;
-  t.after(() => fs.rm(runtimeDir, { recursive: true, force: true }));
+  t.after(async () => { await adapter.close(); await fs.rm(runtimeDir, { recursive: true, force: true }); });
   return { adapter, runtimeDir, calls, root: adapter.workDir };
 }
 

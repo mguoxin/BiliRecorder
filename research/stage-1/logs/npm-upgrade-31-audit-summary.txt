@@ -1,0 +1,27 @@
+BiliRecorder stage 1 npm controlled upgrade - audit summary
+Generated: 2026-11-28T11:58:37.732Z
+
+Before: exit 1; 15 total (10 moderate, 5 high, 0 critical)
+After:  exit 0; 0 total (0 moderate, 0 high, 0 critical)
+Resolved: 15
+
+Before findings:
+- @eslint/config-array: moderate; direct=false; range=0.23.0 - 0.23.5
+- @typescript-eslint/eslint-plugin: moderate; direct=false; range=6.16.0 - 8.72.2
+- @typescript-eslint/parser: moderate; direct=false; range=6.16.0 - 8.72.2
+- @typescript-eslint/type-utils: moderate; direct=false; range=6.16.0 - 8.72.2
+- @typescript-eslint/typescript-estree: moderate; direct=false; range=6.16.0 - 8.72.2
+- @typescript-eslint/utils: moderate; direct=false; range=6.16.0 - 8.72.2
+- @vue/server-renderer: high; direct=false; range=<3.5.42
+- brace-expansion: high; direct=false; range=4.0.0 - 5.0.11
+- eslint: moderate; direct=true; range=10.0.0-alpha.0 - 10.14.0
+- minimatch: moderate; direct=false; range=7.0.0 - 11.0.0
+- postcss-selector-parser: moderate; direct=false; range=7.0.0 - 7.1.5
+- source-map-js: high; direct=false; range=1.0.0 - 1.2.1
+- typescript-eslint: moderate; direct=true; range=<=8.72.2
+- vite: high; direct=true; range=8.2.0 - 8.2.2
+- vue: high; direct=true; range=3.2.13 - 3.5.41
+
+After findings: none
+
+Note: npm audit fix was not run. Zero findings reflects the npm advisory database at execution time, not a guarantee of absence of vulnerabilities.

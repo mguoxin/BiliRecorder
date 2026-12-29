@@ -1,0 +1,14 @@
+2026-11-28T17:17:21.1837291+08:00 service-start {"pid":42100,"baseUrl":"http://127.0.0.1:2596"}
+2026-11-28T17:17:22.4780347+08:00 webview-init {"success":true,"error":null}
+2026-11-28T17:17:22.4927999+08:00 navigation {"uri":"http://127.0.0.1:2596/ui/","allowed":true,"cancelled":false}
+2026-11-28T17:17:22.9855342+08:00 navigation-completed {"success":true,"status":200,"error":"Unknown"}
+2026-11-28T17:17:23.7046767+08:00 webview-api {}
+2026-11-28T17:17:23.7071773+08:00 webview-static {}
+2026-11-28T17:17:23.7185809+08:00 navigation {"uri":"https://example.com/","allowed":false,"cancelled":true}
+2026-11-28T17:17:24.2235007+08:00 window-close-hidden {"serviceAlive":true}
+2026-11-28T17:17:24.5616295+08:00 after-window-close {"serviceAlive":true,"apiStatus":200}
+2026-11-28T17:17:24.6610527+08:00 webview-init {"success":true,"error":null}
+2026-11-28T17:17:24.6663987+08:00 navigation {"uri":"http://127.0.0.1:2596/ui/","allowed":true,"cancelled":false}
+2026-11-28T17:17:24.8809042+08:00 navigation-completed {"success":true,"status":200,"error":"Unknown"}
+2026-11-28T17:17:25.8707198+08:00 after-window-reopen {}
+2026-11-28T17:17:28.0015038+08:00 service-stop {"portClosed":true}

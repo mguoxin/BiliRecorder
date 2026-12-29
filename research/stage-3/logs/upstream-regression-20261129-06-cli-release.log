@@ -1,0 +1,15 @@
+UTC_START=2026-11-29T07:57:21Z
+COMMAND="C:/Users/kglpl/Desktop/BiliRecorder/experiments/tools/dotnet/dotnet.exe" build BililiveRecorder.Cli/BililiveRecorder.Cli.csproj -c Release --no-restore --nologo
+  BililiveRecorder.Flv -> C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder\BililiveRecorder.Flv\bin\Release\netstandard2.0\BililiveRecorder.Flv.dll
+  BililiveRecorder.Core -> C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder\BililiveRecorder.Core\bin\Release\net8.0\BililiveRecorder.Core.dll
+  BililiveRecorder.ToolBox -> C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder\BililiveRecorder.ToolBox\bin\Release\netstandard2.0\BililiveRecorder.ToolBox.dll
+  BililiveRecorder.Web -> C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder\BililiveRecorder.Web\bin\Release\net8.0\BililiveRecorder.Web.dll
+  BililiveRecorder.Cli -> C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder\BililiveRecorder.Cli\bin\Release\net8.0\BililiveRecorder.Cli.dll
+
+已成功生成。
+    0 个警告
+    0 个错误
+
+已用时间 00:00:05.62
+EXIT_CODE=0
+UTC_END=2026-11-29T07:57:27Z

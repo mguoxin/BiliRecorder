@@ -1,0 +1,14 @@
+适用于 .NET MSBuild 版本 17.8.3+195e7f5a3
+C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-shell\test-fixtures\MockGateway\Program.cs(77,76): error CS1503: 参数 1: 无法从“System.Threading.Tasks.Task”转换为“System.Threading.CancellationToken” [C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-shell\test-fixtures\MockGateway\MockGateway.csproj]
+C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-shell\test-fixtures\MockGateway\Program.cs(118,46): error CS8421: 静态本地函数不能包含对“args”的引用。 [C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-shell\test-fixtures\MockGateway\MockGateway.csproj]
+C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-shell\test-fixtures\MockGateway\Program.cs(118,60): error CS8421: 静态本地函数不能包含对“args”的引用。 [C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-shell\test-fixtures\MockGateway\MockGateway.csproj]
+
+生成失败。
+
+C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-shell\test-fixtures\MockGateway\Program.cs(77,76): error CS1503: 参数 1: 无法从“System.Threading.Tasks.Task”转换为“System.Threading.CancellationToken” [C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-shell\test-fixtures\MockGateway\MockGateway.csproj]
+C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-shell\test-fixtures\MockGateway\Program.cs(118,46): error CS8421: 静态本地函数不能包含对“args”的引用。 [C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-shell\test-fixtures\MockGateway\MockGateway.csproj]
+C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-shell\test-fixtures\MockGateway\Program.cs(118,60): error CS8421: 静态本地函数不能包含对“args”的引用。 [C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-shell\test-fixtures\MockGateway\MockGateway.csproj]
+    0 个警告
+    3 个错误
+
+已用时间 00:00:01.27

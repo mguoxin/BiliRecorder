@@ -1,0 +1,353 @@
+﻿**********************
+Windows PowerShell 脚本开始
+开始时间: 20261130010348
+用户名: REDMIBOOKPRO202\kglpl
+RunAs 用户: REDMIBOOKPRO202\kglpl
+配置名称: 
+计算机: REDMIBOOKPRO202 (Microsoft Windows NT 10.0.26300.0)
+主机应用程序: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File tests/stage-3/installer/run-installer-test.ps1 -PackageV1 project/birecorder-installer/dist/BiliRecorder-0.4.2-win-x64.zip -PackageV2 project/birecorder-installer/dist/BiliRecorder-0.4.3-win-x64.zip
+进程 ID: 37916
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Installer test run: installer-20261129T170348096Z-b1a671b2
+Sandbox: C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-installer\.runtime\installer-20261129T170348096Z-b1a671b2
+[PASS] package-preflight
+[PASS] running-process-rejected-without-kill
+C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-installer\install.ps1 : INSTALL FAILED: BiliRecorder process(es)
+ are running under C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-installer\.runtime\installer-20261129T1703480
+96Z-b1a671b2\Install Root: PID=49112 process-blocker.exe. Exit them normally; the installer will not kill processes.
+在 Assert-BirecorderNotRunning、C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-installer\common.ps1 中: 第 200 
+行
+在 <ScriptBlock>、C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-installer\install.ps1 中: 第 20 行
+所在位置 C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-installer\install.ps1:142 字符: 5
++     Write-Error ("INSTALL FAILED: " + $_.Exception.Message + "`n" + $ ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [Write-Error], WriteErrorException
+    + FullyQualifiedErrorId : Microsoft.PowerShell.Commands.WriteErrorException,install.ps1
+[PASS] initial-install-v1
+{
+    "status":  "PASS",
+    "operation":  "install",
+    "version":  "0.4.2",
+    "installRoot":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T170348096Z-b1a671b2\\Install Root",
+    "dataDir":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T170348096Z-b1a671b2\\Data Root",
+    "executable":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T170348096Z-b1a671b2\\Install Root\\app\\0.4.2\\birecorder-shell\\birecorder-shell.exe",
+    "registered":  false,
+    "shortcutsCreated":  true,
+    "previousBackup":  null,
+    "webView2":  {
+                     "status":  "PRESENT",
+                     "detectedBy":  [
+                                        "machine32:158.0.4370.45"
+                                    ],
+                     "message":  "WebView2 Runtime detected (read-only check)."
+                 },
+    "migration":  null,
+    "diagnosticsTool":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T170348096Z-b1a671b2\\Install Root\\diagnostics\\diagnostics.ps1"
+}
+[PASS] create-user-data-sentinel
+[PASS] repeat-install-v1
+{
+    "status":  "PASS",
+    "operation":  "install",
+    "version":  "0.4.2",
+    "installRoot":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T170348096Z-b1a671b2\\Install Root",
+    "dataDir":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T170348096Z-b1a671b2\\Data Root",
+    "executable":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T170348096Z-b1a671b2\\Install Root\\app\\0.4.2\\birecorder-shell\\birecorder-shell.exe",
+    "registered":  false,
+    "shortcutsCreated":  true,
+    "previousBackup":  {
+                           "version":  "0.4.2",
+                           "path":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T170348096Z-b1a671b2\\Install Root\\backups\\app\\20261129T170542357Z-0.4.2-6f3f5340",
+                           "createdUtc":  "2026-11-29T17:05:58.9916018Z"
+                       },
+    "webView2":  {
+                     "status":  "PRESENT",
+                     "detectedBy":  [
+                                        "machine32:158.0.4370.45"
+                                    ],
+                     "message":  "WebView2 Runtime detected (read-only check)."
+                 },
+    "migration":  {
+                      "status":  "MIGRATED",
+                      "operation":  "migrate-data",
+                      "dryRun":  false,
+                      "dataDir":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T170348096Z-b1a671b2\\Data Root",
+                      "fromVersion":  0,
+                      "toVersion":  1,
+                      "packageVersion":  "0.4.2",
+                      "changed":  true,
+                      "backup":  {
+                                     "path":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T170348096Z-b1a671b2\\Install Root\\backups\\data-migration\\BiliRecorder-pre-migration-20261129T170542181Z-9a54d276.zip",
+                                     "sha256":  "465bb2e38cfbc168f348fdaa4dee6eb3148caecf2cfa1cd42868ae17e9e38665",
+                                     "fileCount":  2
+                                 },
+                      "manifest":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T170348096Z-b1a671b2\\Data Root\\data-manifest.json",
+                      "log":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T170348096Z-b1a671b2\\Data Root\\logs\\data-migration.log",
+                      "completedUtc":  "2026-11-29T17:05:42.3155643Z"
+                  },
+    "diagnosticsTool":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T170348096Z-b1a671b2\\Install Root\\diagnostics\\diagnostics.ps1"
+}
+[PASS] repeat-install-data-preserved
+[PASS] real-gateway-selftest-v1
+[PASS] upgrade-install-v2
+{
+    "status":  "PASS",
+    "operation":  "install",
+    "version":  "0.4.3",
+    "installRoot":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T170348096Z-b1a671b2\\Install Root",
+    "dataDir":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T170348096Z-b1a671b2\\Data Root",
+    "executable":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T170348096Z-b1a671b2\\Install Root\\app\\0.4.3\\birecorder-shell\\birecorder-shell.exe",
+    "registered":  false,
+    "shortcutsCreated":  true,
+    "previousBackup":  {
+                           "version":  "0.4.2",
+                           "path":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T170348096Z-b1a671b2\\Install Root\\backups\\app\\20261129T170743015Z-0.4.2-1218cf59",
+                           "createdUtc":  "2026-11-29T17:08:09.8864468Z"
+                       },
+    "webView2":  {
+                     "status":  "PRESENT",
+                     "detectedBy":  [
+                                        "machine32:158.0.4370.45"
+                                    ],
+                     "message":  "WebView2 Runtime detected (read-only check)."
+                 },
+    "migration":  {
+                      "status":  "NOOP",
+                      "operation":  "migrate-data",
+                      "dryRun":  false,
+                      "dataDir":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T170348096Z-b1a671b2\\Data Root",
+                      "fromVersion":  1,
+                      "toVersion":  1,
+                      "packageVersion":  "0.4.2",
+                      "changed":  false,
+                      "backup":  null,
+                      "manifest":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T170348096Z-b1a671b2\\Data Root\\data-manifest.json",
+                      "completedUtc":  "2026-11-29T17:07:42.9496504Z"
+                  },
+    "diagnosticsTool":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T170348096Z-b1a671b2\\Install Root\\diagnostics\\diagnostics.ps1"
+}
+[PASS] upgrade-data-and-old-version-preserved
+[PASS] shortcuts-after-upgrade
+[PASS] backup-data
+[PASS] restore-data-to-empty
+{
+    "status":  "PASS",
+    "destination":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T170348096Z-b1a671b2\\Restored Data",
+    "restoredFiles":  220
+}
+[PASS] restore-refuses-overwrite
+C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-installer\restore-data.ps1 : DATA RESTORE FAILED: Restore refuse
+s to overwrite existing file(s): data-manifest.json, settings.json, logs/data-migration.log, logs/gateway-backend-stdou
+t.log, logs/gateway-backend-stdout.log.1, logs/gateway-backend20261130.txt, logs/gateway-backendhost-events.jsonl, logs
+/gateway-backendhost-stderr.log, logs/gateway-events.jsonl, logs/shell-ux-20261130-010605-30724.log, logs/shell-ux-2026
+1130-010626-17328.log, logs/shell-ux-20261130-010636-14904.log, logs/shell-ux-gateway-14904.log, logs/shell-ux-gateway-
+30724.log, recordings/preserve-me.bin, runtime/gateway-control.json, runtime/gateway-session.json, runtime/gateway.lock
+, runtime/init-failure-result.json, runtime/shell-state.json, runtime/init-failure/gateway-control.json, runtime/init-f
+ailure/gateway-session.json, runtime/init-failure/gateway.lock, runtime/init-failure/shell-state.json, runtime/webview2
+-data/EBWebView/Last Version, runtime/webview2-data/EBWebView/Local State, runtime/webview2-data/EBWebView/Variations, 
+runtime/webview2-data/EBWebView/VariationsRuntimeSeedV2, runtime/webview2-data/EBWebView/VariationsSafeSeedV2, runtime/
+webview2-data/EBWebView/VariationsSeedV2, runtime/webview2-data/EBWebView/component_crx_cache/metadata.json, runtime/we
+bview2-data/EBWebView/Crashpad/metadata, runtime/webview2-data/EBWebView/Crashpad/settings.dat, runtime/webview2-data/E
+BWebView/Crashpad/throttle_store.dat, runtime/webview2-data/EBWebView/Crashpad/watson_metadata, runtime/webview2-data/E
+BWebView/Crashpad/reports/71430826-b66a-4bb7-9adc-586cf91f2926.dmp, runtime/webview2-data/EBWebView/Crashpad/temp/edge_
+shutdown_crash.txt, runtime/webview2-data/EBWebView/Default/BookmarkMergedSurfaceOrdering, runtime/webview2-data/EBWebV
+iew/Default/declarative_performance_observer.db, runtime/webview2-data/EBWebView/Default/declarative_performance_observ
+er.db-journal, runtime/webview2-data/EBWebView/Default/DIPS, runtime/webview2-data/EBWebView/Default/ExtensionActivityE
+dge, runtime/webview2-data/EBWebView/Default/ExtensionActivityEdge-journal, runtime/webview2-data/EBWebView/Default/Fav
+icons, runtime/webview2-data/EBWebView/Default/Favicons-journal, runtime/webview2-data/EBWebView/Default/favorites_diag
+nostic.log, runtime/webview2-data/EBWebView/Default/History, runtime/webview2-data/EBWebView/Default/History-journal, r
+untime/webview2-data/EBWebView/Default/LOCK, runtime/webview2-data/EBWebView/Default/LOG, runtime/webview2-data/EBWebVi
+ew/Default/LOG.old, runtime/webview2-data/EBWebView/Default/Login Data, runtime/webview2-data/EBWebView/Default/Login D
+ata For Account, runtime/webview2-data/EBWebView/Default/Login Data For Account-journal, runtime/webview2-data/EBWebVie
+w/Default/Login Data-journal, runtime/webview2-data/EBWebView/Default/Network Action Predictor, runtime/webview2-data/E
+BWebView/Default/Network Action Predictor-journal, runtime/webview2-data/EBWebView/Default/Preferences, runtime/webview
+2-data/EBWebView/Default/Preferences.bak, runtime/webview2-data/EBWebView/Default/README, runtime/webview2-data/EBWebVi
+ew/Default/Secure Preferences, runtime/webview2-data/EBWebView/Default/ServerCertificate, runtime/webview2-data/EBWebVi
+ew/Default/ServerCertificate-journal, runtime/webview2-data/EBWebView/Default/settings_diagnostic.log, runtime/webview2
+-data/EBWebView/Default/Top Sites, runtime/webview2-data/EBWebView/Default/Top Sites-journal, runtime/webview2-data/EBW
+ebView/Default/Vpn Tokens, runtime/webview2-data/EBWebView/Default/Vpn Tokens-journal, runtime/webview2-data/EBWebView/
+Default/Web Data, runtime/webview2-data/EBWebView/Default/Web Data-journal, runtime/webview2-data/EBWebView/Default/Aut
+ofillAiModelCache/LOCK, runtime/webview2-data/EBWebView/Default/AutofillAiModelCache/LOG, runtime/webview2-data/EBWebVi
+ew/Default/AutofillStrikeDatabase/LOCK, runtime/webview2-data/EBWebView/Default/AutofillStrikeDatabase/LOG, runtime/web
+view2-data/EBWebView/Default/BudgetDatabase/LOCK, runtime/webview2-data/EBWebView/Default/BudgetDatabase/LOG, runtime/w
+ebview2-data/EBWebView/Default/Cache/Cache_Data/data_0, runtime/webview2-data/EBWebView/Default/Cache/Cache_Data/data_1
+, runtime/webview2-data/EBWebView/Default/Cache/Cache_Data/data_2, runtime/webview2-data/EBWebView/Default/Cache/Cache_
+Data/data_3, runtime/webview2-data/EBWebView/Default/Cache/Cache_Data/index, runtime/webview2-data/EBWebView/Default/Ca
+che/No_Vary_Search/journal.baj, runtime/webview2-data/EBWebView/Default/Cache/No_Vary_Search/snapshot.baf, runtime/webv
+iew2-data/EBWebView/Default/ClientCertificates/LOCK, runtime/webview2-data/EBWebView/Default/ClientCertificates/LOG, ru
+ntime/webview2-data/EBWebView/Default/ClientCertificates/LOG.old, runtime/webview2-data/EBWebView/Default/Code Cache/js
+/3c108118b7e5ebd0_0, runtime/webview2-data/EBWebView/Default/Code Cache/js/9dc06276511c77cf_0, runtime/webview2-data/EB
+WebView/Default/Code Cache/js/index, runtime/webview2-data/EBWebView/Default/Code Cache/js/index-dir/the-real-index, ru
+ntime/webview2-data/EBWebView/Default/Code Cache/wasm/index, runtime/webview2-data/EBWebView/Default/Code Cache/wasm/in
+dex-dir/the-real-index, runtime/webview2-data/EBWebView/Default/commerce_subscription_db/LOCK, runtime/webview2-data/EB
+WebView/Default/commerce_subscription_db/LOG, runtime/webview2-data/EBWebView/Default/commerce_subscription_db/LOG.old,
+ runtime/webview2-data/EBWebView/Default/DawnGraphiteCache/data_0, runtime/webview2-data/EBWebView/Default/DawnGraphite
+Cache/data_1, runtime/webview2-data/EBWebView/Default/DawnGraphiteCache/data_2, runtime/webview2-data/EBWebView/Default
+/DawnGraphiteCache/data_3, runtime/webview2-data/EBWebView/Default/DawnGraphiteCache/index, runtime/webview2-data/EBWeb
+View/Default/DawnWebGPUCache/data_0, runtime/webview2-data/EBWebView/Default/DawnWebGPUCache/data_1, runtime/webview2-d
+ata/EBWebView/Default/DawnWebGPUCache/data_2, runtime/webview2-data/EBWebView/Default/DawnWebGPUCache/data_3, runtime/w
+ebview2-data/EBWebView/Default/DawnWebGPUCache/index, runtime/webview2-data/EBWebView/Default/discounts_db/LOCK, runtim
+e/webview2-data/EBWebView/Default/discounts_db/LOG, runtime/webview2-data/EBWebView/Default/discounts_db/LOG.old, runti
+me/webview2-data/EBWebView/Default/discount_infos_db/LOCK, runtime/webview2-data/EBWebView/Default/discount_infos_db/LO
+G, runtime/webview2-data/EBWebView/Default/discount_infos_db/LOG.old, runtime/webview2-data/EBWebView/Default/EdgeSessi
+ons/SessionRestoreLog, runtime/webview2-data/EBWebView/Default/Extension Rules/000003.log, runtime/webview2-data/EBWebV
+iew/Default/Extension Rules/CURRENT, runtime/webview2-data/EBWebView/Default/Extension Rules/LOCK, runtime/webview2-dat
+a/EBWebView/Default/Extension Rules/LOG, runtime/webview2-data/EBWebView/Default/Extension Rules/LOG.old, runtime/webvi
+ew2-data/EBWebView/Default/Extension Rules/MANIFEST-000001, runtime/webview2-data/EBWebView/Default/Extension Scripts/0
+00003.log, runtime/webview2-data/EBWebView/Default/Extension Scripts/CURRENT, runtime/webview2-data/EBWebView/Default/E
+xtension Scripts/LOCK, runtime/webview2-data/EBWebView/Default/Extension Scripts/LOG, runtime/webview2-data/EBWebView/D
+efault/Extension Scripts/LOG.old, runtime/webview2-data/EBWebView/Default/Extension Scripts/MANIFEST-000001, runtime/we
+bview2-data/EBWebView/Default/Extension State/000003.log, runtime/webview2-data/EBWebView/Default/Extension State/CURRE
+NT, runtime/webview2-data/EBWebView/Default/Extension State/LOCK, runtime/webview2-data/EBWebView/Default/Extension Sta
+te/LOG, runtime/webview2-data/EBWebView/Default/Extension State/LOG.old, runtime/webview2-data/EBWebView/Default/Extens
+ion State/MANIFEST-000001, runtime/webview2-data/EBWebView/Default/Feature Engagement Tracker/AvailabilityDB/LOCK, runt
+ime/webview2-data/EBWebView/Default/Feature Engagement Tracker/AvailabilityDB/LOG, runtime/webview2-data/EBWebView/Defa
+ult/Feature Engagement Tracker/EventDB/LOCK, runtime/webview2-data/EBWebView/Default/Feature Engagement Tracker/EventDB
+/LOG, runtime/webview2-data/EBWebView/Default/GPUCache/data_0, runtime/webview2-data/EBWebView/Default/GPUCache/data_1,
+ runtime/webview2-data/EBWebView/Default/GPUCache/data_2, runtime/webview2-data/EBWebView/Default/GPUCache/data_3, runt
+ime/webview2-data/EBWebView/Default/GPUCache/index, runtime/webview2-data/EBWebView/Default/Local Storage/leveldb/00000
+3.log, runtime/webview2-data/EBWebView/Default/Local Storage/leveldb/CURRENT, runtime/webview2-data/EBWebView/Default/L
+ocal Storage/leveldb/LOCK, runtime/webview2-data/EBWebView/Default/Local Storage/leveldb/LOG, runtime/webview2-data/EBW
+ebView/Default/Local Storage/leveldb/LOG.old, runtime/webview2-data/EBWebView/Default/Local Storage/leveldb/MANIFEST-00
+0001, runtime/webview2-data/EBWebView/Default/Network/Cookies, runtime/webview2-data/EBWebView/Default/Network/Cookies-
+journal, runtime/webview2-data/EBWebView/Default/Network/Device Bound Sessions, runtime/webview2-data/EBWebView/Default
+/Network/Device Bound Sessions-journal, runtime/webview2-data/EBWebView/Default/Network/Network Persistent State, runti
+me/webview2-data/EBWebView/Default/Network/NetworkDataMigrated, runtime/webview2-data/EBWebView/Default/Network/Reporti
+ng and NEL, runtime/webview2-data/EBWebView/Default/Network/Reporting and NEL-journal, runtime/webview2-data/EBWebView/
+Default/Network/SCT Auditing Pending Reports, runtime/webview2-data/EBWebView/Default/Network/Sdch Dictionaries, runtim
+e/webview2-data/EBWebView/Default/Network/Trust Tokens, runtime/webview2-data/EBWebView/Default/Network/Trust Tokens-jo
+urnal, runtime/webview2-data/EBWebView/Default/optimization_guide_hint_cache_store/LOCK, runtime/webview2-data/EBWebVie
+w/Default/optimization_guide_hint_cache_store/LOG, runtime/webview2-data/EBWebView/Default/parcel_tracking_db/LOCK, run
+time/webview2-data/EBWebView/Default/parcel_tracking_db/LOG, runtime/webview2-data/EBWebView/Default/parcel_tracking_db
+/LOG.old, runtime/webview2-data/EBWebView/Default/PersistentOriginTrials/LOCK, runtime/webview2-data/EBWebView/Default/
+PersistentOriginTrials/LOG, runtime/webview2-data/EBWebView/Default/PersistentOriginTrials/LOG.old, runtime/webview2-da
+ta/EBWebView/Default/Session Storage/000003.log, runtime/webview2-data/EBWebView/Default/Session Storage/CURRENT, runti
+me/webview2-data/EBWebView/Default/Session Storage/LOCK, runtime/webview2-data/EBWebView/Default/Session Storage/LOG, r
+untime/webview2-data/EBWebView/Default/Session Storage/MANIFEST-000001, runtime/webview2-data/EBWebView/Default/Shared 
+Dictionary/db, runtime/webview2-data/EBWebView/Default/Shared Dictionary/db-journal, runtime/webview2-data/EBWebView/De
+fault/Shared Dictionary/cache/index, runtime/webview2-data/EBWebView/Default/Shared Dictionary/cache/index-dir/the-real
+-index, runtime/webview2-data/EBWebView/Default/shared_proto_db/000003.log, runtime/webview2-data/EBWebView/Default/sha
+red_proto_db/CURRENT, runtime/webview2-data/EBWebView/Default/shared_proto_db/LOCK, runtime/webview2-data/EBWebView/Def
+ault/shared_proto_db/LOG, runtime/webview2-data/EBWebView/Default/shared_proto_db/LOG.old, runtime/webview2-data/EBWebV
+iew/Default/shared_proto_db/MANIFEST-000001, runtime/webview2-data/EBWebView/Default/shared_proto_db/metadata/000003.lo
+g, runtime/webview2-data/EBWebView/Default/shared_proto_db/metadata/CURRENT, runtime/webview2-data/EBWebView/Default/sh
+ared_proto_db/metadata/LOCK, runtime/webview2-data/EBWebView/Default/shared_proto_db/metadata/LOG, runtime/webview2-dat
+a/EBWebView/Default/shared_proto_db/metadata/LOG.old, runtime/webview2-data/EBWebView/Default/shared_proto_db/metadata/
+MANIFEST-000001, runtime/webview2-data/EBWebView/Default/Site Characteristics Database/000003.log, runtime/webview2-dat
+a/EBWebView/Default/Site Characteristics Database/CURRENT, runtime/webview2-data/EBWebView/Default/Site Characteristics
+ Database/LOCK, runtime/webview2-data/EBWebView/Default/Site Characteristics Database/LOG, runtime/webview2-data/EBWebV
+iew/Default/Site Characteristics Database/LOG.old, runtime/webview2-data/EBWebView/Default/Site Characteristics Databas
+e/MANIFEST-000001, runtime/webview2-data/EBWebView/Default/Sync Data/LevelDB/000003.log, runtime/webview2-data/EBWebVie
+w/Default/Sync Data/LevelDB/CURRENT, runtime/webview2-data/EBWebView/Default/Sync Data/LevelDB/LOCK, runtime/webview2-d
+ata/EBWebView/Default/Sync Data/LevelDB/LOG, runtime/webview2-data/EBWebView/Default/Sync Data/LevelDB/LOG.old, runtime
+/webview2-data/EBWebView/Default/Sync Data/LevelDB/MANIFEST-000001, runtime/webview2-data/EBWebView/GPUPersistentCache/
+DawnGraphiteCache/NDWEEXLJMJ6C2FVOJVYE645YJQVCYHRX/cache.db, runtime/webview2-data/EBWebView/GPUPersistentCache/DawnGra
+phiteCache/NDWEEXLJMJ6C2FVOJVYE645YJQVCYHRX/cache.db-wal, runtime/webview2-data/EBWebView/GPUPersistentCache/DawnGraphi
+teCache/NDWEEXLJMJ6C2FVOJVYE645YJQVCYHRX/cache.journal, runtime/webview2-data/EBWebView/GrShaderCache/data_0, runtime/w
+ebview2-data/EBWebView/GrShaderCache/data_1, runtime/webview2-data/EBWebView/GrShaderCache/data_2, runtime/webview2-dat
+a/EBWebView/GrShaderCache/data_3, runtime/webview2-data/EBWebView/GrShaderCache/f_000001, runtime/webview2-data/EBWebVi
+ew/GrShaderCache/index, runtime/webview2-data/EBWebView/ShaderCache/data_0, runtime/webview2-data/EBWebView/ShaderCache
+/data_1, runtime/webview2-data/EBWebView/ShaderCache/data_2, runtime/webview2-data/EBWebView/ShaderCache/data_3, runtim
+e/webview2-data/EBWebView/ShaderCache/index, runtime/webview2-data/EBWebView/SmartScreen/local/uriCache, runtime/webvie
+w2-data/EBWebView/SmartScreen/local/uriCache_, runtime/webview2-data/EBWebView/SmartScreen/RemoteData/customSettings, r
+untime/webview2-data/EBWebView/SmartScreen/RemoteData/customSettings_F95BA787499AB4FA9EFFF472CE383A14, runtime/webview2
+-data/EBWebView/SmartScreen/RemoteData/edgeSettings, runtime/webview2-data/EBWebView/SmartScreen/RemoteData/edgeSetting
+s_2.0-0, runtime/webview2-data/EBWebView/SmartScreen/RemoteData/topTraffic, runtime/webview2-data/EBWebView/SmartScreen
+/RemoteData/topTraffic_638004170464094982
+所在位置 C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-installer\restore-data.ps1:14 字符: 5
++     Write-Error ("DATA RESTORE FAILED: " + $_.Exception.Message)
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [Write-Error], WriteErrorException
+    + FullyQualifiedErrorId : Microsoft.PowerShell.Commands.WriteErrorException,restore-data.ps1
+[PASS] backup-restore-hash-and-no-overwrite
+[PASS] remove-data-requires-confirmation
+C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-installer\uninstall.ps1 : UNINSTALL FAILED: -RemoveData requires
+ -ConfirmRemoveData. No files were changed.
+所在位置 C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-installer\uninstall.ps1:76 字符: 5
++     Write-Error ("UNINSTALL FAILED: " + $_.Exception.Message)
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [Write-Error], WriteErrorException
+    + FullyQualifiedErrorId : Microsoft.PowerShell.Commands.WriteErrorException,uninstall.ps1
+[PASS] rollback-to-v1
+{
+    "status":  "PASS",
+    "operation":  "rollback",
+    "version":  "0.4.2",
+    "rolledBackFrom":  "0.4.3",
+    "backupPath":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T170348096Z-b1a671b2\\Install Root\\backups\\app\\20261129T170743015Z-0.4.2-1218cf59",
+    "safetyBackup":  {
+                         "version":  "0.4.3",
+                         "path":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T170348096Z-b1a671b2\\Install Root\\backups\\app\\20261129T170849316Z-0.4.3-a9f72eb1",
+                         "createdUtc":  "2026-11-29T17:09:15.8958846Z"
+                     },
+    "dataDir":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T170348096Z-b1a671b2\\Data Root",
+    "shortcutsUpdated":  true
+}
+[PASS] rollback-and-shortcut-update
+[PASS] uninstall-preserve-data
+{
+    "status":  "PASS",
+    "operation":  "uninstall",
+    "installRoot":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T170348096Z-b1a671b2\\Install Root",
+    "version":  "0.4.2",
+    "dataPreserved":  true,
+    "dataRemoved":  false,
+    "dataBackup":  null,
+    "backupsPreserved":  true,
+    "diagnosticsTool":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T170348096Z-b1a671b2\\Install Root\\diagnostics\\diagnostics.ps1",
+    "diagnosticsPreserved":  true
+}
+[PASS] uninstall-preserve-data-and-no-register
+[PASS] reinstall-for-remove-data-test
+{
+    "status":  "PASS",
+    "operation":  "install",
+    "version":  "0.4.2",
+    "installRoot":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T170348096Z-b1a671b2\\Install Root",
+    "dataDir":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T170348096Z-b1a671b2\\Data Root",
+    "executable":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T170348096Z-b1a671b2\\Install Root\\app\\0.4.2\\birecorder-shell\\birecorder-shell.exe",
+    "registered":  false,
+    "shortcutsCreated":  true,
+    "previousBackup":  null,
+    "webView2":  {
+                     "status":  "PRESENT",
+                     "detectedBy":  [
+                                        "machine32:158.0.4370.45"
+                                    ],
+                     "message":  "WebView2 Runtime detected (read-only check)."
+                 },
+    "migration":  null,
+    "diagnosticsTool":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T170348096Z-b1a671b2\\Install Root\\diagnostics\\diagnostics.ps1"
+}
+[PASS] uninstall-remove-data-with-backup
+{
+    "status":  "PASS",
+    "operation":  "uninstall",
+    "installRoot":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T170348096Z-b1a671b2\\Install Root",
+    "version":  "0.4.2",
+    "dataPreserved":  false,
+    "dataRemoved":  true,
+    "dataBackup":  {
+                       "path":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T170348096Z-b1a671b2\\Install Root\\backups\\data\\BiliRecorder-uninstall-data-20261129T171004927Z-9ad9364e.zip",
+                       "sha256":  "87e3f8bb646cd964c29325e49dccb848364d65acaf200e64d9408df0a1c38ae2",
+                       "fileCount":  220
+                   },
+    "backupsPreserved":  true,
+    "diagnosticsTool":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T170348096Z-b1a671b2\\Install Root\\diagnostics\\diagnostics.ps1",
+    "diagnosticsPreserved":  true
+}
+[PASS] uninstall-remove-data-creates-verified-backup
+[PASS] overall
+Report: C:\Users\kglpl\Desktop\BiliRecorder\tests\stage-3\installer\results\installer-20261129T170348096Z-b1a671b2\installer-results.json
+**********************
+Windows PowerShell 脚本结束
+结束时间: 20261130011009
+**********************

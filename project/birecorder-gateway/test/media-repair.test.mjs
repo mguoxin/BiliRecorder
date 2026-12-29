@@ -11,7 +11,7 @@ import { repairMedia } from '../src/media-repair.js';
 
 const execFileAsync = promisify(execFile);
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
-const ffmpeg = process.env.BIRECORDER_FFMPEG || path.join(repoRoot, 'project/birecorder-installer/.staging/BiliRecorder-0.4.0/runtime/ffmpeg/ffmpeg.exe');
+const ffmpeg = process.env.BIRECORDER_FFMPEG || path.join(repoRoot, 'project/birecorder-installer/.staging/BiliRecorder-0.5.1-final-release/runtime/ffmpeg/ffmpeg.exe');
 const mediaCli = path.join(repoRoot, 'project/birecorder-media/media-cli.mjs');
 
 function hash(value) { return crypto.createHash('sha256').update(value).digest('hex'); }

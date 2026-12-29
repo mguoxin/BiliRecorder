@@ -1,0 +1,26 @@
+{
+  "startedAt": "2026-11-28T15:04:43.068Z",
+  "status": "FAIL",
+  "chrome": {
+    "executable": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+    "version": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "debuggingPort": 13928,
+    "profile": "tests\\stage-2\\npm-ui\\npm-final-chrome-profile"
+  },
+  "suites": [
+    {
+      "name": "regular",
+      "origin": "http://127.0.0.1:13918",
+      "status": "FAIL",
+      "pages": [],
+      "checks": {}
+    }
+  ],
+  "limitations": [
+    "API and GitHub release responses are synthetic; no real account, cookie, live room, or external service is used.",
+    "The official router has no standalone History route; recorded-file browsing and logs are tested instead.",
+    "The embedded HTML retains the upstream hard-coded <base href=\"/\">; this regression serves it from a virtual host root and does not prove file:// loading."
+  ],
+  "error": "Error: Timed out waiting for regular/home\n    at waitFor (file:///C:/Users/kglpl/Desktop/BiliRecorder/tests/stage-2/npm-ui/npm-final-ui-regression.mjs:188:9)\n    at async inspectPage (file:///C:/Users/kglpl/Desktop/BiliRecorder/tests/stage-2/npm-ui/npm-final-ui-regression.mjs:209:3)\n    at async run (file:///C:/Users/kglpl/Desktop/BiliRecorder/tests/stage-2/npm-ui/npm-final-ui-regression.mjs:281:29)\n    at async file:///C:/Users/kglpl/Desktop/BiliRecorder/tests/stage-2/npm-ui/npm-final-ui-regression.mjs:365:1",
+  "finishedAt": "2026-11-28T15:04:59.173Z"
+}

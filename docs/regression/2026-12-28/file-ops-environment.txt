@@ -1,0 +1,38 @@
+generatedAt=2026-12-28T10:04:09.8777084+08:00
+windows=Microsoft Windows 11 家庭版 中文版 10.0.26300
+isAdministrator=False
+AllowDevelopmentWithoutDevLicense=1
+SeCreateSymbolicLinkPrivilegePresent=False
+whoamiPrivileges:
+PRIVILEGES INFORMATION
+----------------------
+
+Privilege Name                Description                          State   
+============================= ==================================== ========
+SeShutdownPrivilege           Shut down the system                 Disabled
+SeChangeNotifyPrivilege       Bypass traverse checking             Enabled 
+SeUndockPrivilege             Remove computer from docking station Disabled
+SeIncreaseWorkingSetPrivilege Increase a process working set       Disabled
+SeTimeZonePrivilege           Change the time zone                 Disabled
+
+nodeProbe:
+{
+  "platform": "win32",
+  "node": "v22.23.2",
+  "backendHostExists": true,
+  "fileSymlinkCall": "threw ENOENT",
+  "fileSymlinkCreated": true,
+  "fileSymlinkReadContent": "outside",
+  "backendFileSymlinkOpenResult": {
+    "code": 2,
+    "stdout": "",
+    "stderr": "file-operation-rejected"
+  },
+  "junctionCreation": "succeeded",
+  "backendJunctionOpenResult": {
+    "code": 2,
+    "stdout": "",
+    "stderr": "file-operation-rejected"
+  },
+  "tempFixtureCleaned": true
+}

@@ -1,0 +1,6 @@
+SUPPLEMENTAL ISOLATION EXPERIMENT ABORTED
+Command: npm install --no-save --package-lock=false --cache .npm-cache vite@8.2.2
+Result: no output before the 600000 ms command timeout; moved to background, then explicitly stopped.
+Reason: optional bundle-size attribution check only; not required by the task. Final package.json/package-lock.json were not targeted for saving.
+Follow-up: restore node_modules from the final lockfile using npm ci.
+No build result was produced by this supplemental experiment.

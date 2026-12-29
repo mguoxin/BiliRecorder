@@ -1,0 +1,19 @@
+npm error code ERESOLVE
+npm error ERESOLVE unable to resolve dependency tree
+npm error
+npm error While resolving: birecorder-ui-prototype@0.1.0
+npm error Found: vite@7.1.5
+npm error node_modules/vite
+npm error   dev vite@"7.1.5" from the root project
+npm error
+npm error Could not resolve dependency:
+npm error peer vite@"^5.0.0 || ^6.0.0" from @vitejs/plugin-vue@5.2.4
+npm error node_modules/@vitejs/plugin-vue
+npm error   dev @vitejs/plugin-vue@"5.2.4" from the root project
+npm error
+npm error Fix the upstream dependency conflict, or retry this command with --force or --legacy-peer-deps to accept an incorrect (and potentially broken) dependency resolution.
+npm error
+npm error
+npm error For a full report see:
+npm error C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-ui\.npm-cache\_logs\2026-11-28T13_33_06_398Z-eresolve-report.txt
+npm error A complete log of this run can be found in: C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-ui\.npm-cache\_logs\2026-11-28T13_33_06_398Z-debug-0.log

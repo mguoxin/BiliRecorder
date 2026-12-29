@@ -1,0 +1,3 @@
+c98e1fb987a57f0780c683263e88d2fee5c88ce7dc0d0bb2d508163a457f723c *project/birecorder-installer/dist/BiliRecorder-0.4.1-win-x64.zip
+b9a45ee3293e53050fd41c42e45d8c9c2775cd53baf408b467aefb8599e07b9c *project/birecorder-installer/dist/BiliRecorder-0.4.1-win-x64.tar
+d4dcb575195fc6f70523759f241d01db3b951a3d7ba2ef36bf921457d4c2fcc1 *project/birecorder-installer/dist/BiliRecorder-0.4.0-win-x64.zip

@@ -1,0 +1,82 @@
+[
+  {
+    "file": "svg\\app.svg",
+    "sha256": "3034E75ED9BA1C16341B5CCC6481CCFAE185E21BF60CF03A1C536E14FBCEB031",
+    "bytes": 785
+  },
+  {
+    "file": "svg\\favicon.svg",
+    "sha256": "6D78705D4B06EDE03830FA81F93F03AB476EB86B5CEF07419F835477D740A752",
+    "bytes": 789
+  },
+  {
+    "file": "svg\\about-mark.svg",
+    "sha256": "3034E75ED9BA1C16341B5CCC6481CCFAE185E21BF60CF03A1C536E14FBCEB031",
+    "bytes": 785
+  },
+  {
+    "file": "ico\\app.ico",
+    "sha256": "C950D995E38C3460D12ACFA40B8A79766CCB8365E3D8C5FCD1ACCC366B13C364",
+    "bytes": 22348
+  },
+  {
+    "file": "lockups\\lockup-light.svg",
+    "sha256": "A5889DC084C360A218EF1AC1A08B0E281C0FDC3564BB16281887AE4354D2F2C8",
+    "bytes": 1093
+  },
+  {
+    "file": "lockups\\lockup-dark.svg",
+    "sha256": "83A964CA38CBD00E521495EF6DC5B10F7926525431BD474BE73A1963AF87D244",
+    "bytes": 1093
+  },
+  {
+    "file": "lockups\\lockup-light.png",
+    "sha256": "061DB102C52142EC0B6F600500E7C4EFE710647265EE09A319A0FCB44B8023DF",
+    "bytes": 19051
+  },
+  {
+    "file": "lockups\\lockup-dark.png",
+    "sha256": "8D8148BAD290ED19A7E4A858DD9E04A2A83B1A848FB67E638AE20BF2D5F8662C",
+    "bytes": 18085
+  },
+  {
+    "file": "png\\app-16.png",
+    "sha256": "9ADAAAE4A606022EEB9837D7BFA1CC1E1D40F9DE13B787DA0EE148ADF62D4E60",
+    "bytes": 322
+  },
+  {
+    "file": "png\\app-32.png",
+    "sha256": "5B566BC2FC6202AD3CD8E1207EA2798978FB73FFC99CA2FC6406CF6DCF95B1DA",
+    "bytes": 500
+  },
+  {
+    "file": "png\\app-48.png",
+    "sha256": "FECF57459FDD234FDB604F2EF4DDFDDAB4C1E7E77F8ABC507F3CEB8F66C37757",
+    "bytes": 697
+  },
+  {
+    "file": "png\\app-256.png",
+    "sha256": "B8ABA31C58BFAF22F419B7C4D64B51F03D19D797C9A85B3590CC7820392E3626",
+    "bytes": 2560
+  },
+  {
+    "file": "tokens\\brand-tokens.json",
+    "sha256": "C06447C3476C7DE6C3857728922E543E3F4DE4994463E72A1DAA9DA7951AC54E",
+    "bytes": 1937
+  },
+  {
+    "file": "tokens\\brand-tokens.css",
+    "sha256": "2BC41C204EE55CCCA3CAE61725411E2E08A1837CA70998E61768060DAD02CBA0",
+    "bytes": 2094
+  },
+  {
+    "file": "project\\birecorder-shell\\bin\\Release\\net8.0-windows\\BiliRecorder.Shell.exe",
+    "sha256": "42EB7EB38B1A71CB6059BD69ECD1887ECCF525181FFCD58AF341992F8FCC1C9C",
+    "bytes": 175104
+  },
+  {
+    "file": "project\\birecorder-setup\\bin\\Release\\net8.0-windows\\win-x64\\BiliRecorder.Setup.exe",
+    "sha256": "873620ACE30963AAFB4D2CCBC0ECE2F6A952D428D222F4BB2BBB86626F8DA4EB",
+    "bytes": 9667584
+  }
+]

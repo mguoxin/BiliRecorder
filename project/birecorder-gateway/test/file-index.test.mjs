@@ -27,8 +27,31 @@ test('indexes media and metadata without inventing checksum or duration', async 
   assert.equal(result.recordings[0].segmentNumber, 1);
   assert.equal(result.recordings[0].durationSeconds, 0);
   assert.equal(result.recordings[0].durationKnown, false);
-  assert.equal(result.files[0].checksumVerified, false);
+  const mediaFile = result.files.find(file => file.name.endsWith('.flv'));
+  assert.equal(Object.hasOwn(mediaFile, 'checksumVerified'), false);
+  assert.equal(mediaFile.status, 'recording');
+  assert.equal(result.recordings[0].status, 'recording');
+  assert.equal(result.recordings[0].legacyStatus, 'recording');
   assert.equal(result.statusInferred, true);
+});
+
+test('maps legacy scan-only recording statuses into the single canonical history vocabulary', async (t) => {
+  const root = await fixture(t);
+  const complete = path.join(root, 'old_001.flv');
+  const incomplete = path.join(root, 'partial_001.flv');
+  await fs.writeFile(complete, Buffer.alloc(64));
+  await fs.writeFile(incomplete, Buffer.alloc(64));
+  const old = new Date(Date.now() - 120_000);
+  await fs.utimes(complete, old, old);
+  await fs.utimes(incomplete, old, old);
+  const index = new FileIndex(root, { stableMs: 30_000 });
+  await index.initialize();
+  const result = await index.scan({ activeRoomIds: [123] });
+  for (const recording of result.recordings) {
+    assert.ok(['recording', 'completed', 'interrupted', 'failed'].includes(recording.status));
+    assert.ok(!['complete', 'incomplete'].includes(recording.status));
+  }
+  assert.ok(result.files.some(file => file.status === 'complete'));
 });
 
 test('uses recent mtime as inferred recording state and old mtime as complete', async (t) => {

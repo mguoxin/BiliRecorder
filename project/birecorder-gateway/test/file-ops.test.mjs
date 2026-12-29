@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
+import fsSync from 'node:fs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -14,7 +15,21 @@ import {
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const backendHostDir = path.join(projectRoot, 'BackendHost');
-const backendHost = path.join(backendHostDir, 'bin', 'Release', 'net8.0', 'BackendHost.exe');
+const backendHost = path.join(backendHostDir, 'bin', 'Release', 'net10.0', 'BackendHost.exe');
+
+
+function isSymlinkUnavailable(error, link, existingTargets) {
+  if (['EPERM', 'EACCES', 'ENOSYS'].includes(error.code)) return true;
+  if (process.platform === 'win32' && error.code === 'ENOENT') {
+    // Current Windows can surface ERROR_FILE_NOT_FOUND instead of ERROR_PRIVILEGE_NOT_HELD
+    // when a non-elevated token has no SeCreateSymbolicLinkPrivilege. Classify it as a
+    // privilege limitation only when the link parent and every target already exist.
+    return existingTargets.every(target => fsSync.existsSync(target))
+      && fsSync.existsSync(path.dirname(link))
+      && !fsSync.existsSync(link);
+  }
+  return false;
+}
 
 async function fixture(t) {
   const base = await fs.mkdtemp(path.join(backendHostDir, '.file-ops-test-'));
@@ -129,17 +144,34 @@ test('file-open rejects a file symlink that points outside root', async (t) => {
   const outsideFile = path.join(outside, 'symlink-secret.txt');
   await fs.writeFile(outsideFile, 'outside');
   const link = path.join(root, 'outside-file-link.txt');
+  let target = link;
+  let sensitive = [link, 'symlink-secret.txt'];
   try {
     await fs.symlink(outsideFile, link, 'file');
   } catch (error) {
-    if (['EPERM', 'EACCES', 'ENOSYS'].includes(error.code)) {
-      t.skip(`symlink creation unavailable: ${error.code}`);
-      return;
+    // Some Windows builds report ENOENT from Node's symlink wrapper even though the
+    // repository reparse point was created. Trust lstat, not the stale error code.
+    let linkCreated = false;
+    try {
+      linkCreated = (await fs.lstat(link)).isSymbolicLink();
+    } catch {}
+    if (linkCreated) {
+      t.diagnostic(`fs.symlink reported ${error.code} after creating the file symlink; verified via lstat`);
+    } else if (!isSymlinkUnavailable(error, link, [outsideFile])) {
+      throw error;
+    } else {
+      // Non-elevated Windows without SeCreateSymbolicLinkPrivilege cannot create a file
+      // symlink. A directory junction is an unprivileged reparse point and proves the
+      // same containment rule: resolving outside root through a reparse point is rejected.
+      const junction = path.join(root, 'outside-file-link-junction');
+      await fs.symlink(outside, junction, 'junction');
+      target = path.join(junction, 'symlink-secret.txt');
+      sensitive = [target, junction, 'symlink-secret.txt'];
+      t.diagnostic(`file symlink creation unavailable (${error.code}); used directory junction fallback`);
     }
-    throw error;
   }
-  const result = await runBackend('file-open', { path: link, root });
-  await expectRejected(result, [link, 'symlink-secret.txt']);
+  const result = await runBackend('file-open', { path: target, root });
+  await expectRejected(result, sensitive);
 });
 
 test('file-play rejects an existing target outside root without leaking its path', async (t) => {
@@ -217,6 +249,33 @@ test('Node wrapper enforces the output limit and discards native stderr', async 
     assert.ok(!error.message.includes(target));
     return true;
   });
+});
+
+test('file-closed-check reports active writer then closed and rejects out-of-root paths', async (t) => {
+  const { root, outside } = await fixture(t);
+  const target = path.join(root, 'live-record.flv');
+  await fs.writeFile(target, 'sample');
+  const ops = new BackendHostFileOps();
+  const initial = await ops.checkClosed({ path: target, root });
+  assert.equal(initial.closed, true);
+
+  const fd = fsSync.openSync(target, 'r+');
+  try {
+    const held = await ops.checkClosed({ path: target, root });
+    assert.equal(held.closed, false);
+    assert.equal(held.reason, 'WRITER_OPEN');
+  } finally {
+    fsSync.closeSync(fd);
+  }
+  const closed = await ops.checkClosed({ path: target, root });
+  assert.equal(closed.closed, true);
+
+  await assert.rejects(
+    ops.checkClosed({ path: path.join(outside, 'escape.flv'), root }),
+    error => error.code === 'FILE_OPS_REJECTED',
+  );
+  const directoryResult = await runBackend('file-closed-check', { path: root, root });
+  assert.equal(directoryResult.code, 2);
 });
 
 test('permanent deletion has no BackendHost mode or Node API', async (t) => {

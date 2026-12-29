@@ -1,0 +1,282 @@
+{
+  "checks": [
+    {
+      "name": "deployed-file-hashes-match-final",
+      "status": "PASS",
+      "detail": {
+        "copied": 47,
+        "mismatches": []
+      }
+    },
+    {
+      "name": "active-ico-frames",
+      "status": "PASS",
+      "detail": {
+        "project/birecorder-brand/assets/app.ico": [
+          [
+            16,
+            16
+          ],
+          [
+            24,
+            24
+          ],
+          [
+            32,
+            32
+          ],
+          [
+            48,
+            48
+          ],
+          [
+            64,
+            64
+          ],
+          [
+            128,
+            128
+          ],
+          [
+            256,
+            256
+          ]
+        ],
+        "project/birecorder-shell/assets/app.ico": [
+          [
+            16,
+            16
+          ],
+          [
+            24,
+            24
+          ],
+          [
+            32,
+            32
+          ],
+          [
+            48,
+            48
+          ],
+          [
+            64,
+            64
+          ],
+          [
+            128,
+            128
+          ],
+          [
+            256,
+            256
+          ]
+        ],
+        "project/birecorder-ui/public/brand/app.ico": [
+          [
+            16,
+            16
+          ],
+          [
+            24,
+            24
+          ],
+          [
+            32,
+            32
+          ],
+          [
+            48,
+            48
+          ],
+          [
+            64,
+            64
+          ],
+          [
+            128,
+            128
+          ],
+          [
+            256,
+            256
+          ]
+        ],
+        "assets/brand/app.ico": [
+          [
+            16,
+            16
+          ],
+          [
+            24,
+            24
+          ],
+          [
+            32,
+            32
+          ],
+          [
+            48,
+            48
+          ],
+          [
+            64,
+            64
+          ],
+          [
+            128,
+            128
+          ],
+          [
+            256,
+            256
+          ]
+        ]
+      }
+    },
+    {
+      "name": "active-png-alpha-corners",
+      "status": "PASS",
+      "detail": {
+        "bad": []
+      }
+    },
+    {
+      "name": "brand-color-tokens",
+      "status": "PASS",
+      "detail": {
+        "missing": []
+      }
+    },
+    {
+      "name": "icon-and-brand-references",
+      "status": "PASS",
+      "detail": {
+        "missing": []
+      }
+    },
+    {
+      "name": "no-old-blue-token-residue",
+      "status": "PASS",
+      "detail": {
+        "matches": [],
+        "count": 0
+      }
+    },
+    {
+      "name": "shell-selftest",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "passed": 35,
+        "total": 35
+      }
+    },
+    {
+      "name": "pe-icon-extraction",
+      "status": "PASS",
+      "detail": [
+        {
+          "file": "BiliRecorder.Shell.exe",
+          "requestedSize": 256,
+          "extractedPng": "shell-exe-256.png",
+          "visiblePixels": 11425,
+          "pinkPixels": 6048,
+          "rosePixels": 5377,
+          "oldBluePixels": 0,
+          "pinkOrRosePct": 100
+        },
+        {
+          "file": "BiliRecorder.Shell.exe",
+          "requestedSize": 32,
+          "extractedPng": "shell-exe-32.png",
+          "visiblePixels": 188,
+          "pinkPixels": 104,
+          "rosePixels": 84,
+          "oldBluePixels": 0,
+          "pinkOrRosePct": 100
+        },
+        {
+          "file": "BiliRecorder.Setup.exe",
+          "requestedSize": 256,
+          "extractedPng": "setup-exe-256.png",
+          "visiblePixels": 11425,
+          "pinkPixels": 6048,
+          "rosePixels": 5377,
+          "oldBluePixels": 0,
+          "pinkOrRosePct": 100
+        },
+        {
+          "file": "BiliRecorder.Setup.exe",
+          "requestedSize": 32,
+          "extractedPng": "setup-exe-32.png",
+          "visiblePixels": 188,
+          "pinkPixels": 104,
+          "rosePixels": 84,
+          "oldBluePixels": 0,
+          "pinkOrRosePct": 100
+        }
+      ]
+    },
+    {
+      "name": "about-page-render",
+      "status": "PASS",
+      "detail": {
+        "src": "%3e%3c/svg%3e",
+        "complete": true,
+        "natural": [
+          1024,
+          1024
+        ],
+        "box": [
+          257,
+          248,
+          66,
+          66
+        ]
+      }
+    },
+    {
+      "name": "build-log-build-ui.log",
+      "status": "PASS",
+      "detail": {
+        "bytes": 723
+      }
+    },
+    {
+      "name": "build-log-build-ui-gateway.log",
+      "status": "PASS",
+      "detail": {
+        "bytes": 789
+      }
+    },
+    {
+      "name": "build-log-build-shell.log",
+      "status": "PASS",
+      "detail": {
+        "bytes": 352
+      }
+    },
+    {
+      "name": "build-log-build-setup.log",
+      "status": "PASS",
+      "detail": {
+        "bytes": 221
+      }
+    },
+    {
+      "name": "backup-hashes",
+      "status": "PASS",
+      "detail": {
+        "files": 44,
+        "path": "design/brand-logo/backup-pre-03a"
+      }
+    }
+  ],
+  "errors": [],
+  "summary": {
+    "total": 14,
+    "passed": 14,
+    "failed": 0
+  }
+}

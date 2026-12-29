@@ -1,0 +1,27 @@
+PASS loopback random port and minimal session schema
+PASS session and lock Windows ACL verified independently
+PASS unauthorized API and missing Origin rejected
+PASS exact Origin and Host validation
+PASS one-time bootstrap sets HttpOnly Strict WS cookie
+PASS precise preflight without wildcard CORS
+PASS CSRF required for state-changing requests
+PASS REST and GraphQL JSON recursively redacted
+PASS security headers and CSP nonce on static HTML
+PASS file APIs disabled before proxying
+PASS encoded and literal static traversal rejected
+PASS static junction and symlink escape rejected
+PASS WebSocket rejects missing cookie, evil Origin and wrong protocol
+file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-gateway/test/ws-client.js:28
+  if (buffer[1] & 0x80) throw new Error('server websocket frame must not be masked');
+                        ^
+
+Error: server websocket frame must not be masked
+    at decodeServerFrame (file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-gateway/test/ws-client.js:28:31)
+    at Socket.consume (file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-gateway/test/ws-client.js:88:26)
+    at Socket.emit (node:events:514:28)
+    at addChunk (node:internal/streams/readable:569:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:520:3)
+    at Readable.push (node:internal/streams/readable:400:5)
+    at TCP.onStreamRead (node:internal/stream_base_commons:194:23)
+
+Node.js v24.22.3

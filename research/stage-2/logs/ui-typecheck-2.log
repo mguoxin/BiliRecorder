@@ -1,0 +1,9 @@
+
+> birecorder-ui-prototype@0.1.0 typecheck
+> vue-tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json
+
+src/App.vue(83,7): error TS6133: 'connectionTone' is declared but its value is never read.
+src/pages/HistoryPage.vue(39,3): error TS2322: Type 'string' is not assignable to type '"recording" | "success" | "warning" | "danger"'.
+src/pages/LibraryPage.vue(28,7): error TS6133: 'verified' is declared but its value is never read.
+src/pages/LibraryPage.vue(35,3): error TS2322: Type 'string' is not assignable to type '"recording" | "success" | "warning" | "danger"'.
+src/pages/RoomsPage.vue(52,7): error TS6133: 'totalViewers' is declared but its value is never read.

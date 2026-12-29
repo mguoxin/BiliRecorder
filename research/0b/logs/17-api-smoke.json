@@ -1,0 +1,155 @@
+{
+  "base": "http://127.0.0.1:17654",
+  "results": [
+    {
+      "name": "version",
+      "status": 200,
+      "ms": 16,
+      "contentType": "application/json; charset=utf-8",
+      "allowOrigin": null,
+      "body": {
+        "major": "2",
+        "minor": "20",
+        "patch": "0",
+        "preReleaseTag": "",
+        "preReleaseTagWithDash": "",
+        "preReleaseLabel": "",
+        "preReleaseLabelWithDash": "",
+        "preReleaseNumber": "",
+        "weightedPreReleaseNumber": "60000",
+        "buildMetaData": "",
+        "buildMetaDataPadded": "",
+        "fullBuildMetaData": "Branch.experiment-0b-v2.20.0.Sha.a27640a33bcc35e09c76111c14e1d3627805e483",
+        "majorMinorPatch": "2.20.0",
+        "semVer": "2.20.0",
+        "legacySemVer": "2.20.0",
+        "legacySemVerPadded": "2.20.0",
+        "assemblySemVer": "2.20.0.0",
+        "assemblySemFileVer": "2.20.0.0",
+        "fullSemVer": "2.20.0",
+        "informationalVersion": "2.20.0+Branch.experiment-0b-v2.20.0.Sha.a27640a33bcc35e09c76111c14e1d3627805e483",
+        "branchName": "experiment/0b-v2.20.0",
+        "escapedBranchName": "experiment-0b-v2-20-0",
+        "sha": "a27640a33bcc35e09c76111c14e1d3627805e483",
+        "shortSha": "a27640a",
+        "nuGetVersionV2": "2.20.0",
+        "nuGetVersion": "2.20.0",
+        "nuGetPreReleaseTagV2": "",
+        "nuGetPreReleaseTag": "",
+        "versionSourceSha": "a27640a33bcc35e09c76111c14e1d3627805e483",
+        "commitsSinceVersionSource": "0",
+        "commitsSinceVersionSourcePadded": "0000",
+        "uncommittedChanges": "0",
+        "commitDate": "2026-09-14"
+      }
+    },
+    {
+      "name": "rooms-empty",
+      "status": 200,
+      "ms": 23,
+      "contentType": "application/json; charset=utf-8",
+      "allowOrigin": null,
+      "body": []
+    },
+    {
+      "name": "ui-index",
+      "status": 200,
+      "ms": 140,
+      "contentType": "text/html; encoding=utf-8",
+      "allowOrigin": null,
+      "body": "<!DOCTYPE html><html lang=\"zh\"><meta charset=\"UTF-8\"><base href=\"/\"><link rel=\"icon\" href=\"./favicon.ico\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><title>BililiveRecorder-WebUI</title><link rel=\"modulepreload\" crossorigin=\"\" href=\"./assets/is-browser-D-i7FcU5.js\"><link r"
+    },
+    {
+      "name": "ui-deeplink",
+      "status": 200,
+      "ms": 7,
+      "contentType": "text/html; encoding=utf-8",
+      "allowOrigin": null,
+      "body": "<!DOCTYPE html><html lang=\"zh\"><meta charset=\"UTF-8\"><base href=\"/\"><link rel=\"icon\" href=\"./favicon.ico\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><title>BililiveRecorder-WebUI</title><link rel=\"modulepreload\" crossorigin=\"\" href=\"./assets/is-browser-D-i7FcU5.js\"><link r"
+    },
+    {
+      "name": "ui-physical-override",
+      "status": 200,
+      "ms": 8,
+      "contentType": "text/plain",
+      "allowOrigin": null,
+      "body": "BiliRecorder stage 0B physical wwwroot override marker\n"
+    },
+    {
+      "name": "ui-asset",
+      "status": 200,
+      "ms": 6,
+      "contentType": "text/javascript; charset=utf-8",
+      "allowOrigin": null,
+      "body": "function e(e){const t=Object.create(null);for(const n of e.split(\",\"))t[n]=1;return e=>e in t}var t,n={},r=[],o=()=>{},s=()=>!1,i=e=>111===e.charCodeAt(0)&&110===e.charCodeAt(1)&&(e.charCodeAt(2)>122||e.charCodeAt(2)<97),l=e=>e.startsWith(\"onUpdate:\"),a=Object.assign,c=(e,t)=>{const n=e.indexOf(t);n"
+    },
+    {
+      "name": "ui-asset",
+      "status": 200,
+      "ms": 2,
+      "contentType": "text/javascript; charset=utf-8",
+      "allowOrigin": null,
+      "body": "import{$t as e,An as o,At as t,Bt as r,C as n,Cn as s,Ct as a,D as i,Dt as l,E as d,En as c,Et as u,Ft as f,Gt as p,Ht as h,It as v,Kt as b,Lt as m,Mt as x,Nt as g,On as y,Pt as C,Qt as S,S as w,Sn as $,St as P,T,Tn as E,Wt as H,Zt as k,_ as z,_n as F,_t as D,at as B,b as W,bn as A,bt as _,cn as M,c"
+    },
+    {
+      "name": "swagger",
+      "status": 500,
+      "ms": 28,
+      "contentType": null,
+      "allowOrigin": null,
+      "body": ""
+    },
+    {
+      "name": "file-browser",
+      "status": 200,
+      "ms": 56,
+      "contentType": null,
+      "allowOrigin": null,
+      "body": "<!DOCTYPE html><meta charset=UTF-8><meta http-equiv=X-UA-Compatible content=\"IE=edge\"><meta name=viewport content=\"width=device-width, initial-scale=1.0\"><title>/file/ - mikufans录播姬文件浏览器</title><style>html,body{font-family:-apple-system,\"Helvetica Neue\",Helvetica,Arial,\"PingFang SC\",\"Microsoft YaHei"
+    },
+    {
+      "name": "invalid-room",
+      "status": 400,
+      "ms": 30,
+      "contentType": "application/json; charset=utf-8",
+      "allowOrigin": null,
+      "body": {
+        "code": -2,
+        "message": "Roomid must be greater than 0."
+      }
+    },
+    {
+      "name": "cors-preflight",
+      "status": 204,
+      "ms": 2,
+      "contentType": null,
+      "allowOrigin": "http://example.invalid",
+      "body": ""
+    },
+    {
+      "name": "graphql-introspection",
+      "status": 200,
+      "ms": 152,
+      "contentType": "application/json",
+      "allowOrigin": null,
+      "body": {
+        "data": {
+          "__schema": {
+            "queryType": {
+              "name": "RecorderQuery"
+            },
+            "mutationType": {
+              "name": "RecorderMutation"
+            },
+            "subscriptionType": null
+          }
+        }
+      }
+    },
+    {
+      "name": "graphql-websocket-ack",
+      "status": "PASS",
+      "type": "connection_ack"
+    }
+  ]
+}

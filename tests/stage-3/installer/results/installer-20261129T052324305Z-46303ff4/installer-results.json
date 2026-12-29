@@ -1,0 +1,40 @@
+{
+    "schemaVersion":  1,
+    "suite":  "BiliRecorder Windows installer lifecycle",
+    "status":  "FAIL",
+    "startedContext":  {
+                           "powershell":  "5.1.26100.9818",
+                           "platform":  "win32",
+                           "runId":  "installer-20261129T052324305Z-46303ff4",
+                           "os":  "Microsoft Windows NT 10.0.26300.0"
+                       },
+    "sandbox":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T052324305Z-46303ff4",
+    "evidenceDirectory":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\tests\\stage-3\\installer\\results\\installer-20261129T052324305Z-46303ff4",
+    "noRegisterEnforced":  true,
+    "realBilibiliVerified":  false,
+    "steps":  [
+                  {
+                      "name":  "package-preflight",
+                      "status":  "PASS",
+                      "exitCode":  0,
+                      "data":  {
+                                   "v1":  "0.3.0",
+                                   "sandbox":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T052324305Z-46303ff4",
+                                   "v2":  "0.3.1"
+                               }
+                  },
+                  {
+                      "name":  "running-process-rejected-without-kill",
+                      "status":  "FAIL",
+                      "exitCode":  1,
+                      "data":  {
+                                   "error":  "System.IO.IOException: 文件“C:\\Users\\kglpl\\Desktop\\BiliRecorder\\tests\\stage-3\\installer\\results\\installer-20261129T052324305Z-46303ff4\\installer-test.log”正由另一进程使用，因此该进程无法访问此文件。\r\n   在 System.IO.__Error.WinIOError(Int32 errorCode, String maybeFullPath)\r\n   在 System.IO.FileStream.Init(String path, FileMode mode, FileAccess access, Int32 rights, Boolean useRights, FileShare share, Int32 bufferSize, FileOptions options, SECURITY_ATTRIBUTES secAttrs, String msgPath, Boolean bFromProxy, Boolean useLongPath, Boolean checkHost)\r\n   在 System.IO.FileStream..ctor(String path, FileMode mode, FileAccess access, FileShare share)\r\n   在 Microsoft.PowerShell.Commands.FileSystemContentReaderWriter.CreateStreams(String filePath, String streamName, FileMode fileMode, FileAccess fileAccess, FileShare fileShare, Encoding fileEncoding)\r\n   在 Microsoft.PowerShell.Commands.FileSystemProvider.GetContentWriter(String path)"
+                               }
+                  }
+              ],
+    "commands":  [
+
+                 ],
+    "log":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\tests\\stage-3\\installer\\results\\installer-20261129T052324305Z-46303ff4\\installer-test.log",
+    "completedUtc":  "2026-11-29T05:24:13.6488413Z"
+}

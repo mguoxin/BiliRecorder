@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-11-28T11:34:08.144Z",
+  "workspace": "C:\\Users\\kglpl\\Desktop\\BiliRecorder",
+  "sourceWorktree": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\BililiveRecorder-lifecycle",
+  "runRoot": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\prototypes\\lifecycle\\runs\\2026-11-28T11-34-08-142Z",
+  "syntheticRoomId": 987654321,
+  "baseline": "a27640a33bcc35e09c76111c14e1d3627805e483",
+  "branch": "experiment/synthetic-stream",
+  "networkScope": "loopback only; no real Bilibili requests authorized or expected",
+  "commands": [
+    {
+      "command": "{\"file\":\"git\",\"args\":[\"-C\",\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\BililiveRecorder-lifecycle\",\"rev-parse\",\"HEAD\"]}",
+      "startedAt": "2026-11-28T11:34:08.146Z",
+      "finishedAt": "2026-11-28T11:34:08.194Z",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "log": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-34-08-142Z-baseline"
+    },
+    {
+      "command": "{\"file\":\"git\",\"args\":[\"-C\",\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\BililiveRecorder-lifecycle\",\"diff\",\"--\",\"BililiveRecorder.Core/Api/Http/HttpApiClient.cs\"]}",
+      "startedAt": "2026-11-28T11:34:08.194Z",
+      "finishedAt": "2026-11-28T11:34:08.249Z",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "log": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-34-08-142Z-patch-diff"
+    },
+    {
+      "command": "{\"file\":\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\experiments\\\\tools\\\\dotnet\\\\dotnet.exe\",\"args\":[\"restore\",\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\BililiveRecorder-lifecycle\\\\BililiveRecorder.Cli\\\\BililiveRecorder.Cli.csproj\",\"--packages\",\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\experiments\\\\.nuget\\\\packages\",\"--source\",\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\experiments\\\\.nuget\\\\packages\",\"--ignore-failed-sources\",\"-p:RuntimeIdentifiers=\"]}",
+      "startedAt": "2026-11-28T11:34:08.252Z",
+      "finishedAt": "2026-11-28T11:34:09.487Z",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "log": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-34-08-142Z-restore-cli"
+    },
+    {
+      "command": "{\"file\":\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\experiments\\\\tools\\\\dotnet\\\\dotnet.exe\",\"args\":[\"build\",\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\BililiveRecorder-lifecycle\\\\BililiveRecorder.Cli\\\\BililiveRecorder.Cli.csproj\",\"-c\",\"Release\",\"--no-restore\",\"-p:RuntimeIdentifiers=\"]}",
+      "startedAt": "2026-11-28T11:34:09.488Z",
+      "finishedAt": "2026-11-28T11:34:13.698Z",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "log": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-34-08-142Z-build-cli"
+    },
+    {
+      "command": "{\"file\":\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\experiments\\\\tools\\\\dotnet\\\\dotnet.exe\",\"args\":[\"restore\",\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\prototypes\\\\lifecycle\\\\CtrlSignal.csproj\",\"--packages\",\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\experiments\\\\.nuget\\\\packages\",\"--source\",\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\experiments\\\\.nuget\\\\packages\",\"--ignore-failed-sources\"]}",
+      "startedAt": "2026-11-28T11:34:13.699Z",
+      "finishedAt": "2026-11-28T11:34:14.507Z",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "log": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-34-08-142Z-restore-ctrl-signal"
+    },
+    {
+      "command": "{\"file\":\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\experiments\\\\tools\\\\dotnet\\\\dotnet.exe\",\"args\":[\"build\",\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\prototypes\\\\lifecycle\\\\CtrlSignal.csproj\",\"-c\",\"Release\",\"--no-restore\"]}",
+      "startedAt": "2026-11-28T11:34:14.508Z",
+      "finishedAt": "2026-11-28T11:34:15.462Z",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "log": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-34-08-142Z-build-ctrl-signal"
+    },
+    {
+      "command": "{\"file\":\"C:/Users/kglpl/Desktop/DouyinLiveRecorder-Desktop/tools/ffmpeg/bin/ffmpeg.exe\",\"args\":[\"-hide_banner\",\"-y\",\"-f\",\"lavfi\",\"-i\",\"testsrc2=size=320x180:rate=15\",\"-f\",\"lavfi\",\"-i\",\"sine=frequency=1000:sample_rate=44100\",\"-t\",\"30\",\"-c:v\",\"libopenh264\",\"-b:v\",\"400k\",\"-pix_fmt\",\"yuv420p\",\"-g\",\"30\",\"-c:a\",\"aac\",\"-b:a\",\"64k\",\"-f\",\"flv\",\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\prototypes\\\\lifecycle\\\\runs\\\\2026-11-28T11-34-08-142Z\\\\synthetic-30s.flv\"]}",
+      "startedAt": "2026-11-28T11:34:15.465Z",
+      "finishedAt": "2026-11-28T11:34:15.768Z",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "log": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-34-08-142Z-ffmpeg-generate"
+    },
+    {
+      "command": "{\"file\":\"C:/Users/kglpl/Desktop/DouyinLiveRecorder-Desktop/tools/ffmpeg/bin/ffmpeg.exe\",\"args\":[\"-hide_banner\",\"-v\",\"error\",\"-i\",\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\prototypes\\\\lifecycle\\\\runs\\\\2026-11-28T11-34-08-142Z\\\\synthetic-30s.flv\",\"-map\",\"0:v:0\",\"-map\",\"0:a:0\",\"-f\",\"null\",\"-\"]}",
+      "startedAt": "2026-11-28T11:34:15.769Z",
+      "finishedAt": "2026-11-28T11:34:15.891Z",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "log": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-34-08-142Z-source-ffmpeg-validate"
+    }
+  ],
+  "processPids": [],
+  "checks": [
+    {
+      "id": "patched-cli-build",
+      "status": "PASS",
+      "details": "Release CLI built at C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\BililiveRecorder-lifecycle\\BililiveRecorder.Cli\\bin\\Release\\net8.0\\BililiveRecorder.Cli.dll",
+      "checkedAt": "2026-11-28T11:34:15.464Z",
+      "file": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\BililiveRecorder-lifecycle\\BililiveRecorder.Cli\\bin\\Release\\net8.0\\BililiveRecorder.Cli.dll",
+      "size": 66560,
+      "sha256": "84c4a7b258c1a80d4d1488413d5ff00d2a30850ca4ac341e7abbd29ad223e54f"
+    },
+    {
+      "id": "harness",
+      "status": "FAIL",
+      "details": "Error: ENOENT: no such file or directory, open 'C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-34-08-142Z-source-ffmpeg-validate.txt'\n    at Object.readFileSync (node:fs:483:20)\n    at validateMedia (C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\prototypes\\lifecycle\\run-lifecycle.js:190:18)\n    at C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\prototypes\\lifecycle\\run-lifecycle.js:444:31\n    at Object.<anonymous> (C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\prototypes\\lifecycle\\run-lifecycle.js:476:3)\n    at Module._compile (node:internal/modules/cjs/loader:1929:14)\n    at Object..js (node:internal/modules/cjs/loader:2060:10)\n    at Module.load (node:internal/modules/cjs/loader:1651:32)\n    at Module._load (node:internal/modules/cjs/loader:1443:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)",
+      "checkedAt": "2026-11-28T11:34:15.893Z"
+    }
+  ],
+  "cliDll": {
+    "file": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\BililiveRecorder-lifecycle\\BililiveRecorder.Cli\\bin\\Release\\net8.0\\BililiveRecorder.Cli.dll",
+    "size": 66560,
+    "sha256": "84c4a7b258c1a80d4d1488413d5ff00d2a30850ca4ac341e7abbd29ad223e54f"
+  },
+  "helperDll": {
+    "file": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\prototypes\\lifecycle\\bin\\Release\\net8.0\\CtrlSignal.dll",
+    "size": 6144,
+    "sha256": "83521a1ac1c1cc9cccffd24eaf426328d96b4d7eae935c5264aa2decdb121a14"
+  },
+  "sourceFlv": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\prototypes\\lifecycle\\runs\\2026-11-28T11-34-08-142Z\\synthetic-30s.flv",
+  "overall": "FAIL",
+  "harnessError": "Error: ENOENT: no such file or directory, open 'C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-34-08-142Z-source-ffmpeg-validate.txt'\n    at Object.readFileSync (node:fs:483:20)\n    at validateMedia (C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\prototypes\\lifecycle\\run-lifecycle.js:190:18)\n    at C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\prototypes\\lifecycle\\run-lifecycle.js:444:31\n    at Object.<anonymous> (C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\prototypes\\lifecycle\\run-lifecycle.js:476:3)\n    at Module._compile (node:internal/modules/cjs/loader:1929:14)\n    at Object..js (node:internal/modules/cjs/loader:2060:10)\n    at Module.load (node:internal/modules/cjs/loader:1651:32)\n    at Module._load (node:internal/modules/cjs/loader:1443:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)",
+  "finishedAt": "2026-11-28T11:34:15.895Z",
+  "summary": {
+    "pass": 1,
+    "fail": 1,
+    "blocked": 0,
+    "total": 2
+  }
+}

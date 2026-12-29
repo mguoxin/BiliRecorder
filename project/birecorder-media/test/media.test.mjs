@@ -4,13 +4,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawn, execFile } from 'node:child_process';
 import { promisify } from 'node:util';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import test from 'node:test';
+import { atomicWriteJson, readJsonWithRetry } from '../src/util.mjs';
 
 const execFileAsync = promisify(execFile);
 const projectDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const cliPath = path.join(projectDir, 'media-cli.mjs');
-const ffmpegPath = process.env.BIRECORDER_FFMPEG || path.resolve(projectDir, '../birecorder-installer/.staging/BiliRecorder-0.4.0/runtime/ffmpeg/ffmpeg.exe');
+const ffmpegPath = process.env.BIRECORDER_FFMPEG || path.resolve(projectDir, '../birecorder-installer/.staging/BiliRecorder-0.5.1-final-release/runtime/ffmpeg/ffmpeg.exe');
 const runtimeRoot = path.join(projectDir, 'runtime');
 fs.mkdirSync(runtimeRoot, { recursive: true });
 const runtimeDir = fs.mkdtempSync(path.join(runtimeRoot, 'media-test-'));
@@ -82,7 +83,7 @@ function caseDir(name) {
 function manifests(dir) {
   return fs.readdirSync(dir)
     .filter((name) => name.endsWith('.manifest.json'))
-    .map((name) => JSON.parse(fs.readFileSync(path.join(dir, name), 'utf8')));
+    .map((name) => readJsonWithRetry(path.join(dir, name)));
 }
 
 function oneManifest(dir) {
@@ -366,4 +367,73 @@ await test('BiliRecorder 阶段 2 任务 5：媒体文件保护', async (t) => {
     assert.equal(manifest.error.code, 'SOURCE_IS_TARGET');
     assert.equal(hashFile(source), before);
   });
+
+  await t.test('清单原子性：并发替换下只观察到完整 JSON，失败时清理临时文件', async () => {
+    const dir = caseDir('manifest-atomicity');
+    const manifestPath = path.join(dir, 'atomic.manifest.json');
+    const padding = 'x'.repeat(2048);
+    atomicWriteJson(manifestPath, { seq: 0, padding });
+    const utilUrl = pathToFileURL(path.join(projectDir, 'src', 'util.mjs')).href;
+    const writerScript = `
+      import { atomicWriteJson } from ${JSON.stringify(utilUrl)};
+      const target = process.env.BIRECORDER_ATOMIC_TEST_TARGET;
+      const padding = 'x'.repeat(2048);
+      for (let seq = 1; seq <= 80; seq += 1) atomicWriteJson(target, { seq, padding });
+    `;
+    const child = spawn(process.execPath, ['--input-type=module', '-e', writerScript], {
+      cwd: projectDir,
+      windowsHide: true,
+      stdio: ['ignore', 'pipe', 'pipe'],
+      env: { ...process.env, BIRECORDER_ATOMIC_TEST_TARGET: manifestPath },
+    });
+    let stderr = '';
+    let closed = false;
+    let exitCode = null;
+    child.stderr.on('data', (chunk) => { stderr += chunk; });
+    child.on('error', (error) => { closed = true; exitCode = error; });
+    child.on('close', (code) => { closed = true; exitCode = code; });
+
+    let reads = 0;
+    let transient = 0;
+    let parseErrors = 0;
+    let badShape = 0;
+    let lastSeq = 0;
+    let regressions = 0;
+    while (!closed) {
+      for (const name of fs.readdirSync(dir).filter((entry) => entry.endsWith('.manifest.json'))) {
+        try {
+          const value = JSON.parse(fs.readFileSync(path.join(dir, name), 'utf8'));
+          reads += 1;
+          if (!Number.isInteger(value.seq) || typeof value.padding !== 'string' || value.padding.length !== 2048) {
+            badShape += 1;
+          } else {
+            if (value.seq < lastSeq) regressions += 1;
+            lastSeq = value.seq;
+          }
+        } catch (error) {
+          if (['ENOENT', 'EPERM', 'EACCES', 'EBUSY'].includes(error.code)) transient += 1;
+          else if (error instanceof SyntaxError) parseErrors += 1;
+          else throw error;
+        }
+      }
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    }
+    assert.equal(exitCode, 0, stderr || String(exitCode));
+    const final = readJsonWithRetry(manifestPath);
+    assert.equal(final.seq, 80);
+    assert.equal(final.padding.length, 2048);
+    assert.ok(reads > 0, 'reader must observe the manifest during replacement');
+    assert.equal(parseErrors, 0, 'atomic replacement must never expose partial JSON');
+    assert.equal(badShape, 0, 'every observed manifest must be a complete document');
+    assert.equal(regressions, 0, 'manifest sequence must never move backwards');
+    t.diagnostic(`atomic manifest reads=${reads}, transient filesystem retries observed=${transient}`);
+    assert.deepEqual(fs.readdirSync(dir).filter((name) => name.includes('.writing-')), []);
+
+    const blockedTarget = path.join(dir, 'blocked.manifest.json');
+    fs.mkdirSync(blockedTarget);
+    assert.throws(() => atomicWriteJson(blockedTarget, { seq: 1 }));
+    assert.equal(fs.existsSync(blockedTarget), true);
+    assert.deepEqual(fs.readdirSync(dir).filter((name) => name.includes('.writing-')), []);
+  });
+
 });

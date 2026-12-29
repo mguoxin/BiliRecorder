@@ -1,0 +1,19 @@
+
+> birecorder-secure-gateway@0.1.0 test:unit
+> node --test test/file-index.test.mjs test/security.test.mjs
+
+✔ indexes media and metadata without inventing checksum or duration (24.9303ms)
+✔ uses recent mtime as inferred recording state and old mtime as complete (9.3592ms)
+✔ enforces entry limit and reports truncation (15.7079ms)
+✔ credential redaction covers Bilibili fields, Bearer tokens, and invalid JSON fail-closed (2.4273ms)
+✔ instance lock uses nonce ownership and does not remove a replacement lock (1678.75ms)
+✔ WebSocket decoder bounds empty fragment floods and frame rate (1.5129ms)
+✔ WebSocket close payload validation rejects invalid code, length, and UTF-8 (0.231ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1878.7747

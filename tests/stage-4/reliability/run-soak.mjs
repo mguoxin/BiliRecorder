@@ -4,7 +4,7 @@ import path from 'node:path';
 import { startMockBilibili } from '../../stage-3/integration/mock-bilibili.js';
 import {
   apiRequest, generateFlv, isAlive, listMedia, logRoot, makeRunRoot, observeMediaGrowth, readSession,
-  shellArgs, shellExe, shutdownGateway, startProcess, stopProcess, validateMedia,
+  runSync, shellArgs, shellExe, shutdownGateway, startProcess, stopProcess, validateMedia,
   waitFor, waitForGrowth,
 } from './harness.mjs';
 
@@ -29,6 +29,31 @@ let observedFiles = 0;
 let mediaState = new Map();
 let lastGrowthAt = Date.now();
 let mock;
+const metrics = [];
+const fastDisruptions = process.env.SOAK_FAST_DISRUPTIONS === '1';
+
+function sampleProcessMetrics(pidList) {
+  const script = [
+    '$ids = @($env:BREC_PIDS.Split(\',\') | Where-Object { $_ -match \'^[0-9]+$\' })',
+    '$result = foreach ($id in $ids) {',
+    '  $p = Get-Process -Id ([int]$id) -ErrorAction SilentlyContinue',
+    '  if ($p) {',
+    '    $c = Get-CimInstance Win32_Process -Filter "ProcessId=$id" -ErrorAction SilentlyContinue',
+    '    [pscustomobject]@{ pid=[int]$id; name=$p.ProcessName; cpuSeconds=if($null -ne $p.CPU){[math]::Round([double]$p.CPU,2)}else{0}; workingSetBytes=[int64]$p.WorkingSet64; privateBytes=[int64]$p.PrivateMemorySize64; readBytes=if($c){[int64]$c.ReadTransferCount}else{0}; writeBytes=if($c){[int64]$c.WriteTransferCount}else{0} }',
+    '  }',
+    '}',
+    '$result | ConvertTo-Json -Compress',
+  ].join('\n');
+  try {
+    const stdout = runSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', script], {
+      env: { ...process.env, BREC_PIDS: pidList.join(','), PSModulePath: '' },
+    }).stdout.trim();
+    const parsed = JSON.parse(stdout || '[]');
+    return Array.isArray(parsed) ? parsed : (parsed ? [parsed] : []);
+  } catch (error) {
+    return [{ error: error.message }];
+  }
+}
 
 function logEvent(type, data = {}) {
   const event = { at: new Date().toISOString(), type, ...data };
@@ -42,7 +67,9 @@ async function persist(status, extra = {}) {
     realBilibiliVerified: false, realBilibiliStatus: 'WAITING_FOR_USER_AUTHORIZATION',
     startedAt, updatedAt: new Date().toISOString(), requestedSeconds: durationSeconds,
     elapsedSeconds: Math.round((Date.now() - Date.parse(startedAt)) / 1000),
-    runRoot, samples, maxBytes, totalBytes, observedFiles, lastGrowthAt: new Date(lastGrowthAt).toISOString(), events, failures, ...extra,
+    runRoot, samples, maxBytes, totalBytes, observedFiles, lastGrowthAt: new Date(lastGrowthAt).toISOString(),
+    conditions: { fastDisruptions, sampleIntervalMs: Number(process.env.SOAK_SAMPLE_INTERVAL_MS || (fastDisruptions ? 10000 : 30000)), sourceSeconds: Number(process.env.SOAK_SOURCE_SECONDS || 300) },
+    events, failures, metrics, ...extra,
   };
   await fs.writeFile(progressPath, `${JSON.stringify(value, null, 2)}\n`);
   if (status !== 'RUNNING') await fs.writeFile(resultPath, `${JSON.stringify(value, null, 2)}\n`);
@@ -78,12 +105,14 @@ try {
   await persist('RUNNING');
 
   const deadline = Date.now() + durationSeconds * 1000;
-  const sampleIntervalMs = 30_000;
-  const disruptions = [
-    { at: 3600, type: 'network' }, { at: 7200, type: 'shell' },
-    { at: 14400, type: 'core' }, { at: 21600, type: 'gateway' },
-    { at: 43200, type: 'network' }, { at: 64800, type: 'core' },
-  ].filter(item => item.at < durationSeconds);
+  const sampleIntervalMs = Number(process.env.SOAK_SAMPLE_INTERVAL_MS || (fastDisruptions ? 10000 : 30000));
+  const disruptions = (fastDisruptions
+    ? [{ at: 15, type: 'network' }, { at: 30, type: 'shell' }, { at: 45, type: 'core' }, { at: 60, type: 'gateway' }, { at: 75, type: 'network' }]
+    : [
+      { at: 3600, type: 'network' }, { at: 7200, type: 'shell' },
+      { at: 14400, type: 'core' }, { at: 21600, type: 'gateway' },
+      { at: 43200, type: 'network' }, { at: 64800, type: 'core' },
+    ]).filter(item => item.at < durationSeconds);
   let nextDisruption = 0;
 
   while (Date.now() < deadline) {
@@ -110,7 +139,19 @@ try {
       if (Date.now() - lastGrowthAt > 15 * 60_000) {
         failures.push({ at: new Date().toISOString(), type: 'media-growth-stalled', elapsedSeconds, maxBytes, totalBytes, observedFiles });
       }
-      logEvent('sample', { elapsedSeconds, fileCount: media.length, size, totalBytes: observed.totalBytes, newFiles: observed.newFiles, grew: observed.grew, gatewayPid: session.gatewayPid, backendPid: session.backendPid });
+      const pids = [shell.child.pid, session.gatewayPid, session.backendPid].filter(Boolean);
+      const processMetrics = sampleProcessMetrics(pids);
+      metrics.push({
+        at: new Date().toISOString(), elapsedSeconds, pids,
+        processCount: processMetrics.filter(item => !item.error).length,
+        processes: processMetrics,
+        diskFreeBytes: snapshot.status?.disk?.freeBytes ?? null,
+        recordingRooms: snapshot.rooms?.filter(room => room.recording).map(room => room.roomId) ?? [],
+        remuxStates: Array.isArray(snapshot.remuxJobs)
+          ? snapshot.remuxJobs.map(job => ({ id: job.id, state: job.state }))
+          : undefined,
+      });
+      logEvent('sample', { elapsedSeconds, fileCount: media.length, size, totalBytes: observed.totalBytes, newFiles: observed.newFiles, grew: observed.grew, gatewayPid: session.gatewayPid, backendPid: session.backendPid, processCount: processMetrics.filter(item => !item.error).length });
     } catch (error) {
       failures.push({ at: new Date().toISOString(), type: 'sample-failed', elapsedSeconds, message: error.message });
       logEvent('sample-failed', { elapsedSeconds, message: error.message });

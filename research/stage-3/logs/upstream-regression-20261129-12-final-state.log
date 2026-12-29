@@ -1,0 +1,594 @@
+UTC_START=2026-11-29T07:59:04Z
+COMMAND=git status --short --branch; git rev-parse HEAD; git diff --exit-code; git diff --cached --exit-code; sha256sum upstream-regression-20261129-{01..11}-*.log
+## stage-2
+ M ../../../project/birecorder-gateway/BackendHost/Program.cs
+ M ../../../project/birecorder-shell/GatewayProcess.cs
+ M ../../../project/birecorder-shell/MainForm.cs
+ M ../../../project/birecorder-shell/SelfTestRunner.cs
+ M ../../../project/birecorder-shell/ShellLog.cs
+ M ../../../project/birecorder-shell/ShellOptions.cs
+ M ../../../project/birecorder-shell/run-selftest.ps1
+ M ../../../project/birecorder-shell/test-fixtures/MockGateway/Program.cs
+?? ../../../project/birecorder-gateway/BackendHost/FileOperations.cs
+?? ../../../project/birecorder-installer/diagnostics.ps1
+?? ../../../project/birecorder-installer/migrate-data.ps1
+?? ../../../project/birecorder-shell/ShellBridgeProtocol.cs
+?? ../../../project/birecorder-shell/ShellState.cs
+?? shell-ux-build-01.log
+?? shell-ux-restore-01.log
+?? upstream-regression-20261129-01-environment.log
+?? upstream-regression-20261129-02-core-net8-release.log
+?? upstream-regression-20261129-03-core-net472-release.log
+?? upstream-regression-20261129-04-flv-tests-release.log
+?? upstream-regression-20261129-05-web-tests-release.log
+?? upstream-regression-20261129-06-cli-release.log
+?? upstream-regression-20261129-07-core-tests-net8-release.log
+?? upstream-regression-20261129-08-core-tests-net48-release.log
+?? upstream-regression-20261129-09-wpf-net472-release.log
+?? upstream-regression-20261129-10-runtime-cookie-tests-net8-release.log
+?? upstream-regression-20261129-11-runtime-cookie-tests-net48-release.log
+?? upstream-regression-20261129-12-final-state.log
+HEAD=f5aff5b520340c068543dd9b11c2f2c1a231b7b1
+warning: in the working copy of 'project/birecorder-gateway/BackendHost/Program.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'project/birecorder-shell/GatewayProcess.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'project/birecorder-shell/MainForm.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'project/birecorder-shell/SelfTestRunner.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'project/birecorder-shell/ShellLog.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'project/birecorder-shell/ShellOptions.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'project/birecorder-shell/run-selftest.ps1', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'project/birecorder-shell/test-fixtures/MockGateway/Program.cs', LF will be replaced by CRLF the next time Git touches it
+diff --git a/project/birecorder-gateway/BackendHost/Program.cs b/project/birecorder-gateway/BackendHost/Program.cs
+index 062f273..83f4b7f 100644
+--- a/project/birecorder-gateway/BackendHost/Program.cs
++++ b/project/birecorder-gateway/BackendHost/Program.cs
+@@ -14,6 +14,11 @@ if (!OperatingSystem.IsWindows())
+     return 3;
+ }
+ 
++if (args.Length == 1 && args[0] is "file-open" or "file-recycle")
++{
++    return await FileOperations.RunAsync(args[0]).ConfigureAwait(false);
++}
++
+ if (args.Length == 1 && args[0] is "credential-protect" or "credential-unprotect")
+ {
+     try
+@@ -36,6 +41,7 @@ if (args.Length == 1 && args[0] is "credential-protect" or "credential-unprotect
+ if (args.Length < 8 || args[0] != "host")
+ {
+     Console.Error.WriteLine("Usage: BackendHost host <gatewayPid> <shutdownPipe> <eventLog> <stdoutLog> <stderrLog> -- <dotnet> <cliDll> [cli args...]");
++    Console.Error.WriteLine("       BackendHost file-open|file-recycle < { \"path\": \"C:\\\\...\", \"root\": \"C:\\\\...\" }");
+     Console.Error.WriteLine("The shutdown pipe secret is read from the first stdin line and is never written to disk or argv.");
+     return 2;
+ }
+diff --git a/project/birecorder-shell/GatewayProcess.cs b/project/birecorder-shell/GatewayProcess.cs
+index ac2ef70..6bdb522 100644
+--- a/project/birecorder-shell/GatewayProcess.cs
++++ b/project/birecorder-shell/GatewayProcess.cs
+@@ -35,7 +35,7 @@ internal sealed class GatewayProcess : IDisposable
+         if (File.Exists(sessionPath)) File.Delete(sessionPath);
+         var controlPath = Path.Combine(_options.RuntimeDir, "gateway-control.json");
+         if (File.Exists(controlPath)) File.Delete(controlPath);
+-        _gatewayLogPath = Path.Combine(_options.LogDir, $"shell-gateway-{Environment.ProcessId}.log");
++        _gatewayLogPath = Path.Combine(_options.LogDir, $"shell-ux-gateway-{Environment.ProcessId}.log");
+         var isNodeScript = IsNodeScript(_options.GatewayScript);
+         var node = isNodeScript ? (_options.NodePath ?? FindNode()) : _options.GatewayScript;
+         var startInfo = isNodeScript
+diff --git a/project/birecorder-shell/MainForm.cs b/project/birecorder-shell/MainForm.cs
+index 5d54bc0..12ae6be 100644
+--- a/project/birecorder-shell/MainForm.cs
++++ b/project/birecorder-shell/MainForm.cs
+@@ -1,4 +1,5 @@
+ using System.Diagnostics;
++using System.Runtime.InteropServices;
+ using System.Text.Json;
+ using Microsoft.Web.WebView2.Core;
+ using Microsoft.Web.WebView2.WinForms;
+@@ -14,6 +15,10 @@ internal sealed class MainForm : Form
+     private readonly Label _status;
+     private readonly System.Windows.Forms.Timer _reconnectTimer;
+     private readonly SemaphoreSlim _webViewLock = new(1, 1);
++    private readonly ShellStateStore _stateStore;
++    private readonly System.Windows.Forms.Timer _stateSaveTimer;
++    private static readonly string ShellVersion = typeof(MainForm).Assembly.GetName().Version!.ToString();
++    private ShellWindowBounds? _lastNormalBounds;
+     private WebView2? _webView;
+     private TaskCompletionSource<bool>? _pendingInit;
+     private TaskCompletionSource _uiLoaded = NewCompletedSource();
+@@ -29,10 +34,17 @@ internal sealed class MainForm : Form
+         _options = options;
+         _log = log;
+         _gateway = gateway;
++        _stateStore = new ShellStateStore(options.RuntimeDir);
++        _stateStore.Load();
+         Text = "BiliRecorder";
+-        StartPosition = FormStartPosition.CenterScreen;
++        StartPosition = FormStartPosition.Manual;
+         ClientSize = new Size(1120, 740);
+         MinimumSize = new Size(860, 560);
++        if (ShellBridgeProtocol.RestoreBounds(_stateStore.LoadedBounds, MinimumSize) is { } restored)
++            Bounds = new Rectangle(restored.Left, restored.Top, restored.Width, restored.Height);
++        else Bounds = new Rectangle(SystemInformation.VirtualScreen.Left + (SystemInformation.VirtualScreen.Width - Width) / 2,
++            SystemInformation.VirtualScreen.Top + (SystemInformation.VirtualScreen.Height - Height) / 2, Width, Height);
++        _lastNormalBounds = CaptureBounds();
+         AutoScaleMode = AutoScaleMode.Dpi;
+         AutoScaleDimensions = new SizeF(96F, 96F);
+         Icon = SystemIcons.Application;
+@@ -63,12 +75,23 @@ internal sealed class MainForm : Form
+         _tray.ContextMenuStrip = menu;
+         _tray.DoubleClick += (_, _) => RestoreFromTray();
+ 
++        _stateSaveTimer = new System.Windows.Forms.Timer { Interval = 400 };
++        _stateSaveTimer.Tick += (_, _) => SaveCurrentBounds();
++        Resize += (_, _) =>
++        {
++            if (WindowState == FormWindowState.Normal && Visible)
++            {
++                _lastNormalBounds = CaptureBounds();
++                ScheduleStateSave();
++            }
++        };
++        Move += (_, _) => ScheduleStateSave();
++        DpiChanged += (_, _) => ScheduleStateSave();
+         FormClosing += (_, e) =>
+         {
+             if (_allowExit) return;
+             e.Cancel = true;
+-            Hide();
+-            _log.Info("window-hidden", new { gatewayAlive = _gateway.IsRunning, trayVisible = _tray.Visible });
++            HandleCloseRequested();
+         };
+         FormClosed += (_, _) => _log.Info("window-closed", new { gatewayAlive = _gateway.IsRunning });
+         Shown += async (_, _) =>
+@@ -92,6 +115,8 @@ internal sealed class MainForm : Form
+     public int UiGeneration => Volatile.Read(ref _uiGeneration);
+     public Task CurrentUiLoaded => _uiLoaded.Task;
+     public bool AllowExit => _allowExit;
++    public ShellSettings ShellSettings => _stateStore.Settings;
++    public string ShellStatePath => _stateStore.StatePath;
+ 
+     public void RestoreFromTray()
+     {
+@@ -99,17 +124,88 @@ internal sealed class MainForm : Form
+         WindowState = FormWindowState.Normal;
+         Activate();
+         _log.Info("tray-restored", new { gatewayAlive = _gateway.IsRunning });
++        _ = PostShellStateAsync();
+     }
+ 
+     public void CloseWindowForTest() => Close();
+ 
+     public void RequestExit()
+     {
++        SaveCurrentBounds();
+         _log.Info("application-exit-requested", new { gatewayAlive = _gateway.IsRunning });
+         _allowExit = true;
+         Close();
+     }
+ 
++    public async Task SendShellMessageForTestAsync(string json)
++    {
++        if (!_webViewReady || _webView?.CoreWebView2 is null) throw new InvalidOperationException("WebView2 尚未就绪。");
++        await _webView.CoreWebView2.ExecuteScriptAsync($"window.chrome.webview.postMessage({JsonSerializer.Serialize(json)})");
++    }
++
++    public void ApplyShellSettingsForTest(bool closeToTray, bool minimizeToTray)
++    {
++        _stateStore.UpdateSettings(closeToTray, minimizeToTray);
++    }
++
++    private void HandleCloseRequested()
++    {
++        SaveCurrentBounds();
++        if (!_stateStore.Settings.CloseToTray)
++        {
++            RequestExit();
++            return;
++        }
++        Hide();
++        _log.Info("window-hidden", new { closeToTray = true, gatewayAlive = _gateway.IsRunning, trayVisible = _tray.Visible });
++    }
++
++    private void HandleMinimizeRequested()
++    {
++        if (_stateStore.Settings.MinimizeToTray)
++        {
++            SaveCurrentBounds();
++            Hide();
++            _log.Info("window-minimized-to-tray", new { gatewayAlive = _gateway.IsRunning });
++        }
++        else WindowState = FormWindowState.Minimize;
++        _ = PostShellStateAsync();
++    }
++
++    private ShellWindowBounds CaptureBounds() => new(Bounds.Left, Bounds.Top, Bounds.Width, Bounds.Height);
++
++    private void SaveCurrentBounds()
++    {
++        if (WindowState == FormWindowState.Normal && Width > 0 && Height > 0)
++        {
++            _lastNormalBounds = CaptureBounds();
++            _stateStore.SaveBounds(_lastNormalBounds);
++        }
++        else _stateStore.SaveBounds(_lastNormalBounds);
++        _stateStore.Save();
++    }
++
++    private void ScheduleStateSave()
++    {
++        _stateSaveTimer.Stop();
++        _stateSaveTimer.Start();
++    }
++
++    private async Task PostShellStateAsync()
++    {
++        if (!_webViewReady || _webView?.CoreWebView2 is null) return;
++        try
++        {
++            var json = ShellBridgeProtocol.BuildStateJson(_stateStore.Settings, DeviceDpi, ShellVersion,
++                _lastNormalBounds, Visible ? WindowState : FormWindowState.Minimized);
++            await _webView.CoreWebView2.PostWebMessageAsJsonAsync(json);
++        }
++        catch (Exception ex) when (ex is InvalidOperationException or COMException)
++        {
++            _log.Warn("shell-state-post-failed", new { type = ex.GetType().Name });
++        }
++    }
++
+     public void NavigateExternalForTest() => _webView?.CoreWebView2?.Navigate("https://example.com/");
+     public void NavigateMissingForTest() => _webView?.CoreWebView2?.Navigate(_gateway.Session!.UiUrl.TrimEnd('/') + "/__shell_missing__");
+     public int LastNavigationAllowed => Volatile.Read(ref _lastNavigationAllowed);
+@@ -117,9 +213,18 @@ internal sealed class MainForm : Form
+     public async Task<string> GetUiDiagnosticsAsync()
+     {
+         if (!_webViewReady || _webView?.CoreWebView2 is null) throw new InvalidOperationException("WebView2 尚未就绪。");
+-        return await _webView.CoreWebView2.ExecuteScriptAsync("({title:document.title,mockPill:!!document.querySelector('.mock-pill'),connection:document.querySelector('.connection-pill')?.textContent.trim()||'',heading:document.querySelector('h1')?.textContent||'',roomCards:document.querySelectorAll('.room-card').length})");
++        return await _webView.CoreWebView2.ExecuteScriptAsync("({title:document.title,mockPill:!!document.querySelector('.mock-pill'),connection:document.querySelector('.connection-pill')?.textContent.trim()||'',heading:document.querySelector('h1')?.textContent||'',roomCards:document.querySelectorAll('.room-card').length,shellMarker:window.__shellBootProbe?.marker||window.__BILIRECORDER_SHELL__||null,shellMessages:window.__shellMessages||[]})");
++    }
++
++    public async Task<string> ExecuteShellScriptForTestAsync(string script)
++    {
++        if (!_webViewReady || _webView?.CoreWebView2 is null) throw new InvalidOperationException("WebView2 尚未就绪。");
++        return await _webView.CoreWebView2.ExecuteScriptAsync(script);
+     }
+ 
++    public void SetWindowBoundsForTest(int left, int top, int width, int height) =>
++        Bounds = new Rectangle(left, top, width, height);
++
+     public async Task CrashWebViewForTestAsync()
+     {
+         if (!_webViewReady || _webView?.CoreWebView2 is null) throw new InvalidOperationException("WebView2 尚未就绪。");
+@@ -212,6 +317,9 @@ internal sealed class MainForm : Form
+     private async Task AttachWebViewEventsAsync(WebView2 view)
+     {
+         var core = view.CoreWebView2;
++        // Installed before the first page document, independently of gateway credentials.
++        await core.AddScriptToExecuteOnDocumentCreatedAsync(ShellBridgeProtocol.BuildInjectionScript(DeviceDpi, ShellVersion));
++        core.WebMessageReceived += OnShellWebMessageReceived;
+         core.Settings.AreDevToolsEnabled = false;
+         core.Settings.AreDefaultContextMenusEnabled = false;
+         core.Settings.IsStatusBarEnabled = false;
+@@ -266,6 +374,40 @@ internal sealed class MainForm : Form
+         };
+     }
+ 
++    private async void OnShellWebMessageReceived(object? sender, CoreWebView2WebMessageReceivedEventArgs e)
++    {
++        try
++        {
++            var core = (CoreWebView2)sender!;
++            if (!IsSameOrigin(core.Source) || !IsSameOrigin(e.Source)) return;
++            var json = e.WebMessageAsJson;
++            var message = ShellBridgeProtocol.Parse(json);
++            switch (message.Action)
++            {
++                case ShellAction.Minimize:
++                    HandleMinimizeRequested();
++                    break;
++                case ShellAction.Close:
++                    HandleCloseRequested();
++                    break;
++                case ShellAction.Settings:
++                    SaveCurrentBounds();
++                    _stateStore.UpdateSettings(message.CloseToTray, message.MinimizeToTray);
++                    await PostShellStateAsync();
++                    break;
++                case ShellAction.Ready:
++                case ShellAction.State:
++                    await PostShellStateAsync();
++                    break;
++            }
++        }
++        catch (Exception ex) when (ex is JsonException or InvalidOperationException or COMException)
++        {
++            // Never log page payloads: they may contain future sensitive fields.
++            _log.Warn("shell-web-message-ignored", new { type = ex.GetType().Name });
++        }
++    }
++
+     private static string BuildAuthScript(string token, string csrf)
+     {
+         var tokenLiteral = JsonSerializer.Serialize(token);
+@@ -352,6 +494,9 @@ internal sealed class MainForm : Form
+         {
+             _reconnectTimer.Stop();
+             _reconnectTimer.Dispose();
++            SaveCurrentBounds();
++            _stateSaveTimer.Stop();
++            _stateSaveTimer.Dispose();
+             _tray.Visible = false;
+             _tray.Dispose();
+             _webView?.Dispose();
+diff --git a/project/birecorder-shell/SelfTestRunner.cs b/project/birecorder-shell/SelfTestRunner.cs
+index 3b734a9..450c96e 100644
+--- a/project/birecorder-shell/SelfTestRunner.cs
++++ b/project/birecorder-shell/SelfTestRunner.cs
+@@ -78,6 +78,8 @@ internal sealed class SelfTestRunner
+         var session = _gateway.Session!;
+         Check("gateway-session-contract", IsValidSession(session), "会话包含四个约定字段，origin 为回环随机端口，PID 正在运行。");
+         await WaitForUiAsync(TimeSpan.FromSeconds(25), "ui-startup-loaded");
++        RunShellStateStoreChecks();
++        await RunShellBridgeChecksAsync();
+         if (_options.RealGatewaySelftest)
+         {
+             await RunRealGatewayChecksAsync(session);
+@@ -158,6 +160,153 @@ internal sealed class SelfTestRunner
+         await Task.Delay(500);
+         Check("services-alive-before-application-exit", _gateway.IsRunning && GatewayProcess.ProcessIsAlive(backendPid),
+             "应用退出前服务仍存活；退出后由 Program 通过命名管道请求优雅停止。");
++
++        // Exercise the real WebMessage -> policy -> normal Form.Close path before the runner exits.
++        await _form.SendShellMessageForTestAsync("{\"type\":\"shell:settings\",\"closeToTray\":false,\"minimizeToTray\":true}");
++        var settingsApplied = await WaitUntilAsync(() => Task.FromResult(!_form.ShellSettings.CloseToTray && _form.ShellSettings.MinimizeToTray), TimeSpan.FromSeconds(5));
++        Check("shell-close-settings-applied", settingsApplied, "页面设置经 WebMessage 更新托盘策略。");
++        await _form.SendShellMessageForTestAsync("{\"type\":\"shell:close\"}");
++        var closedNormally = await WaitUntilAsync(() => Task.FromResult(_form.AllowExit), TimeSpan.FromSeconds(5));
++        Check("shell-close-policy-normal-exit", closedNormally, "closeToTray=false 时 shell:close 请求正常退出，而非隐藏窗口。");
++    }
++
++    private void RunShellStateStoreChecks()
++    {
++        var directory = Path.Combine(_options.RuntimeDir, "shell-state-tests");
++        Directory.CreateDirectory(directory);
++        var path = Path.Combine(directory, "shell-state.json");
++        File.WriteAllText(path, "{\"version\":1,\"closeToTray\":false,\"minimizeToTray\":true,\"left\":-50000,\"top\":-50000,\"width\":1000,\"height\":700,\"ignored\":\"value\"}");
++        var store = new ShellStateStore(directory);
++        store.Load();
++        Check("shell-state-load-valid-values", !store.Settings.CloseToTray && store.Settings.MinimizeToTray &&
++            store.LoadedBounds == new ShellWindowBounds(-50000, -50000, 1000, 700), "合法窗口坐标与托盘策略从 runtime/shell-state.json 读取。");
++        store.UpdateSettings(true, false);
++        store.SaveBounds(new ShellWindowBounds(100, 120, 1000, 700));
++        var reloaded = new ShellStateStore(directory);
++        reloaded.Load();
++        Check("shell-state-round-trip", reloaded.Settings == new ShellSettings(true, false) &&
++            reloaded.LoadedBounds == new ShellWindowBounds(100, 120, 1000, 700), "设置与窗口边界原子保存并可重新读取。");
++
++        File.WriteAllText(path, "{\"closeToTray\":\"yes\",\"minimizeToTray\":1,\"left\":\"bad\",\"top\":1.5,\"width\":-20,\"height\":999999}");
++        var invalid = new ShellStateStore(directory);
++        invalid.Load();
++        Check("shell-state-invalid-values-ignored", invalid.Settings == new ShellSettings() && invalid.LoadedBounds is null,
++            "错误类型、负数与越界尺寸被忽略，不抛异常、不写入默认值覆盖原文件。");
++
++        File.WriteAllText(path, "{\"closeToTray\":true,\"minimizeToTray\":true,\"left\":10,\"top\":20,\"width\":1100,\"height\":750}");
++        var partial = new ShellStateStore(directory);
++        partial.Load();
++        Check("shell-state-valid-prefix-preserved", partial.Settings == new ShellSettings(true, true) &&
++            partial.LoadedBounds == new ShellWindowBounds(10, 20, 1100, 750), "部分字段非法时保留同文件中的合法字段。");
++
++        File.WriteAllText(path, "{not-json");
++        var corrupt = new ShellStateStore(directory);
++        var corruptSurvived = true;
++        try { corrupt.Load(); } catch { corruptSurvived = false; }
++        Check("shell-state-corrupt-json-safe", corruptSurvived && corrupt.Settings == new ShellSettings(),
++            "损坏 JSON 被安全忽略，桌面壳可继续启动。");
++        File.Delete(path);
++
++        Check("shell-bridge-parser-rejects-invalid", ShellBridgeProtocol.Parse("not-json").Action == ShellAction.None &&
++            ShellBridgeProtocol.Parse("[]").Action == ShellAction.None &&
++            ShellBridgeProtocol.Parse("{\"type\":\"shell:unknown\"}").Action == ShellAction.None &&
++            ShellBridgeProtocol.Parse("{\"type\":\"shell:minimize\",\"extra\":1}").Action == ShellAction.Minimize &&
++            ShellBridgeProtocol.Parse("{\"type\":\"shell:settings\",\"closeToTray\":false,\"minimizeToTray\":true}") ==
++                new ShellMessage(ShellAction.Settings, false, true), "桥接 JSON 仅接受约定类型；无效消息返回空操作。");
++    }
++
++    private async Task RunShellBridgeChecksAsync()
++    {
++        try
++        {
++            var ready = await WaitUntilAsync(async () =>
++            {
++                var diagnostics = JsonDocument.Parse(await _form.GetUiDiagnosticsAsync());
++                return diagnostics.RootElement.GetProperty("shellMessages").GetArrayLength() > 0;
++            }, TimeSpan.FromSeconds(10));
++            var boot = JsonDocument.Parse(await _form.GetUiDiagnosticsAsync()).RootElement;
++            var marker = boot.GetProperty("shellMarker");
++            var state = boot.GetProperty("shellMessages")[0];
++            Check("shell-bridge-pre-document-injection", ready && marker.ValueKind == JsonValueKind.Object &&
++                marker.GetProperty("available").GetBoolean() && marker.GetProperty("platform").GetString() == "windows" &&
++                marker.GetProperty("dpi").GetInt32() == _form.DeviceDpi && !string.IsNullOrWhiteSpace(marker.GetProperty("version").GetString()),
++                "页面首个脚本执行前已存在只读 shell 标记，含 version/platform/dpi。");
++            Check("shell-ready-emits-state", ready && state.GetProperty("type").GetString() == "shell:state" &&
++                state.GetProperty("closeToTray").GetBoolean() && !state.GetProperty("minimizeToTray").GetBoolean() &&
++                state.GetProperty("window").GetProperty("width").GetInt32() > 0,
++                "页面 shell:ready 通过真实 WebView2 WebMessage 收到壳状态。");
++
++            await _form.SendShellMessageForTestAsync("{\"type\":\"shell:settings\",\"closeToTray\":false,\"minimizeToTray\":true}");
++            var settings = await WaitUntilAsync(async () =>
++            {
++                var diagnostics = JsonDocument.Parse(await _form.GetUiDiagnosticsAsync());
++                foreach (var message in diagnostics.RootElement.GetProperty("shellMessages").EnumerateArray())
++                    if (message.GetProperty("type").GetString() == "shell:state" &&
++                        !message.GetProperty("closeToTray").GetBoolean() && message.GetProperty("minimizeToTray").GetBoolean()) return true;
++                return false;
++            }, TimeSpan.FromSeconds(5));
++            await WaitUntilAsync(() => Task.FromResult(File.Exists(_form.ShellStatePath)), TimeSpan.FromSeconds(3));
++            var persisted = JsonDocument.Parse(await File.ReadAllTextAsync(_form.ShellStatePath)).RootElement;
++            Check("shell-settings-persisted", settings && !persisted.GetProperty("closeToTray").GetBoolean() &&
++                persisted.GetProperty("minimizeToTray").GetBoolean() && persisted.GetProperty("width").GetInt32() > 0,
++                "页面设置立即保存到 runtime/shell-state.json，并回传确认状态。");
++
++            var beforeMinimize = await ShellMessageCountAsync();
++            await _form.SendShellMessageForTestAsync("{\"type\":\"shell:minimize\"}");
++            var minimized = await WaitUntilAsync(() => Task.FromResult(!_form.Visible && _form.WindowState == FormWindowState.Minimized), TimeSpan.FromSeconds(5));
++            Check("shell-minimize-to-tray", minimized && _gateway.IsRunning && await _gateway.HealthAsync(),
++                "minimizeToTray=true 时 shell:minimize 隐藏到托盘，网关健康检查仍通过。");
++            await _form.SendShellMessageForTestAsync("{\"type\":\"shell:state\"}");
++            var stateWhileHidden = await WaitUntilAsync(async () => await ShellMessageCountAsync() > beforeMinimize + 1, TimeSpan.FromSeconds(5));
++            Check("shell-state-request-while-hidden", stateWhileHidden, "隐藏窗口仍响应页面 shell:state 请求。");
++            _form.RestoreFromTray();
++            await WaitUntilAsync(() => Task.FromResult(_form.Visible && _form.WindowState == FormWindowState.Normal), TimeSpan.FromSeconds(5));
++
++            await _form.SendShellMessageForTestAsync("{\"type\":\"shell:settings\",\"closeToTray\":false,\"minimizeToTray\":true}");
++            await _form.SendShellMessageForTestAsync("not-json");
++            await _form.SendShellMessageForTestAsync("{\"type\":\"shell:settings\",\"closeToTray\":\"invalid\",\"minimizeToTray\":99}");
++            await Task.Delay(300);
++            Check("shell-invalid-messages-ignored", _form.ShellSettings == new ShellSettings(false, true),
++                "畸形 JSON 和非法设置值不改变策略、不导致界面异常。");
++
++            var oldLeft = _form.Left;
++            _form.SetWindowBoundsForTest(oldLeft + 30, _form.Top + 20, 1000, 700);
++            var boundsSaved = await WaitUntilAsync(() =>
++            {
++                if (!File.Exists(_form.ShellStatePath)) return Task.FromResult(false);
++                var document = JsonDocument.Parse(File.ReadAllText(_form.ShellStatePath));
++                return Task.FromResult(document.RootElement.GetProperty("width").GetInt32() == 1000 &&
++                    document.RootElement.GetProperty("height").GetInt32() == 700);
++            }, TimeSpan.FromSeconds(5));
++            Check("shell-window-bounds-persisted", boundsSaved, "窗口移动/大小变化在防抖后保存正常窗口边界。");
++
++            await _form.SendShellMessageForTestAsync("{\"type\":\"shell:settings\",\"closeToTray\":true,\"minimizeToTray\":false}");
++            var restored = await WaitUntilAsync(() => Task.FromResult(_form.ShellSettings == new ShellSettings()), TimeSpan.FromSeconds(5));
++            Check("shell-settings-restored-for-close-check", restored, "桥接测试恢复默认关闭策略，以验证原有隐藏行为。");
++        }
++        catch (Exception ex)
++        {
++            Check("shell-bridge-exception", false, ex.Message, new { type = ex.GetType().Name });
++            _log.Error("shell-bridge-test-exception", ex);
++            if (!_form.ShellSettings.CloseToTray) _form.ApplyShellSettingsForTest(true, false);
++        }
++    }
++
++    private async Task<int> ShellMessageCountAsync()
++    {
++        var diagnostics = JsonDocument.Parse(await _form.GetUiDiagnosticsAsync());
++        return diagnostics.RootElement.GetProperty("shellMessages").GetArrayLength();
++    }
++
++    private static async Task<bool> WaitUntilAsync(Func<Task<bool>> condition, TimeSpan timeout)
++    {
++        var deadline = DateTime.UtcNow + timeout;
++        while (DateTime.UtcNow < deadline)
++        {
++            if (await condition()) return true;
++            await Task.Delay(100);
++        }
++        return false;
+     }
+ 
+     private async Task RunRealGatewayChecksAsync(GatewaySession session)
+diff --git a/project/birecorder-shell/ShellLog.cs b/project/birecorder-shell/ShellLog.cs
+index 1e83b68..374b026 100644
+--- a/project/birecorder-shell/ShellLog.cs
++++ b/project/birecorder-shell/ShellLog.cs
+@@ -12,7 +12,7 @@ internal sealed class ShellLog : IDisposable
+     public ShellLog(string logDir)
+     {
+         Directory.CreateDirectory(logDir);
+-        _path = System.IO.Path.Combine(logDir, $"shell-{DateTime.Now:yyyyMMdd-HHmmss}-{Environment.ProcessId}.log");
++        _path = System.IO.Path.Combine(logDir, $"shell-ux-{DateTime.Now:yyyyMMdd-HHmmss}-{Environment.ProcessId}.log");
+         _writer = new StreamWriter(_path, true, new UTF8Encoding(false)) { AutoFlush = true };
+         Info("shell-log-open", new { shellPid = Environment.ProcessId, logPath = _path });
+     }
+diff --git a/project/birecorder-shell/ShellOptions.cs b/project/birecorder-shell/ShellOptions.cs
+index b1228b7..3932cf5 100644
+--- a/project/birecorder-shell/ShellOptions.cs
++++ b/project/birecorder-shell/ShellOptions.cs
+@@ -15,6 +15,7 @@ internal sealed class ShellOptions
+     public string? NodePath { get; init; }
+     public string? CliDll { get; init; }
+     public string? DotnetPath { get; init; }
++    public List<string> CliArgs { get; init; } = [];
+     public required string ResultsPath { get; init; }
+     public TimeSpan StartupTimeout { get; private init; } = TimeSpan.FromSeconds(45);
+     public TimeSpan ShutdownTimeout { get; private init; } = TimeSpan.FromSeconds(20);
+@@ -23,6 +24,7 @@ internal sealed class ShellOptions
+     {
+         string? runtimeDir = null, logDir = null, gatewayScript = null, resultsPath = null;
+         string? nodePath = null, cliDll = null, dotnetPath = null;
++        var cliArgs = new List<string>();
+         var selfTest = false;
+         var realGatewaySelftest = false;
+         var injectFailure = false;
+@@ -41,6 +43,10 @@ internal sealed class ShellOptions
+                 case "--node": nodePath = NextValue(args, ref i); break;
+                 case "--cli": cliDll = NextValue(args, ref i); break;
+                 case "--dotnet": dotnetPath = NextValue(args, ref i); break;
++                case "--cli-arg":
++                    if (++i >= args.Length) throw new ArgumentException("--cli-arg 缺少值。");
++                    cliArgs.Add(args[i]);
++                    break;
+                 case "--selftest-results": resultsPath = NextValue(args, ref i); break;
+                 case "--startup-timeout": startupTimeout = int.Parse(NextValue(args, ref i)); break;
+                 case "--shutdown-timeout": shutdownTimeout = int.Parse(NextValue(args, ref i)); break;
+@@ -114,7 +120,9 @@ internal sealed class ShellOptions
+         普通启动默认读取 project/birecorder-gateway/gateway.js，并服务 project/birecorder-ui/dist-gateway。
+         --selftest 默认使用同目录独立 .NET mock 网关；不会访问真实直播服务。
+         网关会话：runtime-dir/gateway-session.json，字段 origin、gatewayPid、backendPid、shutdownPipe。
+-        关闭窗口仅隐藏；托盘“退出”通过 shutdownPipe 发送一行 JSON：
++        关闭窗口默认隐藏到托盘；可在页面发送 shell:settings 调整 closeToTray/minimizeToTray。
++        页面桥接：shell:minimize、shell:close、shell:settings、shell:ready、shell:state。
++        窗口边界与托盘策略保存在 runtime-dir/shell-state.json；托盘“退出”通过 shutdownPipe 发送一行 JSON：
+         {"action":"shutdown","source":"desktop-shell","requestId":"<GUID>"}
+         """;
+ 
+diff --git a/project/birecorder-shell/run-selftest.ps1 b/project/birecorder-shell/run-selftest.ps1
+index c613211..0efb666 100644
+--- a/project/birecorder-shell/run-selftest.ps1
++++ b/project/birecorder-shell/run-selftest.ps1
+@@ -11,7 +11,7 @@ $packageSource = Join-Path $repoRoot 'experiments/.nuget/packages/microsoft.web.
+ $project = Join-Path $shellRoot 'BiliRecorder.Shell.csproj'
+ $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
+ if (-not $RuntimeDir) { $RuntimeDir = Join-Path $shellRoot ".runtime/selftest-$stamp-$PID" }
+-if (-not $ResultsPath) { $ResultsPath = Join-Path $repoRoot "research/stage-2/logs/shell-selftest-$stamp.json" }
++if (-not $ResultsPath) { $ResultsPath = Join-Path $repoRoot "research/stage-3/logs/shell-ux-selftest-$stamp.json" }
+ 
+ # Process-local settings only; no global SDK, NuGet, Node, or system configuration is changed.
+ $env:DOTNET_ROOT = Split-Path $dotnet -Parent
+@@ -25,7 +25,7 @@ if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+ if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+ 
+ $exe = Join-Path $shellRoot 'bin/Release/net8.0-windows/BiliRecorder.Shell.exe'
+-& $exe --selftest --runtime-dir $RuntimeDir --selftest-results $ResultsPath --log-dir (Join-Path $repoRoot 'research/stage-2/logs')
++& $exe --selftest --runtime-dir $RuntimeDir --selftest-results $ResultsPath --log-dir (Join-Path $repoRoot 'research/stage-3/logs')
+ $code = $LASTEXITCODE
+ Write-Output "Selftest exit code: $code"
+ Write-Output "Results: $ResultsPath"
+diff --git a/project/birecorder-shell/test-fixtures/MockGateway/Program.cs b/project/birecorder-shell/test-fixtures/MockGateway/Program.cs
+index b405fbf..6683a2a 100644
+--- a/project/birecorder-shell/test-fixtures/MockGateway/Program.cs
++++ b/project/birecorder-shell/test-fixtures/MockGateway/Program.cs
+@@ -85,7 +85,7 @@ internal static class Program
+                 var missing = path == "/__shell_missing__";
+                 var health = path == "/health";
+                 var body = health ? "{\"ok\":true,\"mock\":true}" : missing ? "not found" :
+-                    path == "/ui/" ? $"<!doctype html><html><head><meta charset=\"utf-8\"><title>BiliRecorder shell mock UI</title></head><body><h1>WebView2 shell selftest</h1><p>Isolated mock gateway PID {Environment.ProcessId}</p></body></html>" : "not found";
++                    path == "/ui/" ? $"<!doctype html><html><head><meta charset=\"utf-8\"><title>BiliRecorder shell mock UI</title><script>window.__shellBootProbe={{marker:window.__BILIRECORDER_SHELL__||null}};window.__shellMessages=[];window.chrome.webview.addEventListener('message',event=>window.__shellMessages.push(event.data));window.chrome.webview.postMessage({{type:'shell:ready'}});</script></head><body><h1>WebView2 shell selftest</h1><p>Isolated mock gateway PID {Environment.ProcessId}</p></body></html>" : "not found";
+                 var status = health || path == "/ui/" ? "200 OK" : "404 Not Found";
+                 var contentType = health ? "application/json" : "text/html; charset=utf-8";
+                 var response = Encoding.UTF8.GetBytes(body);
+WORKTREE_DIFF_EXIT_CODE=1
+INDEX_DIFF_EXIT_CODE=0
+SHA256_LOG_FILES
+38622ddb31c50926df6557b0f2bede24ad527364b8ffb78e6848ded2698513cd *C:/Users/kglpl/Desktop/BiliRecorder/research/stage-3/logs/upstream-regression-20261129-01-environment.log
+c1d22eada13c7a7d8a611b9fbe91d8ca149e20c66e53f5afe31e792ce249e07e *C:/Users/kglpl/Desktop/BiliRecorder/research/stage-3/logs/upstream-regression-20261129-02-core-net8-release.log
+e709917a6b07c7d060eace28da28d9e67208844303911d67ad16f4cbd8fe2cd6 *C:/Users/kglpl/Desktop/BiliRecorder/research/stage-3/logs/upstream-regression-20261129-03-core-net472-release.log
+bc1c466be3a113f84e70acfee5e5e055c1f2e9d8e01fc1385d25a9cf90115be6 *C:/Users/kglpl/Desktop/BiliRecorder/research/stage-3/logs/upstream-regression-20261129-04-flv-tests-release.log
+fc1221ef672be5e7cce2d741e50cd584a46381f2e6b33c13e6e2019e9c4bbac2 *C:/Users/kglpl/Desktop/BiliRecorder/research/stage-3/logs/upstream-regression-20261129-05-web-tests-release.log
+03b40eaa6f8dc2b84e20e16b2e04b74a90d6b8c63c7260c6bdf50bcc8c4d962b *C:/Users/kglpl/Desktop/BiliRecorder/research/stage-3/logs/upstream-regression-20261129-06-cli-release.log
+5d59e2d63e7f4129ff72b01b7464d6f86cab838225f8c851b5c9200b80df5a82 *C:/Users/kglpl/Desktop/BiliRecorder/research/stage-3/logs/upstream-regression-20261129-07-core-tests-net8-release.log
+bb56c937d7cce539c908e59298c364df75f46d84c5f76de97fed4a9f80458f91 *C:/Users/kglpl/Desktop/BiliRecorder/research/stage-3/logs/upstream-regression-20261129-08-core-tests-net48-release.log
+7d1483804a050987eef0e45a3a82368cebe64d434ffc70fd09a82ce495a142ab *C:/Users/kglpl/Desktop/BiliRecorder/research/stage-3/logs/upstream-regression-20261129-09-wpf-net472-release.log
+e1203c0920e8e580468950d33047810ec654194e45887212d63aec3f27ced855 *C:/Users/kglpl/Desktop/BiliRecorder/research/stage-3/logs/upstream-regression-20261129-10-runtime-cookie-tests-net8-release.log
+c0a3f32a801702f1f3e911002568e8bbd52555b77b36339face318bc59cb8a98 *C:/Users/kglpl/Desktop/BiliRecorder/research/stage-3/logs/upstream-regression-20261129-11-runtime-cookie-tests-net48-release.log
+EXIT_CODE=0
+UTC_END=2026-11-29T07:59:05Z

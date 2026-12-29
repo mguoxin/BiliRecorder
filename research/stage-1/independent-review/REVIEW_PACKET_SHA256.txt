@@ -1,0 +1,7 @@
+a964118dba53653a6a7f7686c77c4ef20cce4e6e9b14a8a944086e07c030b254 *C:/Users/kglpl/Desktop/BiliRecorder/research/stage-1/independent-review/CHATGPT_STAGE_1_REVIEW_PACKET.md
+4205cf1ca54fcb877e913a1df47fafeefcfdaf7eafd512901152d97df8a5fa40 *C:/Users/kglpl/Desktop/BiliRecorder/research/stage-1/independent-review/EVIDENCE_INDEX.md
+65a4a890e623f7669464ccd1f195b25bc81d149f089712a39d0e7d7ccf6194f1 *C:/Users/kglpl/Desktop/BiliRecorder/research/stage-1/independent-review/GIT_EVIDENCE.txt
+89bd2038e08e076e80179f6e6c96a7493daa4d902024c22c6ef57019e4138129 *C:/Users/kglpl/Desktop/BiliRecorder/research/stage-1/independent-review/HASH_MANIFEST_ANALYSIS.json
+b4653a11ef0984cb86f7468d946f5a6366fbbd9898ad0ce561d1dc4fe17d8b54 *C:/Users/kglpl/Desktop/BiliRecorder/research/stage-1/independent-review/HASH_VERIFY.txt
+522177f1a63f91d189aea1ff96f3dbdae3f9d0ba8b2bc0eacf10585032751151 *C:/Users/kglpl/Desktop/BiliRecorder/research/stage-1/independent-review/HASH_VERIFY_SUMMARY.txt
+bad7d0cea8495fd53de9409fc58458bae1e4a60826adf550dd58385b1e08e880 *C:/Users/kglpl/Desktop/BiliRecorder/research/stage-1/independent-review/KEY_SHA256SUMS.txt

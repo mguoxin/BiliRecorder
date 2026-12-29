@@ -1,0 +1,34 @@
+
+欢迎使用 .NET 8.0!
+---------------------
+SDK 版本: 8.0.100
+
+----------------
+已安装 ASP.NET Core HTTPS 开发证书。
+若要信任该证书，请运行 "dotnet dev-certs https --trust"
+了解 HTTPS: https://aka.ms/dotnet-https
+
+----------------
+编写第一个应用: https://aka.ms/dotnet-hello-world
+了解新增功能: https://aka.ms/dotnet-whats-new
+浏览文档: https://aka.ms/dotnet-docs
+报告问题并在 GitHub 上查找来源: https://github.com/dotnet/core
+使用 "dotnet --help" 查看可用命令或访问: https://aka.ms/dotnet-cli
+--------------------------------------------------------------------------------------
+  正在确定要还原的项目…
+  已还原 C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder\BililiveRecorder.Flv\BililiveRecorder.Flv.csproj (用时 1.52 sec)。
+  已还原 C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder\BililiveRecorder.ToolBox\BililiveRecorder.ToolBox.csproj (用时 1.52 sec)。
+  已还原 C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder\BililiveRecorder.Web\BililiveRecorder.Web.csproj (用时 4.55 sec)。
+  已还原 C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder\BililiveRecorder.Core\BililiveRecorder.Core.csproj (用时 7.96 sec)。
+  已还原 C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder\BililiveRecorder.Cli\BililiveRecorder.Cli.csproj (用时 30.88 sec)。
+  BililiveRecorder.Flv -> C:\Users\kglpl\AppData\Local\Temp\birecorder-regression-20261228\core-cli\BililiveRecorder.Flv.dll
+  BililiveRecorder.Core -> C:\Users\kglpl\AppData\Local\Temp\birecorder-regression-20261228\core-cli\BililiveRecorder.Core.dll
+  BililiveRecorder.ToolBox -> C:\Users\kglpl\AppData\Local\Temp\birecorder-regression-20261228\core-cli\BililiveRecorder.ToolBox.dll
+  BililiveRecorder.Web -> C:\Users\kglpl\AppData\Local\Temp\birecorder-regression-20261228\core-cli\BililiveRecorder.Web.dll
+  BililiveRecorder.Cli -> C:\Users\kglpl\AppData\Local\Temp\birecorder-regression-20261228\core-cli\BililiveRecorder.Cli.dll
+
+已成功生成。
+    0 个警告
+    0 个错误
+
+已用时间 00:01:10.56

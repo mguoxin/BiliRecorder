@@ -1,0 +1,44 @@
+BiliRecorder 阶段 1 npm 受控升级实验摘要
+生成日期：2026-11-28
+隔离副本：C:/Users/kglpl/Desktop/BiliRecorder/project/prototypes/npm-upgrade
+正式源码：C:/Users/kglpl/Desktop/BiliRecorder/project/BililiveRecorder/webui/source
+正式 WebUI 基线：08fd0be31c7d4a496f9202199ff3b4a9e05e8d56
+
+结论
+- 指定 9 个版本全部安装成功，退出码均为 0；最终锁文件可用 npm ci 干净还原。
+- npm audit 从 15 个漏洞（10 moderate、5 high）降为 0；未运行 npm audit fix。
+- npm run build 的 vue-tsc --noEmit 与 Vite 8.4.0 生产构建通过；独立 npx vite build 也通过。
+- 正式源码 package.json、package-lock.json 与复制前完全一致，Git 工作树干净；副本仅有这两个清单文件不同。
+
+版本变化
+- 直接清单变化 9 项：@vue/server-renderer、brace-expansion、eslint、minimatch、postcss-selector-parser、source-map-js、typescript-eslint、vite、vue。
+- 锁文件共 70 个包路径发生版本或增删变化，完整列表见 npm-upgrade-30-version-diff.json/txt。
+
+审计
+- 基线：15 total（10 moderate、5 high、0 critical），npm audit 退出码 1。
+- 升级后：0 total（0 moderate、0 high、0 critical），npm audit 退出码 0。
+- 详细漏洞清单及前后对比见 npm-upgrade-01-baseline-audit.json、npm-upgrade-20-after-audit.json、npm-upgrade-31-audit-summary.json/txt。
+
+构建与类型检查
+- 基线 npm run build：退出码 0；vue-tsc 通过，Vite 8.2.2 构建成功。
+- 升级后 npm run build：退出码 0；vue-tsc 通过，Vite 8.4.0 构建成功。
+- 升级后独立 npx vite build：退出码 0。
+- 最终 npm ci 后再次 npm run build：退出码 0。
+- 构建仍有 Vite configLoader native 警告和大 chunk 警告；二者在基线亦存在。
+
+补充检查
+- npm ls --depth=0：退出码 0，无无效依赖。
+- ESLint 10.16.0 可加载原配置；补充 lint 检查退出码 1，报告 26 errors、2 warnings，主要为既有源码风格/类型规则问题，其中 env.d.ts 仍引用已不存在的 @typescript-eslint/ban-types。该检查不属于 npm run build。
+- 一次独立 Vite 命令误传 --cache，产生 CACError，退出码 1；正确命令复跑退出码 0，原始失败记录保留。
+- 补充的 Vite 8.2.2 包体归因对比在安装阶段长时间无输出，已终止且未产生构建结果；随后用 npm ci 恢复最终锁文件依赖树，退出码 0、审计 0 漏洞。包体增长的具体归因仍待验证。
+
+兼容性风险
+- 主 JS 产物由 735.44 kB 增至 908.17 kB（+172.73 kB，约 +23.5%）；gzip 由 201.40 kB 增至 258.41 kB（约 +28.3%）。构建成功不代表包体退化可接受，需在合并前确认原因或完成拆包/预算评估。
+- minimatch 11、brace-expansion 5 要求 Node 20 或 >=22；Vite 8.4 要求 Node ^20.19.0 或 >=22.12.0；ESLint 10.16 要求 ^20.19.0、^22.13.0 或 >=24。本机 Node 24.22.3 满足，但旧 Node 构建环境需升级。
+- 将 5 个原传递依赖提升为直接 devDependencies，可消除当前漏洞，但会增加直接依赖维护面和版本约束；长期宜跟踪上游依赖修复并评估是否改为 package.json overrides。
+- npm 11 提示 @parcel/watcher 安装脚本未纳入 allowScripts；本次未批准或修改脚本策略。不同 npm 版本的脚本执行策略需在 CI 中确认。
+- 未执行浏览器端运行、GUI/API 联通或真实服务测试；本实验不能替代这些验收。
+
+建议
+- 技术升级本身成功，安全收益明确；但考虑到主包体明显增大、补充 lint 未通过以及未做运行态回归，不建议未经复核直接合并到正式源码。
+- 建议先定位并确认包体增长来源，补充浏览器/API 冒烟测试与 Node 版本门槛，再由负责人决定是否合并；若仅以清零 npm audit 为阶段目标，可记录为候选通过。

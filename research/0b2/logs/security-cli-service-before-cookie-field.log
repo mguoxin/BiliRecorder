@@ -1,0 +1,64 @@
+[17:22:55 INF (Microsoft.Hosting.Lifetime)] [] Now listening on: http://127.0.0.1:14877
+[17:22:55 INF (Microsoft.Hosting.Lifetime)] [] Application started. Press Ctrl+C to shut down.
+[17:22:55 INF (Microsoft.Hosting.Lifetime)] [] Hosting environment: Production
+[17:22:55 INF (Microsoft.Hosting.Lifetime)] [] Content root path: C:\Users\kglpl\Desktop\BiliRecorder\experiments\0b-v2.20.0\BililiveRecorder.Cli\bin\Debug\net8.0\
+[17:22:55 INF ()] [] Web host started.
+[17:22:55 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:14877/api/version - null null
+[17:22:55 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[17:22:55 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetVersion", controller = "Version"}. Executing controller action with signature BililiveRecorder.Web.Models.RecorderVersion GetVersion() on controller BililiveRecorder.Web.Api.VersionController (BililiveRecorder.Web).
+[17:22:55 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor)] [] Executing ObjectResult, writing value of type 'BililiveRecorder.Web.Models.RecorderVersion'.
+[17:22:55 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web) in 37.8332ms
+[17:22:55 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[17:22:55 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:14877/api/version - 200 1055 application/json; charset=utf-8 70.0077ms
+[17:22:55 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:14877/api/version - null null
+[17:22:55 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[17:22:55 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetVersion", controller = "Version"}. Executing controller action with signature BililiveRecorder.Web.Models.RecorderVersion GetVersion() on controller BililiveRecorder.Web.Api.VersionController (BililiveRecorder.Web).
+[17:22:55 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor)] [] Executing ObjectResult, writing value of type 'BililiveRecorder.Web.Models.RecorderVersion'.
+[17:22:55 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web) in 0.9297ms
+[17:22:55 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[17:22:55 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:14877/api/version - 200 1055 application/json; charset=utf-8 3.4476ms
+[17:22:55 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:14877/api/config/global - null null
+[17:22:55 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.Api.ConfigController.GetGlobalConfig (BililiveRecorder.Web)'
+[17:22:55 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetGlobalConfig", controller = "Config"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.ActionResult`1[BililiveRecorder.Web.Models.Rest.GlobalConfigDto] GetGlobalConfig() on controller BililiveRecorder.Web.Api.ConfigController (BililiveRecorder.Web).
+[17:22:55 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor)] [] Executing ObjectResult, writing value of type 'BililiveRecorder.Web.Models.Rest.GlobalConfigDto'.
+[17:22:55 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.Api.ConfigController.GetGlobalConfig (BililiveRecorder.Web) in 25.9741ms
+[17:22:55 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.Api.ConfigController.GetGlobalConfig (BililiveRecorder.Web)'
+[17:22:55 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:14877/api/config/global - 200 2194 application/json; charset=utf-8 28.4092ms
+[17:22:55 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:14877/api/log/fetch - null null
+[17:22:55 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.Api.LogController.GetJsonLog (BililiveRecorder.Web)'
+[17:22:55 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetJsonLog", controller = "Log"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.ActionResult`1[BililiveRecorder.Web.Models.Rest.Logs.JsonLogDto] GetJsonLog(System.Nullable`1[System.Int64]) on controller BililiveRecorder.Web.Api.LogController (BililiveRecorder.Web).
+[17:22:55 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor)] [] Executing ObjectResult, writing value of type 'BililiveRecorder.Web.Models.Rest.Logs.JsonLogDto'.
+[17:22:55 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.Api.LogController.GetJsonLog (BililiveRecorder.Web) in 11.3666ms
+[17:22:55 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.Api.LogController.GetJsonLog (BililiveRecorder.Web)'
+[17:22:55 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:14877/api/log/fetch - 200 492 application/json; charset=utf-8 16.2831ms
+[17:22:55 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:14877/file/ - null null
+[17:22:55 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:14877/file/ - 200 2324 null 108.3109ms
+[17:22:55 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 OPTIONS http://127.0.0.1:14877/api/room - null null
+[17:22:55 INF (Microsoft.AspNetCore.Cors.Infrastructure.CorsService)] [] CORS policy execution successful.
+[17:22:55 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 OPTIONS http://127.0.0.1:14877/api/room - 204 null null 1.8897ms
+[17:22:55 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 POST http://127.0.0.1:14877/api/room - application/json 31
+[17:22:55 INF (Microsoft.AspNetCore.Cors.Infrastructure.CorsService)] [] CORS policy execution successful.
+[17:22:55 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.Api.RoomController.CreateRoom (BililiveRecorder.Web)'
+[17:22:55 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "CreateRoom", controller = "Room"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.ActionResult`1[BililiveRecorder.Web.Models.Rest.RoomDto] CreateRoom(BililiveRecorder.Web.Models.Rest.CreateRoomDto) on controller BililiveRecorder.Web.Api.RoomController (BililiveRecorder.Web).
+[17:22:55 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor)] [] Executing BadRequestObjectResult, writing value of type 'BililiveRecorder.Web.Models.Rest.RestApiError'.
+[17:22:55 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.Api.RoomController.CreateRoom (BililiveRecorder.Web) in 19.2782ms
+[17:22:55 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.Api.RoomController.CreateRoom (BililiveRecorder.Web)'
+[17:22:55 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 POST http://127.0.0.1:14877/api/room - 400 54 application/json; charset=utf-8 21.6523ms
+[17:22:55 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 POST http://127.0.0.1:14877/api/room/0/stop - text/plain 0
+[17:22:55 INF (Microsoft.AspNetCore.Cors.Infrastructure.CorsService)] [] CORS policy execution successful.
+[17:22:55 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.Api.RoomController.StopRecording (BililiveRecorder.Web)'
+[17:22:55 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "StopRecording", controller = "Room"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.ActionResult`1[BililiveRecorder.Web.Models.Rest.RoomDto] StopRecording(Int32) on controller BililiveRecorder.Web.Api.RoomController (BililiveRecorder.Web).
+[17:22:55 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor)] [] Executing NotFoundObjectResult, writing value of type 'BililiveRecorder.Web.Models.Rest.RestApiError'.
+[17:22:55 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.Api.RoomController.StopRecording (BililiveRecorder.Web) in 1.2891ms
+[17:22:55 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.Api.RoomController.StopRecording (BililiveRecorder.Web)'
+[17:22:55 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 POST http://127.0.0.1:14877/api/room/0/stop - 404 38 application/json; charset=utf-8 4.581ms
+[17:22:55 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://evil.invalid/api/version - null null
+[17:22:55 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://evil.invalid/api/version - 412 null text/plain; charset=utf-8 0.4388ms
+[17:22:55 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:14877/api/version - null null
+[17:22:55 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:14877/api/version - 412 null text/plain; charset=utf-8 0.2319ms
+[17:22:55 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:14877/config.json - null null
+[17:22:55 INF (Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware)] [] Sending file. Request path: '/404.html'. Physical path: 'N/A'
+[17:22:55 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:14877/config.json - 404 69 text/html; charset=utf-8 3.6935ms
+[17:22:55 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:14877/file/..%2fconfig.json - null null
+[17:22:55 INF (Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware)] [] Sending file. Request path: '/404.html'. Physical path: 'N/A'
+[17:22:55 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:14877/file/..%2fconfig.json - 404 69 text/html; charset=utf-8 1.0812ms

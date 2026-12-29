@@ -1,0 +1,24 @@
+{
+    "schemaVersion":  1,
+    "product":  "BiliRecorder",
+    "version":  "0.6.0",
+    "installRoot":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\artifacts\\install-test-060b\\install",
+    "dataDir":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\artifacts\\install-test-060b\\data",
+    "installedUtc":  "2026-12-28T08:27:59.2191657Z",
+    "packageArchive":  "C:\\Users\\kglpl\\AppData\\Local\\Temp\\BiliRecorder-Setup-5f1f6727193649f88b5c685bea922826\\package",
+    "packageArchiveSha256":  null,
+    "previousBackup":  {
+                           "version":  "0.6.0",
+                           "path":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\artifacts\\install-test-060b\\install\\backups\\app\\20261228T082725180Z-0.6.0-c5d51c77",
+                           "createdUtc":  "2026-12-28T08:27:53.9508930Z"
+                       },
+    "webView2":  {
+                     "status":  "PRESENT",
+                     "detectedBy":  [
+                                        "machine32:159.0.4402.78"
+                                    ],
+                     "message":  "WebView2 Runtime detected (read-only check)."
+                 },
+    "shortcutRoot":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\artifacts\\install-test-060b\\shortcuts",
+    "desktopShortcutDir":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\artifacts\\install-test-060b\\desktop"
+}

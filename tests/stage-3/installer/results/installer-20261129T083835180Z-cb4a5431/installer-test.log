@@ -1,0 +1,59 @@
+﻿**********************
+Windows PowerShell 脚本开始
+开始时间: 20261129163835
+用户名: REDMIBOOKPRO202\kglpl
+RunAs 用户: REDMIBOOKPRO202\kglpl
+配置名称: 
+计算机: REDMIBOOKPRO202 (Microsoft Windows NT 10.0.26300.0)
+主机应用程序: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File tests/stage-3/installer/run-installer-test.ps1 -PackageV1 project/birecorder-installer/dist/BiliRecorder-0.3.5-win-x64.zip -PackageV2 project/birecorder-installer/dist/BiliRecorder-0.4.0-win-x64.zip
+进程 ID: 15464
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Installer test run: installer-20261129T083835180Z-cb4a5431
+Sandbox: C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-installer\.runtime\installer-20261129T083835180Z-cb4a5431
+[PASS] package-preflight
+[PASS] running-process-rejected-without-kill
+C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-installer\install.ps1 : INSTALL FAILED: BiliRecorder process(es)
+ are running under C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-installer\.runtime\installer-20261129T0838351
+80Z-cb4a5431\Install Root: PID=41200 process-blocker.exe. Exit them normally; the installer will not kill processes.
+在 Assert-BirecorderNotRunning、C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-installer\common.ps1 中: 第 195 
+行
+在 <ScriptBlock>、C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-installer\install.ps1 中: 第 20 行
+所在位置 C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-installer\install.ps1:130 字符: 5
++     Write-Error ("INSTALL FAILED: " + $_.Exception.Message + "`n" + $ ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [Write-Error], WriteErrorException
+    + FullyQualifiedErrorId : Microsoft.PowerShell.Commands.WriteErrorException,install.ps1
+PS>TerminatingError():“initial-install-v1 failed with exit code 1: C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-installer\install.ps1 : INSTALL FAILED: 找不到路径“C:\Users\kglp
+l\Desktop\BiliRecorder\project\birecorder-installer\.runtime\installer-20261129T083835180Z-cb4a5431\Install Root\.packa
+ge-d53d16d1ccd448b5bad5e41877af19d8\package-a618289133d146c3a047a00a7130bccf\migrate-data.ps1”，因为该路径不存在。
+在 <ScriptBlock>、C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-installer\install.ps1 中: 第 89 行
+所在位置 C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-installer\install.ps1:130 字符: 5
++     Write-Error ("INSTALL FAILED: " + $_.Exception.Message + "`n" + $ ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [Write-Error], WriteErrorException
+    + FullyQualifiedErrorId : Microsoft.PowerShell.Commands.WriteErrorException,install.ps1
+ ”
+>> TerminatingError():“initial-install-v1 failed with exit code 1: C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-installer\install.ps1 : INSTALL FAILED: 找不到路径“C:\Users\kglp
+l\Desktop\BiliRecorder\project\birecorder-installer\.runtime\installer-20261129T083835180Z-cb4a5431\Install Root\.packa
+ge-d53d16d1ccd448b5bad5e41877af19d8\package-a618289133d146c3a047a00a7130bccf\migrate-data.ps1”，因为该路径不存在。
+在 <ScriptBlock>、C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-installer\install.ps1 中: 第 89 行
+所在位置 C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-installer\install.ps1:130 字符: 5
++     Write-Error ("INSTALL FAILED: " + $_.Exception.Message + "`n" + $ ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [Write-Error], WriteErrorException
+    + FullyQualifiedErrorId : Microsoft.PowerShell.Commands.WriteErrorException,install.ps1
+ ”
+[FAIL] initial-install-v1
+Report: C:\Users\kglpl\Desktop\BiliRecorder\tests\stage-3\installer\results\installer-20261129T083835180Z-cb4a5431\installer-results.json
+**********************
+Windows PowerShell 脚本结束
+结束时间: 20261129163941
+**********************

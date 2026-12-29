@@ -1,0 +1,2 @@
+2026-11-28T21:41:17.3989839+08:00 {"time":"2026-11-28T13:41:17.3806121+00:00","name":"mock-gateway-ready","gatewayPid":46596,"data":{"origin":"http://127.0.0.1:6334","backendPid":43508,"shutdownPipe":"birecorder-shell-test-46596-12769bb7cfad40c89bac94d7f719229a","sessionPath":"C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-shell\\bin\\Release\\net8.0-windows\\--log-dir\\gateway-session.json"}}
+2026-11-28T21:41:17.5695960+08:00 [mock-backend] {"name":"mock-backend-ready","backendPid":43508}

@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "generatedUtc": "2026-11-30T16:25:18.355Z",
+  "version": "0.5.1",
+  "executable": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\final-delivery\\BiliRecorder-Setup-0.5.1.exe",
+  "bytes": 386959257,
+  "sha256": "d62137cf12fdb2a1477d6ee6c6e0f526323d0857d3708d84400f91fa8c9cea9c",
+  "embeddedPackage": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\final-delivery\\BiliRecorder-0.5.1-win-x64.zip",
+  "embeddedPackageBytes": 224827851,
+  "embeddedPackageSha256": "355c4ef4a8fc07f4fa13579cffc5e24b988cb137d2093f4c4ffcceed4c004804",
+  "dotnet": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\experiments\\tools\\dotnet\\dotnet.exe",
+  "publishStdout": "适用于 .NET MSBuild 版本 17.8.3+195e7f5a3\r\n  正在确定要还原的项目…\r\n  所有项目均是最新的，无法还原。\r\n  BiliRecorder.Setup -> C:\\Users\\kglpl\\Desktop\\BiliRecorder\\artifacts\\setup\\build\\bin\\BiliRecorder.Setup\\release_win-x64\\BiliRecorder.Setup.dll\r\n  BiliRecorder.Setup -> C:\\Users\\kglpl\\Desktop\\BiliRecorder\\artifacts\\setup\\publish\\"
+}

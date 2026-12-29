@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, reactive, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue'
 import AppIcon from '../components/AppIcon.vue'
 import ConfirmDialog from '../components/ConfirmDialog.vue'
 import PageHeader from '../components/PageHeader.vue'
@@ -23,8 +23,10 @@ const {
   reconnectNow,
   applyTheme,
   pushToast,
+  backupDatabase,
+  exportDiagnostics,
 } = useApp()
-const form = reactive<AppSettings>({ ...settings.value })
+const form = reactive<AppSettings>({ ...defaultSettings, ...settings.value })
 const dirty = computed(() => JSON.stringify(form) !== JSON.stringify(settings.value))
 const credentialDraft = ref('')
 const credentialClearOpen = ref(false)
@@ -35,8 +37,20 @@ const themeOptions: { value: ThemeMode; label: string; icon: string }[] = [
 ]
 
 watch(settings, (value, previous) => {
+  // Theme is previewed immediately from the sidebar/titlebar quick switch and lives in the
+  // same reactive settings object. Keep the visible theme card aligned even while other
+  // unsaved fields make the form dirty, so unrelated edits never leave a stale active card.
+  form.theme = value.theme
   const wasDirty = JSON.stringify(form) !== JSON.stringify(previous)
-  if (!wasDirty) Object.assign(form, value)
+  if (!wasDirty) Object.assign(form, { ...defaultSettings, ...value })
+})
+
+onMounted(async () => {
+  const query = window.location.hash.split('?')[1] ?? ''
+  if (new URLSearchParams(query).get('section') === 'automation') {
+    await nextTick()
+    window.setTimeout(() => document.getElementById('settings-automation')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80)
+  }
 })
 
 function selectTheme(theme: ThemeMode): void {
@@ -59,6 +73,18 @@ async function save(): Promise<void> {
   }
   if (!form.storagePath.trim()) {
     pushToast('error', '录制目录不能为空', '请输入本地录制根目录。')
+    return
+  }
+  if (!Number.isInteger(form.remuxMaxAttempts) || (form.remuxMaxAttempts ?? 0) < 1 || (form.remuxMaxAttempts ?? 0) > 10) {
+    pushToast('error', '自动封装重试次数无效', '请输入 1–10 之间的整数。')
+    return
+  }
+  if (!Number.isInteger(form.remuxStabilityMs) || (form.remuxStabilityMs ?? 0) < 0 || (form.remuxStabilityMs ?? 0) > 600_000) {
+    pushToast('error', '文件稳定等待时间无效', '请输入 0–600000 毫秒之间的整数。')
+    return
+  }
+  if (!Number.isInteger(form.remuxRetryBaseDelayMs) || (form.remuxRetryBaseDelayMs ?? 0) < 100 || (form.remuxRetryBaseDelayMs ?? 0) > 60_000) {
+    pushToast('error', '重试基础间隔无效', '请输入 100–60000 毫秒之间的整数。')
     return
   }
   await saveSettings({ ...form, storagePath: form.storagePath.trim() })
@@ -92,7 +118,7 @@ function connectionLabel(): string {
 
 <template>
   <div class="page settings-page">
-    <PageHeader title="设置" subtitle="调整外观、录制默认值、连接策略与文件保护。所有设置通过网关统一校验。" eyebrow="APPLICATION SETTINGS">
+    <PageHeader title="设置" subtitle="调整外观、录制默认值、自动封装与通知、连接策略和文件保护；所有设置通过网关统一校验。" eyebrow="APPLICATION SETTINGS">
       <template #actions>
         <button class="btn btn--secondary" type="button" @click="resetForm">恢复默认</button>
         <button class="btn btn--primary" type="button" :disabled="!dirty || !!busyKey" @click="save"><AppIcon name="check" :size="16" />{{ busyKey === 'save-settings' ? '保存中…' : '保存设置' }}</button>
@@ -112,7 +138,7 @@ function connectionLabel(): string {
               <AppIcon v-if="form.theme === option.value" class="theme-option__check" name="check" :size="16" />
             </button>
           </div>
-          <div class="settings-card__foot"><span>界面字体</span><strong>Microsoft YaHei UI</strong><span class="token-chip">#168BFF</span></div>
+          <div class="settings-card__foot"><span>界面字体</span><strong>Microsoft YaHei UI</strong><span class="token-chip">--accent</span></div>
         </section>
 
         <section class="panel settings-card">
@@ -123,6 +149,19 @@ function connectionLabel(): string {
             <label class="field"><span>日志级别</span><select v-model="form.logLevel" class="select select--block"><option value="debug">调试</option><option value="info">信息</option><option value="warning">警告</option><option value="error">错误</option></select></label>
             <label class="field"><span>新直播间自动录制</span><select v-model="form.autoRecord" class="select select--block"><option :value="false">关闭</option><option :value="true">开启</option></select></label>
           </div>
+        </section>
+
+        <section id="settings-automation" class="panel settings-card settings-anchor">
+          <header class="settings-card__header"><span class="settings-card__icon settings-card__icon--accent"><AppIcon name="auto" :size="20" /></span><div><h2>自动封装与通知</h2><p>录制会话结束且原始分段不再被写入后，自动创建无损 Remux 任务；失败保留原件并进入通知中心。</p></div></header>
+          <label class="switch-row"><span><strong>启用自动封装</strong><small>仅处理已稳定且不再写入的文件；原始录播始终保留</small></span><input v-model="form.autoRemux" class="switch-input" type="checkbox" /><span class="switch-control" aria-hidden="true" /></label>
+          <label class="switch-row"><span><strong>启用通知</strong><small>录制开始、结束、封装完成与失败进入通知中心</small></span><input v-model="form.notificationsEnabled" class="switch-input" type="checkbox" /><span class="switch-control" aria-hidden="true" /></label>
+          <div class="form-grid">
+            <label class="field"><span>并发数（固定单任务）</span><input class="input" type="number" :value="1" disabled /><small>为避免影响录制，当前版本固定串行执行</small></label>
+            <label class="field"><span>最大尝试次数</span><input v-model.number="form.remuxMaxAttempts" class="input" type="number" min="1" max="10" step="1" /></label>
+            <label class="field"><span>文件稳定等待（毫秒）</span><input v-model.number="form.remuxStabilityMs" class="input" type="number" min="0" max="600000" step="500" /></label>
+            <label class="field"><span>重试基础间隔（毫秒）</span><input v-model.number="form.remuxRetryBaseDelayMs" class="input" type="number" min="100" max="60000" step="100" /></label>
+          </div>
+          <p class="page-note"><AppIcon name="info" :size="14" />磁盘空间不足会等待后重试并生成警告通知；达到最大尝试次数后任务标记失败，可在自动封装页手动重试。</p>
         </section>
 
         <section class="panel settings-card">
@@ -153,6 +192,9 @@ function connectionLabel(): string {
           <header class="settings-card__header"><span class="settings-card__icon settings-card__icon--success"><AppIcon name="shield" :size="20" /></span><div><h2>存储与文件保护</h2><p>默认保留原件；任何删除、移动和转换都必须可追踪。</p></div></header>
           <label class="field"><span>录制根目录</span><input v-model="form.storagePath" class="input mono" type="text" spellcheck="false" :readonly="!isMockMode" /></label>
           <p v-if="!isMockMode" class="page-note"><AppIcon name="shield" :size="14" />录制目录由桌面壳创建；升级和卸载默认保留该目录。</p>
+          <div class="connection-test"><div><strong>产品数据库备份</strong><span class="mono">SQLite VACUUM INTO + 完整性检查 + SHA-256</span></div><button class="btn btn--secondary" type="button" :disabled="!!busyKey" @click="backupDatabase"><AppIcon name="backup" :size="15" />{{ busyKey === 'backup-database' ? '正在备份…' : '立即备份数据库' }}</button></div>
+          <p class="page-note"><AppIcon name="info" :size="14" />备份保存在数据目录的 backups 子目录；录制文件不在数据库备份中，需另行复制。</p>
+          <div class="connection-test"><div><strong>诊断报告导出</strong><span class="mono">仅结构化状态与脱敏消息，不含 Cookie、令牌或录制文件</span></div><button class="btn btn--secondary" type="button" :disabled="!!busyKey" @click="exportDiagnostics"><AppIcon name="file" :size="15" />{{ busyKey === 'export-diagnostics' ? '正在导出…' : '导出脱敏诊断报告' }}</button></div>
           <label class="switch-row"><span><strong>始终保留原始录制文件</strong><small>转封装生成新文件，不覆盖、不截断原件</small></span><input v-model="form.retainOriginals" class="switch-input" type="checkbox" /><span class="switch-control" aria-hidden="true" /></label>
           <label class="switch-row"><span><strong>危险操作二次确认</strong><small>本原型强制开启，不因界面设置而关闭</small></span><input class="switch-input" type="checkbox" checked disabled /><span class="switch-control" aria-hidden="true" /></label>
         </section>
@@ -180,7 +222,7 @@ function connectionLabel(): string {
         <section class="panel settings-card settings-card--compact">
           <span class="section-eyebrow">DESIGN TOKENS</span>
           <h2>视觉基线</h2>
-          <div class="swatch-list"><div v-for="swatch in [{ name: '电光蓝', value: '#168BFF' }, { name: '青色', value: '#22D3EE' }, { name: '海军蓝', value: '#071426' }, { name: '成功', value: '#3DDC97' }]" :key="swatch.value"><i :style="{ background: swatch.value }" /><span>{{ swatch.name }}</span><code>{{ swatch.value }}</code></div></div>
+          <div class="swatch-list"><div v-for="swatch in [{ name: '强调', value: '#D23A66' }, { name: '成功', value: '#1F9D55' }, { name: '深色底', value: '#14161A' }, { name: '危险', value: '#D5433C' }]" :key="swatch.value"><i :style="{ background: swatch.value }" /><span>{{ swatch.name }}</span><code>{{ swatch.value }}</code></div></div>
         </section>
         <section v-if="dirty" class="panel save-reminder"><AppIcon name="info" :size="18" /><div><strong>有未保存的修改</strong><p>主题会立即预览，其他设置保存后生效。</p></div></section>
       </aside>

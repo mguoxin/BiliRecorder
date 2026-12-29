@@ -1,0 +1,162 @@
+{
+    "schemaVersion":  1,
+    "suite":  "BiliRecorder Windows installer lifecycle",
+    "status":  "FAIL",
+    "startedContext":  {
+                           "powershell":  "5.1.26100.9818",
+                           "platform":  "win32",
+                           "runId":  "installer-20261129T060118834Z-8b04f8c0",
+                           "os":  "Microsoft Windows NT 10.0.26300.0"
+                       },
+    "sandbox":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T060118834Z-8b04f8c0",
+    "evidenceDirectory":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\tests\\stage-3\\installer\\results\\installer-20261129T060118834Z-8b04f8c0",
+    "noRegisterEnforced":  true,
+    "realBilibiliVerified":  false,
+    "steps":  [
+                  {
+                      "name":  "package-preflight",
+                      "status":  "PASS",
+                      "exitCode":  0,
+                      "data":  {
+                                   "v1":  "0.3.2",
+                                   "sandbox":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T060118834Z-8b04f8c0",
+                                   "v2":  "0.3.3"
+                               }
+                  },
+                  {
+                      "name":  "running-process-rejected-without-kill",
+                      "status":  "PASS",
+                      "exitCode":  1,
+                      "data":  {
+                                   "output":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\install.ps1 : INSTALL FAILED: BiliRecorder process(es)\n are running under C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T0601188\n34Z-8b04f8c0\\Install Root: PID=11456 process-blocker.exe. Exit them normally; the installer will not kill processes.\n在 Assert-BirecorderNotRunning、C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\common.ps1 中: 第 188 \n行\n在 \u003cScriptBlock\u003e、C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\install.ps1 中: 第 20 行\n所在位置 C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\install.ps1:101 字符: 5\n+     Write-Error (\"INSTALL FAILED: \" + $_.Exception.Message + \"`n\" + $ ...\n+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : NotSpecified: (:) [Write-Error], WriteErrorException\n    + FullyQualifiedErrorId : Microsoft.PowerShell.Commands.WriteErrorException,install.ps1\n ",
+                                   "expectedExitCode":  1,
+                                   "actualExitCode":  1
+                               }
+                  },
+                  {
+                      "name":  "initial-install-v1",
+                      "status":  "PASS",
+                      "exitCode":  0,
+                      "data":  {
+                                   "output":  "{\n    \"status\":  \"PASS\",\n    \"operation\":  \"install\",\n    \"version\":  \"0.3.2\",\n    \"installRoot\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\birecorder-installer\\\\.runtime\\\\installer-20261129T060118834Z-8b04f8c0\\\\Install Root\",\n    \"dataDir\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\birecorder-installer\\\\.runtime\\\\installer-20261129T060118834Z-8b04f8c0\\\\Data Root\",\n    \"executable\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\birecorder-installer\\\\.runtime\\\\installer-20261129T060118834Z-8b04f8c0\\\\Install Root\\\\app\\\\0.3.2\\\\birecorder-shell\\\\birecorder-shell.exe\",\n    \"registered\":  false,\n    \"shortcutsCreated\":  true,\n    \"previousBackup\":  null,\n    \"webView2\":  {\n                     \"status\":  \"PRESENT\",\n                     \"detectedBy\":  [\n                                        \"machine32:158.0.4370.45\"\n                                    ],\n                     \"message\":  \"WebView2 Runtime detected (read-only check).\"\n                 }\n}"
+                               }
+                  },
+                  {
+                      "name":  "create-user-data-sentinel",
+                      "status":  "PASS",
+                      "exitCode":  0,
+                      "data":  {
+                                   "path":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T060118834Z-8b04f8c0\\Data Root\\recordings\\preserve-me.bin"
+                               }
+                  },
+                  {
+                      "name":  "repeat-install-v1",
+                      "status":  "PASS",
+                      "exitCode":  0,
+                      "data":  {
+                                   "output":  "{\n    \"status\":  \"PASS\",\n    \"operation\":  \"install\",\n    \"version\":  \"0.3.2\",\n    \"installRoot\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\birecorder-installer\\\\.runtime\\\\installer-20261129T060118834Z-8b04f8c0\\\\Install Root\",\n    \"dataDir\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\birecorder-installer\\\\.runtime\\\\installer-20261129T060118834Z-8b04f8c0\\\\Data Root\",\n    \"executable\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\birecorder-installer\\\\.runtime\\\\installer-20261129T060118834Z-8b04f8c0\\\\Install Root\\\\app\\\\0.3.2\\\\birecorder-shell\\\\birecorder-shell.exe\",\n    \"registered\":  false,\n    \"shortcutsCreated\":  true,\n    \"previousBackup\":  {\n                           \"version\":  \"0.3.2\",\n                           \"path\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\birecorder-installer\\\\.runtime\\\\installer-20261129T060118834Z-8b04f8c0\\\\Install Root\\\\backups\\\\app\\\\20261129T060237460Z-0.3.2-97928eb4\",\n                           \"createdUtc\":  \"2026-11-29T06:02:54.6748433Z\"\n                       },\n    \"webView2\":  {\n                     \"status\":  \"PRESENT\",\n                     \"detectedBy\":  [\n                                        \"machine32:158.0.4370.45\"\n                                    ],\n                     \"message\":  \"WebView2 Runtime detected (read-only check).\"\n                 }\n}"
+                               }
+                  },
+                  {
+                      "name":  "repeat-install-data-preserved",
+                      "status":  "PASS",
+                      "exitCode":  0,
+                      "data":  {
+                                   "currentVersion":  "0.3.2"
+                               }
+                  },
+                  {
+                      "name":  "real-gateway-selftest-v1",
+                      "status":  "FAIL",
+                      "exitCode":  1,
+                      "data":  {
+                                   "error":  "System.Management.Automation.RuntimeException: Real gateway selftest failed (process , report PASS)."
+                               }
+                  }
+              ],
+    "commands":  [
+                     {
+                         "name":  "running-process-rejected-without-kill",
+                         "file":  "powershell.exe",
+                         "arguments":  [
+                                           "-NoProfile",
+                                           "-NonInteractive",
+                                           "-ExecutionPolicy",
+                                           "Bypass",
+                                           "-File",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\install.ps1",
+                                           "-PackagePath",
+                                           "C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-installer/dist/BiliRecorder-0.3.2-win-x64.zip",
+                                           "-InstallRoot",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T060118834Z-8b04f8c0\\Install Root",
+                                           "-DataDir",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T060118834Z-8b04f8c0\\Data Root",
+                                           "-ShortcutRoot",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T060118834Z-8b04f8c0\\Start Menu",
+                                           "-DesktopShortcutDir",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T060118834Z-8b04f8c0\\Desktop",
+                                           "-NoRegister"
+                                       ],
+                         "exitCode":  1
+                     },
+                     {
+                         "name":  "initial-install-v1",
+                         "file":  "powershell.exe",
+                         "arguments":  [
+                                           "-NoProfile",
+                                           "-NonInteractive",
+                                           "-ExecutionPolicy",
+                                           "Bypass",
+                                           "-File",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\install.ps1",
+                                           "-PackagePath",
+                                           "C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-installer/dist/BiliRecorder-0.3.2-win-x64.zip",
+                                           "-InstallRoot",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T060118834Z-8b04f8c0\\Install Root",
+                                           "-DataDir",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T060118834Z-8b04f8c0\\Data Root",
+                                           "-ShortcutRoot",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T060118834Z-8b04f8c0\\Start Menu",
+                                           "-DesktopShortcutDir",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T060118834Z-8b04f8c0\\Desktop",
+                                           "-NoRegister"
+                                       ],
+                         "exitCode":  0
+                     },
+                     {
+                         "name":  "repeat-install-v1",
+                         "file":  "powershell.exe",
+                         "arguments":  [
+                                           "-NoProfile",
+                                           "-NonInteractive",
+                                           "-ExecutionPolicy",
+                                           "Bypass",
+                                           "-File",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\install.ps1",
+                                           "-PackagePath",
+                                           "C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-installer/dist/BiliRecorder-0.3.2-win-x64.zip",
+                                           "-InstallRoot",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T060118834Z-8b04f8c0\\Install Root",
+                                           "-DataDir",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T060118834Z-8b04f8c0\\Data Root",
+                                           "-ShortcutRoot",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T060118834Z-8b04f8c0\\Start Menu",
+                                           "-DesktopShortcutDir",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T060118834Z-8b04f8c0\\Desktop",
+                                           "-NoRegister"
+                                       ],
+                         "exitCode":  0
+                     },
+                     {
+                         "name":  "real-gateway-selftest-v1",
+                         "file":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T060118834Z-8b04f8c0\\Install Root\\app\\0.3.2\\birecorder-shell\\birecorder-shell.exe",
+                         "arguments":  [
+                                           "--selftest-real-gateway --runtime-dir \"C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T060118834Z-8b04f8c0\\Data Root\\runtime\" --log-dir \"C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T060118834Z-8b04f8c0\\Data Root\\logs\" --selftest-results \"C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T060118834Z-8b04f8c0\\selftest-v1.json\" --gateway-script \"C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T060118834Z-8b04f8c0\\Install Root\\app\\0.3.2\\birecorder-gateway\\gateway.js\" --node \"C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T060118834Z-8b04f8c0\\Install Root\\app\\0.3.2\\runtime\\node.exe\" --cli \"C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T060118834Z-8b04f8c0\\Install Root\\app\\0.3.2\\backend\\BililiveRecorder.Cli.dll\" --dotnet \"C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T060118834Z-8b04f8c0\\Install Root\\app\\0.3.2\\runtime\\dotnet.exe\""
+                                       ],
+                         "exitCode":  null
+                     }
+                 ],
+    "log":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\tests\\stage-3\\installer\\results\\installer-20261129T060118834Z-8b04f8c0\\installer-test.log",
+    "commandLog":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\tests\\stage-3\\installer\\results\\installer-20261129T060118834Z-8b04f8c0\\installer-commands.log",
+    "completedUtc":  "2026-11-29T06:03:39.3902138Z"
+}

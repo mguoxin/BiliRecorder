@@ -1,0 +1,8 @@
+{
+  "distGatewayFiles": 7,
+  "freshBuildFiles": 7,
+  "extraInDistGateway": [],
+  "extraInFresh": [],
+  "hashDiff": [],
+  "identical": true
+}

@@ -1,0 +1,30 @@
+PASS loopback random port and minimal session schema
+PASS session and lock Windows ACL verified independently
+PASS unauthorized API and missing Origin rejected
+PASS exact Origin and Host validation
+PASS one-time bootstrap sets HttpOnly Strict WS cookie
+PASS precise preflight without wildcard CORS
+PASS CSRF required for state-changing requests
+PASS REST and GraphQL JSON recursively redacted
+PASS security headers and CSP nonce on static HTML
+PASS file APIs disabled before proxying
+PASS encoded and literal static traversal rejected
+PASS static junction and symlink escape rejected
+PASS WebSocket rejects missing cookie, evil Origin and wrong protocol
+PASS WebSocket cookie handshake, protocol and frame redaction
+PASS request body limit returns 413
+PASS duplicate live instance rejected without disturbing original
+PASS graceful close removes owned session and lock
+PASS concurrency cap returns 503
+PASS simple rate limit returns 429 with Retry-After
+PASS stale PID lock and session recovered
+PASS official CLI duplicate startup rejected
+PASS official CLI GraphQL HTTP and WebSocket handshake
+FAIL gateway crash triggers backend cleanup and stale restart: Expected values to be strictly equal:
+
+false !== true
+
+PASS BackendHost crash Job Object kills official CLI
+PASS logs and sessions contain no in-memory credentials
+
+FAIL: 24/25 passed; report=C:\Users\kglpl\Desktop\BiliRecorder\research\stage-2\logs\gateway-selftest.json

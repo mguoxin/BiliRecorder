@@ -1,0 +1,29 @@
+适用于 .NET MSBuild 版本 17.8.3+195e7f5a3
+  正在确定要还原的项目…
+  已还原 C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder\BililiveRecorder.Flv\BililiveRecorder.Flv.csproj (用时 4.23 sec)。
+  已还原 C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder\BililiveRecorder.ToolBox\BililiveRecorder.ToolBox.csproj (用时 4.23 sec)。
+  已还原 C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder\BililiveRecorder.Web\BililiveRecorder.Web.csproj (用时 4.57 sec)。
+  已还原 C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder\BililiveRecorder.Cli\BililiveRecorder.Cli.csproj (用时 5.13 sec)。
+  已还原 C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder\BililiveRecorder.Core\BililiveRecorder.Core.csproj (用时 5.42 sec)。
+C:\Users\kglpl\Desktop\BiliRecorder\experiments\tools\dotnet\sdk\8.0.100\Sdks\Microsoft.Build.Tasks.Git\build\Microsoft.Build.Tasks.Git.targets(25,5): warning : 存储库“C:\Users\kglpl\Desktop\BiliRecorder\experiments\0b-v2.20.0”不具有指定的远程“stage0b-source”；请改用“upstream”。  [C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder\BililiveRecorder.Flv\BililiveRecorder.Flv.csproj]
+  BililiveRecorder.Flv -> C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder\BililiveRecorder.Flv\bin\Debug\netstandard2.0\BililiveRecorder.Flv.dll
+C:\Users\kglpl\Desktop\BiliRecorder\experiments\tools\dotnet\sdk\8.0.100\Sdks\Microsoft.Build.Tasks.Git\build\Microsoft.Build.Tasks.Git.targets(25,5): warning : 存储库“C:\Users\kglpl\Desktop\BiliRecorder\experiments\0b-v2.20.0”不具有指定的远程“stage0b-source”；请改用“upstream”。  [C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder\BililiveRecorder.Core\BililiveRecorder.Core.csproj::TargetFramework=net8.0]
+  BililiveRecorder.Core -> C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder\BililiveRecorder.Core\bin\Debug\net8.0\BililiveRecorder.Core.dll
+C:\Users\kglpl\Desktop\BiliRecorder\experiments\tools\dotnet\sdk\8.0.100\Sdks\Microsoft.Build.Tasks.Git\build\Microsoft.Build.Tasks.Git.targets(25,5): warning : 存储库“C:\Users\kglpl\Desktop\BiliRecorder\experiments\0b-v2.20.0”不具有指定的远程“stage0b-source”；请改用“upstream”。  [C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder\BililiveRecorder.ToolBox\BililiveRecorder.ToolBox.csproj]
+  BililiveRecorder.ToolBox -> C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder\BililiveRecorder.ToolBox\bin\Debug\netstandard2.0\BililiveRecorder.ToolBox.dll
+C:\Users\kglpl\Desktop\BiliRecorder\experiments\tools\dotnet\sdk\8.0.100\Sdks\Microsoft.Build.Tasks.Git\build\Microsoft.Build.Tasks.Git.targets(25,5): warning : 存储库“C:\Users\kglpl\Desktop\BiliRecorder\experiments\0b-v2.20.0”不具有指定的远程“stage0b-source”；请改用“upstream”。  [C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder\BililiveRecorder.Web\BililiveRecorder.Web.csproj]
+  BililiveRecorder.Web -> C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder\BililiveRecorder.Web\bin\Debug\net8.0\BililiveRecorder.Web.dll
+C:\Users\kglpl\Desktop\BiliRecorder\experiments\tools\dotnet\sdk\8.0.100\Sdks\Microsoft.Build.Tasks.Git\build\Microsoft.Build.Tasks.Git.targets(25,5): warning : 存储库“C:\Users\kglpl\Desktop\BiliRecorder\experiments\0b-v2.20.0”不具有指定的远程“stage0b-source”；请改用“upstream”。  [C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder\BililiveRecorder.Cli\BililiveRecorder.Cli.csproj]
+  BililiveRecorder.Cli -> C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder\BililiveRecorder.Cli\bin\Debug\net8.0\BililiveRecorder.Cli.dll
+
+已成功生成。
+
+C:\Users\kglpl\Desktop\BiliRecorder\experiments\tools\dotnet\sdk\8.0.100\Sdks\Microsoft.Build.Tasks.Git\build\Microsoft.Build.Tasks.Git.targets(25,5): warning : 存储库“C:\Users\kglpl\Desktop\BiliRecorder\experiments\0b-v2.20.0”不具有指定的远程“stage0b-source”；请改用“upstream”。  [C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder\BililiveRecorder.Flv\BililiveRecorder.Flv.csproj]
+C:\Users\kglpl\Desktop\BiliRecorder\experiments\tools\dotnet\sdk\8.0.100\Sdks\Microsoft.Build.Tasks.Git\build\Microsoft.Build.Tasks.Git.targets(25,5): warning : 存储库“C:\Users\kglpl\Desktop\BiliRecorder\experiments\0b-v2.20.0”不具有指定的远程“stage0b-source”；请改用“upstream”。  [C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder\BililiveRecorder.Core\BililiveRecorder.Core.csproj::TargetFramework=net8.0]
+C:\Users\kglpl\Desktop\BiliRecorder\experiments\tools\dotnet\sdk\8.0.100\Sdks\Microsoft.Build.Tasks.Git\build\Microsoft.Build.Tasks.Git.targets(25,5): warning : 存储库“C:\Users\kglpl\Desktop\BiliRecorder\experiments\0b-v2.20.0”不具有指定的远程“stage0b-source”；请改用“upstream”。  [C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder\BililiveRecorder.ToolBox\BililiveRecorder.ToolBox.csproj]
+C:\Users\kglpl\Desktop\BiliRecorder\experiments\tools\dotnet\sdk\8.0.100\Sdks\Microsoft.Build.Tasks.Git\build\Microsoft.Build.Tasks.Git.targets(25,5): warning : 存储库“C:\Users\kglpl\Desktop\BiliRecorder\experiments\0b-v2.20.0”不具有指定的远程“stage0b-source”；请改用“upstream”。  [C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder\BililiveRecorder.Web\BililiveRecorder.Web.csproj]
+C:\Users\kglpl\Desktop\BiliRecorder\experiments\tools\dotnet\sdk\8.0.100\Sdks\Microsoft.Build.Tasks.Git\build\Microsoft.Build.Tasks.Git.targets(25,5): warning : 存储库“C:\Users\kglpl\Desktop\BiliRecorder\experiments\0b-v2.20.0”不具有指定的远程“stage0b-source”；请改用“upstream”。  [C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder\BililiveRecorder.Cli\BililiveRecorder.Cli.csproj]
+    5 个警告
+    0 个错误
+
+已用时间 00:00:23.72

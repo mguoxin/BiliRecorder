@@ -1,0 +1,93 @@
+=== BiliRecorder stage 0B environment ===
+Timestamp: 2026-11-28T14:25:31+08:00
+--- OS ---
+Microsoft Windows NT 10.0.26300.0
+Microsoft Windows 11 家庭版 中文版
+--- git ---
+git version 2.56.1.windows.1
+git_exit=0
+--- node ---
+v24.22.3
+node_exit=0
+--- npm ---
+11.19.1
+npm_exit=0
+--- python ---
+python_exit=49
+--- dotnet ---
+
+Host:
+  Version:      10.0.10
+  Architecture: x64
+  Commit:       f7d90799ce
+  RID:          win-x64
+
+.NET SDKs installed:
+  No SDKs were found.
+
+.NET runtimes installed:
+  Microsoft.NETCore.App 8.0.7 [C:\Program Files\dotnet\shared\Microsoft.NETCore.App]
+  Microsoft.NETCore.App 8.0.14 [C:\Program Files\dotnet\shared\Microsoft.NETCore.App]
+  Microsoft.NETCore.App 9.0.3 [C:\Program Files\dotnet\shared\Microsoft.NETCore.App]
+  Microsoft.NETCore.App 10.0.8 [C:\Program Files\dotnet\shared\Microsoft.NETCore.App]
+  Microsoft.NETCore.App 10.0.9 [C:\Program Files\dotnet\shared\Microsoft.NETCore.App]
+  Microsoft.NETCore.App 10.0.10 [C:\Program Files\dotnet\shared\Microsoft.NETCore.App]
+  Microsoft.WindowsDesktop.App 8.0.7 [C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App]
+  Microsoft.WindowsDesktop.App 9.0.3 [C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App]
+  Microsoft.WindowsDesktop.App 10.0.8 [C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App]
+  Microsoft.WindowsDesktop.App 10.0.9 [C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App]
+  Microsoft.WindowsDesktop.App 10.0.10 [C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App]
+
+Other architectures found:
+  x86   [C:\Program Files (x86)\dotnet]
+    registered at [HKLM\SOFTWARE\dotnet\Setup\InstalledVersions\x86\InstallLocation]
+
+Environment variables:
+  Not set
+
+global.json file:
+  Not found
+
+Learn more:
+  https://aka.ms/dotnet/info
+
+Download .NET:
+  https://aka.ms/dotnet/download
+dotnet_exit=0
+--- ffmpeg ---
+/usr/bin/bash: line 1: ffmpeg: command not found
+ffmpeg_exit=127
+--- ffprobe ---
+/usr/bin/bash: line 1: ffprobe: command not found
+ffprobe_exit=127
+--- WebView2 registry ---
+所在位置 行:1 字符: 281
++ ... te\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}'); foreach( in ){ i ...
++                                                                  ~
+foreach 后面缺少变量名称。
+所在位置 行:1 字符: 285
++ ... ients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}'); foreach( in ){ if(Tes ...
++                                                                 ~
+表达式或语句中包含意外的标记“)”。
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : MissingVariableNameAfterForeach
+ 
+--- Reference PySide6 static presence ---
+PySide6 package directory present
+expected dist-info not found; listing candidates
+--- dotnet SDK directory ---
+C:/Program Files/dotnet/sdk missing
+--- dotnet resolution ---
+C:\Program Files\dotnet\dotnet.exe
+--- WebView2 registry retry ---
+HKLM:\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5} version=158.0.4370.45
+HKLM:\SOFTWARE\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5} missing
+HKCU:\SOFTWARE\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5} missing
+--- WebView2 runtime files ---
+total 116
+drwxr-xr-x 1 kglpl 197609 0 Nov 27 10:38 .
+drwxr-xr-x 1 kglpl 197609 0 Nov 27 10:38 ..
+drwxr-xr-x 1 kglpl 197609 0 Nov 18 05:08 157.0.4341.60
+drwxr-xr-x 1 kglpl 197609 0 Nov 24 20:19 158.0.4370.33
+drwxr-xr-x 1 kglpl 197609 0 Nov 27 10:38 158.0.4370.45
+drwxr-xr-x 1 kglpl 197609 0 Nov 27 10:48 SetupMetrics

@@ -1,0 +1,8 @@
+Preparing worktree (checking out 'stage-2/npm-upgrade')
+HEAD is now at a27640a feat(core): support SEND_GIFT_V2 gift messages
+Preparing worktree (checking out 'stage-2/npm-upgrade')
+HEAD is now at 08fd0be 2.19.0
+## stage-2/npm-upgrade
+## stage-2/npm-upgrade
+
+EXIT_CODE=0

@@ -23,6 +23,17 @@ internal static class Program
         try
         {
             options = ShellOptions.Parse(args);
+            if (!options.SelfTest)
+            {
+                try { Microsoft.Web.WebView2.Core.CoreWebView2Environment.GetAvailableBrowserVersionString(); }
+                catch (Exception)
+                {
+                    MessageBox.Show(
+                        "未检测到 Microsoft Edge WebView2 Runtime。\n\nBiliRecorder 使用系统 WebView2 Runtime 显示界面。请安装 Microsoft Edge WebView2 Evergreen Runtime 后重新启动：\nhttps://developer.microsoft.com/microsoft-edge/webview2/\n\n下载页面中的“Evergreen Bootstrapper”或“常青版引导程序”即可。",
+                        "BiliRecorder - 缺少 WebView2 Runtime", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return 2;
+                }
+            }
             Directory.CreateDirectory(options.RuntimeDir);
             log = new ShellLog(options.LogDir);
             log.Info("shell-starting", new
@@ -42,6 +53,7 @@ internal static class Program
             // Keep the WinForms message loop and the first WebView2 initialization on this STA thread.
             gateway.StartAsync().GetAwaiter().GetResult();
             form = new MainForm(options, log, gateway);
+            singleInstance.Listen(form.RequestRestoreFromTray);
             if (options.SelfTest)
             {
                 var runner = new SelfTestRunner(options, log, gateway, form);

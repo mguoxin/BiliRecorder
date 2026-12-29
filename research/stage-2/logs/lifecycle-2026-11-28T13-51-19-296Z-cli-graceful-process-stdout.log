@@ -1,0 +1,947 @@
+[21:51:31 DBG ()] [] Recorder created with 1 rooms
+[21:51:31 DBG (BililiveRecorder.Core.Config.ConfigParser)] [] Skipping write config because DisableConfigSave is true.
+[21:51:32 INF ()] [] Web host started.
+[21:51:33 DBG (BililiveRecorder.Core.Room)] [987654321] 拉取房间信息成功: {"Room": {"Uid": 123456789, "RoomId": 987654321, "ShortId": 987654321, "LiveStatus": 1, "AreaId": 1, "ParentAreaId": 0, "AreaName": "Synthetic", "ParentAreaName": "Test", "Title": "Synthetic lifecycle stream", "$type": "InnerRoomInfo"}, "User": {"BaseInfo": {"Name": "LifecycleMock", "$type": "UserBaseInfo"}, "$type": "UserInfo"}, "$type": "RoomInfo"}
+[21:51:33 DBG (BililiveRecorder.Core.Recording.RecordTaskFactory)] [987654321] Create record task with mode Standard for room 987654321, override: null
+[21:51:33 DBG (BililiveRecorder.Core.Room)] [987654321] 拉取房间信息成功: {"Room": {"Uid": 123456789, "RoomId": 987654321, "ShortId": 987654321, "LiveStatus": 1, "AreaId": 1, "ParentAreaId": 0, "AreaName": "Synthetic", "ParentAreaName": "Test", "Title": "Synthetic lifecycle stream", "$type": "InnerRoomInfo"}, "User": {"BaseInfo": {"Name": "LifecycleMock", "$type": "UserBaseInfo"}, "$type": "UserInfo"}, "$type": "RoomInfo"}
+[21:51:33 DBG (BililiveRecorder.Core.Api.Danmaku.DanmakuClient)] [987654321] 连接弹幕服务器 Wss 127.0.0.1:9 房间: 987654321 TokenLength: 20
+[21:51:33 DBG (BililiveRecorder.Core.Recording.StandardRecordTask)] [987654321] 设置画质 ["AVC:10000", "HEVC:10000"], 可用画质 ["AVC:10000"], 最终选择 AVC:10000
+[21:51:33 INF (BililiveRecorder.Core.Recording.StandardRecordTask)] [987654321] 连接直播服务器 127.0.0.1 录制画质 AVC:10000 (原画)
+[21:51:33 DBG (BililiveRecorder.Core.Recording.StandardRecordTask)] [987654321] 直播流地址 http://127.0.0.1:10997/synthetic.flv
+[21:51:33 DBG (BililiveRecorder.Core.Recording.StandardRecordTask)] [987654321] 指定直播服务器地址 127.0.0.1: 127.0.0.1, Allowed: Any, ["127.0.0.1"]
+[21:51:33 INF (BililiveRecorder.Core.Recording.StandardRecordTask)] [987654321] 开始接收直播流
+[21:51:33 DBG (BililiveRecorder.Core.Recording.StandardRecordTask)] [987654321] 修复逻辑输出 ["(OnMetaData,C): 收到了 onMetaData"]
+[21:51:35 INF (BililiveRecorder.Core.Recording.StandardRecordTask)] [987654321] 新建录制文件 C:\Users\kglpl\Desktop\BiliRecorder\tests\stage-2\lifecycle\runs\2026-11-28T13-51-19-296Z\graceful\output\987654321-LifecycleMock\录制-987654321-20261128-215135-319-Synthetic lifecycle stream.flv
+[21:51:35 WRN (BililiveRecorder.Core.Room)] [987654321] 连接弹幕服务器时出错
+System.Net.WebSockets.WebSocketException (0x80004005): Unable to connect to the remote server
+ ---> System.Net.Http.HttpRequestException: 由于目标计算机积极拒绝，无法连接。 (127.0.0.1:9)
+ ---> System.Net.Sockets.SocketException (10061): 由于目标计算机积极拒绝，无法连接。
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.ClientWebSocket.ConnectAsyncCore(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken)
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuTransportWebSocket.ConnectAsync(String host, Int32 port, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuTransportWebSocket.cs:line 85
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuClient.ConnectAsync(Int32 roomId, DanmakuTransportMode transportMode, String bindAddress, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuClient.cs:line 100
+   at BililiveRecorder.Core.Room.<>c__DisplayClass106_0.<<StartDamakuConnection>b__0>d.MoveNext() in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Room.cs:line 436
+[21:51:44 DBG (BililiveRecorder.Core.Api.Danmaku.DanmakuClient)] [987654321] 连接弹幕服务器 Wss 127.0.0.1:9 房间: 987654321 TokenLength: 20
+[21:51:46 WRN (BililiveRecorder.Core.Room)] [987654321] 连接弹幕服务器时出错
+System.Net.WebSockets.WebSocketException (0x80004005): Unable to connect to the remote server
+ ---> System.Net.Http.HttpRequestException: 由于目标计算机积极拒绝，无法连接。 (127.0.0.1:9)
+ ---> System.Net.Sockets.SocketException (10061): 由于目标计算机积极拒绝，无法连接。
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.ClientWebSocket.ConnectAsyncCore(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken)
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuTransportWebSocket.ConnectAsync(String host, Int32 port, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuTransportWebSocket.cs:line 85
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuClient.ConnectAsync(Int32 roomId, DanmakuTransportMode transportMode, String bindAddress, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuClient.cs:line 100
+   at BililiveRecorder.Core.Room.<>c__DisplayClass106_0.<<StartDamakuConnection>b__0>d.MoveNext() in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Room.cs:line 436
+[21:51:55 DBG (BililiveRecorder.Core.Api.Danmaku.DanmakuClient)] [987654321] 连接弹幕服务器 Wss 127.0.0.1:9 房间: 987654321 TokenLength: 20
+[21:51:57 WRN (BililiveRecorder.Core.Room)] [987654321] 连接弹幕服务器时出错
+System.Net.WebSockets.WebSocketException (0x80004005): Unable to connect to the remote server
+ ---> System.Net.Http.HttpRequestException: 由于目标计算机积极拒绝，无法连接。 (127.0.0.1:9)
+ ---> System.Net.Sockets.SocketException (10061): 由于目标计算机积极拒绝，无法连接。
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.ClientWebSocket.ConnectAsyncCore(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken)
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuTransportWebSocket.ConnectAsync(String host, Int32 port, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuTransportWebSocket.cs:line 85
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuClient.ConnectAsync(Int32 roomId, DanmakuTransportMode transportMode, String bindAddress, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuClient.cs:line 100
+   at BililiveRecorder.Core.Room.<>c__DisplayClass106_0.<<StartDamakuConnection>b__0>d.MoveNext() in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Room.cs:line 436
+[21:52:06 DBG (BililiveRecorder.Core.Api.Danmaku.DanmakuClient)] [987654321] 连接弹幕服务器 Wss 127.0.0.1:9 房间: 987654321 TokenLength: 20
+[21:52:08 WRN (BililiveRecorder.Core.Room)] [987654321] 连接弹幕服务器时出错
+System.Net.WebSockets.WebSocketException (0x80004005): Unable to connect to the remote server
+ ---> System.Net.Http.HttpRequestException: 由于目标计算机积极拒绝，无法连接。 (127.0.0.1:9)
+ ---> System.Net.Sockets.SocketException (10061): 由于目标计算机积极拒绝，无法连接。
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.ClientWebSocket.ConnectAsyncCore(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken)
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuTransportWebSocket.ConnectAsync(String host, Int32 port, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuTransportWebSocket.cs:line 85
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuClient.ConnectAsync(Int32 roomId, DanmakuTransportMode transportMode, String bindAddress, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuClient.cs:line 100
+   at BililiveRecorder.Core.Room.<>c__DisplayClass106_0.<<StartDamakuConnection>b__0>d.MoveNext() in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Room.cs:line 436
+[21:52:17 DBG (BililiveRecorder.Core.Api.Danmaku.DanmakuClient)] [987654321] 连接弹幕服务器 Wss 127.0.0.1:9 房间: 987654321 TokenLength: 20
+[21:52:19 WRN (BililiveRecorder.Core.Room)] [987654321] 连接弹幕服务器时出错
+System.Net.WebSockets.WebSocketException (0x80004005): Unable to connect to the remote server
+ ---> System.Net.Http.HttpRequestException: 由于目标计算机积极拒绝，无法连接。 (127.0.0.1:9)
+ ---> System.Net.Sockets.SocketException (10061): 由于目标计算机积极拒绝，无法连接。
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.ClientWebSocket.ConnectAsyncCore(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken)
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuTransportWebSocket.ConnectAsync(String host, Int32 port, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuTransportWebSocket.cs:line 85
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuClient.ConnectAsync(Int32 roomId, DanmakuTransportMode transportMode, String bindAddress, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuClient.cs:line 100
+   at BililiveRecorder.Core.Room.<>c__DisplayClass106_0.<<StartDamakuConnection>b__0>d.MoveNext() in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Room.cs:line 436
+[21:52:28 DBG (BililiveRecorder.Core.Api.Danmaku.DanmakuClient)] [987654321] 连接弹幕服务器 Wss 127.0.0.1:9 房间: 987654321 TokenLength: 20
+[21:52:31 WRN (BililiveRecorder.Core.Room)] [987654321] 连接弹幕服务器时出错
+System.Net.WebSockets.WebSocketException (0x80004005): Unable to connect to the remote server
+ ---> System.Net.Http.HttpRequestException: 由于目标计算机积极拒绝，无法连接。 (127.0.0.1:9)
+ ---> System.Net.Sockets.SocketException (10061): 由于目标计算机积极拒绝，无法连接。
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.ClientWebSocket.ConnectAsyncCore(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken)
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuTransportWebSocket.ConnectAsync(String host, Int32 port, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuTransportWebSocket.cs:line 85
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuClient.ConnectAsync(Int32 roomId, DanmakuTransportMode transportMode, String bindAddress, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuClient.cs:line 100
+   at BililiveRecorder.Core.Room.<>c__DisplayClass106_0.<<StartDamakuConnection>b__0>d.MoveNext() in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Room.cs:line 436
+[21:52:40 DBG (BililiveRecorder.Core.Api.Danmaku.DanmakuClient)] [987654321] 连接弹幕服务器 Wss 127.0.0.1:9 房间: 987654321 TokenLength: 20
+[21:52:42 WRN (BililiveRecorder.Core.Room)] [987654321] 连接弹幕服务器时出错
+System.Net.WebSockets.WebSocketException (0x80004005): Unable to connect to the remote server
+ ---> System.Net.Http.HttpRequestException: 由于目标计算机积极拒绝，无法连接。 (127.0.0.1:9)
+ ---> System.Net.Sockets.SocketException (10061): 由于目标计算机积极拒绝，无法连接。
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.ClientWebSocket.ConnectAsyncCore(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken)
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuTransportWebSocket.ConnectAsync(String host, Int32 port, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuTransportWebSocket.cs:line 85
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuClient.ConnectAsync(Int32 roomId, DanmakuTransportMode transportMode, String bindAddress, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuClient.cs:line 100
+   at BililiveRecorder.Core.Room.<>c__DisplayClass106_0.<<StartDamakuConnection>b__0>d.MoveNext() in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Room.cs:line 436
+[21:52:51 DBG (BililiveRecorder.Core.Api.Danmaku.DanmakuClient)] [987654321] 连接弹幕服务器 Wss 127.0.0.1:9 房间: 987654321 TokenLength: 20
+[21:52:53 WRN (BililiveRecorder.Core.Room)] [987654321] 连接弹幕服务器时出错
+System.Net.WebSockets.WebSocketException (0x80004005): Unable to connect to the remote server
+ ---> System.Net.Http.HttpRequestException: 由于目标计算机积极拒绝，无法连接。 (127.0.0.1:9)
+ ---> System.Net.Sockets.SocketException (10061): 由于目标计算机积极拒绝，无法连接。
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.ClientWebSocket.ConnectAsyncCore(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken)
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuTransportWebSocket.ConnectAsync(String host, Int32 port, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuTransportWebSocket.cs:line 85
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuClient.ConnectAsync(Int32 roomId, DanmakuTransportMode transportMode, String bindAddress, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuClient.cs:line 100
+   at BililiveRecorder.Core.Room.<>c__DisplayClass106_0.<<StartDamakuConnection>b__0>d.MoveNext() in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Room.cs:line 436
+[21:53:02 DBG (BililiveRecorder.Core.Api.Danmaku.DanmakuClient)] [987654321] 连接弹幕服务器 Wss 127.0.0.1:9 房间: 987654321 TokenLength: 20
+[21:53:04 WRN (BililiveRecorder.Core.Room)] [987654321] 连接弹幕服务器时出错
+System.Net.WebSockets.WebSocketException (0x80004005): Unable to connect to the remote server
+ ---> System.Net.Http.HttpRequestException: 由于目标计算机积极拒绝，无法连接。 (127.0.0.1:9)
+ ---> System.Net.Sockets.SocketException (10061): 由于目标计算机积极拒绝，无法连接。
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.ClientWebSocket.ConnectAsyncCore(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken)
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuTransportWebSocket.ConnectAsync(String host, Int32 port, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuTransportWebSocket.cs:line 85
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuClient.ConnectAsync(Int32 roomId, DanmakuTransportMode transportMode, String bindAddress, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuClient.cs:line 100
+   at BililiveRecorder.Core.Room.<>c__DisplayClass106_0.<<StartDamakuConnection>b__0>d.MoveNext() in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Room.cs:line 436
+[21:53:13 DBG (BililiveRecorder.Core.Api.Danmaku.DanmakuClient)] [987654321] 连接弹幕服务器 Wss 127.0.0.1:9 房间: 987654321 TokenLength: 20
+[21:53:15 WRN (BililiveRecorder.Core.Room)] [987654321] 连接弹幕服务器时出错
+System.Net.WebSockets.WebSocketException (0x80004005): Unable to connect to the remote server
+ ---> System.Net.Http.HttpRequestException: 由于目标计算机积极拒绝，无法连接。 (127.0.0.1:9)
+ ---> System.Net.Sockets.SocketException (10061): 由于目标计算机积极拒绝，无法连接。
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.ClientWebSocket.ConnectAsyncCore(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken)
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuTransportWebSocket.ConnectAsync(String host, Int32 port, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuTransportWebSocket.cs:line 85
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuClient.ConnectAsync(Int32 roomId, DanmakuTransportMode transportMode, String bindAddress, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuClient.cs:line 100
+   at BililiveRecorder.Core.Room.<>c__DisplayClass106_0.<<StartDamakuConnection>b__0>d.MoveNext() in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Room.cs:line 436
+[21:53:24 DBG (BililiveRecorder.Core.Api.Danmaku.DanmakuClient)] [987654321] 连接弹幕服务器 Wss 127.0.0.1:9 房间: 987654321 TokenLength: 20
+[21:53:26 WRN (BililiveRecorder.Core.Room)] [987654321] 连接弹幕服务器时出错
+System.Net.WebSockets.WebSocketException (0x80004005): Unable to connect to the remote server
+ ---> System.Net.Http.HttpRequestException: 由于目标计算机积极拒绝，无法连接。 (127.0.0.1:9)
+ ---> System.Net.Sockets.SocketException (10061): 由于目标计算机积极拒绝，无法连接。
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.ClientWebSocket.ConnectAsyncCore(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken)
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuTransportWebSocket.ConnectAsync(String host, Int32 port, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuTransportWebSocket.cs:line 85
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuClient.ConnectAsync(Int32 roomId, DanmakuTransportMode transportMode, String bindAddress, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuClient.cs:line 100
+   at BililiveRecorder.Core.Room.<>c__DisplayClass106_0.<<StartDamakuConnection>b__0>d.MoveNext() in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Room.cs:line 436
+[21:53:35 DBG (BililiveRecorder.Core.Api.Danmaku.DanmakuClient)] [987654321] 连接弹幕服务器 Wss 127.0.0.1:9 房间: 987654321 TokenLength: 20
+[21:53:37 WRN (BililiveRecorder.Core.Room)] [987654321] 连接弹幕服务器时出错
+System.Net.WebSockets.WebSocketException (0x80004005): Unable to connect to the remote server
+ ---> System.Net.Http.HttpRequestException: 由于目标计算机积极拒绝，无法连接。 (127.0.0.1:9)
+ ---> System.Net.Sockets.SocketException (10061): 由于目标计算机积极拒绝，无法连接。
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.ClientWebSocket.ConnectAsyncCore(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken)
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuTransportWebSocket.ConnectAsync(String host, Int32 port, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuTransportWebSocket.cs:line 85
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuClient.ConnectAsync(Int32 roomId, DanmakuTransportMode transportMode, String bindAddress, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuClient.cs:line 100
+   at BililiveRecorder.Core.Room.<>c__DisplayClass106_0.<<StartDamakuConnection>b__0>d.MoveNext() in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Room.cs:line 436
+[21:53:46 DBG (BililiveRecorder.Core.Api.Danmaku.DanmakuClient)] [987654321] 连接弹幕服务器 Wss 127.0.0.1:9 房间: 987654321 TokenLength: 20
+[21:53:48 WRN (BililiveRecorder.Core.Room)] [987654321] 连接弹幕服务器时出错
+System.Net.WebSockets.WebSocketException (0x80004005): Unable to connect to the remote server
+ ---> System.Net.Http.HttpRequestException: 由于目标计算机积极拒绝，无法连接。 (127.0.0.1:9)
+ ---> System.Net.Sockets.SocketException (10061): 由于目标计算机积极拒绝，无法连接。
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.ClientWebSocket.ConnectAsyncCore(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken)
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuTransportWebSocket.ConnectAsync(String host, Int32 port, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuTransportWebSocket.cs:line 85
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuClient.ConnectAsync(Int32 roomId, DanmakuTransportMode transportMode, String bindAddress, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuClient.cs:line 100
+   at BililiveRecorder.Core.Room.<>c__DisplayClass106_0.<<StartDamakuConnection>b__0>d.MoveNext() in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Room.cs:line 436
+[21:53:57 DBG (BililiveRecorder.Core.Api.Danmaku.DanmakuClient)] [987654321] 连接弹幕服务器 Wss 127.0.0.1:9 房间: 987654321 TokenLength: 20
+[21:53:59 WRN (BililiveRecorder.Core.Room)] [987654321] 连接弹幕服务器时出错
+System.Net.WebSockets.WebSocketException (0x80004005): Unable to connect to the remote server
+ ---> System.Net.Http.HttpRequestException: 由于目标计算机积极拒绝，无法连接。 (127.0.0.1:9)
+ ---> System.Net.Sockets.SocketException (10061): 由于目标计算机积极拒绝，无法连接。
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.ClientWebSocket.ConnectAsyncCore(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken)
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuTransportWebSocket.ConnectAsync(String host, Int32 port, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuTransportWebSocket.cs:line 85
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuClient.ConnectAsync(Int32 roomId, DanmakuTransportMode transportMode, String bindAddress, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuClient.cs:line 100
+   at BililiveRecorder.Core.Room.<>c__DisplayClass106_0.<<StartDamakuConnection>b__0>d.MoveNext() in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Room.cs:line 436
+[21:54:08 DBG (BililiveRecorder.Core.Api.Danmaku.DanmakuClient)] [987654321] 连接弹幕服务器 Wss 127.0.0.1:9 房间: 987654321 TokenLength: 20
+[21:54:10 WRN (BililiveRecorder.Core.Room)] [987654321] 连接弹幕服务器时出错
+System.Net.WebSockets.WebSocketException (0x80004005): Unable to connect to the remote server
+ ---> System.Net.Http.HttpRequestException: 由于目标计算机积极拒绝，无法连接。 (127.0.0.1:9)
+ ---> System.Net.Sockets.SocketException (10061): 由于目标计算机积极拒绝，无法连接。
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.ClientWebSocket.ConnectAsyncCore(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken)
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuTransportWebSocket.ConnectAsync(String host, Int32 port, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuTransportWebSocket.cs:line 85
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuClient.ConnectAsync(Int32 roomId, DanmakuTransportMode transportMode, String bindAddress, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuClient.cs:line 100
+   at BililiveRecorder.Core.Room.<>c__DisplayClass106_0.<<StartDamakuConnection>b__0>d.MoveNext() in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Room.cs:line 436
+[21:54:19 DBG (BililiveRecorder.Core.Api.Danmaku.DanmakuClient)] [987654321] 连接弹幕服务器 Wss 127.0.0.1:9 房间: 987654321 TokenLength: 20
+[21:54:21 WRN (BililiveRecorder.Core.Room)] [987654321] 连接弹幕服务器时出错
+System.Net.WebSockets.WebSocketException (0x80004005): Unable to connect to the remote server
+ ---> System.Net.Http.HttpRequestException: 由于目标计算机积极拒绝，无法连接。 (127.0.0.1:9)
+ ---> System.Net.Sockets.SocketException (10061): 由于目标计算机积极拒绝，无法连接。
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.ClientWebSocket.ConnectAsyncCore(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken)
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuTransportWebSocket.ConnectAsync(String host, Int32 port, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuTransportWebSocket.cs:line 85
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuClient.ConnectAsync(Int32 roomId, DanmakuTransportMode transportMode, String bindAddress, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuClient.cs:line 100
+   at BililiveRecorder.Core.Room.<>c__DisplayClass106_0.<<StartDamakuConnection>b__0>d.MoveNext() in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Room.cs:line 436
+[21:54:30 DBG (BililiveRecorder.Core.Api.Danmaku.DanmakuClient)] [987654321] 连接弹幕服务器 Wss 127.0.0.1:9 房间: 987654321 TokenLength: 20
+[21:54:32 WRN (BililiveRecorder.Core.Room)] [987654321] 连接弹幕服务器时出错
+System.Net.WebSockets.WebSocketException (0x80004005): Unable to connect to the remote server
+ ---> System.Net.Http.HttpRequestException: 由于目标计算机积极拒绝，无法连接。 (127.0.0.1:9)
+ ---> System.Net.Sockets.SocketException (10061): 由于目标计算机积极拒绝，无法连接。
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.ClientWebSocket.ConnectAsyncCore(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken)
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuTransportWebSocket.ConnectAsync(String host, Int32 port, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuTransportWebSocket.cs:line 85
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuClient.ConnectAsync(Int32 roomId, DanmakuTransportMode transportMode, String bindAddress, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuClient.cs:line 100
+   at BililiveRecorder.Core.Room.<>c__DisplayClass106_0.<<StartDamakuConnection>b__0>d.MoveNext() in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Room.cs:line 436
+[21:54:33 DBG (BililiveRecorder.Core.Api.Danmaku.DanmakuClient)] [987654321] 连接弹幕服务器 Wss 127.0.0.1:9 房间: 987654321 TokenLength: 20
+[21:54:33 DBG (BililiveRecorder.Core.Room)] [987654321] 拉取房间信息成功: {"Room": {"Uid": 123456789, "RoomId": 987654321, "ShortId": 987654321, "LiveStatus": 1, "AreaId": 1, "ParentAreaId": 0, "AreaName": "Synthetic", "ParentAreaName": "Test", "Title": "Synthetic lifecycle stream", "$type": "InnerRoomInfo"}, "User": {"BaseInfo": {"Name": "LifecycleMock", "$type": "UserBaseInfo"}, "$type": "UserInfo"}, "$type": "RoomInfo"}
+[21:54:35 WRN (BililiveRecorder.Core.Room)] [987654321] 连接弹幕服务器时出错
+System.Net.WebSockets.WebSocketException (0x80004005): Unable to connect to the remote server
+ ---> System.Net.Http.HttpRequestException: 由于目标计算机积极拒绝，无法连接。 (127.0.0.1:9)
+ ---> System.Net.Sockets.SocketException (10061): 由于目标计算机积极拒绝，无法连接。
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.ClientWebSocket.ConnectAsyncCore(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken)
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuTransportWebSocket.ConnectAsync(String host, Int32 port, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuTransportWebSocket.cs:line 85
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuClient.ConnectAsync(Int32 roomId, DanmakuTransportMode transportMode, String bindAddress, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuClient.cs:line 100
+   at BililiveRecorder.Core.Room.<>c__DisplayClass106_0.<<StartDamakuConnection>b__0>d.MoveNext() in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Room.cs:line 436
+[21:54:41 DBG (BililiveRecorder.Core.Api.Danmaku.DanmakuClient)] [987654321] 连接弹幕服务器 Wss 127.0.0.1:9 房间: 987654321 TokenLength: 20
+[21:54:43 WRN (BililiveRecorder.Core.Room)] [987654321] 连接弹幕服务器时出错
+System.Net.WebSockets.WebSocketException (0x80004005): Unable to connect to the remote server
+ ---> System.Net.Http.HttpRequestException: 由于目标计算机积极拒绝，无法连接。 (127.0.0.1:9)
+ ---> System.Net.Sockets.SocketException (10061): 由于目标计算机积极拒绝，无法连接。
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.ClientWebSocket.ConnectAsyncCore(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken)
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuTransportWebSocket.ConnectAsync(String host, Int32 port, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuTransportWebSocket.cs:line 85
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuClient.ConnectAsync(Int32 roomId, DanmakuTransportMode transportMode, String bindAddress, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuClient.cs:line 100
+   at BililiveRecorder.Core.Room.<>c__DisplayClass106_0.<<StartDamakuConnection>b__0>d.MoveNext() in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Room.cs:line 436
+[21:54:44 DBG (BililiveRecorder.Core.Api.Danmaku.DanmakuClient)] [987654321] 连接弹幕服务器 Wss 127.0.0.1:9 房间: 987654321 TokenLength: 20
+[21:54:46 WRN (BililiveRecorder.Core.Room)] [987654321] 连接弹幕服务器时出错
+System.Net.WebSockets.WebSocketException (0x80004005): Unable to connect to the remote server
+ ---> System.Net.Http.HttpRequestException: 由于目标计算机积极拒绝，无法连接。 (127.0.0.1:9)
+ ---> System.Net.Sockets.SocketException (10061): 由于目标计算机积极拒绝，无法连接。
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.ClientWebSocket.ConnectAsyncCore(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken)
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuTransportWebSocket.ConnectAsync(String host, Int32 port, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuTransportWebSocket.cs:line 85
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuClient.ConnectAsync(Int32 roomId, DanmakuTransportMode transportMode, String bindAddress, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuClient.cs:line 100
+   at BililiveRecorder.Core.Room.<>c__DisplayClass106_0.<<StartDamakuConnection>b__0>d.MoveNext() in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Room.cs:line 436
+[21:54:52 DBG (BililiveRecorder.Core.Api.Danmaku.DanmakuClient)] [987654321] 连接弹幕服务器 Wss 127.0.0.1:9 房间: 987654321 TokenLength: 20
+[21:54:54 WRN (BililiveRecorder.Core.Room)] [987654321] 连接弹幕服务器时出错
+System.Net.WebSockets.WebSocketException (0x80004005): Unable to connect to the remote server
+ ---> System.Net.Http.HttpRequestException: 由于目标计算机积极拒绝，无法连接。 (127.0.0.1:9)
+ ---> System.Net.Sockets.SocketException (10061): 由于目标计算机积极拒绝，无法连接。
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.ClientWebSocket.ConnectAsyncCore(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken)
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuTransportWebSocket.ConnectAsync(String host, Int32 port, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuTransportWebSocket.cs:line 85
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuClient.ConnectAsync(Int32 roomId, DanmakuTransportMode transportMode, String bindAddress, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuClient.cs:line 100
+   at BililiveRecorder.Core.Room.<>c__DisplayClass106_0.<<StartDamakuConnection>b__0>d.MoveNext() in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Room.cs:line 436
+[21:54:55 DBG (BililiveRecorder.Core.Api.Danmaku.DanmakuClient)] [987654321] 连接弹幕服务器 Wss 127.0.0.1:9 房间: 987654321 TokenLength: 20
+[21:54:57 WRN (BililiveRecorder.Core.Room)] [987654321] 连接弹幕服务器时出错
+System.Net.WebSockets.WebSocketException (0x80004005): Unable to connect to the remote server
+ ---> System.Net.Http.HttpRequestException: 由于目标计算机积极拒绝，无法连接。 (127.0.0.1:9)
+ ---> System.Net.Sockets.SocketException (10061): 由于目标计算机积极拒绝，无法连接。
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.ClientWebSocket.ConnectAsyncCore(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken)
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuTransportWebSocket.ConnectAsync(String host, Int32 port, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuTransportWebSocket.cs:line 85
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuClient.ConnectAsync(Int32 roomId, DanmakuTransportMode transportMode, String bindAddress, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuClient.cs:line 100
+   at BililiveRecorder.Core.Room.<>c__DisplayClass106_0.<<StartDamakuConnection>b__0>d.MoveNext() in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Room.cs:line 436
+[21:55:03 DBG (BililiveRecorder.Core.Api.Danmaku.DanmakuClient)] [987654321] 连接弹幕服务器 Wss 127.0.0.1:9 房间: 987654321 TokenLength: 20
+[21:55:05 WRN (BililiveRecorder.Core.Room)] [987654321] 连接弹幕服务器时出错
+System.Net.WebSockets.WebSocketException (0x80004005): Unable to connect to the remote server
+ ---> System.Net.Http.HttpRequestException: 由于目标计算机积极拒绝，无法连接。 (127.0.0.1:9)
+ ---> System.Net.Sockets.SocketException (10061): 由于目标计算机积极拒绝，无法连接。
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.ClientWebSocket.ConnectAsyncCore(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken)
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuTransportWebSocket.ConnectAsync(String host, Int32 port, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuTransportWebSocket.cs:line 85
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuClient.ConnectAsync(Int32 roomId, DanmakuTransportMode transportMode, String bindAddress, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuClient.cs:line 100
+   at BililiveRecorder.Core.Room.<>c__DisplayClass106_0.<<StartDamakuConnection>b__0>d.MoveNext() in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Room.cs:line 436
+[21:55:06 DBG (BililiveRecorder.Core.Api.Danmaku.DanmakuClient)] [987654321] 连接弹幕服务器 Wss 127.0.0.1:9 房间: 987654321 TokenLength: 20
+[21:55:08 WRN (BililiveRecorder.Core.Room)] [987654321] 连接弹幕服务器时出错
+System.Net.WebSockets.WebSocketException (0x80004005): Unable to connect to the remote server
+ ---> System.Net.Http.HttpRequestException: 由于目标计算机积极拒绝，无法连接。 (127.0.0.1:9)
+ ---> System.Net.Sockets.SocketException (10061): 由于目标计算机积极拒绝，无法连接。
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.ClientWebSocket.ConnectAsyncCore(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken)
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuTransportWebSocket.ConnectAsync(String host, Int32 port, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuTransportWebSocket.cs:line 85
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuClient.ConnectAsync(Int32 roomId, DanmakuTransportMode transportMode, String bindAddress, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuClient.cs:line 100
+   at BililiveRecorder.Core.Room.<>c__DisplayClass106_0.<<StartDamakuConnection>b__0>d.MoveNext() in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Room.cs:line 436
+[21:55:14 DBG (BililiveRecorder.Core.Api.Danmaku.DanmakuClient)] [987654321] 连接弹幕服务器 Wss 127.0.0.1:9 房间: 987654321 TokenLength: 20
+[21:55:16 WRN (BililiveRecorder.Core.Room)] [987654321] 连接弹幕服务器时出错
+System.Net.WebSockets.WebSocketException (0x80004005): Unable to connect to the remote server
+ ---> System.Net.Http.HttpRequestException: 由于目标计算机积极拒绝，无法连接。 (127.0.0.1:9)
+ ---> System.Net.Sockets.SocketException (10061): 由于目标计算机积极拒绝，无法连接。
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.ClientWebSocket.ConnectAsyncCore(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken)
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuTransportWebSocket.ConnectAsync(String host, Int32 port, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuTransportWebSocket.cs:line 85
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuClient.ConnectAsync(Int32 roomId, DanmakuTransportMode transportMode, String bindAddress, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuClient.cs:line 100
+   at BililiveRecorder.Core.Room.<>c__DisplayClass106_0.<<StartDamakuConnection>b__0>d.MoveNext() in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Room.cs:line 436
+[21:55:17 DBG (BililiveRecorder.Core.Api.Danmaku.DanmakuClient)] [987654321] 连接弹幕服务器 Wss 127.0.0.1:9 房间: 987654321 TokenLength: 20
+[21:55:19 WRN (BililiveRecorder.Core.Room)] [987654321] 连接弹幕服务器时出错
+System.Net.WebSockets.WebSocketException (0x80004005): Unable to connect to the remote server
+ ---> System.Net.Http.HttpRequestException: 由于目标计算机积极拒绝，无法连接。 (127.0.0.1:9)
+ ---> System.Net.Sockets.SocketException (10061): 由于目标计算机积极拒绝，无法连接。
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.ClientWebSocket.ConnectAsyncCore(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken)
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuTransportWebSocket.ConnectAsync(String host, Int32 port, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuTransportWebSocket.cs:line 85
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuClient.ConnectAsync(Int32 roomId, DanmakuTransportMode transportMode, String bindAddress, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuClient.cs:line 100
+   at BililiveRecorder.Core.Room.<>c__DisplayClass106_0.<<StartDamakuConnection>b__0>d.MoveNext() in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Room.cs:line 436
+[21:55:25 DBG (BililiveRecorder.Core.Api.Danmaku.DanmakuClient)] [987654321] 连接弹幕服务器 Wss 127.0.0.1:9 房间: 987654321 TokenLength: 20
+[21:55:27 WRN (BililiveRecorder.Core.Room)] [987654321] 连接弹幕服务器时出错
+System.Net.WebSockets.WebSocketException (0x80004005): Unable to connect to the remote server
+ ---> System.Net.Http.HttpRequestException: 由于目标计算机积极拒绝，无法连接。 (127.0.0.1:9)
+ ---> System.Net.Sockets.SocketException (10061): 由于目标计算机积极拒绝，无法连接。
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.ClientWebSocket.ConnectAsyncCore(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken)
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuTransportWebSocket.ConnectAsync(String host, Int32 port, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuTransportWebSocket.cs:line 85
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuClient.ConnectAsync(Int32 roomId, DanmakuTransportMode transportMode, String bindAddress, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuClient.cs:line 100
+   at BililiveRecorder.Core.Room.<>c__DisplayClass106_0.<<StartDamakuConnection>b__0>d.MoveNext() in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Room.cs:line 436
+[21:55:28 DBG (BililiveRecorder.Core.Api.Danmaku.DanmakuClient)] [987654321] 连接弹幕服务器 Wss 127.0.0.1:9 房间: 987654321 TokenLength: 20
+[21:55:30 WRN (BililiveRecorder.Core.Room)] [987654321] 连接弹幕服务器时出错
+System.Net.WebSockets.WebSocketException (0x80004005): Unable to connect to the remote server
+ ---> System.Net.Http.HttpRequestException: 由于目标计算机积极拒绝，无法连接。 (127.0.0.1:9)
+ ---> System.Net.Sockets.SocketException (10061): 由于目标计算机积极拒绝，无法连接。
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.ClientWebSocket.ConnectAsyncCore(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken)
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuTransportWebSocket.ConnectAsync(String host, Int32 port, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuTransportWebSocket.cs:line 85
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuClient.ConnectAsync(Int32 roomId, DanmakuTransportMode transportMode, String bindAddress, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuClient.cs:line 100
+   at BililiveRecorder.Core.Room.<>c__DisplayClass106_0.<<StartDamakuConnection>b__0>d.MoveNext() in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Room.cs:line 436
+[21:55:36 DBG (BililiveRecorder.Core.Api.Danmaku.DanmakuClient)] [987654321] 连接弹幕服务器 Wss 127.0.0.1:9 房间: 987654321 TokenLength: 20
+[21:55:38 WRN (BililiveRecorder.Core.Room)] [987654321] 连接弹幕服务器时出错
+System.Net.WebSockets.WebSocketException (0x80004005): Unable to connect to the remote server
+ ---> System.Net.Http.HttpRequestException: 由于目标计算机积极拒绝，无法连接。 (127.0.0.1:9)
+ ---> System.Net.Sockets.SocketException (10061): 由于目标计算机积极拒绝，无法连接。
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.ClientWebSocket.ConnectAsyncCore(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken)
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuTransportWebSocket.ConnectAsync(String host, Int32 port, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuTransportWebSocket.cs:line 85
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuClient.ConnectAsync(Int32 roomId, DanmakuTransportMode transportMode, String bindAddress, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuClient.cs:line 100
+   at BililiveRecorder.Core.Room.<>c__DisplayClass106_0.<<StartDamakuConnection>b__0>d.MoveNext() in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Room.cs:line 436
+[21:55:39 DBG (BililiveRecorder.Core.Api.Danmaku.DanmakuClient)] [987654321] 连接弹幕服务器 Wss 127.0.0.1:9 房间: 987654321 TokenLength: 20
+[21:55:41 WRN (BililiveRecorder.Core.Room)] [987654321] 连接弹幕服务器时出错
+System.Net.WebSockets.WebSocketException (0x80004005): Unable to connect to the remote server
+ ---> System.Net.Http.HttpRequestException: 由于目标计算机积极拒绝，无法连接。 (127.0.0.1:9)
+ ---> System.Net.Sockets.SocketException (10061): 由于目标计算机积极拒绝，无法连接。
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.ClientWebSocket.ConnectAsyncCore(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken)
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuTransportWebSocket.ConnectAsync(String host, Int32 port, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuTransportWebSocket.cs:line 85
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuClient.ConnectAsync(Int32 roomId, DanmakuTransportMode transportMode, String bindAddress, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuClient.cs:line 100
+   at BililiveRecorder.Core.Room.<>c__DisplayClass106_0.<<StartDamakuConnection>b__0>d.MoveNext() in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Room.cs:line 436
+[21:55:47 DBG (BililiveRecorder.Core.Api.Danmaku.DanmakuClient)] [987654321] 连接弹幕服务器 Wss 127.0.0.1:9 房间: 987654321 TokenLength: 20
+[21:55:49 WRN (BililiveRecorder.Core.Room)] [987654321] 连接弹幕服务器时出错
+System.Net.WebSockets.WebSocketException (0x80004005): Unable to connect to the remote server
+ ---> System.Net.Http.HttpRequestException: 由于目标计算机积极拒绝，无法连接。 (127.0.0.1:9)
+ ---> System.Net.Sockets.SocketException (10061): 由于目标计算机积极拒绝，无法连接。
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.ClientWebSocket.ConnectAsyncCore(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken)
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuTransportWebSocket.ConnectAsync(String host, Int32 port, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuTransportWebSocket.cs:line 85
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuClient.ConnectAsync(Int32 roomId, DanmakuTransportMode transportMode, String bindAddress, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuClient.cs:line 100
+   at BililiveRecorder.Core.Room.<>c__DisplayClass106_0.<<StartDamakuConnection>b__0>d.MoveNext() in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Room.cs:line 436
+[21:55:50 DBG (BililiveRecorder.Core.Api.Danmaku.DanmakuClient)] [987654321] 连接弹幕服务器 Wss 127.0.0.1:9 房间: 987654321 TokenLength: 20
+[21:55:52 WRN (BililiveRecorder.Core.Room)] [987654321] 连接弹幕服务器时出错
+System.Net.WebSockets.WebSocketException (0x80004005): Unable to connect to the remote server
+ ---> System.Net.Http.HttpRequestException: 由于目标计算机积极拒绝，无法连接。 (127.0.0.1:9)
+ ---> System.Net.Sockets.SocketException (10061): 由于目标计算机积极拒绝，无法连接。
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.ClientWebSocket.ConnectAsyncCore(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken)
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuTransportWebSocket.ConnectAsync(String host, Int32 port, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuTransportWebSocket.cs:line 85
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuClient.ConnectAsync(Int32 roomId, DanmakuTransportMode transportMode, String bindAddress, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuClient.cs:line 100
+   at BililiveRecorder.Core.Room.<>c__DisplayClass106_0.<<StartDamakuConnection>b__0>d.MoveNext() in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Room.cs:line 436
+[21:55:58 DBG (BililiveRecorder.Core.Api.Danmaku.DanmakuClient)] [987654321] 连接弹幕服务器 Wss 127.0.0.1:9 房间: 987654321 TokenLength: 20
+[21:56:01 WRN (BililiveRecorder.Core.Room)] [987654321] 连接弹幕服务器时出错
+System.Net.WebSockets.WebSocketException (0x80004005): Unable to connect to the remote server
+ ---> System.Net.Http.HttpRequestException: 由于目标计算机积极拒绝，无法连接。 (127.0.0.1:9)
+ ---> System.Net.Sockets.SocketException (10061): 由于目标计算机积极拒绝，无法连接。
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.ClientWebSocket.ConnectAsyncCore(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken)
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuTransportWebSocket.ConnectAsync(String host, Int32 port, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuTransportWebSocket.cs:line 85
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuClient.ConnectAsync(Int32 roomId, DanmakuTransportMode transportMode, String bindAddress, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuClient.cs:line 100
+   at BililiveRecorder.Core.Room.<>c__DisplayClass106_0.<<StartDamakuConnection>b__0>d.MoveNext() in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Room.cs:line 436
+[21:56:01 DBG (BililiveRecorder.Core.Api.Danmaku.DanmakuClient)] [987654321] 连接弹幕服务器 Wss 127.0.0.1:9 房间: 987654321 TokenLength: 20
+[21:56:03 WRN (BililiveRecorder.Core.Room)] [987654321] 连接弹幕服务器时出错
+System.Net.WebSockets.WebSocketException (0x80004005): Unable to connect to the remote server
+ ---> System.Net.Http.HttpRequestException: 由于目标计算机积极拒绝，无法连接。 (127.0.0.1:9)
+ ---> System.Net.Sockets.SocketException (10061): 由于目标计算机积极拒绝，无法连接。
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.ClientWebSocket.ConnectAsyncCore(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken)
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuTransportWebSocket.ConnectAsync(String host, Int32 port, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuTransportWebSocket.cs:line 85
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuClient.ConnectAsync(Int32 roomId, DanmakuTransportMode transportMode, String bindAddress, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuClient.cs:line 100
+   at BililiveRecorder.Core.Room.<>c__DisplayClass106_0.<<StartDamakuConnection>b__0>d.MoveNext() in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Room.cs:line 436
+[21:56:10 DBG (BililiveRecorder.Core.Api.Danmaku.DanmakuClient)] [987654321] 连接弹幕服务器 Wss 127.0.0.1:9 房间: 987654321 TokenLength: 20
+[21:56:12 WRN (BililiveRecorder.Core.Room)] [987654321] 连接弹幕服务器时出错
+System.Net.WebSockets.WebSocketException (0x80004005): Unable to connect to the remote server
+ ---> System.Net.Http.HttpRequestException: 由于目标计算机积极拒绝，无法连接。 (127.0.0.1:9)
+ ---> System.Net.Sockets.SocketException (10061): 由于目标计算机积极拒绝，无法连接。
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.ClientWebSocket.ConnectAsyncCore(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken)
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuTransportWebSocket.ConnectAsync(String host, Int32 port, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuTransportWebSocket.cs:line 85
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuClient.ConnectAsync(Int32 roomId, DanmakuTransportMode transportMode, String bindAddress, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuClient.cs:line 100
+   at BililiveRecorder.Core.Room.<>c__DisplayClass106_0.<<StartDamakuConnection>b__0>d.MoveNext() in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Room.cs:line 436
+[21:56:12 DBG (BililiveRecorder.Core.Api.Danmaku.DanmakuClient)] [987654321] 连接弹幕服务器 Wss 127.0.0.1:9 房间: 987654321 TokenLength: 20
+[21:56:14 WRN (BililiveRecorder.Core.Room)] [987654321] 连接弹幕服务器时出错
+System.Net.WebSockets.WebSocketException (0x80004005): Unable to connect to the remote server
+ ---> System.Net.Http.HttpRequestException: 由于目标计算机积极拒绝，无法连接。 (127.0.0.1:9)
+ ---> System.Net.Sockets.SocketException (10061): 由于目标计算机积极拒绝，无法连接。
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.ClientWebSocket.ConnectAsyncCore(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken)
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuTransportWebSocket.ConnectAsync(String host, Int32 port, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuTransportWebSocket.cs:line 85
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuClient.ConnectAsync(Int32 roomId, DanmakuTransportMode transportMode, String bindAddress, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuClient.cs:line 100
+   at BililiveRecorder.Core.Room.<>c__DisplayClass106_0.<<StartDamakuConnection>b__0>d.MoveNext() in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Room.cs:line 436
+[21:56:21 DBG (BililiveRecorder.Core.Api.Danmaku.DanmakuClient)] [987654321] 连接弹幕服务器 Wss 127.0.0.1:9 房间: 987654321 TokenLength: 20
+[21:56:23 WRN (BililiveRecorder.Core.Room)] [987654321] 连接弹幕服务器时出错
+System.Net.WebSockets.WebSocketException (0x80004005): Unable to connect to the remote server
+ ---> System.Net.Http.HttpRequestException: 由于目标计算机积极拒绝，无法连接。 (127.0.0.1:9)
+ ---> System.Net.Sockets.SocketException (10061): 由于目标计算机积极拒绝，无法连接。
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.ClientWebSocket.ConnectAsyncCore(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken)
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuTransportWebSocket.ConnectAsync(String host, Int32 port, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuTransportWebSocket.cs:line 85
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuClient.ConnectAsync(Int32 roomId, DanmakuTransportMode transportMode, String bindAddress, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuClient.cs:line 100
+   at BililiveRecorder.Core.Room.<>c__DisplayClass106_0.<<StartDamakuConnection>b__0>d.MoveNext() in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Room.cs:line 436
+[21:56:23 DBG (BililiveRecorder.Core.Api.Danmaku.DanmakuClient)] [987654321] 连接弹幕服务器 Wss 127.0.0.1:9 房间: 987654321 TokenLength: 20
+[21:56:26 WRN (BililiveRecorder.Core.Room)] [987654321] 连接弹幕服务器时出错
+System.Net.WebSockets.WebSocketException (0x80004005): Unable to connect to the remote server
+ ---> System.Net.Http.HttpRequestException: 由于目标计算机积极拒绝，无法连接。 (127.0.0.1:9)
+ ---> System.Net.Sockets.SocketException (10061): 由于目标计算机积极拒绝，无法连接。
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.ClientWebSocket.ConnectAsyncCore(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken)
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuTransportWebSocket.ConnectAsync(String host, Int32 port, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuTransportWebSocket.cs:line 85
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuClient.ConnectAsync(Int32 roomId, DanmakuTransportMode transportMode, String bindAddress, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuClient.cs:line 100
+   at BililiveRecorder.Core.Room.<>c__DisplayClass106_0.<<StartDamakuConnection>b__0>d.MoveNext() in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Room.cs:line 436
+[21:56:32 DBG (BililiveRecorder.Core.Api.Danmaku.DanmakuClient)] [987654321] 连接弹幕服务器 Wss 127.0.0.1:9 房间: 987654321 TokenLength: 20
+[21:56:34 WRN (BililiveRecorder.Core.Room)] [987654321] 连接弹幕服务器时出错
+System.Net.WebSockets.WebSocketException (0x80004005): Unable to connect to the remote server
+ ---> System.Net.Http.HttpRequestException: 由于目标计算机积极拒绝，无法连接。 (127.0.0.1:9)
+ ---> System.Net.Sockets.SocketException (10061): 由于目标计算机积极拒绝，无法连接。
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.ClientWebSocket.ConnectAsyncCore(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken)
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuTransportWebSocket.ConnectAsync(String host, Int32 port, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuTransportWebSocket.cs:line 85
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuClient.ConnectAsync(Int32 roomId, DanmakuTransportMode transportMode, String bindAddress, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuClient.cs:line 100
+   at BililiveRecorder.Core.Room.<>c__DisplayClass106_0.<<StartDamakuConnection>b__0>d.MoveNext() in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Room.cs:line 436
+[21:56:35 DBG (BililiveRecorder.Core.Api.Danmaku.DanmakuClient)] [987654321] 连接弹幕服务器 Wss 127.0.0.1:9 房间: 987654321 TokenLength: 20
+[21:56:37 WRN (BililiveRecorder.Core.Room)] [987654321] 连接弹幕服务器时出错
+System.Net.WebSockets.WebSocketException (0x80004005): Unable to connect to the remote server
+ ---> System.Net.Http.HttpRequestException: 由于目标计算机积极拒绝，无法连接。 (127.0.0.1:9)
+ ---> System.Net.Sockets.SocketException (10061): 由于目标计算机积极拒绝，无法连接。
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.ClientWebSocket.ConnectAsyncCore(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken)
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuTransportWebSocket.ConnectAsync(String host, Int32 port, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuTransportWebSocket.cs:line 85
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuClient.ConnectAsync(Int32 roomId, DanmakuTransportMode transportMode, String bindAddress, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuClient.cs:line 100
+   at BililiveRecorder.Core.Room.<>c__DisplayClass106_0.<<StartDamakuConnection>b__0>d.MoveNext() in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Room.cs:line 436
+[21:56:42 INF ()] [] Ctrl+C pressed. Exiting
+[21:56:42 INF ()] [] Shutdown in progress.
+[21:56:42 DBG (BililiveRecorder.Core.Recorder)] [] Dispose called
+[21:56:42 DBG (BililiveRecorder.Core.Config.ConfigParser)] [] Skipping write config because DisableConfigSave is true.
+[21:56:42 DBG (BililiveRecorder.Core.Recording.StandardRecordTask)] [987654321] 录制被取消
+System.OperationCanceledException: The operation was canceled.
+   at System.Threading.CancellationToken.ThrowOperationCanceledException()
+   at System.IO.Pipelines.Pipe.GetReadAsyncResult()
+   at BililiveRecorder.Flv.Parser.FlvTagPipeReader.ReadNextTagAsync(CancellationToken cancellationToken)
+   at BililiveRecorder.Flv.Parser.FlvTagPipeReader.ReadTagAsync(CancellationToken token) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Flv\Parser\FlvTagPipeReader.cs:line 350
+   at BililiveRecorder.Flv.Grouping.TagGroupReader.ReadGroupAsync(CancellationToken token) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Flv\Grouping\TagGroupReader.cs:line 89
+   at BililiveRecorder.Core.Recording.StandardRecordTask.RecordingLoopAsync() in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Recording\StandardRecordTask.cs:line 176
+[21:56:42 INF (BililiveRecorder.Core.Recording.StandardRecordTask)] [987654321] 录制结束

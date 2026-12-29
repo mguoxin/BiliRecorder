@@ -1,0 +1,472 @@
+[17:11:05 INF (Microsoft.Hosting.Lifetime)] [] Now listening on: http://127.0.0.1:12057
+[17:11:05 INF (Microsoft.Hosting.Lifetime)] [] Application started. Press Ctrl+C to shut down.
+[17:11:05 INF (Microsoft.Hosting.Lifetime)] [] Hosting environment: Production
+[17:11:05 INF (Microsoft.Hosting.Lifetime)] [] Content root path: C:\Users\kglpl\Desktop\BiliRecorder\experiments\0b-v2.20.0\BililiveRecorder.Cli\bin\Debug\net8.0\
+[17:11:05 INF ()] [] Web host started.
+[17:11:05 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:12057/api/version - null null
+[17:11:05 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[17:11:05 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetVersion", controller = "Version"}. Executing controller action with signature BililiveRecorder.Web.Models.RecorderVersion GetVersion() on controller BililiveRecorder.Web.Api.VersionController (BililiveRecorder.Web).
+[17:11:05 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor)] [] Executing ObjectResult, writing value of type 'BililiveRecorder.Web.Models.RecorderVersion'.
+[17:11:05 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web) in 39.266ms
+[17:11:05 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[17:11:05 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:12057/api/version - 200 1055 application/json; charset=utf-8 74.8027ms
+[17:17:21 INF (Microsoft.Hosting.Lifetime)] [] Now listening on: http://127.0.0.1:2596
+[17:17:21 INF (Microsoft.Hosting.Lifetime)] [] Application started. Press Ctrl+C to shut down.
+[17:17:21 INF (Microsoft.Hosting.Lifetime)] [] Hosting environment: Production
+[17:17:21 INF (Microsoft.Hosting.Lifetime)] [] Content root path: C:\Users\kglpl\Desktop\BiliRecorder\experiments\0b-v2.20.0\BililiveRecorder.Cli\bin\Debug\net8.0\
+[17:17:21 INF ()] [] Web host started.
+[17:17:21 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:2596/api/version - null null
+[17:17:21 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[17:17:21 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetVersion", controller = "Version"}. Executing controller action with signature BililiveRecorder.Web.Models.RecorderVersion GetVersion() on controller BililiveRecorder.Web.Api.VersionController (BililiveRecorder.Web).
+[17:17:21 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor)] [] Executing ObjectResult, writing value of type 'BililiveRecorder.Web.Models.RecorderVersion'.
+[17:17:21 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web) in 45.3921ms
+[17:17:21 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[17:17:21 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:2596/api/version - 200 1055 application/json; charset=utf-8 82.8361ms
+[17:17:22 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:2596/ui/ - null null
+[17:17:22 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.DynamicHtmlController.GetWebUIAsync (BililiveRecorder.Web)'
+[17:17:22 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetWebUI", controller = "DynamicHtml"}. Executing controller action with signature System.Threading.Tasks.Task GetWebUIAsync() on controller BililiveRecorder.Web.DynamicHtmlController (BililiveRecorder.Web).
+[17:17:22 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.DynamicHtmlController.GetWebUIAsync (BililiveRecorder.Web) in 146.5684ms
+[17:17:22 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.DynamicHtmlController.GetWebUIAsync (BililiveRecorder.Web)'
+[17:17:22 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:2596/ui/ - 200 null text/html; encoding=utf-8 153.5643ms
+[17:17:22 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:2596/assets/is-browser-D-i7FcU5.js - null null
+[17:17:22 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:2596/assets/Button-CkIripCS.js - null null
+[17:17:22 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:2596/assets/get-slot-DVcd6PYC.js - null null
+[17:17:22 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:2596/ui/assets/index-CLNpOYP6.css - null null
+[17:17:22 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:2596/ui/assets/index-CZt3ZwRS.js - null null
+[17:17:22 INF (Microsoft.AspNetCore.Cors.Infrastructure.CorsService)] [] CORS policy execution successful.
+[17:17:22 INF (Microsoft.AspNetCore.Cors.Infrastructure.CorsService)] [] CORS policy execution successful.
+[17:17:22 INF (Microsoft.AspNetCore.Cors.Infrastructure.CorsService)] [] CORS policy execution successful.
+[17:17:22 INF (Microsoft.AspNetCore.Cors.Infrastructure.CorsService)] [] CORS policy execution successful.
+[17:17:22 INF (Microsoft.AspNetCore.Cors.Infrastructure.CorsService)] [] CORS policy execution successful.
+[17:17:22 INF (Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware)] [] Sending file. Request path: '/404.html'. Physical path: 'N/A'
+[17:17:22 INF (Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware)] [] Sending file. Request path: '/404.html'. Physical path: 'N/A'
+[17:17:22 INF (Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware)] [] Sending file. Request path: '/404.html'. Physical path: 'N/A'
+[17:17:22 INF (Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware)] [] Sending file. Request path: '/ui/assets/index-CLNpOYP6.css'. Physical path: 'N/A'
+[17:17:22 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:2596/assets/get-slot-DVcd6PYC.js - 404 69 text/html; charset=utf-8 8.5726ms
+[17:17:22 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:2596/assets/is-browser-D-i7FcU5.js - 404 69 text/html; charset=utf-8 9.3096ms
+[17:17:22 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:2596/assets/Button-CkIripCS.js - 404 69 text/html; charset=utf-8 8.886ms
+[17:17:22 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:2596/ui/assets/index-CLNpOYP6.css - 200 8359 text/css; charset=utf-8 8.8987ms
+[17:17:22 INF (Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware)] [] Sending file. Request path: '/ui/assets/index-CZt3ZwRS.js'. Physical path: 'N/A'
+[17:17:22 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:2596/ui/assets/index-CZt3ZwRS.js - 200 734644 text/javascript; charset=utf-8 28.5085ms
+[17:17:22 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:2596/ui/assets/Button-CkIripCS.js - null null
+[17:17:22 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:2596/ui/assets/is-browser-D-i7FcU5.js - null null
+[17:17:22 INF (Microsoft.AspNetCore.Cors.Infrastructure.CorsService)] [] CORS policy execution successful.
+[17:17:22 INF (Microsoft.AspNetCore.Cors.Infrastructure.CorsService)] [] CORS policy execution successful.
+[17:17:22 INF (Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware)] [] Sending file. Request path: '/ui/assets/Button-CkIripCS.js'. Physical path: 'N/A'
+[17:17:22 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:2596/ui/assets/Button-CkIripCS.js - 200 39003 text/javascript; charset=utf-8 1.1822ms
+[17:17:22 INF (Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware)] [] Sending file. Request path: '/ui/assets/is-browser-D-i7FcU5.js'. Physical path: 'N/A'
+[17:17:22 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:2596/ui/assets/is-browser-D-i7FcU5.js - 200 95238 text/javascript; charset=utf-8 1.631ms
+[17:17:22 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:2596/ui/assets/get-slot-DVcd6PYC.js - null null
+[17:17:22 INF (Microsoft.AspNetCore.Cors.Infrastructure.CorsService)] [] CORS policy execution successful.
+[17:17:22 INF (Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware)] [] Sending file. Request path: '/ui/assets/get-slot-DVcd6PYC.js'. Physical path: 'N/A'
+[17:17:22 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:2596/ui/assets/get-slot-DVcd6PYC.js - 200 35148 text/javascript; charset=utf-8 2.884ms
+[17:17:22 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:2596/ui/favicon.svg - null null
+[17:17:22 INF (Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware)] [] Sending file. Request path: '/ui/favicon.svg'. Physical path: 'N/A'
+[17:17:22 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:2596/ui/favicon.svg - 200 2329 image/svg+xml 1.6541ms
+[17:17:22 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:2596/api/version - application/json null
+[17:17:22 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[17:17:22 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetVersion", controller = "Version"}. Executing controller action with signature BililiveRecorder.Web.Models.RecorderVersion GetVersion() on controller BililiveRecorder.Web.Api.VersionController (BililiveRecorder.Web).
+[17:17:22 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor)] [] Executing ObjectResult, writing value of type 'BililiveRecorder.Web.Models.RecorderVersion'.
+[17:17:22 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web) in 2.1936ms
+[17:17:22 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[17:17:22 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:2596/api/version - 200 1055 application/json; charset=utf-8 16.1201ms
+[17:17:22 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:2596/ui/favicon.ico - null null
+[17:17:22 INF (Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware)] [] Sending file. Request path: '/ui/favicon.ico'. Physical path: 'N/A'
+[17:17:22 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:2596/ui/favicon.ico - 200 16393 image/x-icon 1.7585ms
+[17:17:23 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:2596/api/version - null null
+[17:17:23 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[17:17:23 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetVersion", controller = "Version"}. Executing controller action with signature BililiveRecorder.Web.Models.RecorderVersion GetVersion() on controller BililiveRecorder.Web.Api.VersionController (BililiveRecorder.Web).
+[17:17:23 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor)] [] Executing ObjectResult, writing value of type 'BililiveRecorder.Web.Models.RecorderVersion'.
+[17:17:23 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web) in 1.3584ms
+[17:17:23 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[17:17:23 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:2596/api/version - 200 1055 application/json; charset=utf-8 3.2006ms
+[17:17:23 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:2596/ui/ - null null
+[17:17:23 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.DynamicHtmlController.GetWebUIAsync (BililiveRecorder.Web)'
+[17:17:23 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetWebUI", controller = "DynamicHtml"}. Executing controller action with signature System.Threading.Tasks.Task GetWebUIAsync() on controller BililiveRecorder.Web.DynamicHtmlController (BililiveRecorder.Web).
+[17:17:23 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.DynamicHtmlController.GetWebUIAsync (BililiveRecorder.Web) in 5.5322ms
+[17:17:23 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.DynamicHtmlController.GetWebUIAsync (BililiveRecorder.Web)'
+[17:17:23 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:2596/ui/ - 200 null text/html; encoding=utf-8 7.4786ms
+[17:17:24 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:2596/api/version - null null
+[17:17:24 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[17:17:24 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetVersion", controller = "Version"}. Executing controller action with signature BililiveRecorder.Web.Models.RecorderVersion GetVersion() on controller BililiveRecorder.Web.Api.VersionController (BililiveRecorder.Web).
+[17:17:24 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor)] [] Executing ObjectResult, writing value of type 'BililiveRecorder.Web.Models.RecorderVersion'.
+[17:17:24 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web) in 0.9854ms
+[17:17:24 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[17:17:24 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:2596/api/version - 200 1055 application/json; charset=utf-8 2.7709ms
+[17:17:24 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:2596/ui/ - null null
+[17:17:24 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.DynamicHtmlController.GetWebUIAsync (BililiveRecorder.Web)'
+[17:17:24 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetWebUI", controller = "DynamicHtml"}. Executing controller action with signature System.Threading.Tasks.Task GetWebUIAsync() on controller BililiveRecorder.Web.DynamicHtmlController (BililiveRecorder.Web).
+[17:17:24 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.DynamicHtmlController.GetWebUIAsync (BililiveRecorder.Web) in 5.3666ms
+[17:17:24 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.DynamicHtmlController.GetWebUIAsync (BililiveRecorder.Web)'
+[17:17:24 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:2596/ui/ - 200 null text/html; encoding=utf-8 6.9118ms
+[17:17:24 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:2596/assets/Button-CkIripCS.js - null null
+[17:17:24 INF (Microsoft.AspNetCore.Cors.Infrastructure.CorsService)] [] CORS policy execution successful.
+[17:17:24 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:2596/assets/is-browser-D-i7FcU5.js - null null
+[17:17:24 INF (Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware)] [] Sending file. Request path: '/404.html'. Physical path: 'N/A'
+[17:17:24 INF (Microsoft.AspNetCore.Cors.Infrastructure.CorsService)] [] CORS policy execution successful.
+[17:17:24 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:2596/assets/get-slot-DVcd6PYC.js - null null
+[17:17:24 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:2596/assets/Button-CkIripCS.js - 404 69 text/html; charset=utf-8 2.2692ms
+[17:17:24 INF (Microsoft.AspNetCore.Cors.Infrastructure.CorsService)] [] CORS policy execution successful.
+[17:17:24 INF (Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware)] [] Sending file. Request path: '/404.html'. Physical path: 'N/A'
+[17:17:24 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:2596/assets/is-browser-D-i7FcU5.js - 404 69 text/html; charset=utf-8 2.0776ms
+[17:17:24 INF (Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware)] [] Sending file. Request path: '/404.html'. Physical path: 'N/A'
+[17:17:24 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:2596/assets/get-slot-DVcd6PYC.js - 404 69 text/html; charset=utf-8 1.9132ms
+[17:17:24 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:2596/api/version - application/json null
+[17:17:24 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[17:17:24 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetVersion", controller = "Version"}. Executing controller action with signature BililiveRecorder.Web.Models.RecorderVersion GetVersion() on controller BililiveRecorder.Web.Api.VersionController (BililiveRecorder.Web).
+[17:17:24 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor)] [] Executing ObjectResult, writing value of type 'BililiveRecorder.Web.Models.RecorderVersion'.
+[17:17:24 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web) in 1.098ms
+[17:17:24 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[17:17:24 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:2596/api/version - 200 1055 application/json; charset=utf-8 2.7968ms
+[17:17:25 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:2596/api/version - null null
+[17:17:25 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[17:17:25 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetVersion", controller = "Version"}. Executing controller action with signature BililiveRecorder.Web.Models.RecorderVersion GetVersion() on controller BililiveRecorder.Web.Api.VersionController (BililiveRecorder.Web).
+[17:17:25 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor)] [] Executing ObjectResult, writing value of type 'BililiveRecorder.Web.Models.RecorderVersion'.
+[17:17:25 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web) in 0.8289ms
+[17:17:25 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[17:17:25 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:2596/api/version - 200 1055 application/json; charset=utf-8 2.0355ms
+[17:18:40 INF (Microsoft.Hosting.Lifetime)] [] Now listening on: http://127.0.0.1:2740
+[17:18:40 INF (Microsoft.Hosting.Lifetime)] [] Application started. Press Ctrl+C to shut down.
+[17:18:40 INF (Microsoft.Hosting.Lifetime)] [] Hosting environment: Production
+[17:18:40 INF (Microsoft.Hosting.Lifetime)] [] Content root path: C:\Users\kglpl\Desktop\BiliRecorder\experiments\0b-v2.20.0\BililiveRecorder.Cli\bin\Debug\net8.0\
+[17:18:40 INF ()] [] Web host started.
+[17:18:40 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:2740/api/version - null null
+[17:18:40 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[17:18:40 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetVersion", controller = "Version"}. Executing controller action with signature BililiveRecorder.Web.Models.RecorderVersion GetVersion() on controller BililiveRecorder.Web.Api.VersionController (BililiveRecorder.Web).
+[17:18:40 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor)] [] Executing ObjectResult, writing value of type 'BililiveRecorder.Web.Models.RecorderVersion'.
+[17:18:40 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web) in 40.3941ms
+[17:18:40 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[17:18:40 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:2740/api/version - 200 1055 application/json; charset=utf-8 76.2057ms
+[17:18:41 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:2740/ui/ - null null
+[17:18:41 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.DynamicHtmlController.GetWebUIAsync (BililiveRecorder.Web)'
+[17:18:41 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetWebUI", controller = "DynamicHtml"}. Executing controller action with signature System.Threading.Tasks.Task GetWebUIAsync() on controller BililiveRecorder.Web.DynamicHtmlController (BililiveRecorder.Web).
+[17:18:41 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.DynamicHtmlController.GetWebUIAsync (BililiveRecorder.Web) in 149.7818ms
+[17:18:41 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.DynamicHtmlController.GetWebUIAsync (BililiveRecorder.Web)'
+[17:18:41 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:2740/ui/ - 200 null text/html; encoding=utf-8 158.2869ms
+[17:18:41 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:2740/ui/assets/index-CLNpOYP6.css - null null
+[17:18:41 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:2740/assets/Button-CkIripCS.js - null null
+[17:18:41 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:2740/assets/is-browser-D-i7FcU5.js - null null
+[17:18:41 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:2740/assets/get-slot-DVcd6PYC.js - null null
+[17:18:41 INF (Microsoft.AspNetCore.Cors.Infrastructure.CorsService)] [] CORS policy execution successful.
+[17:18:41 INF (Microsoft.AspNetCore.Cors.Infrastructure.CorsService)] [] CORS policy execution successful.
+[17:18:41 INF (Microsoft.AspNetCore.Cors.Infrastructure.CorsService)] [] CORS policy execution successful.
+[17:18:41 INF (Microsoft.AspNetCore.Cors.Infrastructure.CorsService)] [] CORS policy execution successful.
+[17:18:41 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:2740/ui/assets/index-CZt3ZwRS.js - null null
+[17:18:41 INF (Microsoft.AspNetCore.Cors.Infrastructure.CorsService)] [] CORS policy execution successful.
+[17:18:41 INF (Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware)] [] Sending file. Request path: '/404.html'. Physical path: 'N/A'
+[17:18:41 INF (Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware)] [] Sending file. Request path: '/ui/assets/index-CLNpOYP6.css'. Physical path: 'N/A'
+[17:18:41 INF (Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware)] [] Sending file. Request path: '/404.html'. Physical path: 'N/A'
+[17:18:41 INF (Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware)] [] Sending file. Request path: '/404.html'. Physical path: 'N/A'
+[17:18:41 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:2740/assets/is-browser-D-i7FcU5.js - 404 69 text/html; charset=utf-8 9.2952ms
+[17:18:41 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:2740/assets/get-slot-DVcd6PYC.js - 404 69 text/html; charset=utf-8 9.1461ms
+[17:18:41 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:2740/ui/assets/index-CLNpOYP6.css - 200 8359 text/css; charset=utf-8 9.4895ms
+[17:18:41 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:2740/assets/Button-CkIripCS.js - 404 69 text/html; charset=utf-8 9.6527ms
+[17:18:41 INF (Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware)] [] Sending file. Request path: '/ui/assets/index-CZt3ZwRS.js'. Physical path: 'N/A'
+[17:18:41 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:2740/ui/assets/index-CZt3ZwRS.js - 200 734644 text/javascript; charset=utf-8 14.6316ms
+[17:18:41 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:2740/ui/assets/Button-CkIripCS.js - null null
+[17:18:41 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:2740/ui/assets/is-browser-D-i7FcU5.js - null null
+[17:18:41 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:2740/ui/assets/get-slot-DVcd6PYC.js - null null
+[17:18:41 INF (Microsoft.AspNetCore.Cors.Infrastructure.CorsService)] [] CORS policy execution successful.
+[17:18:41 INF (Microsoft.AspNetCore.Cors.Infrastructure.CorsService)] [] CORS policy execution successful.
+[17:18:41 INF (Microsoft.AspNetCore.Cors.Infrastructure.CorsService)] [] CORS policy execution successful.
+[17:18:41 INF (Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware)] [] Sending file. Request path: '/ui/assets/get-slot-DVcd6PYC.js'. Physical path: 'N/A'
+[17:18:41 INF (Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware)] [] Sending file. Request path: '/ui/assets/Button-CkIripCS.js'. Physical path: 'N/A'
+[17:18:41 INF (Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware)] [] Sending file. Request path: '/ui/assets/is-browser-D-i7FcU5.js'. Physical path: 'N/A'
+[17:18:41 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:2740/ui/assets/get-slot-DVcd6PYC.js - 200 35148 text/javascript; charset=utf-8 1.5877ms
+[17:18:41 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:2740/ui/assets/Button-CkIripCS.js - 200 39003 text/javascript; charset=utf-8 1.6885ms
+[17:18:41 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:2740/ui/assets/is-browser-D-i7FcU5.js - 200 95238 text/javascript; charset=utf-8 1.9494ms
+[17:18:41 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:2740/ui/favicon.svg - null null
+[17:18:41 INF (Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware)] [] Sending file. Request path: '/ui/favicon.svg'. Physical path: 'N/A'
+[17:18:41 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:2740/ui/favicon.svg - 200 2329 image/svg+xml 1.6906ms
+[17:18:41 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:2740/api/version - application/json null
+[17:18:41 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[17:18:41 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetVersion", controller = "Version"}. Executing controller action with signature BililiveRecorder.Web.Models.RecorderVersion GetVersion() on controller BililiveRecorder.Web.Api.VersionController (BililiveRecorder.Web).
+[17:18:41 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor)] [] Executing ObjectResult, writing value of type 'BililiveRecorder.Web.Models.RecorderVersion'.
+[17:18:41 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web) in 2.8127ms
+[17:18:41 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[17:18:41 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:2740/api/version - 200 1055 application/json; charset=utf-8 15.5855ms
+[17:18:41 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:2740/ui/favicon.ico - null null
+[17:18:41 INF (Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware)] [] Sending file. Request path: '/ui/favicon.ico'. Physical path: 'N/A'
+[17:18:41 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:2740/ui/favicon.ico - 200 16393 image/x-icon 1.1345ms
+[17:18:42 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:2740/api/version - null null
+[17:18:42 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[17:18:42 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetVersion", controller = "Version"}. Executing controller action with signature BililiveRecorder.Web.Models.RecorderVersion GetVersion() on controller BililiveRecorder.Web.Api.VersionController (BililiveRecorder.Web).
+[17:18:42 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor)] [] Executing ObjectResult, writing value of type 'BililiveRecorder.Web.Models.RecorderVersion'.
+[17:18:42 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web) in 1.6801ms
+[17:18:42 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[17:18:42 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:2740/api/version - 200 1055 application/json; charset=utf-8 3.9041ms
+[17:18:42 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:2740/ui/ - null null
+[17:18:42 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.DynamicHtmlController.GetWebUIAsync (BililiveRecorder.Web)'
+[17:18:42 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetWebUI", controller = "DynamicHtml"}. Executing controller action with signature System.Threading.Tasks.Task GetWebUIAsync() on controller BililiveRecorder.Web.DynamicHtmlController (BililiveRecorder.Web).
+[17:18:42 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.DynamicHtmlController.GetWebUIAsync (BililiveRecorder.Web) in 3.629ms
+[17:18:42 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.DynamicHtmlController.GetWebUIAsync (BililiveRecorder.Web)'
+[17:18:42 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:2740/ui/ - 200 null text/html; encoding=utf-8 5.3936ms
+[17:18:43 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:2740/api/version - null null
+[17:18:43 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[17:18:43 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetVersion", controller = "Version"}. Executing controller action with signature BililiveRecorder.Web.Models.RecorderVersion GetVersion() on controller BililiveRecorder.Web.Api.VersionController (BililiveRecorder.Web).
+[17:18:43 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor)] [] Executing ObjectResult, writing value of type 'BililiveRecorder.Web.Models.RecorderVersion'.
+[17:18:43 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web) in 0.9213ms
+[17:18:43 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[17:18:43 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:2740/api/version - 200 1055 application/json; charset=utf-8 2.6028ms
+[17:18:43 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:2740/ui/ - null null
+[17:18:43 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.DynamicHtmlController.GetWebUIAsync (BililiveRecorder.Web)'
+[17:18:43 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetWebUI", controller = "DynamicHtml"}. Executing controller action with signature System.Threading.Tasks.Task GetWebUIAsync() on controller BililiveRecorder.Web.DynamicHtmlController (BililiveRecorder.Web).
+[17:18:43 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.DynamicHtmlController.GetWebUIAsync (BililiveRecorder.Web) in 6.5769ms
+[17:18:43 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.DynamicHtmlController.GetWebUIAsync (BililiveRecorder.Web)'
+[17:18:43 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:2740/ui/ - 200 null text/html; encoding=utf-8 8.159ms
+[17:18:43 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:2740/assets/is-browser-D-i7FcU5.js - null null
+[17:18:43 INF (Microsoft.AspNetCore.Cors.Infrastructure.CorsService)] [] CORS policy execution successful.
+[17:18:43 INF (Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware)] [] Sending file. Request path: '/404.html'. Physical path: 'N/A'
+[17:18:43 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:2740/assets/is-browser-D-i7FcU5.js - 404 69 text/html; charset=utf-8 3.1536ms
+[17:18:43 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:2740/assets/Button-CkIripCS.js - null null
+[17:18:43 INF (Microsoft.AspNetCore.Cors.Infrastructure.CorsService)] [] CORS policy execution successful.
+[17:18:43 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:2740/assets/get-slot-DVcd6PYC.js - null null
+[17:18:43 INF (Microsoft.AspNetCore.Cors.Infrastructure.CorsService)] [] CORS policy execution successful.
+[17:18:43 INF (Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware)] [] Sending file. Request path: '/404.html'. Physical path: 'N/A'
+[17:18:43 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:2740/assets/Button-CkIripCS.js - 404 69 text/html; charset=utf-8 7.44ms
+[17:18:43 INF (Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware)] [] Sending file. Request path: '/404.html'. Physical path: 'N/A'
+[17:18:43 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:2740/assets/get-slot-DVcd6PYC.js - 404 69 text/html; charset=utf-8 10.0209ms
+[17:18:43 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:2740/api/version - application/json null
+[17:18:43 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[17:18:43 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetVersion", controller = "Version"}. Executing controller action with signature BililiveRecorder.Web.Models.RecorderVersion GetVersion() on controller BililiveRecorder.Web.Api.VersionController (BililiveRecorder.Web).
+[17:18:43 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor)] [] Executing ObjectResult, writing value of type 'BililiveRecorder.Web.Models.RecorderVersion'.
+[17:18:43 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web) in 0.8884ms
+[17:18:43 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[17:18:43 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:2740/api/version - 200 1055 application/json; charset=utf-8 2.8161ms
+[17:18:44 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:2740/api/version - null null
+[17:18:44 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[17:18:44 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetVersion", controller = "Version"}. Executing controller action with signature BililiveRecorder.Web.Models.RecorderVersion GetVersion() on controller BililiveRecorder.Web.Api.VersionController (BililiveRecorder.Web).
+[17:18:44 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor)] [] Executing ObjectResult, writing value of type 'BililiveRecorder.Web.Models.RecorderVersion'.
+[17:18:44 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web) in 1.0067ms
+[17:18:44 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[17:18:44 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:2740/api/version - 200 1055 application/json; charset=utf-8 2.1817ms
+[17:19:46 INF (Microsoft.Hosting.Lifetime)] [] Now listening on: http://127.0.0.1:5724
+[17:19:46 INF (Microsoft.Hosting.Lifetime)] [] Application started. Press Ctrl+C to shut down.
+[17:19:46 INF (Microsoft.Hosting.Lifetime)] [] Hosting environment: Production
+[17:19:46 INF (Microsoft.Hosting.Lifetime)] [] Content root path: C:\Users\kglpl\Desktop\BiliRecorder\experiments\0b-v2.20.0\BililiveRecorder.Cli\bin\Debug\net8.0\
+[17:19:46 INF ()] [] Web host started.
+[17:19:46 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:5724/api/version - null null
+[17:19:46 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[17:19:46 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetVersion", controller = "Version"}. Executing controller action with signature BililiveRecorder.Web.Models.RecorderVersion GetVersion() on controller BililiveRecorder.Web.Api.VersionController (BililiveRecorder.Web).
+[17:19:46 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor)] [] Executing ObjectResult, writing value of type 'BililiveRecorder.Web.Models.RecorderVersion'.
+[17:19:46 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web) in 42.6274ms
+[17:19:46 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[17:19:46 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:5724/api/version - 200 1055 application/json; charset=utf-8 81.819ms
+[17:19:47 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:5724/ui/ - null null
+[17:19:47 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.DynamicHtmlController.GetWebUIAsync (BililiveRecorder.Web)'
+[17:19:47 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetWebUI", controller = "DynamicHtml"}. Executing controller action with signature System.Threading.Tasks.Task GetWebUIAsync() on controller BililiveRecorder.Web.DynamicHtmlController (BililiveRecorder.Web).
+[17:19:47 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.DynamicHtmlController.GetWebUIAsync (BililiveRecorder.Web) in 146.8129ms
+[17:19:47 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.DynamicHtmlController.GetWebUIAsync (BililiveRecorder.Web)'
+[17:19:47 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:5724/ui/ - 200 null text/html; encoding=utf-8 155.4733ms
+[17:19:47 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:5724/assets/Button-CkIripCS.js - null null
+[17:19:47 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:5724/assets/is-browser-D-i7FcU5.js - null null
+[17:19:47 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:5724/assets/get-slot-DVcd6PYC.js - null null
+[17:19:47 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:5724/ui/assets/index-CLNpOYP6.css - null null
+[17:19:47 INF (Microsoft.AspNetCore.Cors.Infrastructure.CorsService)] [] CORS policy execution successful.
+[17:19:47 INF (Microsoft.AspNetCore.Cors.Infrastructure.CorsService)] [] CORS policy execution successful.
+[17:19:47 INF (Microsoft.AspNetCore.Cors.Infrastructure.CorsService)] [] CORS policy execution successful.
+[17:19:47 INF (Microsoft.AspNetCore.Cors.Infrastructure.CorsService)] [] CORS policy execution successful.
+[17:19:47 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:5724/ui/assets/index-CZt3ZwRS.js - null null
+[17:19:47 INF (Microsoft.AspNetCore.Cors.Infrastructure.CorsService)] [] CORS policy execution successful.
+[17:19:47 INF (Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware)] [] Sending file. Request path: '/404.html'. Physical path: 'N/A'
+[17:19:47 INF (Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware)] [] Sending file. Request path: '/404.html'. Physical path: 'N/A'
+[17:19:47 INF (Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware)] [] Sending file. Request path: '/404.html'. Physical path: 'N/A'
+[17:19:47 INF (Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware)] [] Sending file. Request path: '/ui/assets/index-CLNpOYP6.css'. Physical path: 'N/A'
+[17:19:47 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:5724/assets/get-slot-DVcd6PYC.js - 404 69 text/html; charset=utf-8 8.7889ms
+[17:19:47 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:5724/assets/is-browser-D-i7FcU5.js - 404 69 text/html; charset=utf-8 9.004ms
+[17:19:47 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:5724/assets/Button-CkIripCS.js - 404 69 text/html; charset=utf-8 9.1182ms
+[17:19:47 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:5724/ui/assets/index-CLNpOYP6.css - 200 8359 text/css; charset=utf-8 9.2729ms
+[17:19:47 INF (Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware)] [] Sending file. Request path: '/ui/assets/index-CZt3ZwRS.js'. Physical path: 'N/A'
+[17:19:47 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:5724/ui/assets/index-CZt3ZwRS.js - 200 734644 text/javascript; charset=utf-8 14.8284ms
+[17:19:47 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:5724/ui/assets/get-slot-DVcd6PYC.js - null null
+[17:19:47 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:5724/ui/assets/Button-CkIripCS.js - null null
+[17:19:47 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:5724/ui/assets/is-browser-D-i7FcU5.js - null null
+[17:19:47 INF (Microsoft.AspNetCore.Cors.Infrastructure.CorsService)] [] CORS policy execution successful.
+[17:19:47 INF (Microsoft.AspNetCore.Cors.Infrastructure.CorsService)] [] CORS policy execution successful.
+[17:19:47 INF (Microsoft.AspNetCore.Cors.Infrastructure.CorsService)] [] CORS policy execution successful.
+[17:19:47 INF (Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware)] [] Sending file. Request path: '/ui/assets/Button-CkIripCS.js'. Physical path: 'N/A'
+[17:19:47 INF (Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware)] [] Sending file. Request path: '/ui/assets/get-slot-DVcd6PYC.js'. Physical path: 'N/A'
+[17:19:47 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:5724/ui/assets/Button-CkIripCS.js - 200 39003 text/javascript; charset=utf-8 1.8074ms
+[17:19:47 INF (Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware)] [] Sending file. Request path: '/ui/assets/is-browser-D-i7FcU5.js'. Physical path: 'N/A'
+[17:19:47 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:5724/ui/assets/get-slot-DVcd6PYC.js - 200 35148 text/javascript; charset=utf-8 1.9422ms
+[17:19:47 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:5724/ui/assets/is-browser-D-i7FcU5.js - 200 95238 text/javascript; charset=utf-8 13.3408ms
+[17:19:47 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:5724/ui/favicon.svg - null null
+[17:19:47 INF (Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware)] [] Sending file. Request path: '/ui/favicon.svg'. Physical path: 'N/A'
+[17:19:47 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:5724/ui/favicon.svg - 200 2329 image/svg+xml 1.7254ms
+[17:19:47 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:5724/api/version - application/json null
+[17:19:47 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[17:19:47 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetVersion", controller = "Version"}. Executing controller action with signature BililiveRecorder.Web.Models.RecorderVersion GetVersion() on controller BililiveRecorder.Web.Api.VersionController (BililiveRecorder.Web).
+[17:19:47 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor)] [] Executing ObjectResult, writing value of type 'BililiveRecorder.Web.Models.RecorderVersion'.
+[17:19:47 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web) in 1.5849ms
+[17:19:47 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[17:19:47 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:5724/api/version - 200 1055 application/json; charset=utf-8 4.4267ms
+[17:19:47 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:5724/ui/favicon.ico - null null
+[17:19:47 INF (Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware)] [] Sending file. Request path: '/ui/favicon.ico'. Physical path: 'N/A'
+[17:19:47 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:5724/ui/favicon.ico - 200 16393 image/x-icon 1.0196ms
+[17:19:48 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:5724/api/version - null null
+[17:19:48 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[17:19:48 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetVersion", controller = "Version"}. Executing controller action with signature BililiveRecorder.Web.Models.RecorderVersion GetVersion() on controller BililiveRecorder.Web.Api.VersionController (BililiveRecorder.Web).
+[17:19:48 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor)] [] Executing ObjectResult, writing value of type 'BililiveRecorder.Web.Models.RecorderVersion'.
+[17:19:48 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web) in 1.369ms
+[17:19:48 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[17:19:48 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:5724/api/version - 200 1055 application/json; charset=utf-8 3.6561ms
+[17:19:48 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:5724/ui/ - null null
+[17:19:48 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.DynamicHtmlController.GetWebUIAsync (BililiveRecorder.Web)'
+[17:19:48 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetWebUI", controller = "DynamicHtml"}. Executing controller action with signature System.Threading.Tasks.Task GetWebUIAsync() on controller BililiveRecorder.Web.DynamicHtmlController (BililiveRecorder.Web).
+[17:19:48 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.DynamicHtmlController.GetWebUIAsync (BililiveRecorder.Web) in 4.8351ms
+[17:19:48 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.DynamicHtmlController.GetWebUIAsync (BililiveRecorder.Web)'
+[17:19:48 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:5724/ui/ - 200 null text/html; encoding=utf-8 7.602ms
+[17:19:49 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:5724/api/version - null null
+[17:19:49 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[17:19:49 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetVersion", controller = "Version"}. Executing controller action with signature BililiveRecorder.Web.Models.RecorderVersion GetVersion() on controller BililiveRecorder.Web.Api.VersionController (BililiveRecorder.Web).
+[17:19:49 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor)] [] Executing ObjectResult, writing value of type 'BililiveRecorder.Web.Models.RecorderVersion'.
+[17:19:49 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web) in 1.231ms
+[17:19:49 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[17:19:49 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:5724/api/version - 200 1055 application/json; charset=utf-8 4.4007ms
+[17:19:49 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:5724/ui/ - null null
+[17:19:49 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.DynamicHtmlController.GetWebUIAsync (BililiveRecorder.Web)'
+[17:19:49 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetWebUI", controller = "DynamicHtml"}. Executing controller action with signature System.Threading.Tasks.Task GetWebUIAsync() on controller BililiveRecorder.Web.DynamicHtmlController (BililiveRecorder.Web).
+[17:19:49 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.DynamicHtmlController.GetWebUIAsync (BililiveRecorder.Web) in 2.5995ms
+[17:19:49 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.DynamicHtmlController.GetWebUIAsync (BililiveRecorder.Web)'
+[17:19:49 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:5724/ui/ - 200 null text/html; encoding=utf-8 4.7058ms
+[17:19:49 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:5724/assets/is-browser-D-i7FcU5.js - null null
+[17:19:49 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:5724/assets/Button-CkIripCS.js - null null
+[17:19:49 INF (Microsoft.AspNetCore.Cors.Infrastructure.CorsService)] [] CORS policy execution successful.
+[17:19:49 INF (Microsoft.AspNetCore.Cors.Infrastructure.CorsService)] [] CORS policy execution successful.
+[17:19:49 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:5724/assets/get-slot-DVcd6PYC.js - null null
+[17:19:49 INF (Microsoft.AspNetCore.Cors.Infrastructure.CorsService)] [] CORS policy execution successful.
+[17:19:49 INF (Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware)] [] Sending file. Request path: '/404.html'. Physical path: 'N/A'
+[17:19:49 INF (Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware)] [] Sending file. Request path: '/404.html'. Physical path: 'N/A'
+[17:19:49 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:5724/assets/is-browser-D-i7FcU5.js - 404 69 text/html; charset=utf-8 1.3857ms
+[17:19:49 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:5724/assets/Button-CkIripCS.js - 404 69 text/html; charset=utf-8 1.4675ms
+[17:19:49 INF (Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware)] [] Sending file. Request path: '/404.html'. Physical path: 'N/A'
+[17:19:49 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:5724/assets/get-slot-DVcd6PYC.js - 404 69 text/html; charset=utf-8 1.1757ms
+[17:19:49 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:5724/api/version - application/json null
+[17:19:49 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[17:19:49 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetVersion", controller = "Version"}. Executing controller action with signature BililiveRecorder.Web.Models.RecorderVersion GetVersion() on controller BililiveRecorder.Web.Api.VersionController (BililiveRecorder.Web).
+[17:19:49 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor)] [] Executing ObjectResult, writing value of type 'BililiveRecorder.Web.Models.RecorderVersion'.
+[17:19:49 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web) in 0.6866ms
+[17:19:49 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[17:19:49 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:5724/api/version - 200 1055 application/json; charset=utf-8 2.4223ms
+[17:19:50 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:5724/api/version - null null
+[17:19:50 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[17:19:50 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetVersion", controller = "Version"}. Executing controller action with signature BililiveRecorder.Web.Models.RecorderVersion GetVersion() on controller BililiveRecorder.Web.Api.VersionController (BililiveRecorder.Web).
+[17:19:50 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor)] [] Executing ObjectResult, writing value of type 'BililiveRecorder.Web.Models.RecorderVersion'.
+[17:19:50 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web) in 1.0353ms
+[17:19:50 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[17:19:50 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:5724/api/version - 200 1055 application/json; charset=utf-8 2.2225ms
+[17:21:08 INF (Microsoft.Hosting.Lifetime)] [] Now listening on: http://127.0.0.1:8427
+[17:21:08 INF (Microsoft.Hosting.Lifetime)] [] Application started. Press Ctrl+C to shut down.
+[17:21:08 INF (Microsoft.Hosting.Lifetime)] [] Hosting environment: Production
+[17:21:08 INF (Microsoft.Hosting.Lifetime)] [] Content root path: C:\Users\kglpl\Desktop\BiliRecorder\experiments\0b-v2.20.0\BililiveRecorder.Cli\bin\Debug\net8.0\
+[17:21:08 INF ()] [] Web host started.
+[17:21:08 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:8427/api/version - null null
+[17:21:08 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[17:21:08 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetVersion", controller = "Version"}. Executing controller action with signature BililiveRecorder.Web.Models.RecorderVersion GetVersion() on controller BililiveRecorder.Web.Api.VersionController (BililiveRecorder.Web).
+[17:21:08 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor)] [] Executing ObjectResult, writing value of type 'BililiveRecorder.Web.Models.RecorderVersion'.
+[17:21:08 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web) in 41.419ms
+[17:21:08 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[17:21:08 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:8427/api/version - 200 1055 application/json; charset=utf-8 79.0868ms
+[17:21:08 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:8427/ui/ - null null
+[17:21:08 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.DynamicHtmlController.GetWebUIAsync (BililiveRecorder.Web)'
+[17:21:08 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetWebUI", controller = "DynamicHtml"}. Executing controller action with signature System.Threading.Tasks.Task GetWebUIAsync() on controller BililiveRecorder.Web.DynamicHtmlController (BililiveRecorder.Web).
+[17:21:09 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.DynamicHtmlController.GetWebUIAsync (BililiveRecorder.Web) in 143.0343ms
+[17:21:09 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.DynamicHtmlController.GetWebUIAsync (BililiveRecorder.Web)'
+[17:21:09 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:8427/ui/ - 200 null text/html; encoding=utf-8 150.7859ms
+[17:21:09 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:8427/assets/Button-CkIripCS.js - null null
+[17:21:09 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:8427/assets/is-browser-D-i7FcU5.js - null null
+[17:21:09 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:8427/ui/assets/index-CLNpOYP6.css - null null
+[17:21:09 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:8427/assets/get-slot-DVcd6PYC.js - null null
+[17:21:09 INF (Microsoft.AspNetCore.Cors.Infrastructure.CorsService)] [] CORS policy execution successful.
+[17:21:09 INF (Microsoft.AspNetCore.Cors.Infrastructure.CorsService)] [] CORS policy execution successful.
+[17:21:09 INF (Microsoft.AspNetCore.Cors.Infrastructure.CorsService)] [] CORS policy execution successful.
+[17:21:09 INF (Microsoft.AspNetCore.Cors.Infrastructure.CorsService)] [] CORS policy execution successful.
+[17:21:09 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:8427/ui/assets/index-CZt3ZwRS.js - null null
+[17:21:09 INF (Microsoft.AspNetCore.Cors.Infrastructure.CorsService)] [] CORS policy execution successful.
+[17:21:09 INF (Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware)] [] Sending file. Request path: '/404.html'. Physical path: 'N/A'
+[17:21:09 INF (Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware)] [] Sending file. Request path: '/404.html'. Physical path: 'N/A'
+[17:21:09 INF (Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware)] [] Sending file. Request path: '/404.html'. Physical path: 'N/A'
+[17:21:09 INF (Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware)] [] Sending file. Request path: '/ui/assets/index-CLNpOYP6.css'. Physical path: 'N/A'
+[17:21:09 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:8427/assets/Button-CkIripCS.js - 404 69 text/html; charset=utf-8 9.612ms
+[17:21:09 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:8427/ui/assets/index-CLNpOYP6.css - 200 8359 text/css; charset=utf-8 9.7416ms
+[17:21:09 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:8427/assets/get-slot-DVcd6PYC.js - 404 69 text/html; charset=utf-8 9.5979ms
+[17:21:09 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:8427/assets/is-browser-D-i7FcU5.js - 404 69 text/html; charset=utf-8 9.8511ms
+[17:21:09 INF (Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware)] [] Sending file. Request path: '/ui/assets/index-CZt3ZwRS.js'. Physical path: 'N/A'
+[17:21:09 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:8427/ui/assets/index-CZt3ZwRS.js - 200 734644 text/javascript; charset=utf-8 19.5029ms
+[17:21:09 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:8427/ui/assets/Button-CkIripCS.js - null null
+[17:21:09 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:8427/ui/assets/get-slot-DVcd6PYC.js - null null
+[17:21:09 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:8427/ui/assets/is-browser-D-i7FcU5.js - null null
+[17:21:09 INF (Microsoft.AspNetCore.Cors.Infrastructure.CorsService)] [] CORS policy execution successful.
+[17:21:09 INF (Microsoft.AspNetCore.Cors.Infrastructure.CorsService)] [] CORS policy execution successful.
+[17:21:09 INF (Microsoft.AspNetCore.Cors.Infrastructure.CorsService)] [] CORS policy execution successful.
+[17:21:09 INF (Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware)] [] Sending file. Request path: '/ui/assets/get-slot-DVcd6PYC.js'. Physical path: 'N/A'
+[17:21:09 INF (Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware)] [] Sending file. Request path: '/ui/assets/Button-CkIripCS.js'. Physical path: 'N/A'
+[17:21:09 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:8427/ui/assets/Button-CkIripCS.js - 200 39003 text/javascript; charset=utf-8 11.6489ms
+[17:21:09 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:8427/ui/assets/get-slot-DVcd6PYC.js - 200 35148 text/javascript; charset=utf-8 11.6906ms
+[17:21:09 INF (Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware)] [] Sending file. Request path: '/ui/assets/is-browser-D-i7FcU5.js'. Physical path: 'N/A'
+[17:21:09 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:8427/ui/assets/is-browser-D-i7FcU5.js - 200 95238 text/javascript; charset=utf-8 12.0336ms
+[17:21:09 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:8427/ui/favicon.svg - null null
+[17:21:09 INF (Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware)] [] Sending file. Request path: '/ui/favicon.svg'. Physical path: 'N/A'
+[17:21:09 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:8427/ui/favicon.svg - 200 2329 image/svg+xml 1.2953ms
+[17:21:09 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:8427/api/version - application/json null
+[17:21:09 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[17:21:09 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetVersion", controller = "Version"}. Executing controller action with signature BililiveRecorder.Web.Models.RecorderVersion GetVersion() on controller BililiveRecorder.Web.Api.VersionController (BililiveRecorder.Web).
+[17:21:09 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor)] [] Executing ObjectResult, writing value of type 'BililiveRecorder.Web.Models.RecorderVersion'.
+[17:21:09 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web) in 1.7405ms
+[17:21:09 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[17:21:09 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:8427/api/version - 200 1055 application/json; charset=utf-8 4.2086ms
+[17:21:09 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:8427/ui/favicon.ico - null null
+[17:21:09 INF (Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware)] [] Sending file. Request path: '/ui/favicon.ico'. Physical path: 'N/A'
+[17:21:09 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:8427/ui/favicon.ico - 200 16393 image/x-icon 1.0106ms
+[17:21:10 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:8427/api/version - null null
+[17:21:10 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[17:21:10 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetVersion", controller = "Version"}. Executing controller action with signature BililiveRecorder.Web.Models.RecorderVersion GetVersion() on controller BililiveRecorder.Web.Api.VersionController (BililiveRecorder.Web).
+[17:21:10 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor)] [] Executing ObjectResult, writing value of type 'BililiveRecorder.Web.Models.RecorderVersion'.
+[17:21:10 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web) in 1.4539ms
+[17:21:10 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[17:21:10 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:8427/api/version - 200 1055 application/json; charset=utf-8 3.3678ms
+[17:21:10 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:8427/ui/ - null null
+[17:21:10 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.DynamicHtmlController.GetWebUIAsync (BililiveRecorder.Web)'
+[17:21:10 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetWebUI", controller = "DynamicHtml"}. Executing controller action with signature System.Threading.Tasks.Task GetWebUIAsync() on controller BililiveRecorder.Web.DynamicHtmlController (BililiveRecorder.Web).
+[17:21:10 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.DynamicHtmlController.GetWebUIAsync (BililiveRecorder.Web) in 2.6871ms
+[17:21:10 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.DynamicHtmlController.GetWebUIAsync (BililiveRecorder.Web)'
+[17:21:10 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:8427/ui/ - 200 null text/html; encoding=utf-8 4.3742ms
+[17:21:11 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:8427/api/version - null null
+[17:21:11 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[17:21:11 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetVersion", controller = "Version"}. Executing controller action with signature BililiveRecorder.Web.Models.RecorderVersion GetVersion() on controller BililiveRecorder.Web.Api.VersionController (BililiveRecorder.Web).
+[17:21:11 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor)] [] Executing ObjectResult, writing value of type 'BililiveRecorder.Web.Models.RecorderVersion'.
+[17:21:11 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web) in 0.9198ms
+[17:21:11 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[17:21:11 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:8427/api/version - 200 1055 application/json; charset=utf-8 2.3858ms
+[17:21:11 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:8427/ui/ - null null
+[17:21:11 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.DynamicHtmlController.GetWebUIAsync (BililiveRecorder.Web)'
+[17:21:11 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetWebUI", controller = "DynamicHtml"}. Executing controller action with signature System.Threading.Tasks.Task GetWebUIAsync() on controller BililiveRecorder.Web.DynamicHtmlController (BililiveRecorder.Web).
+[17:21:11 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.DynamicHtmlController.GetWebUIAsync (BililiveRecorder.Web) in 3.3077ms
+[17:21:11 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.DynamicHtmlController.GetWebUIAsync (BililiveRecorder.Web)'
+[17:21:11 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:8427/ui/ - 200 null text/html; encoding=utf-8 4.7996ms
+[17:21:11 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:8427/assets/is-browser-D-i7FcU5.js - null null
+[17:21:11 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:8427/assets/Button-CkIripCS.js - null null
+[17:21:11 INF (Microsoft.AspNetCore.Cors.Infrastructure.CorsService)] [] CORS policy execution successful.
+[17:21:11 INF (Microsoft.AspNetCore.Cors.Infrastructure.CorsService)] [] CORS policy execution successful.
+[17:21:11 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:8427/assets/get-slot-DVcd6PYC.js - null null
+[17:21:11 INF (Microsoft.AspNetCore.Cors.Infrastructure.CorsService)] [] CORS policy execution successful.
+[17:21:11 INF (Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware)] [] Sending file. Request path: '/404.html'. Physical path: 'N/A'
+[17:21:11 INF (Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware)] [] Sending file. Request path: '/404.html'. Physical path: 'N/A'
+[17:21:11 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:8427/assets/Button-CkIripCS.js - 404 69 text/html; charset=utf-8 2.0649ms
+[17:21:11 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:8427/assets/get-slot-DVcd6PYC.js - 404 69 text/html; charset=utf-8 1.2055ms
+[17:21:11 INF (Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware)] [] Sending file. Request path: '/404.html'. Physical path: 'N/A'
+[17:21:11 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:8427/assets/is-browser-D-i7FcU5.js - 404 69 text/html; charset=utf-8 2.3702ms
+[17:21:11 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:8427/api/version - application/json null
+[17:21:11 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[17:21:11 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetVersion", controller = "Version"}. Executing controller action with signature BililiveRecorder.Web.Models.RecorderVersion GetVersion() on controller BililiveRecorder.Web.Api.VersionController (BililiveRecorder.Web).
+[17:21:11 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor)] [] Executing ObjectResult, writing value of type 'BililiveRecorder.Web.Models.RecorderVersion'.
+[17:21:11 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web) in 0.3992ms
+[17:21:11 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[17:21:11 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:8427/api/version - 200 1055 application/json; charset=utf-8 1.1244ms
+[17:21:12 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:8427/api/version - null null
+[17:21:12 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[17:21:12 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetVersion", controller = "Version"}. Executing controller action with signature BililiveRecorder.Web.Models.RecorderVersion GetVersion() on controller BililiveRecorder.Web.Api.VersionController (BililiveRecorder.Web).
+[17:21:12 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor)] [] Executing ObjectResult, writing value of type 'BililiveRecorder.Web.Models.RecorderVersion'.
+[17:21:12 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web) in 0.3373ms
+[17:21:12 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[17:21:12 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:8427/api/version - 200 1055 application/json; charset=utf-8 0.9823ms

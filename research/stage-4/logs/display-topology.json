@@ -1,0 +1,15 @@
+{
+  "capturedAt": "2026-11-29",
+  "screens": [
+    {
+      "primary": true,
+      "bounds": "X=0,Y=0,Width=1920,Height=1080",
+      "workingArea": "X=0,Y=0,Width=1920,Height=1032",
+      "bitsPerPixel": 32
+    }
+  ],
+  "deviceDpi": 96,
+  "multiMonitorTested": false,
+  "multiDpiTested": false,
+  "status": "NOT TESTED"
+}

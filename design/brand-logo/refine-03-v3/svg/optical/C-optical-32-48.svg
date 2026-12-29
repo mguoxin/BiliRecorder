@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <rect x="202" y="300" width="148" height="330" rx="70" fill="#FB7299"/>
+  <rect x="674" y="300" width="148" height="330" rx="70" fill="#FB7299"/>
+  <defs>
+    <mask id="c-hole-s" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+      <rect x="0" y="0" width="1024" height="1024" fill="black"/>
+      <rect x="414" y="214" width="196" height="486" rx="92" fill="white"/>
+      <path d="M456.1 391.0 L456.1 523.0 L572.7 457.0 Z" fill="black" stroke="black" stroke-width="24"
+            stroke-linejoin="round" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect x="414" y="214" width="196" height="486" rx="92"
+        fill="#E84A74" mask="url(#c-hole-s)"/></svg>

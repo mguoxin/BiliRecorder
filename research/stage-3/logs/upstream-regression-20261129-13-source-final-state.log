@@ -1,0 +1,9 @@
+UTC_START=2026-11-29T07:59:21Z
+WORKING_DIRECTORY=/c/Users/kglpl/Desktop/BiliRecorder/project/BililiveRecorder
+COMMAND=git status --short --branch; git rev-parse HEAD; git diff --exit-code; git diff --cached --exit-code
+## birecorder/stage-2-runtime-cookie
+HEAD=3a81809590251f338673602356f18548036b36ed
+WORKTREE_DIFF_EXIT_CODE=0
+INDEX_DIFF_EXIT_CODE=0
+EXIT_CODE=0
+UTC_END=2026-11-29T07:59:22Z

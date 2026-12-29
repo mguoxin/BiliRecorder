@@ -8,7 +8,9 @@ import type {
   LogQuery,
   LogSource,
   MediaRepairResult,
+  NotificationItem,
   RecordingCommand,
+  RemuxJob,
   Room,
   RoomDraft,
 } from '../types'
@@ -25,7 +27,7 @@ const daysAgo = (days: number, hour = 20) => {
 }
 
 const initialSettings: AppSettings = {
-  theme: 'system',
+  theme: 'dark',
   autoRecord: false,
   closeToTray: true,
   minimizeToTray: true,
@@ -38,6 +40,12 @@ const initialSettings: AppSettings = {
   retainOriginals: true,
   confirmDestructive: true,
   logLevel: 'info',
+  autoRemux: true,
+  remuxConcurrency: 1,
+  remuxStabilityMs: 5000,
+  remuxMaxAttempts: 3,
+  remuxRetryBaseDelayMs: 2000,
+  notificationsEnabled: true,
 }
 
 const initialRooms: Room[] = [
@@ -60,6 +68,15 @@ const initialRooms: Room[] = [
     lastCheckedAt: minutesAgo(0.1),
     quality: '原画 · 1080P',
     savePath: 'D:\\BiliRecorder\\recordings\\夜航星',
+    coverUrl: '/mock-assets/cover-night.svg',
+    coverStatus: 'ok',
+    coverSource: 'live',
+    coverUpdatedAt: minutesAgo(0.05),
+    coverVersion: 'mock-cover-night-v1',
+    avatarUrl: '/mock-assets/avatar-night.svg',
+    avatarStatus: 'ok',
+    avatarUpdatedAt: minutesAgo(12),
+    avatarVersion: 'mock-avatar-night-v1',
   },
   {
     id: 'room-island-art',
@@ -80,6 +97,15 @@ const initialRooms: Room[] = [
     lastCheckedAt: minutesAgo(2),
     quality: '原画 · 1080P',
     savePath: 'D:\\BiliRecorder\\recordings\\小屿',
+    coverUrl: '/mock-assets/cover-island.svg',
+    coverStatus: 'ok',
+    coverSource: 'last',
+    coverUpdatedAt: minutesAgo(140),
+    coverVersion: 'mock-cover-island-v1',
+    avatarUrl: '/mock-assets/avatar-island.svg',
+    avatarStatus: 'ok',
+    avatarUpdatedAt: minutesAgo(30),
+    avatarVersion: 'mock-avatar-island-v1',
   },
   {
     id: 'room-asen-game',
@@ -100,6 +126,15 @@ const initialRooms: Room[] = [
     lastCheckedAt: minutesAgo(0.2),
     quality: '高清 · 1080P',
     savePath: 'D:\\BiliRecorder\\recordings\\阿森',
+    coverUrl: '/mock-assets/cover-game.svg',
+    coverStatus: 'ok',
+    coverSource: 'live',
+    coverUpdatedAt: minutesAgo(0.1),
+    coverVersion: 'mock-cover-game-v1',
+    avatarUrl: '/mock-assets/avatar-asen.svg',
+    avatarStatus: 'ok',
+    avatarUpdatedAt: minutesAgo(200),
+    avatarVersion: 'mock-avatar-asen-v1',
   },
   {
     id: 'room-city-walk',
@@ -120,6 +155,131 @@ const initialRooms: Room[] = [
     lastCheckedAt: minutesAgo(18),
     quality: '原画 · 1080P',
     savePath: 'D:\\BiliRecorder\\recordings\\慢游日记',
+    coverUrl: '/mock-assets/cover-walk.svg',
+    coverStatus: 'ok',
+    coverSource: 'last',
+    coverUpdatedAt: minutesAgo(320),
+    coverVersion: 'mock-cover-walk-v1',
+    avatarUrl: '/mock-assets/avatar-city.svg',
+    avatarStatus: 'ok',
+    avatarUpdatedAt: minutesAgo(500),
+    avatarVersion: 'mock-avatar-city-v1',
+  },
+  {
+    id: 'room-cloud-music',
+    roomId: 10001005,
+    title: '云上现场 · 周末音乐分享',
+    anchor: '云上阿澈',
+    avatarText: '澈',
+    avatarColor: '#334155',
+    liveStatus: 'live',
+    monitoring: true,
+    recording: false,
+    autoRecord: true,
+    viewers: 2310,
+    durationSeconds: 0,
+    bitrateKbps: 0,
+    droppedFrames: 0,
+    fps: 0,
+    lastCheckedAt: minutesAgo(0.3),
+    quality: '原画 · 1080P',
+    savePath: 'D:\\BiliRecorder\\recordings\\云上阿澈',
+    coverUrl: '/mock-assets/cover-cloud.svg',
+    coverStatus: 'stale',
+    coverSource: 'live',
+    coverUpdatedAt: minutesAgo(9),
+    coverVersion: 'mock-cover-cloud-v1',
+    avatarUrl: '/mock-assets/avatar-cloud.svg',
+    avatarStatus: 'ok',
+    avatarUpdatedAt: minutesAgo(46),
+    avatarVersion: 'mock-avatar-cloud-v1',
+  },
+  {
+    id: 'room-probe-failed',
+    roomId: 10001006,
+    title: '直播间状态暂时无法获取',
+    anchor: '待检测主播',
+    avatarText: '待',
+    avatarColor: '#3F3F46',
+    liveStatus: 'unknown',
+    monitoring: true,
+    recording: false,
+    autoRecord: false,
+    viewers: 0,
+    durationSeconds: 0,
+    bitrateKbps: 0,
+    droppedFrames: 0,
+    fps: 0,
+    lastCheckedAt: minutesAgo(35),
+    quality: '原画 · 1080P',
+    savePath: 'D:\\BiliRecorder\\recordings\\待检测主播',
+    coverUrl: null,
+    coverStatus: 'missing',
+    coverSource: null,
+    coverUpdatedAt: null,
+    coverVersion: null,
+    avatarUrl: '/mock-assets/avatar-probe.svg',
+    avatarStatus: 'ok',
+    avatarUpdatedAt: minutesAgo(800),
+    avatarVersion: 'mock-avatar-probe-v1',
+  },
+  {
+    id: 'room-cover-broken',
+    roomId: 10001007,
+    title: '封面加载失败示例直播间',
+    anchor: '封面测试',
+    avatarText: '封',
+    avatarColor: '#86198F',
+    liveStatus: 'offline',
+    monitoring: true,
+    recording: false,
+    autoRecord: false,
+    viewers: 0,
+    durationSeconds: 0,
+    bitrateKbps: 0,
+    droppedFrames: 0,
+    fps: 0,
+    lastCheckedAt: minutesAgo(3),
+    quality: '原画 · 1080P',
+    savePath: 'D:\\BiliRecorder\\recordings\\封面测试',
+    coverUrl: '/mock-assets/missing-cover.jpg',
+    coverStatus: 'error',
+    coverSource: 'last',
+    coverUpdatedAt: minutesAgo(60),
+    coverVersion: null,
+    avatarUrl: '/mock-assets/avatar-camera.svg',
+    avatarStatus: 'ok',
+    avatarUpdatedAt: minutesAgo(90),
+    avatarVersion: 'mock-avatar-camera-v1',
+  },
+  {
+    id: 'room-avatar-broken',
+    roomId: 10001008,
+    title: '头像失败回退示例直播间',
+    anchor: '头像测试',
+    avatarText: '头',
+    avatarColor: '#86198F',
+    liveStatus: 'live',
+    monitoring: true,
+    recording: false,
+    autoRecord: true,
+    viewers: 915,
+    durationSeconds: 0,
+    bitrateKbps: 0,
+    droppedFrames: 0,
+    fps: 0,
+    lastCheckedAt: minutesAgo(0.1),
+    quality: '原画 · 1080P',
+    savePath: 'D:\\BiliRecorder\\recordings\\头像测试',
+    coverUrl: '/mock-assets/cover-camera.svg',
+    coverStatus: 'ok',
+    coverSource: 'live',
+    coverUpdatedAt: minutesAgo(0.05),
+    coverVersion: 'mock-cover-camera-v1',
+    avatarUrl: '/mock-assets/missing-avatar.jpg',
+    avatarStatus: 'error',
+    avatarUpdatedAt: null,
+    avatarVersion: null,
   },
 ]
 
@@ -221,7 +381,23 @@ const initialFiles: AppSnapshot['files'] = initialRecordings.map((recording) => 
   checksumVerified: recording.status === 'completed',
   format: recording.format,
   roomTitle: recording.roomTitle,
+  role: 'original_segment' as const,
+  source: 'mock',
 }))
+initialFiles.push({
+  id: 'file-orphan-001',
+  recordingId: '',
+  name: '未关联_20261120_片段.flv',
+  path: 'D:\\BiliRecorder\\recordings\\未关联_20261120_片段.flv',
+  sizeBytes: 1_234_567,
+  modifiedAt: daysAgo(7, 20),
+  status: 'complete',
+  checksumVerified: false,
+  format: 'flv',
+  roomTitle: '未关联孤儿文件',
+  role: 'orphan',
+  source: 'index_scan',
+})
 
 const initialLogs: LogEntry[] = [
   {
@@ -302,6 +478,30 @@ export class MockApi implements BirecorderApi {
   private logs = clone(initialLogs)
   private settings = clone(initialSettings)
   private logSequence = 100
+  private jobs: RemuxJob[] = [{
+    id: 'job-001', type: 'remux', state: 'Completed', sourceArtifactId: 'file-001', historyId: 'rec-001',
+    outputContainer: 'mp4', outputArtifactId: 'file-002', progress: null,
+    attempt: { count: 1, max: 3, nextAttemptAt: null }, error: null, logAvailable: true,
+    createdAt: minutesAgo(50), startedAt: minutesAgo(49), verifiedAt: minutesAgo(48), finishedAt: minutesAgo(48),
+    updatedAt: minutesAgo(48), version: 3,
+  }]
+  private notifications: NotificationItem[] = [
+    {
+      id: 'note-001', kind: 'remux_completed', severity: 'success', title: '自动封装完成',
+      message: '录制文件已无损封装为 MP4，原始文件保持不变。', payload: { jobId: 'job-001' },
+      readAt: null, createdAt: minutesAgo(48), expiresAt: null,
+    },
+    {
+      id: 'note-002', kind: 'remux_failed', severity: 'error', title: '自动封装失败',
+      message: '输出校验未通过，原始文件已保留，可在自动封装页重试。', payload: { jobId: 'job-002' },
+      readAt: null, createdAt: minutesAgo(12), expiresAt: null,
+    },
+    {
+      id: 'note-003', kind: 'disk_low', severity: 'warning', title: '磁盘空间偏低',
+      message: '当前可用空间低于建议阈值，请及时归档或移动历史录制。', payload: {},
+      readAt: null, createdAt: minutesAgo(20), expiresAt: null,
+    },
+  ]
 
   private addLog(level: LogLevel, source: LogSource, message: string): void {
     this.logs.unshift({
@@ -325,8 +525,19 @@ export class MockApi implements BirecorderApi {
       files: clone(this.files),
       logs: clone(this.logs),
       settings: clone(this.settings),
+      remuxJobs: clone(this.jobs),
+      notifications: clone(this.notifications),
+      unreadNotifications: this.notifications.filter((item) => !item.readAt).length,
+      historyCounts: {
+        all: this.recordings.length,
+        recording: this.recordings.filter((item) => item.status === 'recording').length,
+        completed: this.recordings.filter((item) => item.status === 'completed').length,
+        interrupted: this.recordings.filter((item) => item.status === 'interrupted').length,
+        failed: this.recordings.filter((item) => item.status === 'failed').length,
+      },
+      remuxCounts: this.jobs.reduce<Record<string, number>>((acc, job) => { acc[job.state] = (acc[job.state] ?? 0) + 1; return acc }, {}),
       status: {
-        version: '2.20.0',
+        version: '0.8.3',
         gateway: {
           connected: true,
           transport: 'mock',
@@ -459,6 +670,43 @@ export class MockApi implements BirecorderApi {
     return this.replaceRoom(updated)
   }
 
+  async toggleMockLive(roomId: string): Promise<Room> {
+    await delay(180)
+    const room = this.rooms.find((item) => item.id === roomId)
+    if (!room) throw new Error('直播间不存在或已被删除。')
+    const becomingLive = room.liveStatus !== 'live'
+    const stamp = Date.now()
+    const baseCover = (room.coverUrl && !room.coverUrl.includes('missing-') ? room.coverUrl : '/mock-assets/cover-cloud.svg').split('?')[0]
+    const updated: Room = becomingLive
+      ? {
+          ...room,
+          liveStatus: 'live',
+          recording: false,
+          monitoring: true,
+          viewers: room.viewers || 1024,
+          durationSeconds: 0,
+          lastCheckedAt: new Date().toISOString(),
+          coverUrl: `${baseCover}?live=${stamp}`,
+          coverStatus: 'ok',
+          coverSource: 'live',
+          coverUpdatedAt: new Date().toISOString(),
+          coverVersion: `mock-live-${stamp}`,
+        }
+      : {
+          ...room,
+          liveStatus: 'offline',
+          recording: false,
+          viewers: 0,
+          durationSeconds: 0,
+          lastCheckedAt: new Date().toISOString(),
+          coverStatus: room.coverUrl ? 'ok' : 'missing',
+          coverSource: 'last',
+          coverUpdatedAt: new Date().toISOString(),
+        }
+    this.addLog('info', 'recorder', `${room.anchor}${becomingLive ? '模拟开播' : '模拟下播'}（Mock）`)
+    return this.replaceRoom(updated)
+  }
+
   async createRoom(draft: RoomDraft): Promise<Room> {
     await delay()
     if (this.rooms.some((room) => room.roomId === draft.roomId)) {
@@ -483,6 +731,15 @@ export class MockApi implements BirecorderApi {
       lastCheckedAt: new Date().toISOString(),
       quality: '原画 · 1080P',
       savePath: `${this.settings.storagePath}\\${draft.anchor.trim()}`,
+      coverUrl: null,
+      coverStatus: 'missing',
+      coverSource: null,
+      coverUpdatedAt: null,
+      coverVersion: null,
+      avatarUrl: null,
+      avatarStatus: 'missing',
+      avatarUpdatedAt: null,
+      avatarVersion: null,
     }
     this.rooms.unshift(room)
     this.addLog('success', 'ui', `已添加直播间 ${draft.roomId}（mock）`)
@@ -539,6 +796,23 @@ export class MockApi implements BirecorderApi {
     return { ok: true }
   }
 
+  async verifyFile(fileId: string): Promise<import('../types').IntegrityVerificationResult> {
+    await delay(160)
+    const file = this.files.find((item) => item.id === fileId)
+    if (!file) throw new Error('文件记录不存在或已被删除。')
+    if (file.status === 'recording') throw new Error('文件正在录制写入中，不能校验。')
+    file.checksumVerified = true
+    file.integrity = {
+      state: 'verified', algorithm: 'sha256', value: 'mock-sha256',
+      verifiedAt: new Date().toISOString(), missingAt: null, errorCode: null,
+    }
+    this.addLog('success', 'ui', `mock 模式完成 ${file.name} 的完整性校验`)
+    return {
+      artifact: { id: file.id, checksumVerified: true, integrity: file.integrity },
+      contentChanged: false,
+    }
+  }
+
   async repairFile(fileId: string): Promise<MediaRepairResult> {
     await delay(300)
     const file = this.files.find((item) => item.id === fileId)
@@ -567,5 +841,123 @@ export class MockApi implements BirecorderApi {
 
   async clearCredential(): Promise<{ configured: boolean; updatedAt: string; requiresRestart: boolean }> {
     return { configured: false, updatedAt: '', requiresRestart: true }
+  }
+
+  async retryJob(jobId: string): Promise<RemuxJob> {
+    await delay()
+    const job = this.jobs.find((item) => item.id === jobId)
+    if (!job || !['Failed', 'Cancelled'].includes(job.state)) throw new Error('仅失败或已取消的任务可重试。')
+    job.state = 'RetryPending'
+    job.error = null
+    job.attempt.nextAttemptAt = new Date().toISOString()
+    return clone(job)
+  }
+
+  async cancelJob(jobId: string): Promise<RemuxJob> {
+    await delay()
+    const job = this.jobs.find((item) => item.id === jobId)
+    if (!job || !['Pending', 'RetryPending', 'Interrupted'].includes(job.state)) throw new Error('当前状态的任务不能取消。')
+    job.state = 'Cancelled'
+    job.error = { code: 'USER_CANCELLED', message: '用户已取消任务。', at: new Date().toISOString(), retryable: false }
+    return clone(job)
+  }
+
+  async createRemuxJob(sourceArtifactId: string, container?: 'mp4' | 'mkv'): Promise<RemuxJob> {
+    await delay()
+    const now = new Date().toISOString()
+    const job: RemuxJob = {
+      id: `job-${Date.now()}`, type: 'remux', state: 'Pending', sourceArtifactId, historyId: null,
+      outputContainer: container ?? 'mp4', outputArtifactId: null, progress: null,
+      attempt: { count: 0, max: 3, nextAttemptAt: null }, error: null, logAvailable: false,
+      createdAt: now, startedAt: null, verifiedAt: null, finishedAt: null, updatedAt: now, version: 1,
+    }
+    this.jobs.unshift(job)
+    return clone(job)
+  }
+
+  async getJobLog(jobId: string): Promise<{ jobId: string; lines: string[]; truncated: boolean }> {
+    await delay(80)
+    return { jobId, lines: ['[mock] remux start', '[mock] verification completed'], truncated: false }
+  }
+
+  async markNotificationRead(id: string): Promise<NotificationItem> {
+    const item = this.notifications.find((note) => note.id === id)
+    if (!item) throw new Error('通知不存在。')
+    item.readAt = new Date().toISOString()
+    return clone(item)
+  }
+
+  async markAllNotificationsRead(): Promise<{ ok: boolean; changed: number }> {
+    let changed = 0
+    for (const item of this.notifications) if (!item.readAt) { item.readAt = new Date().toISOString(); changed += 1 }
+    return { ok: true, changed }
+  }
+
+  async clearNotifications(): Promise<{ ok: boolean; changed: number }> {
+    const changed = this.notifications.length
+    this.notifications = []
+    return { ok: true, changed }
+  }
+
+  async deleteNotification(id: string): Promise<ActionResult> {
+    this.notifications = this.notifications.filter((item) => item.id !== id)
+    return { ok: true }
+  }
+
+  async backupDatabase(): Promise<{ path: string; sizeBytes: number; sha256: string; integrity: string; schemaVersion: number }> {
+    await delay(250)
+    return { path: 'mock://backups/birecorder.db', sizeBytes: 4096, sha256: 'mock-sha256', integrity: 'ok', schemaVersion: 1 }
+  }
+
+  async relinkFile(fileId: string, candidatePath: string): Promise<{ artifact: import('../types').RecordingFile; sha256: string }> {
+    await delay(150)
+    if (!candidatePath.trim()) throw new Error('请选择新的文件位置。')
+    const file = this.files.find((item) => item.id === fileId)
+    if (!file) throw new Error('文件不存在或未登记。')
+    file.path = candidatePath.trim()
+    file.name = candidatePath.trim().split(/[\\/]/).pop() || file.name
+    file.status = 'complete'
+    file.checksumVerified = true
+    file.integrity = { state: 'verified', algorithm: 'sha256', value: 'mock-sha256', verifiedAt: new Date().toISOString(), missingAt: null, errorCode: null }
+    return { artifact: file, sha256: 'mock-sha256' }
+  }
+
+  async associateFile(fileId: string, historyId: string): Promise<{ artifact: import('../types').RecordingFile; history: import('../types').Recording }> {
+    await delay(150)
+    const file = this.files.find((item) => item.id === fileId)
+    if (!file || file.role !== 'orphan') throw new Error('只有未关联的孤儿媒体文件可以手动关联到录制记录。')
+    const history = this.recordings.find((item) => item.id === historyId)
+    if (!history) throw new Error('录制记录不存在。')
+    if (history.status === 'recording') throw new Error('不能手动关联到仍在录制的会话。')
+    file.recordingId = history.id
+    file.roomTitle = history.roomTitle
+    file.role = 'original_segment'
+    file.source = 'manual'
+    history.fileName = file.name
+    history.path = file.path
+    history.sizeBytes = (history.sizeBytes || 0) + file.sizeBytes
+    history.segmentNumber = (history.segmentNumber || 1) + 1
+    this.addLog('success', 'ui', `孤儿文件 ${file.name} 已手动关联到录制记录 ${history.id}`)
+    return { artifact: clone(file), history: clone(history) }
+  }
+
+  async getRecordingDetail(recordingId: string): Promise<import('../types').RecordingDetail> {
+    await delay(80)
+    const recording = this.recordings.find((item) => item.id === recordingId)
+    if (!recording) throw new Error('录制记录不存在。')
+    return {
+      recording: clone(recording),
+      artifacts: clone(this.files.filter((item) => item.recordingId === recordingId && item.role !== 'sidecar' && item.role !== 'orphan')),
+      jobs: clone(this.jobs.filter((item) => item.historyId === recordingId)),
+    }
+  }
+
+  async exportDiagnostics(): Promise<{ path: string; fileName: string; sizeBytes: number; generatedAt: string; scope: string }> {
+    await delay(120)
+    return { path: 'mock://diagnostics/birecorder-diagnostics.json', fileName: 'birecorder-diagnostics.json', sizeBytes: 1024, generatedAt: new Date().toISOString(), scope: '脱敏结构化状态' }
+  }
+
+  subscribeEvents(): () => void {
+    return () => {}
   }
 }

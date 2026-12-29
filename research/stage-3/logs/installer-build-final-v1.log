@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "version": "0.3.4",
+  "staging": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.staging\\BiliRecorder-0.3.4",
+  "zip": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\dist\\BiliRecorder-0.3.4-win-x64.zip",
+  "tar": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\dist\\BiliRecorder-0.3.4-win-x64.tar",
+  "files": 936,
+  "uncompressedBytes": 543096869,
+  "zipSha256": "3e01a0b2fa498b70c01dcd143571b355ea03d5e914906f19b55fae7b6c71c12a",
+  "tarSha256": "c2861794bba07b2ac7ec704374276310d637ba46cc92f5c9f232791a14828f96"
+}

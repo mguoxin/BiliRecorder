@@ -24,6 +24,7 @@ function usage() {
     `  --license <label=file>                     (repeatable; extra license/notice)\n` +
     `  --upstream-commit <sha>                    (recorded source provenance)\n` +
     `  --core-commit <sha>                        (local Core patch commit)\n` +
+    `  --root-commit <sha>                        (explicit root source commit; default: repo HEAD)\n` +
     `  --dotnet-runtime <8.0.x>                   (default highest installed 8.0 runtime)\n`);
 }
 
@@ -33,7 +34,7 @@ function parseArgs(argv) {
     ['--version', 'version'], ['--shell', 'shell'], ['--backend', 'backend'],
     ['--gateway', 'gateway'], ['--ui', 'ui'], ['--node', 'node'], ['--dotnet', 'dotnet'],
     ['--ffmpeg', 'ffmpeg'], ['--media', 'media'], ['--output', 'output'], ['--staging', 'staging'],
-    ['--upstream-commit', 'upstreamCommit'], ['--core-commit', 'coreCommit'], ['--dotnet-runtime', 'dotnetRuntime'],
+    ['--upstream-commit', 'upstreamCommit'], ['--core-commit', 'coreCommit'], ['--root-commit', 'rootCommit'], ['--dotnet-runtime', 'dotnetRuntime'],
   ]);
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
@@ -74,6 +75,10 @@ function file(value, label) {
 
 function sha256(value) {
   return crypto.createHash('sha256').update(fs.readFileSync(value)).digest('hex');
+}
+
+function normalizeRuntimeList(value) {
+  return value.split(/\r?\n/).map(line => line.replace(/\s*\[[^\]]*\]\s*$/, '').trim()).filter(Boolean).join('\n');
 }
 
 function run(command, args, label) {
@@ -177,7 +182,7 @@ try {
 
   const toolVersions = {
     node: run(nodeExe, ['--version'], 'Node version check'),
-    dotnet: run(dotnetExe, ['--list-runtimes'], '.NET runtime check'),
+    dotnet: normalizeRuntimeList(run(dotnetExe, ['--list-runtimes'], '.NET runtime check')),
     ffmpeg: run(ffmpegExe, ['-version'], 'FFmpeg version check').split(/\r?\n/)[0],
   };
   if (!toolVersions.dotnet.includes('Microsoft.NETCore.App 8.0.') || !toolVersions.dotnet.includes('Microsoft.AspNetCore.App 8.0.')) {
@@ -196,8 +201,10 @@ try {
   fs.renameSync(path.join(staging, 'app/birecorder-shell/BiliRecorder.Shell.exe'), path.join(staging, 'app/birecorder-shell/birecorder-shell.exe'));
   const brandRoot = path.join(projectRoot, 'project/birecorder-brand/assets');
   fs.mkdirSync(path.join(staging, 'brand'), { recursive: true });
-  for (const name of ['app.svg', 'app.ico']) fs.copyFileSync(path.join(brandRoot, name), path.join(staging, 'brand', name));
-  for (const size of [16, 32, 48, 256]) fs.copyFileSync(path.join(brandRoot, 'png', `app-${size}.png`), path.join(staging, 'brand', `app-${size}.png`));
+  for (const name of ['app.svg', 'app.ico', 'favicon.svg']) {
+    if (fs.existsSync(path.join(brandRoot, name))) fs.copyFileSync(path.join(brandRoot, name), path.join(staging, 'brand', name));
+  }
+  for (const size of [16, 24, 32, 40, 48, 64, 128, 256]) fs.copyFileSync(path.join(brandRoot, 'png', `app-${size}.png`), path.join(staging, 'brand', `app-${size}.png`));
   fs.copyFileSync(path.join(brandRoot, 'app.ico'), path.join(staging, 'app.ico'));
   copyTree(gateway, path.join(staging, 'app/birecorder-gateway'), (name, entry) =>
     !['node_modules', 'test', 'tests', 'obj', '.runtime', 'scripts'].includes(name) && !name.endsWith('.pdb'));
@@ -269,7 +276,7 @@ try {
     uncompressedBytes: totalBytes + fs.statSync(path.join(staging, 'sha256.json')).size,
     requirements: { nodeMajor: 20, dotnet: '8.0', webView2: 'read-only detection; never downloaded by installer' },
     upstream: { repository: 'https://github.com/BililiveRecorder/BililiveRecorder', tag: 'v2.20.0', commit: args.upstreamCommit || null },
-    sourceCommits: { root: run('git', ['rev-parse', 'HEAD'], 'Root source commit').trim(), core: args.coreCommit || null },
+    sourceCommits: { root: args.rootCommit || run('git', ['-C', projectRoot, 'rev-parse', 'HEAD'], 'Root source commit').trim(), core: args.coreCommit || null },
     toolVersions,
     inputs: [
       { component: 'shell', sha256: sha256(path.join(shell, 'BiliRecorder.Shell.exe')) },

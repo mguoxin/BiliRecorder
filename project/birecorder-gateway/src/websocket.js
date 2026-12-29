@@ -219,7 +219,7 @@ export async function proxyWebSocket({ req, clientSocket, head, backend, origin,
         clientSocket.write(encodeFrame(0x08, payload));
       }
       if (!backendSocket.destroyed) {
-        backendSocket.write(encodeFrame(0x08, payload));
+        backendSocket.write(encodeFrame(0x08, payload, { masked: true }));
       }
       const waits = [];
       if (!clientSocket.destroyed) waits.push(once(clientSocket, 'close').catch(() => {}));
@@ -237,7 +237,7 @@ export async function proxyWebSocket({ req, clientSocket, head, backend, origin,
     };
     clientSocket.birecorderClose = () => closeBoth(true);
     heartbeat = setInterval(() => {
-      if (!closed && !backendSocket.destroyed) backendSocket.write(encodeFrame(0x09, crypto.randomBytes(4)));
+      if (!closed && !backendSocket.destroyed) backendSocket.write(encodeFrame(0x09, crypto.randomBytes(4), { masked: true }));
     }, 30_000);
     heartbeat.unref();
     const resetIdle = () => {
@@ -259,7 +259,7 @@ export async function proxyWebSocket({ req, clientSocket, head, backend, origin,
         await closeBoth(true, frame.payload); return;
       }
       if (frame.opcode === 0x09) {
-        backendSocket.write(encodeFrame(0x0a, frame.payload));
+        backendSocket.write(encodeFrame(0x0a, frame.payload, { masked: true }));
         return;
       }
       if (frame.opcode === 0x0a) return;
@@ -280,7 +280,7 @@ export async function proxyWebSocket({ req, clientSocket, head, backend, origin,
       if (closed) return;
       // Outbound GraphQL operations are business input, not log/response data.
       // Redacting fields such as cookie/password here would corrupt valid mutations.
-      backendSocket.write(encodeFrame(message.opcode, message.payload));
+      backendSocket.write(encodeFrame(message.opcode, message.payload, { masked: true }));
     };
     const handleBackendMessage = async message => {
       if (closed) return;
@@ -296,7 +296,7 @@ export async function proxyWebSocket({ req, clientSocket, head, backend, origin,
       resetIdle();
       clientQueue = clientQueue.then(async () => {
         try { clientDecoder.push(chunk, handleClientFrame, handleClientMessage); }
-        catch { await closeBoth(true, Buffer.from([0x03, 0xea])); }
+        catch (error) { logger.log('ws-client-error', { message: String(error?.message || 'decode-error') }); await closeBoth(true, Buffer.from([0x03, 0xea])); }
       });
       await clientQueue;
       if (!closed) clientSocket.resume();
@@ -305,7 +305,7 @@ export async function proxyWebSocket({ req, clientSocket, head, backend, origin,
       resetIdle();
       backendQueue = backendQueue.then(async () => {
         try { backendDecoder.push(chunk, handleBackendFrame, handleBackendMessage); }
-        catch { await closeBoth(false, Buffer.from([0x03, 0xea])); }
+        catch (error) { logger.log('ws-backend-error', { message: String(error?.message || 'decode-error') }); await closeBoth(false, Buffer.from([0x03, 0xea])); }
       });
       await backendQueue;
       if (!closed) backendSocket.resume();

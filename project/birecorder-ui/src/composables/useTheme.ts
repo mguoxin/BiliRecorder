@@ -23,7 +23,7 @@ function apply(): void {
   document.documentElement.dataset.theme = effectiveMode.value
   document.documentElement.style.colorScheme = effectiveMode.value
   const themeMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')
-  themeMeta?.setAttribute('content', effectiveMode.value === 'dark' ? '#071426' : '#EEF4FB')
+  themeMeta?.setAttribute('content', effectiveMode.value === 'dark' ? '#0F1115' : '#F4F5F7')
 }
 
 function onSystemThemeChange(event: MediaQueryListEvent): void {

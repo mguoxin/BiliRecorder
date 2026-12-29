@@ -1,0 +1,44 @@
+{
+  "status": "FAIL",
+  "scope": "0.4.1 isolated recording fault injection",
+  "realBilibiliVerified": false,
+  "realBilibiliStatus": "WAITING_FOR_USER_AUTHORIZATION",
+  "startedAt": "2026-11-29T14:53:22.419Z",
+  "finishedAt": "2026-11-29T14:55:35.566Z",
+  "checks": [
+    {
+      "name": "core-kill-recovery-and-duplicate-start",
+      "status": "PASS",
+      "detail": "Core killed; gateway restarted it, recording resumed, duplicate shell was rejected",
+      "data": {
+        "previousBackendPid": 26260,
+        "backendPid": 46864
+      }
+    },
+    {
+      "name": "gateway-crash-recovery",
+      "status": "PASS",
+      "detail": "Gateway killed; shell restarted it, old backend cleaned up, recording resumed",
+      "data": {
+        "previousGatewayPid": 18580,
+        "gatewayPid": 44168,
+        "previousBackendPid": 44748,
+        "backendPid": 34504
+      }
+    },
+    {
+      "name": "shell-crash-recovery",
+      "status": "PASS",
+      "detail": "Shell killed; gateway/Core survived and restarted shell adopted the same session",
+      "data": {
+        "gatewayPid": 40920,
+        "backendPid": 21104
+      }
+    },
+    {
+      "name": "fault-suite",
+      "status": "FAIL",
+      "detail": "Error: Timeout waiting for long-path gateway exit\n    at waitFor (file:///C:/Users/kglpl/Desktop/BiliRecorder/tests/stage-4/reliability/harness.mjs:69:9)\n    at async file:///C:/Users/kglpl/Desktop/BiliRecorder/tests/stage-4/reliability/run-faults.mjs:157:5\n    at async scenario (file:///C:/Users/kglpl/Desktop/BiliRecorder/tests/stage-4/reliability/run-faults.mjs:56:5)\n    at async file:///C:/Users/kglpl/Desktop/BiliRecorder/tests/stage-4/reliability/run-faults.mjs:136:3"
+    }
+  ]
+}

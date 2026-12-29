@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "scope": "custom-ui-gateway-mode-with-synthetic-official-api-contract",
+  "realBilibiliVerified": false,
+  "startedAt": "2026-11-29T06:26:48.437Z",
+  "finishedAt": "2026-11-29T06:26:54.126Z",
+  "checks": [
+    {
+      "name": "gateway-mode-load",
+      "status": "PASS",
+      "detail": "非 mock UI 经同源代理连接合成官方契约 API。"
+    },
+    {
+      "name": "room-id-only-create",
+      "status": "PASS",
+      "detail": "真实网关模式新增表单只需房间号，返回官方形态房间卡片。"
+    },
+    {
+      "name": "gateway-pages",
+      "status": "PASS",
+      "detail": "历史、文件库、日志和设置页均消费合成网关快照。"
+    },
+    {
+      "name": "settings-save",
+      "status": "PASS",
+      "detail": "设置页通过 GatewayApi 保存默认清晰度。"
+    },
+    {
+      "name": "credential-save-clear",
+      "status": "PASS",
+      "detail": "凭据输入后清空，仅显示配置状态；清除需二次确认。"
+    },
+    {
+      "name": "runtime-console",
+      "status": "PASS",
+      "detail": "无 console.error 或未捕获异常。"
+    }
+  ],
+  "consoleErrors": []
+}

@@ -52,7 +52,7 @@ internal sealed class InstallerService : IDisposable
         var executable = Environment.ProcessPath ?? throw new InvalidOperationException("无法确定安装器路径。");
         _temporaryRoot = Path.Combine(Path.GetTempPath(), "BiliRecorder-Setup-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(_temporaryRoot);
-        var zipPath = Path.Combine(_temporaryRoot, "BiliRecorder-0.5.1-win-x64.zip");
+        var zipPath = Path.Combine(_temporaryRoot, "BiliRecorder-0.8.3-win-x64.zip");
         _packageRoot = Path.Combine(_temporaryRoot, "package");
 
         progress.Report("正在读取安装器内置数据…");
@@ -72,14 +72,14 @@ internal sealed class InstallerService : IDisposable
             CopyExactly(input, output, payloadLength, progress);
         }
 
-        progress.Report("正在解压 BiliRecorder 0.5.1…");
+        progress.Report("正在解压 BiliRecorder 0.8.3…");
         ZipFile.ExtractToDirectory(zipPath, _packageRoot, overwriteFiles: true);
         if (!File.Exists(Path.Combine(_packageRoot, "install.ps1"))) throw new FileNotFoundException("安装包缺少 install.ps1。");
         var manifestPath = Path.Combine(_packageRoot, "manifest.json");
         if (!File.Exists(manifestPath)) throw new FileNotFoundException("安装包缺少 manifest.json。");
         using var manifest = System.Text.Json.JsonDocument.Parse(File.ReadAllText(manifestPath));
         var version = ReadString(manifest.RootElement, "version");
-        if (version != "0.5.1") throw new InvalidDataException($"安装器内嵌版本不正确：{version}");
+        if (version != "0.8.3") throw new InvalidDataException($"安装器内嵌版本不正确：{version}");
         return _packageRoot;
     }
 
@@ -156,6 +156,8 @@ internal sealed class InstallerService : IDisposable
             StandardOutputEncoding = Encoding.UTF8,
             StandardErrorEncoding = Encoding.UTF8
         };
+        // Let Windows PowerShell 5.1 load its own default module path; an inherited PowerShell 7 PSModulePath hides Get-FileHash.
+        startInfo.Environment.Remove("PSModulePath");
         startInfo.ArgumentList.Add("-NoProfile");
         startInfo.ArgumentList.Add("-NonInteractive");
         startInfo.ArgumentList.Add("-ExecutionPolicy");
@@ -209,7 +211,7 @@ internal sealed class InstallerService : IDisposable
     public static void LaunchInstalled(string installRoot, string dataDir)
     {
         var state = ReadInstalledState(installRoot);
-        var version = state?.Version ?? "0.5.1";
+        var version = state?.Version ?? "0.8.3";
         var executable = Path.Combine(installRoot, "app", version, "birecorder-shell", "birecorder-shell.exe");
         if (!File.Exists(executable)) throw new FileNotFoundException("找不到已安装的 BiliRecorder 主程序。", executable);
         var startInfo = new ProcessStartInfo(executable)

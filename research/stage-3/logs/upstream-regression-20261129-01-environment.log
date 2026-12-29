@@ -1,0 +1,56 @@
+UTC_START=2026-11-29T07:55:55Z
+COMMAND=git status --short --branch; git rev-parse HEAD; dotnet --info
+DOTNET_ROOT=C:/Users/kglpl/Desktop/BiliRecorder/experiments/tools/dotnet
+DOTNET_CLI_HOME=C:/Users/kglpl/Desktop/BiliRecorder/experiments/.dotnet-cli-home
+NUGET_PACKAGES=C:/Users/kglpl/Desktop/BiliRecorder/experiments/.nuget/packages
+## birecorder/stage-2-runtime-cookie
+3a81809590251f338673602356f18548036b36ed
+.NET SDK:
+ Version:           8.0.100
+ Commit:            57efcf1350
+ Workload version:  8.0.100-manifests.6c33ef20
+
+运行时环境:
+ OS Name:     Windows
+ OS Version:  10.0.26300
+ OS Platform: Windows
+ RID:         win-x64
+ Base Path:   C:\Users\kglpl\Desktop\BiliRecorder\experiments\tools\dotnet\sdk\8.0.100\
+
+已安装 .NET 工作负载:
+ Workload version: 8.0.100-manifests.6c33ef20
+没有要显示的已安装工作负载。
+
+Host:
+  Version:      8.0.0
+  Architecture: x64
+  Commit:       5535e31a71
+
+.NET SDKs installed:
+  8.0.100 [C:\Users\kglpl\Desktop\BiliRecorder\experiments\tools\dotnet\sdk]
+
+.NET runtimes installed:
+  Microsoft.AspNetCore.App 8.0.0 [C:\Users\kglpl\Desktop\BiliRecorder\experiments\tools\dotnet\shared\Microsoft.AspNetCore.App]
+  Microsoft.NETCore.App 8.0.0 [C:\Users\kglpl\Desktop\BiliRecorder\experiments\tools\dotnet\shared\Microsoft.NETCore.App]
+  Microsoft.WindowsDesktop.App 8.0.0 [C:\Users\kglpl\Desktop\BiliRecorder\experiments\tools\dotnet\shared\Microsoft.WindowsDesktop.App]
+
+Other architectures found:
+  x86   [C:\Program Files (x86)\dotnet]
+    registered at [HKLM\SOFTWARE\dotnet\Setup\InstalledVersions\x86\InstallLocation]
+
+Environment variables:
+  DOTNET_ROOT       [C:/Users/kglpl/Desktop/BiliRecorder/experiments/tools/dotnet]
+
+global.json file:
+  C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder\global.json
+
+Learn more:
+  https://aka.ms/dotnet/info
+
+Download .NET:
+  https://aka.ms/dotnet/download
+REFERENCE_ASSEMBLY_CACHE
+C:/Users/kglpl/Desktop/BiliRecorder/experiments/.nuget/packages/microsoft.netframework.referenceassemblies.net472/1.0.0
+C:/Users/kglpl/Desktop/BiliRecorder/experiments/.nuget/packages/microsoft.netframework.referenceassemblies.net472/1.0.3
+EXIT_CODE=0
+UTC_END=2026-11-29T07:55:56Z

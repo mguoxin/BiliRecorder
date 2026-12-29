@@ -1,0 +1,10 @@
+=== source status ===
+=== artifact hashes ===
+524f3c0fcdf66311a2dfbbdf44c2cc1f0b3f215e1b1afebcbb5e374043700e50 *C:/Users/kglpl/Desktop/BiliRecorder/project/BililiveRecorder/BililiveRecorder.Cli/bin/Debug/net8.0/BililiveRecorder.Cli.dll
+sha256sum: 'C:/Users/kglpl/Desktop/BiliRecorder/project/BililiveRecorder/BililiveRecorder.Cli/bin/Release/net8.0/BililiveRecorder.Cli.dll': No such file or directory
+b144b6f8b2f4d9daed7718f2870b689e7942b1c1d239aecdf2812961eb483a89 *C:/Users/kglpl/Desktop/BiliRecorder/project/BililiveRecorder/BililiveRecorder.Web/bin/Debug/net8.0/BililiveRecorder.Web.dll
+20a60f4769bf50847e70020f11449188d9abc972fc44afc60ae94d941cda340d *C:/Users/kglpl/Desktop/BiliRecorder/project/BililiveRecorder/webui/source/dist/index.html
+=== sizes ===
+1.5M	C:/Users/kglpl/Desktop/BiliRecorder/project/BililiveRecorder/webui/source/dist
+19M	C:/Users/kglpl/Desktop/BiliRecorder/project/BililiveRecorder/BililiveRecorder.Cli/bin/Debug/net8.0
+b4b658cf54d4f7bbfd38cd6b1c3175e6e0255799da4fd79ce21fcbf4402e1b20 *C:/Users/kglpl/Desktop/BiliRecorder/project/BililiveRecorder/BililiveRecorder.Cli/bin/Release/net8.0/BililiveRecorder.Cli.dll

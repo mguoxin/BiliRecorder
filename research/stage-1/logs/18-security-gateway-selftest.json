@@ -1,0 +1,50 @@
+{
+  "origin": "http://127.0.0.1:11435",
+  "results": [
+    {
+      "name": "health",
+      "status": 200,
+      "body": "{\"ok\":true}"
+    },
+    {
+      "name": "no-token",
+      "status": 401,
+      "body": "{\"error\":\"unauthorized\"}"
+    },
+    {
+      "name": "with-token",
+      "status": 200,
+      "body": "{\"major\":\"2\",\"minor\":\"20\",\"patch\":\"0\",\"preReleaseTag\":\"\",\"preReleaseTagWithDash\":\"\",\"preReleaseLabel\":\"\",\"preReleaseLabelWithDash\":\"\",\"preReleaseNumber\":\"\",\"weightedPreReleaseNumber\":\"60000\",\"buildMetaData\":\"\",\"buildMetaDataPadded\":\"\",\"fullBuildMetaData\":\"Branch.birecorder-stage-1.Sha.a27640a33bcc35e09c76111c14e1d3627805e483\",\"majorMinorPatch\":\"2.20.0\",\"semVer\":\"2.20.0\",\"legacySemVer\":\"2.20.0\",\"legacySemVerPadded\":\"2.20.0\",\"assemblySemVer\":\"2.20.0.0\",\"assemblySemFileVer\":\"2.20.0.0\",\"fullSemVer\":\"2.20.0\",\"informationalVersion\":\"2.20.0+Branch.birecorder-stage-1.Sha.a27640a33bcc35e09c76111c14e1d3627805e483\",\"branchName\":\"birecorder/stage-1\",\"escapedBranchName\":\"birecorder-stage-1\",\"sha\":\"a27640a33bcc35e09c76111c14e1d3627805e483\",\"shortSha\":\"a27640a\",\"nuGetVersionV2\":\"2.20.0\",\"nuGetVersion\":\"2.20.0\",\"nuGetPreReleaseTagV2\":\"\",\"nuGetPreReleaseTag\":\"\",\"versionSourceSha\":\"a27640a33bcc35e09c76111c14e1d3627805e483\",\"commitsSinceVersionSource\":\"0\",\"commitsSinceVersionSourcePadded\":\"0000\",\"uncommittedChanges\":\"0\",\"commitDate\":\"2026-09-14\"}"
+    },
+    {
+      "name": "redacted-config",
+      "status": 200,
+      "body": "{\"optionalRecordMode\":{\"hasValue\":true,\"value\":0},\"optionalCuttingMode\":{\"hasValue\":false,\"value\":0},\"optionalCuttingNumber\":{\"hasValue\":false,\"value\":0},\"optionalCuttingByTitle\":{\"hasValue\":false,\"value\":false},\"optionalRecordDanmaku\":{\"hasValue\":true,\"value\":false},\"optionalRecordDanmakuRaw\":{\"hasValue\":true,\"value\":false},\"optionalRecordDanmakuSuperChat\":{\"hasValue\":true,\"value\":false},\"optionalRecordDanmakuGift\":{\"hasValue\":true,\"value\":false},\"optionalRecordDanmakuGuard\":{\"hasValue\":true,\"value\":false},\"optionalSaveStreamCover\":{\"hasValue\":false,\"value\":false},\"optionalRecordingQuality\":{\"hasValue\":false,\"value\":null},\"optionalFileNameRecordTemplate\":{\"hasValue\":false,\"value\":null},\"optionalFlvProcessorSplitOnScriptTag\":{\"hasValue\":false,\"value\":false},\"optionalFlvProcessorDisableSplitOnH264AnnexB\":{\"hasValue\":false,\"value\":false},\"optionalFlvWriteMetadata\":{\"hasValue\":false,\"value\":false},\"optionalTitleFilterPatterns\":{\"hasValue\":false,\"value\":null},\"optionalWebHookUrls\":\"[redacted]\",\"optionalWebHookUrlsV2\":\"[redacted]\",\"optionalWpfShowTitleAndArea\":{\"hasValue\":false,\"value\":false},\"optionalWpfNotifyStreamStart\":{\"hasValue\":false,\"value\":false},\"optionalCookie\":\"[redacted]\",\"optionalLiveApiHost\":\"[redacted]\",\"optionalTimingCheckInterval\":{\"hasValue\":false,\"value\":0},\"optionalTimingApiTimeout\":{\"hasValue\":false,\"value\":0},\"optionalTimingStreamRetry\":{\"hasValue\":false,\"value\":0},\"optionalTimingStreamRetryNoQn\":{\"hasValue\":false,\"value\":0},\"optionalTimingStreamConnect\":{\"hasValue\":false,\"value\":0},\"optionalTimingDanmakuRetry\":{\"hasValue\":false,\"value\":0},\"optionalTimingWatchdogTimeout\":{\"hasValue\":false,\"value\":0},\"optionalRecordDanmakuFlushInterval\":{\"hasValue\":false,\"value\":0},\"optionalDanmakuTransport\":{\"hasValue\":false,\"value\":0},\"optionalDanmakuAuthenticateWithStreamerUid\":{\"hasValue\":false,\"value\":false},\"optionalNetworkTransportUseSystemProxy\":{\"hasValue\":false,\"value\":false},\"optionalNetworkTransportAllowedAddressFamily\":{\"hasValue\":false,\"value\":0},\"optionalNetworkTransportBindAddress\":{\"hasValue\":false,\"value\":null},\"optionalUserScript\":\"[redacted]\"}"
+    },
+    {
+      "name": "evil-preflight",
+      "status": 403,
+      "body": "{\"error\":\"origin rejected\"}"
+    },
+    {
+      "name": "missing-csrf",
+      "status": 403,
+      "body": "{\"error\":\"csrf rejected\"}"
+    },
+    {
+      "name": "with-csrf",
+      "status": 400,
+      "body": "{\"code\":-2,\"message\":\"Roomid must be greater than 0.\"}"
+    },
+    {
+      "name": "file-disabled",
+      "status": 404,
+      "body": "{\"error\":\"file browser disabled in secure prototype\"}"
+    },
+    {
+      "name": "evil-origin",
+      "status": 403,
+      "body": "{\"error\":\"origin rejected\"}"
+    }
+  ]
+}

@@ -1,0 +1,657 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-11-28T11:34:29.286Z",
+  "workspace": "C:\\Users\\kglpl\\Desktop\\BiliRecorder",
+  "sourceWorktree": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\BililiveRecorder-lifecycle",
+  "runRoot": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\prototypes\\lifecycle\\runs\\2026-11-28T11-34-29-284Z",
+  "syntheticRoomId": 987654321,
+  "baseline": "a27640a33bcc35e09c76111c14e1d3627805e483",
+  "branch": "experiment/synthetic-stream",
+  "networkScope": "loopback only; no real Bilibili requests authorized or expected",
+  "commands": [
+    {
+      "command": "{\"file\":\"git\",\"args\":[\"-C\",\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\BililiveRecorder-lifecycle\",\"rev-parse\",\"HEAD\"]}",
+      "startedAt": "2026-11-28T11:34:29.288Z",
+      "finishedAt": "2026-11-28T11:34:29.341Z",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "log": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-34-29-284Z-baseline"
+    },
+    {
+      "command": "{\"file\":\"git\",\"args\":[\"-C\",\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\BililiveRecorder-lifecycle\",\"diff\",\"--\",\"BililiveRecorder.Core/Api/Http/HttpApiClient.cs\"]}",
+      "startedAt": "2026-11-28T11:34:29.342Z",
+      "finishedAt": "2026-11-28T11:34:29.409Z",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "log": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-34-29-284Z-patch-diff"
+    },
+    {
+      "command": "{\"file\":\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\experiments\\\\tools\\\\dotnet\\\\dotnet.exe\",\"args\":[\"restore\",\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\BililiveRecorder-lifecycle\\\\BililiveRecorder.Cli\\\\BililiveRecorder.Cli.csproj\",\"--packages\",\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\experiments\\\\.nuget\\\\packages\",\"--source\",\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\experiments\\\\.nuget\\\\packages\",\"--ignore-failed-sources\",\"-p:RuntimeIdentifiers=\"]}",
+      "startedAt": "2026-11-28T11:34:29.412Z",
+      "finishedAt": "2026-11-28T11:34:30.615Z",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "log": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-34-29-284Z-restore-cli"
+    },
+    {
+      "command": "{\"file\":\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\experiments\\\\tools\\\\dotnet\\\\dotnet.exe\",\"args\":[\"build\",\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\BililiveRecorder-lifecycle\\\\BililiveRecorder.Cli\\\\BililiveRecorder.Cli.csproj\",\"-c\",\"Release\",\"--no-restore\",\"-p:RuntimeIdentifiers=\"]}",
+      "startedAt": "2026-11-28T11:34:30.616Z",
+      "finishedAt": "2026-11-28T11:34:35.827Z",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "log": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-34-29-284Z-build-cli"
+    },
+    {
+      "command": "{\"file\":\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\experiments\\\\tools\\\\dotnet\\\\dotnet.exe\",\"args\":[\"restore\",\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\prototypes\\\\lifecycle\\\\CtrlSignal.csproj\",\"--packages\",\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\experiments\\\\.nuget\\\\packages\",\"--source\",\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\experiments\\\\.nuget\\\\packages\",\"--ignore-failed-sources\"]}",
+      "startedAt": "2026-11-28T11:34:35.827Z",
+      "finishedAt": "2026-11-28T11:34:36.853Z",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "log": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-34-29-284Z-restore-ctrl-signal"
+    },
+    {
+      "command": "{\"file\":\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\experiments\\\\tools\\\\dotnet\\\\dotnet.exe\",\"args\":[\"build\",\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\prototypes\\\\lifecycle\\\\CtrlSignal.csproj\",\"-c\",\"Release\",\"--no-restore\"]}",
+      "startedAt": "2026-11-28T11:34:36.854Z",
+      "finishedAt": "2026-11-28T11:34:37.913Z",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "log": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-34-29-284Z-build-ctrl-signal"
+    },
+    {
+      "command": "{\"file\":\"C:/Users/kglpl/Desktop/DouyinLiveRecorder-Desktop/tools/ffmpeg/bin/ffmpeg.exe\",\"args\":[\"-hide_banner\",\"-y\",\"-f\",\"lavfi\",\"-i\",\"testsrc2=size=320x180:rate=15\",\"-f\",\"lavfi\",\"-i\",\"sine=frequency=1000:sample_rate=44100\",\"-t\",\"30\",\"-c:v\",\"libopenh264\",\"-b:v\",\"400k\",\"-pix_fmt\",\"yuv420p\",\"-g\",\"30\",\"-c:a\",\"aac\",\"-b:a\",\"64k\",\"-f\",\"flv\",\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\prototypes\\\\lifecycle\\\\runs\\\\2026-11-28T11-34-29-284Z\\\\synthetic-30s.flv\"]}",
+      "startedAt": "2026-11-28T11:34:37.917Z",
+      "finishedAt": "2026-11-28T11:34:38.266Z",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "log": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-34-29-284Z-ffmpeg-generate"
+    },
+    {
+      "command": "{\"file\":\"C:/Users/kglpl/Desktop/DouyinLiveRecorder-Desktop/tools/ffmpeg/bin/ffmpeg.exe\",\"args\":[\"-hide_banner\",\"-v\",\"error\",\"-i\",\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\prototypes\\\\lifecycle\\\\runs\\\\2026-11-28T11-34-29-284Z\\\\synthetic-30s.flv\",\"-map\",\"0:v:0\",\"-map\",\"0:a:0\",\"-f\",\"null\",\"-\"]}",
+      "startedAt": "2026-11-28T11:34:38.267Z",
+      "finishedAt": "2026-11-28T11:34:38.397Z",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "log": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-34-29-284Z-source-ffmpeg-validate"
+    },
+    {
+      "command": "{\"file\":\"C:/Users/kglpl/Desktop/DouyinLiveRecorder-Desktop/tools/ffmpeg/bin/ffmpeg.exe\",\"args\":[\"-hide_banner\",\"-v\",\"warning\",\"-i\",\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\prototypes\\\\lifecycle\\\\runs\\\\2026-11-28T11-34-29-284Z\\\\graceful\\\\output\\\\987654321-LifecycleMock\\\\录制-987654321-20261128-193446-325-Synthetic lifecycle stream.flv\",\"-map\",\"0:v:0\",\"-map\",\"0:a:0\",\"-f\",\"null\",\"-\"]}",
+      "startedAt": "2026-11-28T11:35:06.431Z",
+      "finishedAt": "2026-11-28T11:35:06.577Z",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "log": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-34-29-284Z-graceful-recorded-ffmpeg-validate"
+    },
+    {
+      "command": "{\"file\":\"C:/Users/kglpl/Desktop/DouyinLiveRecorder-Desktop/tools/ffmpeg/bin/ffmpeg.exe\",\"args\":[\"-hide_banner\",\"-v\",\"warning\",\"-i\",\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\prototypes\\\\lifecycle\\\\runs\\\\2026-11-28T11-34-29-284Z\\\\crash\\\\output\\\\987654321-LifecycleMock\\\\录制-987654321-20261128-193510-647-Synthetic lifecycle stream.flv\",\"-map\",\"0:v:0\",\"-map\",\"0:a:0\",\"-f\",\"null\",\"-\"]}",
+      "startedAt": "2026-11-28T11:35:12.031Z",
+      "finishedAt": "2026-11-28T11:35:12.103Z",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "log": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-34-29-284Z-crash-recorded-ffmpeg-validate"
+    }
+  ],
+  "processPids": [
+    {
+      "name": "cli-graceful",
+      "pid": 3156,
+      "command": "{\"file\":\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\experiments\\\\tools\\\\dotnet\\\\dotnet.exe\",\"args\":[\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\BililiveRecorder-lifecycle\\\\BililiveRecorder.Cli\\\\bin\\\\Release\\\\net8.0\\\\BililiveRecorder.Cli.dll\",\"portable\",\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\prototypes\\\\lifecycle\\\\runs\\\\2026-11-28T11-34-29-284Z\\\\graceful\\\\output\",\"987654321\",\"--live-api-host\",\"http://127.0.0.1:11492\",\"--http-bind\",\"http://127.0.0.1:11493\",\"--danmaku\",\"None\",\"--loglevel\",\"Debug\",\"--flog\",\"Debug\"]}",
+      "stdoutPath": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-34-29-284Z-cli-graceful-stdout.log",
+      "stderrPath": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-34-29-284Z-cli-graceful-stderr.log"
+    },
+    {
+      "name": "graceful-ui-initial",
+      "pid": 38328,
+      "command": "{\"file\":\"C:\\\\Users\\\\kglpl\\\\.ai-manager\\\\runtimes\\\\node\\\\24.22.3\\\\node.exe\",\"args\":[\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\prototypes\\\\lifecycle\\\\ui-client.js\",\"http://127.0.0.1:11493\",\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\research\\\\stage-1\\\\logs\\\\lifecycle-2026-11-28T11-34-29-284Z-graceful-ui-initial-ui-client.jsonl\",\"60000\"]}",
+      "stdoutPath": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-34-29-284Z-graceful-ui-initial-stdout.log",
+      "stderrPath": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-34-29-284Z-graceful-ui-initial-stderr.log"
+    },
+    {
+      "name": "graceful-ui-restart",
+      "pid": 31820,
+      "command": "{\"file\":\"C:\\\\Users\\\\kglpl\\\\.ai-manager\\\\runtimes\\\\node\\\\24.22.3\\\\node.exe\",\"args\":[\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\prototypes\\\\lifecycle\\\\ui-client.js\",\"http://127.0.0.1:11493\",\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\research\\\\stage-1\\\\logs\\\\lifecycle-2026-11-28T11-34-29-284Z-graceful-ui-restart-ui-client.jsonl\",\"60000\"]}",
+      "stdoutPath": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-34-29-284Z-graceful-ui-restart-stdout.log",
+      "stderrPath": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-34-29-284Z-graceful-ui-restart-stderr.log"
+    },
+    {
+      "name": "cli-crash",
+      "pid": 47048,
+      "command": "{\"file\":\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\experiments\\\\tools\\\\dotnet\\\\dotnet.exe\",\"args\":[\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\BililiveRecorder-lifecycle\\\\BililiveRecorder.Cli\\\\bin\\\\Release\\\\net8.0\\\\BililiveRecorder.Cli.dll\",\"portable\",\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\prototypes\\\\lifecycle\\\\runs\\\\2026-11-28T11-34-29-284Z\\\\crash\\\\output\",\"987654321\",\"--live-api-host\",\"http://127.0.0.1:11492\",\"--http-bind\",\"http://127.0.0.1:10519\",\"--danmaku\",\"None\",\"--loglevel\",\"Debug\",\"--flog\",\"Debug\"]}",
+      "stdoutPath": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-34-29-284Z-cli-crash-stdout.log",
+      "stderrPath": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-34-29-284Z-cli-crash-stderr.log"
+    }
+  ],
+  "checks": [
+    {
+      "id": "patched-cli-build",
+      "status": "PASS",
+      "details": "Release CLI built at C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\BililiveRecorder-lifecycle\\BililiveRecorder.Cli\\bin\\Release\\net8.0\\BililiveRecorder.Cli.dll",
+      "checkedAt": "2026-11-28T11:34:37.915Z",
+      "file": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\BililiveRecorder-lifecycle\\BililiveRecorder.Cli\\bin\\Release\\net8.0\\BililiveRecorder.Cli.dll",
+      "size": 66560,
+      "sha256": "84c4a7b258c1a80d4d1488413d5ff00d2a30850ca4ac341e7abbd29ad223e54f"
+    },
+    {
+      "id": "synthetic-flv-generated",
+      "status": "PASS",
+      "details": "1766624 bytes; FFmpeg decoded H264/AAC",
+      "checkedAt": "2026-11-28T11:34:38.400Z",
+      "readable": true,
+      "exitCode": 0,
+      "log": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-34-29-284Z-source-ffmpeg-validate",
+      "size": 1766624,
+      "sha256": "1b6add84016523216cabc15eb7d5d3a2d61e59573be52651e519881ea1dacfcd",
+      "warnings": []
+    },
+    {
+      "id": "mock-server-loopback",
+      "status": "PASS",
+      "details": "http://127.0.0.1:11492",
+      "checkedAt": "2026-11-28T11:34:38.423Z"
+    },
+    {
+      "id": "graceful-file-growth",
+      "status": "PASS",
+      "details": "234744 -> 350248 bytes in 1200 ms",
+      "checkedAt": "2026-11-28T11:34:47.787Z",
+      "first": [
+        {
+          "file": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\prototypes\\lifecycle\\runs\\2026-11-28T11-34-29-284Z\\graceful\\output\\987654321-LifecycleMock\\录制-987654321-20261128-193446-325-Synthetic lifecycle stream.flv",
+          "size": 234744,
+          "mtimeMs": 1795865686472.9116
+        }
+      ],
+      "second": [
+        {
+          "file": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\prototypes\\lifecycle\\runs\\2026-11-28T11-34-29-284Z\\graceful\\output\\987654321-LifecycleMock\\录制-987654321-20261128-193446-325-Synthetic lifecycle stream.flv",
+          "size": 350248,
+          "mtimeMs": 1795865687711.7236
+        }
+      ]
+    },
+    {
+      "id": "graceful-ui-initial-client",
+      "status": "PASS",
+      "details": "PID 38328 terminated; 5 valid API samples",
+      "checkedAt": "2026-11-28T11:34:49.054Z",
+      "termination": {
+        "code": 1,
+        "signal": null
+      },
+      "clientLog": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-34-29-284Z-graceful-ui-initial-ui-client.jsonl",
+      "inspection": {
+        "exists": true,
+        "bytes": 11853,
+        "lines": 5,
+        "validJsonLines": 5,
+        "invalidJsonLines": []
+      }
+    },
+    {
+      "id": "graceful-recording-survives-ui-exit",
+      "status": "PASS",
+      "details": "FLV 350248 -> 469723 bytes after UI client exit",
+      "checkedAt": "2026-11-28T11:34:50.064Z",
+      "afterClientExit": [
+        {
+          "file": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\prototypes\\lifecycle\\runs\\2026-11-28T11-34-29-284Z\\graceful\\output\\987654321-LifecycleMock\\录制-987654321-20261128-193446-325-Synthetic lifecycle stream.flv",
+          "size": 350248,
+          "mtimeMs": 1795865687711.7236
+        }
+      ],
+      "afterClientExitDelay": [
+        {
+          "file": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\prototypes\\lifecycle\\runs\\2026-11-28T11-34-29-284Z\\graceful\\output\\987654321-LifecycleMock\\录制-987654321-20261128-193446-325-Synthetic lifecycle stream.flv",
+          "size": 469723,
+          "mtimeMs": 1795865689333.3655
+        }
+      ]
+    },
+    {
+      "id": "graceful-ui-restart-client",
+      "status": "PASS",
+      "details": "PID 31820 terminated; 5 valid API samples",
+      "checkedAt": "2026-11-28T11:34:51.329Z",
+      "termination": {
+        "code": 1,
+        "signal": null
+      },
+      "clientLog": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-34-29-284Z-graceful-ui-restart-ui-client.jsonl",
+      "inspection": {
+        "exists": true,
+        "bytes": 11853,
+        "lines": 5,
+        "validJsonLines": 5,
+        "invalidJsonLines": []
+      }
+    },
+    {
+      "id": "graceful-api-after-ui-restart",
+      "status": "PASS",
+      "details": "Restarted independent API client observed synthetic room recording",
+      "checkedAt": "2026-11-28T11:34:51.331Z"
+    },
+    {
+      "id": "graceful-cli-exit",
+      "status": "FAIL",
+      "details": "{\"timeout\":true}",
+      "checkedAt": "2026-11-28T11:35:06.428Z",
+      "signal": {
+        "exitCode": 4,
+        "stdout": "",
+        "stderr": "AttachConsole(3156) failed: 0\r\n",
+        "log": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-34-29-284Z-graceful-ctrl-signal.txt"
+      },
+      "exit": {
+        "timeout": true
+      }
+    },
+    {
+      "id": "graceful-log-flush",
+      "status": "FAIL",
+      "details": "undefined valid JSON log lines; shutdown markers {\"Ctrl+C pressed. Exiting\":false,\"Shutdown in progress.\":false}",
+      "checkedAt": "2026-11-28T11:35:06.580Z",
+      "markers": {
+        "Ctrl+C pressed. Exiting": false,
+        "Shutdown in progress.": false
+      },
+      "log": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-34-29-284Z-core-graceful.jsonl"
+    },
+    {
+      "id": "crash-file-growth",
+      "status": "FAIL",
+      "details": "No FLV size growth observed",
+      "checkedAt": "2026-11-28T11:35:11.978Z",
+      "first": [
+        {
+          "file": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\prototypes\\lifecycle\\runs\\2026-11-28T11-34-29-284Z\\crash\\output\\987654321-LifecycleMock\\录制-987654321-20261128-193510-647-Synthetic lifecycle stream.flv",
+          "size": 234744,
+          "mtimeMs": 1795865710699.118
+        }
+      ],
+      "second": [
+        {
+          "file": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\prototypes\\lifecycle\\runs\\2026-11-28T11-34-29-284Z\\crash\\output\\987654321-LifecycleMock\\录制-987654321-20261128-193510-647-Synthetic lifecycle stream.flv",
+          "size": 234744,
+          "mtimeMs": 1795865710699.118
+        }
+      ]
+    },
+    {
+      "id": "crash-process-terminated",
+      "status": "FAIL",
+      "details": "{\"code\":1,\"signal\":null}",
+      "checkedAt": "2026-11-28T11:35:12.029Z",
+      "code": 1,
+      "signal": null
+    },
+    {
+      "id": "crash-file-retained",
+      "status": "PASS",
+      "details": "1 FLV file(s) retained after force kill",
+      "checkedAt": "2026-11-28T11:35:12.031Z",
+      "before": [
+        {
+          "file": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\prototypes\\lifecycle\\runs\\2026-11-28T11-34-29-284Z\\crash\\output\\987654321-LifecycleMock\\录制-987654321-20261128-193510-647-Synthetic lifecycle stream.flv",
+          "size": 234744,
+          "mtimeMs": 1795865710699.118
+        }
+      ],
+      "after": [
+        {
+          "file": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\prototypes\\lifecycle\\runs\\2026-11-28T11-34-29-284Z\\crash\\output\\987654321-LifecycleMock\\录制-987654321-20261128-193510-647-Synthetic lifecycle stream.flv",
+          "size": 234744,
+          "mtimeMs": 1795865710699.118
+        }
+      ]
+    },
+    {
+      "id": "crash-log-recorded",
+      "status": "FAIL",
+      "details": "startup=false, roomEvents=false, gracefulMarker=false, validLines=undefined/undefined",
+      "checkedAt": "2026-11-28T11:35:12.113Z",
+      "log": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-34-29-284Z-core-crash.jsonl"
+    },
+    {
+      "id": "no-orphan-processes",
+      "status": "PASS",
+      "details": "All 4 spawned processes exited",
+      "checkedAt": "2026-11-28T11:35:12.115Z",
+      "processes": [
+        {
+          "name": "cli-graceful",
+          "pid": 3156,
+          "command": "{\"file\":\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\experiments\\\\tools\\\\dotnet\\\\dotnet.exe\",\"args\":[\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\BililiveRecorder-lifecycle\\\\BililiveRecorder.Cli\\\\bin\\\\Release\\\\net8.0\\\\BililiveRecorder.Cli.dll\",\"portable\",\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\prototypes\\\\lifecycle\\\\runs\\\\2026-11-28T11-34-29-284Z\\\\graceful\\\\output\",\"987654321\",\"--live-api-host\",\"http://127.0.0.1:11492\",\"--http-bind\",\"http://127.0.0.1:11493\",\"--danmaku\",\"None\",\"--loglevel\",\"Debug\",\"--flog\",\"Debug\"]}",
+          "stdoutPath": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-34-29-284Z-cli-graceful-stdout.log",
+          "stderrPath": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-34-29-284Z-cli-graceful-stderr.log",
+          "aliveAfterScenario": false
+        },
+        {
+          "name": "graceful-ui-initial",
+          "pid": 38328,
+          "command": "{\"file\":\"C:\\\\Users\\\\kglpl\\\\.ai-manager\\\\runtimes\\\\node\\\\24.22.3\\\\node.exe\",\"args\":[\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\prototypes\\\\lifecycle\\\\ui-client.js\",\"http://127.0.0.1:11493\",\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\research\\\\stage-1\\\\logs\\\\lifecycle-2026-11-28T11-34-29-284Z-graceful-ui-initial-ui-client.jsonl\",\"60000\"]}",
+          "stdoutPath": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-34-29-284Z-graceful-ui-initial-stdout.log",
+          "stderrPath": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-34-29-284Z-graceful-ui-initial-stderr.log",
+          "aliveAfterScenario": false
+        },
+        {
+          "name": "graceful-ui-restart",
+          "pid": 31820,
+          "command": "{\"file\":\"C:\\\\Users\\\\kglpl\\\\.ai-manager\\\\runtimes\\\\node\\\\24.22.3\\\\node.exe\",\"args\":[\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\prototypes\\\\lifecycle\\\\ui-client.js\",\"http://127.0.0.1:11493\",\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\research\\\\stage-1\\\\logs\\\\lifecycle-2026-11-28T11-34-29-284Z-graceful-ui-restart-ui-client.jsonl\",\"60000\"]}",
+          "stdoutPath": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-34-29-284Z-graceful-ui-restart-stdout.log",
+          "stderrPath": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-34-29-284Z-graceful-ui-restart-stderr.log",
+          "aliveAfterScenario": false
+        },
+        {
+          "name": "cli-crash",
+          "pid": 47048,
+          "command": "{\"file\":\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\experiments\\\\tools\\\\dotnet\\\\dotnet.exe\",\"args\":[\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\BililiveRecorder-lifecycle\\\\BililiveRecorder.Cli\\\\bin\\\\Release\\\\net8.0\\\\BililiveRecorder.Cli.dll\",\"portable\",\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\prototypes\\\\lifecycle\\\\runs\\\\2026-11-28T11-34-29-284Z\\\\crash\\\\output\",\"987654321\",\"--live-api-host\",\"http://127.0.0.1:11492\",\"--http-bind\",\"http://127.0.0.1:10519\",\"--danmaku\",\"None\",\"--loglevel\",\"Debug\",\"--flog\",\"Debug\"]}",
+          "stdoutPath": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-34-29-284Z-cli-crash-stdout.log",
+          "stderrPath": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-34-29-284Z-cli-crash-stderr.log",
+          "aliveAfterScenario": false
+        }
+      ]
+    },
+    {
+      "id": "mock-api-route-coverage",
+      "status": "PASS",
+      "details": "Observed 16 API requests across required routes",
+      "checkedAt": "2026-11-28T11:35:12.115Z",
+      "paths": [
+        "/x/web-interface/nav",
+        "/xlive/web-room/v1/index/getInfoByRoom",
+        "/xlive/web-room/v1/index/getDanmuInfo",
+        "/xlive/web-room/v2/index/getRoomPlayInfo"
+      ]
+    },
+    {
+      "id": "no-unexpected-mock-routes",
+      "status": "FAIL",
+      "details": "8 unexpected API routes",
+      "checkedAt": "2026-11-28T11:35:12.115Z",
+      "unexpected": [
+        {
+          "at": "2026-11-28T11:34:44.628Z",
+          "method": "GET",
+          "path": "/xlive/web-room/v1/index/getDanmuInfo",
+          "query": "?id=987654321&type=0&web_location=444.8&w_rid=ac690ea34f9fad6d8ce5e0b39c7cab60&wts=1795865684"
+        },
+        {
+          "at": "2026-11-28T11:34:44.635Z",
+          "method": "GET",
+          "path": "/xlive/web-room/v1/index/getDanmuInfo",
+          "query": "?id=987654321&type=0&web_location=444.8&w_rid=ac690ea34f9fad6d8ce5e0b39c7cab60&wts=1795865684"
+        },
+        {
+          "at": "2026-11-28T11:34:53.678Z",
+          "method": "GET",
+          "path": "/xlive/web-room/v1/index/getDanmuInfo",
+          "query": "?id=987654321&type=0&web_location=444.8&w_rid=42a350fc0cbfe82c203b00f6c833fd25&wts=1795865693"
+        },
+        {
+          "at": "2026-11-28T11:34:53.680Z",
+          "method": "GET",
+          "path": "/xlive/web-room/v1/index/getDanmuInfo",
+          "query": "?id=987654321&type=0&web_location=444.8&w_rid=42a350fc0cbfe82c203b00f6c833fd25&wts=1795865693"
+        },
+        {
+          "at": "2026-11-28T11:35:02.692Z",
+          "method": "GET",
+          "path": "/xlive/web-room/v1/index/getDanmuInfo",
+          "query": "?id=987654321&type=0&web_location=444.8&w_rid=792c1d6097aee8e544b829c9aa332628&wts=1795865702"
+        },
+        {
+          "at": "2026-11-28T11:35:02.694Z",
+          "method": "GET",
+          "path": "/xlive/web-room/v1/index/getDanmuInfo",
+          "query": "?id=987654321&type=0&web_location=444.8&w_rid=792c1d6097aee8e544b829c9aa332628&wts=1795865702"
+        },
+        {
+          "at": "2026-11-28T11:35:08.961Z",
+          "method": "GET",
+          "path": "/xlive/web-room/v1/index/getDanmuInfo",
+          "query": "?id=987654321&type=0&web_location=444.8&w_rid=524357ca90f03f1ff7624d2ac39f98a0&wts=1795865708"
+        },
+        {
+          "at": "2026-11-28T11:35:08.967Z",
+          "method": "GET",
+          "path": "/xlive/web-room/v1/index/getDanmuInfo",
+          "query": "?id=987654321&type=0&web_location=444.8&w_rid=524357ca90f03f1ff7624d2ac39f98a0&wts=1795865708"
+        }
+      ]
+    }
+  ],
+  "cliDll": {
+    "file": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\BililiveRecorder-lifecycle\\BililiveRecorder.Cli\\bin\\Release\\net8.0\\BililiveRecorder.Cli.dll",
+    "size": 66560,
+    "sha256": "84c4a7b258c1a80d4d1488413d5ff00d2a30850ca4ac341e7abbd29ad223e54f"
+  },
+  "helperDll": {
+    "file": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\prototypes\\lifecycle\\bin\\Release\\net8.0\\CtrlSignal.dll",
+    "size": 6144,
+    "sha256": "83521a1ac1c1cc9cccffd24eaf426328d96b4d7eae935c5264aa2decdb121a14"
+  },
+  "sourceFlv": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\prototypes\\lifecycle\\runs\\2026-11-28T11-34-29-284Z\\synthetic-30s.flv",
+  "sourceFlvProbe": {
+    "readable": true,
+    "exitCode": 0,
+    "log": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-34-29-284Z-source-ffmpeg-validate",
+    "size": 1766624,
+    "sha256": "1b6add84016523216cabc15eb7d5d3a2d61e59573be52651e519881ea1dacfcd",
+    "warnings": []
+  },
+  "mockBaseUrl": "http://127.0.0.1:11492",
+  "scenarios": {
+    "graceful": {
+      "name": "graceful",
+      "status": "FAIL",
+      "pid": 3156,
+      "apiBaseUrl": "http://127.0.0.1:11493",
+      "growthBeforeUi": {
+        "first": [
+          {
+            "file": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\prototypes\\lifecycle\\runs\\2026-11-28T11-34-29-284Z\\graceful\\output\\987654321-LifecycleMock\\录制-987654321-20261128-193446-325-Synthetic lifecycle stream.flv",
+            "size": 234744,
+            "mtimeMs": 1795865686472.9116
+          }
+        ],
+        "second": [
+          {
+            "file": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\prototypes\\lifecycle\\runs\\2026-11-28T11-34-29-284Z\\graceful\\output\\987654321-LifecycleMock\\录制-987654321-20261128-193446-325-Synthetic lifecycle stream.flv",
+            "size": 350248,
+            "mtimeMs": 1795865687711.7236
+          }
+        ],
+        "grew": true
+      },
+      "uiInitial": {
+        "clientLog": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-34-29-284Z-graceful-ui-initial-ui-client.jsonl",
+        "parsed": {
+          "exists": true,
+          "bytes": 11853,
+          "lines": 5,
+          "validJsonLines": 5,
+          "invalidJsonLines": [],
+          "text": "{\"timestamp\":\"2026-11-28T11:34:47.891Z\",\"clientPid\":38328,\"version\":{\"major\":\"2\",\"minor\":\"20\",\"patch\":\"0\",\"preReleaseTag\":\"\",\"preReleaseTagWithDash\":\"\",\"preReleaseLabel\":\"\",\"preReleaseLabelWithDash\":\"\",\"preReleaseNumber\":\"\",\"weightedPreReleaseNumber\":\"60000\",\"buildMetaData\":\"\",\"buildMetaDataPadded\":\"\",\"fullBuildMetaData\":\"Branch.experiment-synthetic-stream.Sha.a27640a33bcc35e09c76111c14e1d3627805e483\",\"majorMinorPatch\":\"2.20.0\",\"semVer\":\"2.20.0\",\"legacySemVer\":\"2.20.0\",\"legacySemVerPadded\":\"2.20.0\",\"assemblySemVer\":\"2.20.0.0\",\"assemblySemFileVer\":\"2.20.0.0\",\"fullSemVer\":\"2.20.0\",\"informationalVersion\":\"2.20.0+Branch.experiment-synthetic-stream.Sha.a27640a33bcc35e09c76111c14e1d3627805e483\",\"branchName\":\"experiment/synthetic-stream\",\"escapedBranchName\":\"experiment-synthetic-stream\",\"sha\":\"a27640a33bcc35e09c76111c14e1d3627805e483\",\"shortSha\":\"a27640a\",\"nuGetVersionV2\":\"2.20.0\",\"nuGetVersion\":\"2.20.0\",\"nuGetPreReleaseTagV2\":\"\",\"nuGetPreReleaseTag\":\"\",\"versionSourceSha\":\"a27640a33bcc35e09c76111c14e1d3627805e483\",\"commitsSinceVersionSource\":\"0\",\"commitsSinceVersionSourcePadded\":\"0000\",\"uncommittedChanges\":\"1\",\"commitDate\":\"2026-09-14\"},\"rooms\":[{\"objectId\":\"983a4f76-ce6e-46c8-a74b-9dafa627c811\",\"roomId\":987654321,\"autoRecord\":true,\"shortId\":987654321,\"name\":\"LifecycleMock\",\"uid\":123456789,\"title\":\"Synthetic lifecycle stream\",\"areaNameParent\":\"Test\",\"areaNameChild\":\"Synthetic\",\"recording\":true,\"streaming\":true,\"danmakuConnected\":false,\"autoRecordForThisSession\":true,\"recordingStats\":{\"sessionDuration\":3149.4974,\"totalInputBytes\":235582,\"totalOutputBytes\":235582,\"currentFileSize\":235595,\"sessionMaxTimestamp\":4017,\"fileMaxTimestamp\":4017,\"addedDuration\":1994,\"passedTime\":1390.1411,\"durationRatio\":1.4343867683647364,\"inputVideoBytes\":98083,\"inputAudioBytes\":17421,\"outputVideoFrames\":30,\"outputAudioFrames\":86,\"outputVideoBytes\":98083,\"outputAudioBytes\":17421,\"totalInputVideoBytes\":200124,\"totalInputAudioBytes\":35458,\"totalOutputVideoFrames\":60,\"totalOutputAudioFrames\":174,\"totalOutputVideoBytes\":200124,\"totalOutputAudioBytes\":35458},\"ioStats\":{\"streamHost\":\"127.0.0.1\",\"startTime\":\"2026-11-28T11:34:44.8757686+00:00\",\"endTime\":\"2026-11-28T11:34:46.897422+00:00\",\"duration\":2021.6534,\"networkBytesDownloaded\":163840,\"networkMbps\":0.6183057887172945,\"diskWriteDuration\":154.8653,\"diskBytesWritten\":234744,\"diskMBps\":1.445574468460454}}],\"ok\":true}\n{\"timestamp\":\"2026-11-28T11:34:48.160Z\",\"clientPid\":38328,\"version\":{\"major\":\"2\",\"minor\":\"20\",\"patch\":\"0\",\"preReleaseTag\":\"\",\"preReleaseTagWithDash\":\"\",\"preReleaseLabel\":\"\",\"preReleaseLabelWithDash\":\"\",\"preReleaseNumber\":\"\",\"weightedPreReleaseNumber\":\"60000\",\"buildMetaData\":\"\",\"buildMetaDataPadded\":\"\",\"fullBuildMetaData\":\"Branch.experiment-synthetic-stream.Sha.a27640a33bcc35e09c76111c14e1d3627805e483\",\"majorMinorPatch\":\"2.20.0\",\"semVer\":\"2.20.0\",\"legacySemVer\":\"2.20.0\",\"legacySemVerPadded\":\"2.20.0\",\"assemblySemVer\":\"2.20.0.0\",\"assemblySemFileVer\":\"2.20.0.0\",\"fullSemVer\":\"2.20.0\",\"informationalVersion\":\"2.20.0+Branch.experiment-synthetic-stream.Sha.a27640a33bcc35e09c76111c14e1d3627805e483\",\"branchName\":\"experiment/synthetic-stream\",\"escapedBranchName\":\"experiment-synthetic-stream\",\"sha\":\"a27640a33bcc35e09c76111c14e1d3627805e483\",\"shortSha\":\"a27640a\",\"nuGetVersionV2\":\"2.20.0\",\"nuGetVersion\":\"2.20.0\",\"nuGetPreReleaseTagV2\":\"\",\"nuGetPreReleaseTag\":\"\",\"versionSourceSha\":\"a27640a33bcc35e09c76111c14e1d3627805e483\",\"commitsSinceVersionSource\":\"0\",\"commitsSinceVersionSourcePadded\":\"0000\",\"uncommittedChanges\":\"1\",\"commitDate\":\"2026-09-14\"},\"rooms\":[{\"objectId\":\"983a4f76-ce6e-46c8-a74b-9dafa627c811\",\"roomId\":987654321,\"autoRecord\":true,\"shortId\":987654321,\"name\":\"LifecycleMock\",\"uid\":123456789,\"title\":\"Synthetic lifecycle stream\",\"areaNameParent\":\"Test\",\"areaNameChild\":\"Synthetic\",\"recording\":true,\"streaming\":true,\"danmakuConnected\":false,\"autoRecordForThisSession\":true,\"recordingStats\":{\"sessionDuration\":3149.4974,\"totalInputBytes\":235582,\"totalOutputBytes\":235582,\"currentFileSize\":235595,\"sessionMaxTimestamp\":4017,\"fileMaxTimestamp\":4017,\"addedDuration\":1994,\"passedTime\":1390.1411,\"durationRatio\":1.4343867683647364,\"inputVideoBytes\":98083,\"inputAudioBytes\":17421,\"outputVideoFrames\":30,\"outputAudioFrames\":86,\"outputVideoBytes\":98083,\"outputAudioBytes\":17421,\"totalInputVideoBytes\":200124,\"totalInputAudioBytes\":35458,\"totalOutputVideoFrames\":60,\"totalOutputAudioFrames\":174,\"totalOutputVideoBytes\":200124,\"totalOutputAudioBytes\":35458},\"ioStats\":{\"streamHost\":\"127.0.0.1\",\"startTime\":\"2026-11-28T11:34:44.8757686+00:00\",\"endTime\":\"2026-11-28T11:34:46.897422+00:00\",\"duration\":2021.6534,\"networkBytesDownloaded\":163840,\"networkMbps\":0.6183057887172945,\"diskWriteDuration\":154.8653,\"diskBytesWritten\":234744,\"diskMBps\":1.445574468460454}}],\"ok\":true}\n{\"timestamp\":\"2026-11-28T11:34:48.425Z\",\"clientPid\":38328,\"version\":{\"major\":\"2\",\"minor\":\"20\",\"patch\":\"0\",\"preReleaseTag\":\"\",\"preReleaseTagWithDash\":\"\",\"preReleaseLabel\":\"\",\"preReleaseLabelWithDash\":\"\",\"preReleaseNumber\":\"\",\"weightedPreReleaseNumber\":\"60000\",\"buildMetaData\":\"\",\"buildMetaDataPadded\":\"\",\"fullBuildMetaData\":\"Branch.experiment-synthetic-stream.Sha.a27640a33bcc35e09c76111c14e1d3627805e483\",\"majorMinorPatch\":\"2.20.0\",\"semVer\":\"2.20.0\",\"legacySemVer\":\"2.20.0\",\"legacySemVerPadded\":\"2.20.0\",\"assemblySemVer\":\"2.20.0.0\",\"assemblySemFileVer\":\"2.20.0.0\",\"fullSemVer\":\"2.20.0\",\"informationalVersion\":\"2.20.0+Branch.experiment-synthetic-stream.Sha.a27640a33bcc35e09c76111c14e1d3627805e483\",\"branchName\":\"experiment/synthetic-stream\",\"escapedBranchName\":\"experiment-synthetic-stream\",\"sha\":\"a27640a33bcc35e09c76111c14e1d3627805e483\",\"shortSha\":\"a27640a\",\"nuGetVersionV2\":\"2.20.0\",\"nuGetVersion\":\"2.20.0\",\"nuGetPreReleaseTagV2\":\"\",\"nuGetPreReleaseTag\":\"\",\"versionSourceSha\":\"a27640a33bcc35e09c76111c14e1d3627805e483\",\"commitsSinceVersionSource\":\"0\",\"commitsSinceVersionSourcePadded\":\"0000\",\"uncommittedChanges\":\"1\",\"commitDate\":\"2026-09-14\"},\"rooms\":[{\"objectId\":\"983a4f76-ce6e-46c8-a74b-9dafa627c811\",\"roomId\":987654321,\"autoRecord\":true,\"shortId\":987654321,\"name\":\"LifecycleMock\",\"uid\":123456789,\"title\":\"Synthetic lifecycle stream\",\"areaNameParent\":\"Test\",\"areaNameChild\":\"Synthetic\",\"recording\":true,\"streaming\":true,\"danmakuConnected\":false,\"autoRecordForThisSession\":true,\"recordingStats\":{\"sessionDuration\":3149.4974,\"totalInputBytes\":235582,\"totalOutputBytes\":235582,\"currentFileSize\":235595,\"sessionMaxTimestamp\":4017,\"fileMaxTimestamp\":4017,\"addedDuration\":1994,\"passedTime\":1390.1411,\"durationRatio\":1.4343867683647364,\"inputVideoBytes\":98083,\"inputAudioBytes\":17421,\"outputVideoFrames\":30,\"outputAudioFrames\":86,\"outputVideoBytes\":98083,\"outputAudioBytes\":17421,\"totalInputVideoBytes\":200124,\"totalInputAudioBytes\":35458,\"totalOutputVideoFrames\":60,\"totalOutputAudioFrames\":174,\"totalOutputVideoBytes\":200124,\"totalOutputAudioBytes\":35458},\"ioStats\":{\"streamHost\":\"127.0.0.1\",\"startTime\":\"2026-11-28T11:34:44.8757686+00:00\",\"endTime\":\"2026-11-28T11:34:46.897422+00:00\",\"duration\":2021.6534,\"networkBytesDownloaded\":163840,\"networkMbps\":0.6183057887172945,\"diskWriteDuration\":154.8653,\"diskBytesWritten\":234744,\"diskMBps\":1.445574468460454}}],\"ok\":true}\n{\"timestamp\":\"2026-11-28T11:34:48.690Z\",\"clientPid\":38328,\"version\":{\"major\":\"2\",\"minor\":\"20\",\"patch\":\"0\",\"preReleaseTag\":\"\",\"preReleaseTagWithDash\":\"\",\"preReleaseLabel\":\"\",\"preReleaseLabelWithDash\":\"\",\"preReleaseNumber\":\"\",\"weightedPreReleaseNumber\":\"60000\",\"buildMetaData\":\"\",\"buildMetaDataPadded\":\"\",\"fullBuildMetaData\":\"Branch.experiment-synthetic-stream.Sha.a27640a33bcc35e09c76111c14e1d3627805e483\",\"majorMinorPatch\":\"2.20.0\",\"semVer\":\"2.20.0\",\"legacySemVer\":\"2.20.0\",\"legacySemVerPadded\":\"2.20.0\",\"assemblySemVer\":\"2.20.0.0\",\"assemblySemFileVer\":\"2.20.0.0\",\"fullSemVer\":\"2.20.0\",\"informationalVersion\":\"2.20.0+Branch.experiment-synthetic-stream.Sha.a27640a33bcc35e09c76111c14e1d3627805e483\",\"branchName\":\"experiment/synthetic-stream\",\"escapedBranchName\":\"experiment-synthetic-stream\",\"sha\":\"a27640a33bcc35e09c76111c14e1d3627805e483\",\"shortSha\":\"a27640a\",\"nuGetVersionV2\":\"2.20.0\",\"nuGetVersion\":\"2.20.0\",\"nuGetPreReleaseTagV2\":\"\",\"nuGetPreReleaseTag\":\"\",\"versionSourceSha\":\"a27640a33bcc35e09c76111c14e1d3627805e483\",\"commitsSinceVersionSource\":\"0\",\"commitsSinceVersionSourcePadded\":\"0000\",\"uncommittedChanges\":\"1\",\"commitDate\":\"2026-09-14\"},\"rooms\":[{\"objectId\":\"983a4f76-ce6e-46c8-a74b-9dafa627c811\",\"roomId\":987654321,\"autoRecord\":true,\"shortId\":987654321,\"name\":\"LifecycleMock\",\"uid\":123456789,\"title\":\"Synthetic lifecycle stream\",\"areaNameParent\":\"Test\",\"areaNameChild\":\"Synthetic\",\"recording\":true,\"streaming\":true,\"danmakuConnected\":false,\"autoRecordForThisSession\":true,\"recordingStats\":{\"sessionDuration\":3149.4974,\"totalInputBytes\":235582,\"totalOutputBytes\":235582,\"currentFileSize\":235595,\"sessionMaxTimestamp\":4017,\"fileMaxTimestamp\":4017,\"addedDuration\":1994,\"passedTime\":1390.1411,\"durationRatio\":1.4343867683647364,\"inputVideoBytes\":98083,\"inputAudioBytes\":17421,\"outputVideoFrames\":30,\"outputAudioFrames\":86,\"outputVideoBytes\":98083,\"outputAudioBytes\":17421,\"totalInputVideoBytes\":200124,\"totalInputAudioBytes\":35458,\"totalOutputVideoFrames\":60,\"totalOutputAudioFrames\":174,\"totalOutputVideoBytes\":200124,\"totalOutputAudioBytes\":35458},\"ioStats\":{\"streamHost\":\"127.0.0.1\",\"startTime\":\"2026-11-28T11:34:44.8757686+00:00\",\"endTime\":\"2026-11-28T11:34:46.897422+00:00\",\"duration\":2021.6534,\"networkBytesDownloaded\":163840,\"networkMbps\":0.6183057887172945,\"diskWriteDuration\":154.8653,\"diskBytesWritten\":234744,\"diskMBps\":1.445574468460454}}],\"ok\":true}\n{\"timestamp\":\"2026-11-28T11:34:48.955Z\",\"clientPid\":38328,\"version\":{\"major\":\"2\",\"minor\":\"20\",\"patch\":\"0\",\"preReleaseTag\":\"\",\"preReleaseTagWithDash\":\"\",\"preReleaseLabel\":\"\",\"preReleaseLabelWithDash\":\"\",\"preReleaseNumber\":\"\",\"weightedPreReleaseNumber\":\"60000\",\"buildMetaData\":\"\",\"buildMetaDataPadded\":\"\",\"fullBuildMetaData\":\"Branch.experiment-synthetic-stream.Sha.a27640a33bcc35e09c76111c14e1d3627805e483\",\"majorMinorPatch\":\"2.20.0\",\"semVer\":\"2.20.0\",\"legacySemVer\":\"2.20.0\",\"legacySemVerPadded\":\"2.20.0\",\"assemblySemVer\":\"2.20.0.0\",\"assemblySemFileVer\":\"2.20.0.0\",\"fullSemVer\":\"2.20.0\",\"informationalVersion\":\"2.20.0+Branch.experiment-synthetic-stream.Sha.a27640a33bcc35e09c76111c14e1d3627805e483\",\"branchName\":\"experiment/synthetic-stream\",\"escapedBranchName\":\"experiment-synthetic-stream\",\"sha\":\"a27640a33bcc35e09c76111c14e1d3627805e483\",\"shortSha\":\"a27640a\",\"nuGetVersionV2\":\"2.20.0\",\"nuGetVersion\":\"2.20.0\",\"nuGetPreReleaseTagV2\":\"\",\"nuGetPreReleaseTag\":\"\",\"versionSourceSha\":\"a27640a33bcc35e09c76111c14e1d3627805e483\",\"commitsSinceVersionSource\":\"0\",\"commitsSinceVersionSourcePadded\":\"0000\",\"uncommittedChanges\":\"1\",\"commitDate\":\"2026-09-14\"},\"rooms\":[{\"objectId\":\"983a4f76-ce6e-46c8-a74b-9dafa627c811\",\"roomId\":987654321,\"autoRecord\":true,\"shortId\":987654321,\"name\":\"LifecycleMock\",\"uid\":123456789,\"title\":\"Synthetic lifecycle stream\",\"areaNameParent\":\"Test\",\"areaNameChild\":\"Synthetic\",\"recording\":true,\"streaming\":true,\"danmakuConnected\":false,\"autoRecordForThisSession\":true,\"recordingStats\":{\"sessionDuration\":3149.4974,\"totalInputBytes\":235582,\"totalOutputBytes\":235582,\"currentFileSize\":235595,\"sessionMaxTimestamp\":4017,\"fileMaxTimestamp\":4017,\"addedDuration\":1994,\"passedTime\":1390.1411,\"durationRatio\":1.4343867683647364,\"inputVideoBytes\":98083,\"inputAudioBytes\":17421,\"outputVideoFrames\":30,\"outputAudioFrames\":86,\"outputVideoBytes\":98083,\"outputAudioBytes\":17421,\"totalInputVideoBytes\":200124,\"totalInputAudioBytes\":35458,\"totalOutputVideoFrames\":60,\"totalOutputAudioFrames\":174,\"totalOutputVideoBytes\":200124,\"totalOutputAudioBytes\":35458},\"ioStats\":{\"streamHost\":\"127.0.0.1\",\"startTime\":\"2026-11-28T11:34:46.897422+00:00\",\"endTime\":\"2026-11-28T11:34:48.8931466+00:00\",\"duration\":1995.7246,\"networkBytesDownloaded\":163840,\"networkMbps\":0.6263389247193726,\"diskWriteDuration\":1.7297,\"diskBytesWritten\":115504,\"diskMBps\":63.68341229241342}}],\"ok\":true}\n"
+        },
+        "termination": {
+          "code": 1,
+          "signal": null
+        }
+      },
+      "uiRestart": {
+        "clientLog": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-34-29-284Z-graceful-ui-restart-ui-client.jsonl",
+        "parsed": {
+          "exists": true,
+          "bytes": 11853,
+          "lines": 5,
+          "validJsonLines": 5,
+          "invalidJsonLines": [],
+          "text": "{\"timestamp\":\"2026-11-28T11:34:50.170Z\",\"clientPid\":31820,\"version\":{\"major\":\"2\",\"minor\":\"20\",\"patch\":\"0\",\"preReleaseTag\":\"\",\"preReleaseTagWithDash\":\"\",\"preReleaseLabel\":\"\",\"preReleaseLabelWithDash\":\"\",\"preReleaseNumber\":\"\",\"weightedPreReleaseNumber\":\"60000\",\"buildMetaData\":\"\",\"buildMetaDataPadded\":\"\",\"fullBuildMetaData\":\"Branch.experiment-synthetic-stream.Sha.a27640a33bcc35e09c76111c14e1d3627805e483\",\"majorMinorPatch\":\"2.20.0\",\"semVer\":\"2.20.0\",\"legacySemVer\":\"2.20.0\",\"legacySemVerPadded\":\"2.20.0\",\"assemblySemVer\":\"2.20.0.0\",\"assemblySemFileVer\":\"2.20.0.0\",\"fullSemVer\":\"2.20.0\",\"informationalVersion\":\"2.20.0+Branch.experiment-synthetic-stream.Sha.a27640a33bcc35e09c76111c14e1d3627805e483\",\"branchName\":\"experiment/synthetic-stream\",\"escapedBranchName\":\"experiment-synthetic-stream\",\"sha\":\"a27640a33bcc35e09c76111c14e1d3627805e483\",\"shortSha\":\"a27640a\",\"nuGetVersionV2\":\"2.20.0\",\"nuGetVersion\":\"2.20.0\",\"nuGetPreReleaseTagV2\":\"\",\"nuGetPreReleaseTag\":\"\",\"versionSourceSha\":\"a27640a33bcc35e09c76111c14e1d3627805e483\",\"commitsSinceVersionSource\":\"0\",\"commitsSinceVersionSourcePadded\":\"0000\",\"uncommittedChanges\":\"1\",\"commitDate\":\"2026-09-14\"},\"rooms\":[{\"objectId\":\"983a4f76-ce6e-46c8-a74b-9dafa627c811\",\"roomId\":987654321,\"autoRecord\":true,\"shortId\":987654321,\"name\":\"LifecycleMock\",\"uid\":123456789,\"title\":\"Synthetic lifecycle stream\",\"areaNameParent\":\"Test\",\"areaNameChild\":\"Synthetic\",\"recording\":true,\"streaming\":true,\"danmakuConnected\":false,\"autoRecordForThisSession\":true,\"recordingStats\":{\"sessionDuration\":4770.9743,\"totalInputBytes\":355057,\"totalOutputBytes\":355057,\"currentFileSize\":355070,\"sessionMaxTimestamp\":6014,\"fileMaxTimestamp\":6014,\"addedDuration\":1991,\"passedTime\":1621.4508,\"durationRatio\":1.2279126816552188,\"inputVideoBytes\":102010,\"inputAudioBytes\":17465,\"outputVideoFrames\":30,\"outputAudioFrames\":86,\"outputVideoBytes\":102010,\"outputAudioBytes\":17465,\"totalInputVideoBytes\":302134,\"totalInputAudioBytes\":52923,\"totalOutputVideoFrames\":90,\"totalOutputAudioFrames\":260,\"totalOutputVideoBytes\":302134,\"totalOutputAudioBytes\":52923},\"ioStats\":{\"streamHost\":\"127.0.0.1\",\"startTime\":\"2026-11-28T11:34:46.897422+00:00\",\"endTime\":\"2026-11-28T11:34:48.8931466+00:00\",\"duration\":1995.7246,\"networkBytesDownloaded\":163840,\"networkMbps\":0.6263389247193726,\"diskWriteDuration\":1.7297,\"diskBytesWritten\":115504,\"diskMBps\":63.68341229241342}}],\"ok\":true}\n{\"timestamp\":\"2026-11-28T11:34:50.436Z\",\"clientPid\":31820,\"version\":{\"major\":\"2\",\"minor\":\"20\",\"patch\":\"0\",\"preReleaseTag\":\"\",\"preReleaseTagWithDash\":\"\",\"preReleaseLabel\":\"\",\"preReleaseLabelWithDash\":\"\",\"preReleaseNumber\":\"\",\"weightedPreReleaseNumber\":\"60000\",\"buildMetaData\":\"\",\"buildMetaDataPadded\":\"\",\"fullBuildMetaData\":\"Branch.experiment-synthetic-stream.Sha.a27640a33bcc35e09c76111c14e1d3627805e483\",\"majorMinorPatch\":\"2.20.0\",\"semVer\":\"2.20.0\",\"legacySemVer\":\"2.20.0\",\"legacySemVerPadded\":\"2.20.0\",\"assemblySemVer\":\"2.20.0.0\",\"assemblySemFileVer\":\"2.20.0.0\",\"fullSemVer\":\"2.20.0\",\"informationalVersion\":\"2.20.0+Branch.experiment-synthetic-stream.Sha.a27640a33bcc35e09c76111c14e1d3627805e483\",\"branchName\":\"experiment/synthetic-stream\",\"escapedBranchName\":\"experiment-synthetic-stream\",\"sha\":\"a27640a33bcc35e09c76111c14e1d3627805e483\",\"shortSha\":\"a27640a\",\"nuGetVersionV2\":\"2.20.0\",\"nuGetVersion\":\"2.20.0\",\"nuGetPreReleaseTagV2\":\"\",\"nuGetPreReleaseTag\":\"\",\"versionSourceSha\":\"a27640a33bcc35e09c76111c14e1d3627805e483\",\"commitsSinceVersionSource\":\"0\",\"commitsSinceVersionSourcePadded\":\"0000\",\"uncommittedChanges\":\"1\",\"commitDate\":\"2026-09-14\"},\"rooms\":[{\"objectId\":\"983a4f76-ce6e-46c8-a74b-9dafa627c811\",\"roomId\":987654321,\"autoRecord\":true,\"shortId\":987654321,\"name\":\"LifecycleMock\",\"uid\":123456789,\"title\":\"Synthetic lifecycle stream\",\"areaNameParent\":\"Test\",\"areaNameChild\":\"Synthetic\",\"recording\":true,\"streaming\":true,\"danmakuConnected\":false,\"autoRecordForThisSession\":true,\"recordingStats\":{\"sessionDuration\":4770.9743,\"totalInputBytes\":355057,\"totalOutputBytes\":355057,\"currentFileSize\":355070,\"sessionMaxTimestamp\":6014,\"fileMaxTimestamp\":6014,\"addedDuration\":1991,\"passedTime\":1621.4508,\"durationRatio\":1.2279126816552188,\"inputVideoBytes\":102010,\"inputAudioBytes\":17465,\"outputVideoFrames\":30,\"outputAudioFrames\":86,\"outputVideoBytes\":102010,\"outputAudioBytes\":17465,\"totalInputVideoBytes\":302134,\"totalInputAudioBytes\":52923,\"totalOutputVideoFrames\":90,\"totalOutputAudioFrames\":260,\"totalOutputVideoBytes\":302134,\"totalOutputAudioBytes\":52923},\"ioStats\":{\"streamHost\":\"127.0.0.1\",\"startTime\":\"2026-11-28T11:34:46.897422+00:00\",\"endTime\":\"2026-11-28T11:34:48.8931466+00:00\",\"duration\":1995.7246,\"networkBytesDownloaded\":163840,\"networkMbps\":0.6263389247193726,\"diskWriteDuration\":1.7297,\"diskBytesWritten\":115504,\"diskMBps\":63.68341229241342}}],\"ok\":true}\n{\"timestamp\":\"2026-11-28T11:34:50.701Z\",\"clientPid\":31820,\"version\":{\"major\":\"2\",\"minor\":\"20\",\"patch\":\"0\",\"preReleaseTag\":\"\",\"preReleaseTagWithDash\":\"\",\"preReleaseLabel\":\"\",\"preReleaseLabelWithDash\":\"\",\"preReleaseNumber\":\"\",\"weightedPreReleaseNumber\":\"60000\",\"buildMetaData\":\"\",\"buildMetaDataPadded\":\"\",\"fullBuildMetaData\":\"Branch.experiment-synthetic-stream.Sha.a27640a33bcc35e09c76111c14e1d3627805e483\",\"majorMinorPatch\":\"2.20.0\",\"semVer\":\"2.20.0\",\"legacySemVer\":\"2.20.0\",\"legacySemVerPadded\":\"2.20.0\",\"assemblySemVer\":\"2.20.0.0\",\"assemblySemFileVer\":\"2.20.0.0\",\"fullSemVer\":\"2.20.0\",\"informationalVersion\":\"2.20.0+Branch.experiment-synthetic-stream.Sha.a27640a33bcc35e09c76111c14e1d3627805e483\",\"branchName\":\"experiment/synthetic-stream\",\"escapedBranchName\":\"experiment-synthetic-stream\",\"sha\":\"a27640a33bcc35e09c76111c14e1d3627805e483\",\"shortSha\":\"a27640a\",\"nuGetVersionV2\":\"2.20.0\",\"nuGetVersion\":\"2.20.0\",\"nuGetPreReleaseTagV2\":\"\",\"nuGetPreReleaseTag\":\"\",\"versionSourceSha\":\"a27640a33bcc35e09c76111c14e1d3627805e483\",\"commitsSinceVersionSource\":\"0\",\"commitsSinceVersionSourcePadded\":\"0000\",\"uncommittedChanges\":\"1\",\"commitDate\":\"2026-09-14\"},\"rooms\":[{\"objectId\":\"983a4f76-ce6e-46c8-a74b-9dafa627c811\",\"roomId\":987654321,\"autoRecord\":true,\"shortId\":987654321,\"name\":\"LifecycleMock\",\"uid\":123456789,\"title\":\"Synthetic lifecycle stream\",\"areaNameParent\":\"Test\",\"areaNameChild\":\"Synthetic\",\"recording\":true,\"streaming\":true,\"danmakuConnected\":false,\"autoRecordForThisSession\":true,\"recordingStats\":{\"sessionDuration\":4770.9743,\"totalInputBytes\":355057,\"totalOutputBytes\":355057,\"currentFileSize\":355070,\"sessionMaxTimestamp\":6014,\"fileMaxTimestamp\":6014,\"addedDuration\":1991,\"passedTime\":1621.4508,\"durationRatio\":1.2279126816552188,\"inputVideoBytes\":102010,\"inputAudioBytes\":17465,\"outputVideoFrames\":30,\"outputAudioFrames\":86,\"outputVideoBytes\":102010,\"outputAudioBytes\":17465,\"totalInputVideoBytes\":302134,\"totalInputAudioBytes\":52923,\"totalOutputVideoFrames\":90,\"totalOutputAudioFrames\":260,\"totalOutputVideoBytes\":302134,\"totalOutputAudioBytes\":52923},\"ioStats\":{\"streamHost\":\"127.0.0.1\",\"startTime\":\"2026-11-28T11:34:46.897422+00:00\",\"endTime\":\"2026-11-28T11:34:48.8931466+00:00\",\"duration\":1995.7246,\"networkBytesDownloaded\":163840,\"networkMbps\":0.6263389247193726,\"diskWriteDuration\":1.7297,\"diskBytesWritten\":115504,\"diskMBps\":63.68341229241342}}],\"ok\":true}\n{\"timestamp\":\"2026-11-28T11:34:50.966Z\",\"clientPid\":31820,\"version\":{\"major\":\"2\",\"minor\":\"20\",\"patch\":\"0\",\"preReleaseTag\":\"\",\"preReleaseTagWithDash\":\"\",\"preReleaseLabel\":\"\",\"preReleaseLabelWithDash\":\"\",\"preReleaseNumber\":\"\",\"weightedPreReleaseNumber\":\"60000\",\"buildMetaData\":\"\",\"buildMetaDataPadded\":\"\",\"fullBuildMetaData\":\"Branch.experiment-synthetic-stream.Sha.a27640a33bcc35e09c76111c14e1d3627805e483\",\"majorMinorPatch\":\"2.20.0\",\"semVer\":\"2.20.0\",\"legacySemVer\":\"2.20.0\",\"legacySemVerPadded\":\"2.20.0\",\"assemblySemVer\":\"2.20.0.0\",\"assemblySemFileVer\":\"2.20.0.0\",\"fullSemVer\":\"2.20.0\",\"informationalVersion\":\"2.20.0+Branch.experiment-synthetic-stream.Sha.a27640a33bcc35e09c76111c14e1d3627805e483\",\"branchName\":\"experiment/synthetic-stream\",\"escapedBranchName\":\"experiment-synthetic-stream\",\"sha\":\"a27640a33bcc35e09c76111c14e1d3627805e483\",\"shortSha\":\"a27640a\",\"nuGetVersionV2\":\"2.20.0\",\"nuGetVersion\":\"2.20.0\",\"nuGetPreReleaseTagV2\":\"\",\"nuGetPreReleaseTag\":\"\",\"versionSourceSha\":\"a27640a33bcc35e09c76111c14e1d3627805e483\",\"commitsSinceVersionSource\":\"0\",\"commitsSinceVersionSourcePadded\":\"0000\",\"uncommittedChanges\":\"1\",\"commitDate\":\"2026-09-14\"},\"rooms\":[{\"objectId\":\"983a4f76-ce6e-46c8-a74b-9dafa627c811\",\"roomId\":987654321,\"autoRecord\":true,\"shortId\":987654321,\"name\":\"LifecycleMock\",\"uid\":123456789,\"title\":\"Synthetic lifecycle stream\",\"areaNameParent\":\"Test\",\"areaNameChild\":\"Synthetic\",\"recording\":true,\"streaming\":true,\"danmakuConnected\":false,\"autoRecordForThisSession\":true,\"recordingStats\":{\"sessionDuration\":6189.2599,\"totalInputBytes\":469708,\"totalOutputBytes\":469708,\"currentFileSize\":469721,\"sessionMaxTimestamp\":8011,\"fileMaxTimestamp\":8011,\"addedDuration\":1988,\"passedTime\":1417.7276,\"durationRatio\":1.4022439853749056,\"inputVideoBytes\":97197,\"inputAudioBytes\":17454,\"outputVideoFrames\":30,\"outputAudioFrames\":86,\"outputVideoBytes\":97197,\"outputAudioBytes\":17454,\"totalInputVideoBytes\":399331,\"totalInputAudioBytes\":70377,\"totalOutputVideoFrames\":120,\"totalOutputAudioFrames\":346,\"totalOutputVideoBytes\":399331,\"totalOutputAudioBytes\":70377},\"ioStats\":{\"streamHost\":\"127.0.0.1\",\"startTime\":\"2026-11-28T11:34:48.8931466+00:00\",\"endTime\":\"2026-11-28T11:34:50.8886476+00:00\",\"duration\":1995.501,\"networkBytesDownloaded\":163840,\"networkMbps\":0.6264091072868417,\"diskWriteDuration\":2.2787,\"diskBytesWritten\":234126,\"diskMBps\":97.98567297271677}}],\"ok\":true}\n{\"timestamp\":\"2026-11-28T11:34:51.231Z\",\"clientPid\":31820,\"version\":{\"major\":\"2\",\"minor\":\"20\",\"patch\":\"0\",\"preReleaseTag\":\"\",\"preReleaseTagWithDash\":\"\",\"preReleaseLabel\":\"\",\"preReleaseLabelWithDash\":\"\",\"preReleaseNumber\":\"\",\"weightedPreReleaseNumber\":\"60000\",\"buildMetaData\":\"\",\"buildMetaDataPadded\":\"\",\"fullBuildMetaData\":\"Branch.experiment-synthetic-stream.Sha.a27640a33bcc35e09c76111c14e1d3627805e483\",\"majorMinorPatch\":\"2.20.0\",\"semVer\":\"2.20.0\",\"legacySemVer\":\"2.20.0\",\"legacySemVerPadded\":\"2.20.0\",\"assemblySemVer\":\"2.20.0.0\",\"assemblySemFileVer\":\"2.20.0.0\",\"fullSemVer\":\"2.20.0\",\"informationalVersion\":\"2.20.0+Branch.experiment-synthetic-stream.Sha.a27640a33bcc35e09c76111c14e1d3627805e483\",\"branchName\":\"experiment/synthetic-stream\",\"escapedBranchName\":\"experiment-synthetic-stream\",\"sha\":\"a27640a33bcc35e09c76111c14e1d3627805e483\",\"shortSha\":\"a27640a\",\"nuGetVersionV2\":\"2.20.0\",\"nuGetVersion\":\"2.20.0\",\"nuGetPreReleaseTagV2\":\"\",\"nuGetPreReleaseTag\":\"\",\"versionSourceSha\":\"a27640a33bcc35e09c76111c14e1d3627805e483\",\"commitsSinceVersionSource\":\"0\",\"commitsSinceVersionSourcePadded\":\"0000\",\"uncommittedChanges\":\"1\",\"commitDate\":\"2026-09-14\"},\"rooms\":[{\"objectId\":\"983a4f76-ce6e-46c8-a74b-9dafa627c811\",\"roomId\":987654321,\"autoRecord\":true,\"shortId\":987654321,\"name\":\"LifecycleMock\",\"uid\":123456789,\"title\":\"Synthetic lifecycle stream\",\"areaNameParent\":\"Test\",\"areaNameChild\":\"Synthetic\",\"recording\":true,\"streaming\":true,\"danmakuConnected\":false,\"autoRecordForThisSession\":true,\"recordingStats\":{\"sessionDuration\":6189.2599,\"totalInputBytes\":469708,\"totalOutputBytes\":469708,\"currentFileSize\":469721,\"sessionMaxTimestamp\":8011,\"fileMaxTimestamp\":8011,\"addedDuration\":1988,\"passedTime\":1417.7276,\"durationRatio\":1.4022439853749056,\"inputVideoBytes\":97197,\"inputAudioBytes\":17454,\"outputVideoFrames\":30,\"outputAudioFrames\":86,\"outputVideoBytes\":97197,\"outputAudioBytes\":17454,\"totalInputVideoBytes\":399331,\"totalInputAudioBytes\":70377,\"totalOutputVideoFrames\":120,\"totalOutputAudioFrames\":346,\"totalOutputVideoBytes\":399331,\"totalOutputAudioBytes\":70377},\"ioStats\":{\"streamHost\":\"127.0.0.1\",\"startTime\":\"2026-11-28T11:34:48.8931466+00:00\",\"endTime\":\"2026-11-28T11:34:50.8886476+00:00\",\"duration\":1995.501,\"networkBytesDownloaded\":163840,\"networkMbps\":0.6264091072868417,\"diskWriteDuration\":2.2787,\"diskBytesWritten\":234126,\"diskMBps\":97.98567297271677}}],\"ok\":true}\n"
+        },
+        "termination": {
+          "code": 1,
+          "signal": null
+        }
+      },
+      "apiAfterUiRestart": [
+        {
+          "objectId": "983a4f76-ce6e-46c8-a74b-9dafa627c811",
+          "roomId": 987654321,
+          "autoRecord": true,
+          "shortId": 987654321,
+          "name": "LifecycleMock",
+          "uid": 123456789,
+          "title": "Synthetic lifecycle stream",
+          "areaNameParent": "Test",
+          "areaNameChild": "Synthetic",
+          "recording": true,
+          "streaming": true,
+          "danmakuConnected": false,
+          "autoRecordForThisSession": true,
+          "recordingStats": {
+            "sessionDuration": 6189.2599,
+            "totalInputBytes": 469708,
+            "totalOutputBytes": 469708,
+            "currentFileSize": 469721,
+            "sessionMaxTimestamp": 8011,
+            "fileMaxTimestamp": 8011,
+            "addedDuration": 1988,
+            "passedTime": 1417.7276,
+            "durationRatio": 1.4022439853749056,
+            "inputVideoBytes": 97197,
+            "inputAudioBytes": 17454,
+            "outputVideoFrames": 30,
+            "outputAudioFrames": 86,
+            "outputVideoBytes": 97197,
+            "outputAudioBytes": 17454,
+            "totalInputVideoBytes": 399331,
+            "totalInputAudioBytes": 70377,
+            "totalOutputVideoFrames": 120,
+            "totalOutputAudioFrames": 346,
+            "totalOutputVideoBytes": 399331,
+            "totalOutputAudioBytes": 70377
+          },
+          "ioStats": {
+            "streamHost": "127.0.0.1",
+            "startTime": "2026-11-28T11:34:48.8931466+00:00",
+            "endTime": "2026-11-28T11:34:50.8886476+00:00",
+            "duration": 1995.501,
+            "networkBytesDownloaded": 163840,
+            "networkMbps": 0.6264091072868417,
+            "diskWriteDuration": 2.2787,
+            "diskBytesWritten": 234126,
+            "diskMBps": 97.98567297271677
+          }
+        }
+      ],
+      "signal": {
+        "exitCode": 4,
+        "stdout": "",
+        "stderr": "AttachConsole(3156) failed: 0\r\n",
+        "log": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-34-29-284Z-graceful-ctrl-signal.txt"
+      },
+      "exit": {
+        "timeout": true
+      },
+      "finalMedia": [
+        {
+          "file": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\prototypes\\lifecycle\\runs\\2026-11-28T11-34-29-284Z\\graceful\\output\\987654321-LifecycleMock\\录制-987654321-20261128-193446-325-Synthetic lifecycle stream.flv",
+          "size": 1760792,
+          "mtimeMs": 1795865705219.026
+        }
+      ],
+      "ffmpeg": {
+        "readable": true,
+        "exitCode": 0,
+        "log": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-34-29-284Z-graceful-recorded-ffmpeg-validate",
+        "size": 1760792,
+        "sha256": "0f86322d9526329dab7e73c9054857da09238fb7d9810fcbea6d2342ce48ee1c",
+        "warnings": []
+      },
+      "coreLog": {
+        "exists": false
+      },
+      "cleanup": {
+        "code": 1,
+        "signal": null
+      }
+    },
+    "crash": {
+      "name": "crash",
+      "status": "FAIL",
+      "pid": 47048,
+      "apiBaseUrl": "http://127.0.0.1:10519",
+      "growth": {
+        "first": [
+          {
+            "file": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\prototypes\\lifecycle\\runs\\2026-11-28T11-34-29-284Z\\crash\\output\\987654321-LifecycleMock\\录制-987654321-20261128-193510-647-Synthetic lifecycle stream.flv",
+            "size": 234744,
+            "mtimeMs": 1795865710699.118
+          }
+        ],
+        "second": [
+          {
+            "file": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\prototypes\\lifecycle\\runs\\2026-11-28T11-34-29-284Z\\crash\\output\\987654321-LifecycleMock\\录制-987654321-20261128-193510-647-Synthetic lifecycle stream.flv",
+            "size": 234744,
+            "mtimeMs": 1795865710699.118
+          }
+        ],
+        "grew": false
+      },
+      "beforeKill": [
+        {
+          "file": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\prototypes\\lifecycle\\runs\\2026-11-28T11-34-29-284Z\\crash\\output\\987654321-LifecycleMock\\录制-987654321-20261128-193510-647-Synthetic lifecycle stream.flv",
+          "size": 234744,
+          "mtimeMs": 1795865710699.118
+        }
+      ],
+      "kill": {
+        "code": 1,
+        "signal": null
+      },
+      "killedAt": "2026-11-28T11:35:11.979Z",
+      "exitedAt": "2026-11-28T11:35:12.029Z",
+      "afterKill": [
+        {
+          "file": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\prototypes\\lifecycle\\runs\\2026-11-28T11-34-29-284Z\\crash\\output\\987654321-LifecycleMock\\录制-987654321-20261128-193510-647-Synthetic lifecycle stream.flv",
+          "size": 234744,
+          "mtimeMs": 1795865710699.118
+        }
+      ],
+      "ffmpeg": {
+        "readable": true,
+        "exitCode": 0,
+        "log": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-34-29-284Z-crash-recorded-ffmpeg-validate",
+        "size": 234744,
+        "sha256": "d22bff842de5aa1bf6a33398d1ada9c01b7561c6cfb01f50fcc8e8e4c1b473e4",
+        "warnings": [
+          "[in#0/flv @ 0000026a75eb7780] Invalid keyframes object, skipping."
+        ]
+      },
+      "coreLog": {
+        "exists": false
+      },
+      "cleanup": {
+        "alreadyExited": true
+      }
+    }
+  },
+  "overall": "FAIL",
+  "finishedAt": "2026-11-28T11:35:12.116Z",
+  "summary": {
+    "pass": 11,
+    "fail": 6,
+    "blocked": 0,
+    "total": 17
+  }
+}

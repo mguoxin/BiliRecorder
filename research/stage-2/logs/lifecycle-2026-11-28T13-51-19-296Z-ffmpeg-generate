@@ -1,0 +1,26 @@
+Input #0, lavfi, from 'testsrc2=size=320x180:rate=15':
+  Duration: N/A, start: 0.000000, bitrate: N/A
+  Stream #0:0: Video: wrapped_avframe, yuv420p, 320x180 [SAR 1:1 DAR 16:9], 15 fps, 15 tbr, 15 tbn
+Input #1, lavfi, from 'sine=frequency=1000:sample_rate=44100':
+  Duration: N/A, start: 0.000000, bitrate: 705 kb/s
+  Stream #1:0: Audio: pcm_s16le, 44100 Hz, mono, s16, 705 kb/s
+Stream mapping:
+  Stream #0:0 -> #0:0 (wrapped_avframe (native) -> h264 (libopenh264))
+  Stream #1:0 -> #0:1 (pcm_s16le (native) -> aac (native))
+Press [q] to stop, [?] for help
+[libopenh264 @ 0000020abc19b040] [OpenH264] this = 0x0000020abe179f10, Warning:layerId(0) doesn't support profile(578), change to UNSPECIFIC profile
+[libopenh264 @ 0000020abc19b040] [OpenH264] this = 0x0000020abe179f10, Warning:bEnableFrameSkip = 0,bitrate can't be controlled for RC_QUALITY_MODE,RC_BITRATE_MODE and RC_TIMESTAMP_MODE without enabling skip frame.
+Output #0, flv, to 'C:\Users\kglpl\Desktop\BiliRecorder\tests\stage-2\lifecycle\runs\2026-11-28T13-51-19-296Z\synthetic-30s.flv':
+  Metadata:
+    encoder         : Lavf63.1.102
+  Stream #0:0: Video: h264 ([7][0][0][0] / 0x0007), yuv420p(tv, progressive), 320x180 [SAR 1:1 DAR 16:9], q=2-31, 400 kb/s, 15 fps, 1k tbn
+    Metadata:
+      encoder         : Lavc63.1.102 libopenh264
+    Side data:
+      CPB properties: bitrate max/min/avg: 400000/0/400000 buffer size: 0 vbv_delay: N/A
+  Stream #0:1: Audio: aac (LC) ([10][0][0][0] / 0x000A), 44100 Hz, mono, fltp, 64 kb/s
+    Metadata:
+      encoder         : Lavc63.1.102 aac
+frame= 1213 fps=0.0 q=-0.0 size=    4608KiB time=00:01:20.86 bitrate= 466.8kbits/s speed= 161x elapsed=0:00:00.50    frame= 2501 fps=2462 q=-0.0 size=    9472KiB time=00:02:46.73 bitrate= 465.4kbits/s speed= 164x elapsed=0:00:01.01    frame= 3739 fps=2442 q=-0.0 size=   14080KiB time=00:04:09.26 bitrate= 462.7kbits/s speed= 163x elapsed=0:00:01.53    frame= 5022 fps=2456 q=-0.0 size=   19200KiB time=00:05:34.80 bitrate= 469.8kbits/s speed= 164x elapsed=0:00:02.04    frame= 6309 fps=2464 q=-0.0 size=   24064KiB time=00:07:00.60 bitrate= 468.7kbits/s speed= 164x elapsed=0:00:02.56    frame= 7535 fps=2450 q=-0.0 size=   28672KiB time=00:08:22.33 bitrate= 467.6kbits/s speed= 163x elapsed=0:00:03.07    frame= 8590 fps=2392 q=-0.0 size=   32768KiB time=00:09:32.66 bitrate= 468.7kbits/s speed= 159x elapsed=0:00:03.59    [out#0/flv @ 0000020abe14db40] video:29096KiB audio:4756KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 1.787778%
+frame= 9000 fps=2371 q=-0.0 Lsize=   34456KiB time=00:10:00.00 bitrate= 470.4kbits/s speed= 158x elapsed=0:00:03.79    
+[aac @ 0000020abe190500] Qavg: 235.476

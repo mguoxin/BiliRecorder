@@ -1,0 +1,84 @@
+{
+  "date": "2026-11-28",
+  "baseline": "v2.20.0 a27640a33bcc35e09c76111c14e1d3627805e483",
+  "B_WebView2_Vue": {
+    "prototype": "project/prototypes/webview2",
+    "gateway": "project/prototypes/security-gateway/secure-gateway.mjs",
+    "checks": {
+      "webview_init": "PASS",
+      "official_webui_load": "PASS",
+      "same_origin_api": "PASS",
+      "external_navigation_blocked": "PASS",
+      "window_close_keeps_gateway": "PASS",
+      "window_reopen_reconnects": "PASS",
+      "gateway_shutdown": "PASS"
+    },
+    "startup_to_api_seconds_approx": 2.34,
+    "total_selftest_seconds": 9.908,
+    "memory_mib": {
+      "gui": 84.08,
+      "gateway": 68.41,
+      "backend_cli": 81.08,
+      "webview2_all_system_processes": 1135.48,
+      "note": "webview2 value includes all system WebView2 processes and is not attributable to this prototype"
+    },
+    "disk": {
+      "prototype_output_mib": 2.3,
+      "official_webui_dist_mib": 1.5,
+      "webview2_runtime": "external Evergreen Runtime 158.0.4370.45",
+      "node_gateway": "requires Node runtime or bundled executable; not packaged in this stage"
+    },
+    "dpi": "PerMonitorV2 enabled; only 96 DPI observed",
+    "tray": "NotifyIcon implemented; automated show/exit menu present",
+    "ui_style": "official WebUI loaded; custom Douyin-style re-skin not implemented",
+    "limitations": [
+      "empty-room service only",
+      "no real recording lifecycle",
+      "no multi-window test",
+      "no multi-DPI visual test",
+      "WebView2 memory attribution incomplete",
+      "WindowsBase assembly conflict warning remains"
+    ]
+  },
+  "C_PySide6": {
+    "prototype": "project/prototypes/pyside",
+    "checks": {
+      "cli_process_started": "PASS",
+      "api_version": "PASS",
+      "api_room_empty_list": "PASS",
+      "buttons_disabled_without_room": "PASS",
+      "window_close_hides": "PASS",
+      "close_keeps_cli_alive": "PASS",
+      "api_alive_after_close": "PASS",
+      "window_reopen_restores_api": "PASS",
+      "exit_stops_cli": "PASS",
+      "exit_port_closed": "PASS"
+    },
+    "startup_seconds": 1.516,
+    "shutdown_seconds": 3.047,
+    "shutdown_method": "CTRL_BREAK_EVENT",
+    "cli_return_code": 0,
+    "memory_mib": {
+      "gui_ready": 63.3,
+      "gui_reopened": 65.61,
+      "cli_ready": 75.0,
+      "cli_reopened": 80.03
+    },
+    "disk": {
+      "prototype_source_mib": 0.445,
+      "pyside6_installation_mib": 208.86,
+      "python_runtime": "existing Python 3.12.16; packaging not implemented"
+    },
+    "ui_style": "native Qt Widgets layout inspired by Douyin reference; no business code copied",
+    "tray": "QSystemTrayIcon implemented; automated reopen/exit path present",
+    "dpi": "offscreen self-test; no visual DPI verification",
+    "limitations": [
+      "empty-room service only",
+      "no real recording lifecycle",
+      "offscreen automated test; no human visual acceptance",
+      "no secure gateway integration yet",
+      "no production packaging",
+      "manual API client required"
+    ]
+  }
+}

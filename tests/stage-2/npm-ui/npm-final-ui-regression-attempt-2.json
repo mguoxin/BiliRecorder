@@ -1,0 +1,27 @@
+{
+  "startedAt": "2026-11-28T15:05:34.661Z",
+  "status": "FAIL",
+  "chrome": {
+    "executable": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+    "version": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "debuggingPort": 5452,
+    "profile": "tests\\stage-2\\npm-ui\\npm-final-chrome-profile"
+  },
+  "suites": [
+    {
+      "name": "regular",
+      "origin": "http://127.0.0.1:5447",
+      "status": "FAIL",
+      "pages": [],
+      "checks": {}
+    }
+  ],
+  "limitations": [
+    "API and GitHub release responses are synthetic; no real account, cookie, live room, or external service is used.",
+    "The official router has no standalone History route; recorded-file browsing and logs are tested instead.",
+    "The embedded HTML retains the upstream hard-coded <base href=\"/\">; this regression serves it from a virtual host root and does not prove file:// loading."
+  ],
+  "error": "Error: Timed out waiting for regular/home\n{\"url\":\"http://127.0.0.1:5447/\",\"readyState\":\"complete\",\"body\":\"Error: EISDIR: illegal operation on a directory, read\",\"html\":\"<html><head><meta name=\\\"color-scheme\\\" content=\\\"light dark\\\"></head><body><pre style=\\\"word-wrap: break-word; white-space: pre-wrap;\\\">Error: EISDIR: illegal operation on a directory, read</pre></body></html>\",\"resources\":[{\"name\":\"http://127.0.0.1:5447/favicon.ico\",\"duration\":8,\"transferSize\":16693}]}\n    at waitFor (file:///C:/Users/kglpl/Desktop/BiliRecorder/tests/stage-2/npm-ui/npm-final-ui-regression.mjs:188:9)\n    at async inspectPage (file:///C:/Users/kglpl/Desktop/BiliRecorder/tests/stage-2/npm-ui/npm-final-ui-regression.mjs:210:5)\n    at async run (file:///C:/Users/kglpl/Desktop/BiliRecorder/tests/stage-2/npm-ui/npm-final-ui-regression.mjs:287:29)\n    at async file:///C:/Users/kglpl/Desktop/BiliRecorder/tests/stage-2/npm-ui/npm-final-ui-regression.mjs:379:1",
+  "failureScreenshot": "tests\\stage-2\\npm-ui\\npm-final-ui-failure.png",
+  "finishedAt": "2026-11-28T15:05:51.857Z"
+}

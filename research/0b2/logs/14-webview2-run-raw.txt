@@ -1,0 +1,17 @@
+2026-11-28T17:19:45.8256390+08:00 service-start {"pid":44496,"baseUrl":"http://127.0.0.1:5724"}
+2026-11-28T17:19:46.9890321+08:00 webview-init {"success":true,"error":null}
+2026-11-28T17:19:47.0002789+08:00 navigation {"uri":"http://127.0.0.1:5724/ui/","allowed":true,"cancelled":false}
+2026-11-28T17:19:47.3713959+08:00 navigation-completed {"success":true,"status":200,"error":"Unknown"}
+2026-11-28T17:19:48.2146973+08:00 webview-api-raw "{}"
+2026-11-28T17:19:48.2217979+08:00 webview-api {}
+2026-11-28T17:19:48.2226665+08:00 webview-static-raw "{}"
+2026-11-28T17:19:48.2227406+08:00 webview-static {}
+2026-11-28T17:19:48.2334310+08:00 navigation {"uri":"https://example.com/","allowed":false,"cancelled":true}
+2026-11-28T17:19:48.7425206+08:00 window-close-hidden {"serviceAlive":true}
+2026-11-28T17:19:49.0805273+08:00 after-window-close {"serviceAlive":true,"apiStatus":200}
+2026-11-28T17:19:49.2770843+08:00 webview-init {"success":true,"error":null}
+2026-11-28T17:19:49.2829435+08:00 navigation {"uri":"http://127.0.0.1:5724/ui/","allowed":true,"cancelled":false}
+2026-11-28T17:19:49.5037671+08:00 navigation-completed {"success":true,"status":200,"error":"Unknown"}
+2026-11-28T17:19:50.5065632+08:00 after-window-reopen-raw "{}"
+2026-11-28T17:19:50.5066999+08:00 after-window-reopen {}
+2026-11-28T17:19:52.6654925+08:00 service-stop {"portClosed":true}

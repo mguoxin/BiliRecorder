@@ -1,0 +1,26 @@
+Cloning into 'C:/Users/kglpl/Desktop/BiliRecorder/experiments/0b-v2.20.0'...
+Note: switching to 'a27640a33bcc35e09c76111c14e1d3627805e483'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+Submodule 'test-data' (https://github.com/BililiveRecorder/test-data.git) registered for path 'test/data'
+Submodule 'webui-source' (https://github.com/BililiveRecorder/BililiveRecorder-WebUI.git) registered for path 'webui/source'
+Cloning into 'C:/Users/kglpl/Desktop/BiliRecorder/experiments/0b-v2.20.0/test/data'...
+Cloning into 'C:/Users/kglpl/Desktop/BiliRecorder/experiments/0b-v2.20.0/webui/source'...
+Submodule path 'test/data': checked out '28aa6c68ae6abf3242e42db703ef1676ecbb22fd'
+From https://github.com/BililiveRecorder/BililiveRecorder-WebUI
+ * branch            08fd0be31c7d4a496f9202199ff3b4a9e05e8d56 -> FETCH_HEAD
+Submodule path 'webui/source': checked out '08fd0be31c7d4a496f9202199ff3b4a9e05e8d56'

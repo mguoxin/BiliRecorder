@@ -159,20 +159,25 @@ export async function hardenFileForCurrentUser(filePath) {
   const powershell = process.env.SystemRoot
     ? `${process.env.SystemRoot}/System32/WindowsPowerShell/v1.0/powershell.exe`
     : 'powershell.exe';
+  const childEnv = { ...process.env, BREC_ACL_PATH: filePath };
+  // Windows PowerShell 5.1 must resolve Get-Acl from its own module path; an inherited PowerShell 7 PSModulePath breaks autoload.
+  delete childEnv.PSModulePath;
   const { stdout } = await execFileAsync(powershell, [
     '-NoLogo', '-NoProfile', '-NonInteractive', '-EncodedCommand', encoded,
   ], {
-    env: { ...process.env, BREC_ACL_PATH: filePath },
+    env: childEnv,
     windowsHide: true,
     timeout: 15_000,
     maxBuffer: 32_768,
   });
   let acl;
   try { acl = JSON.parse(stdout.trim()); } catch { throw new Error('ACL verification returned invalid JSON'); }
+  const identityEnv = { ...process.env };
+  delete identityEnv.PSModulePath;
   const identity = await execFileAsync(powershell, [
     '-NoLogo', '-NoProfile', '-NonInteractive', '-Command',
     '[System.Security.Principal.WindowsIdentity]::GetCurrent().User.Value',
-  ], { windowsHide: true, timeout: 15_000, maxBuffer: 4096 });
+  ], { env: identityEnv, windowsHide: true, timeout: 15_000, maxBuffer: 4096 });
   const sid = identity.stdout.trim();
   const rules = Array.isArray(acl.rules) ? acl.rules : [];
   const allowed = rules.filter(rule => rule.type === 'Allow');

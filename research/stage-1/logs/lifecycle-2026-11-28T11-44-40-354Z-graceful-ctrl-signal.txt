@@ -1,0 +1,13 @@
+{
+  "requestedAt": "2026-11-28T11:44:56.399Z",
+  "result": {
+    "pid": 22984,
+    "eventName": "CTRL_BREAK_EVENT",
+    "sent": true,
+    "win32Error": 0,
+    "sentAt": "2026-11-28T11:44:56.4081549+00:00"
+  },
+  "signalRequestFile": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-44-40-354Z-cli-graceful-console-control.signal",
+  "signalResultFile": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-44-40-354Z-cli-graceful-console-control-signal.json",
+  "log": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-44-40-354Z-graceful-ctrl-signal.txt"
+}

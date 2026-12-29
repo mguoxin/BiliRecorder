@@ -191,10 +191,10 @@ function Get-BirecorderRunningProcesses([string]$InstallRoot) {
 function Assert-BirecorderNotRunning([string]$InstallRoot) {
     # CIM/Win32_Process can briefly retain a just-exited process. Retry only long
     # enough for normal termination propagation; never kill or ignore a live process.
-    for ($attempt = 1; $attempt -le 3; $attempt++) {
+    for ($attempt = 1; $attempt -le 8; $attempt++) {
         $processes = @(Get-BirecorderRunningProcesses $InstallRoot)
         if ($processes.Count -eq 0) { return }
-        if ($attempt -lt 3) { Start-Sleep -Milliseconds 250 }
+        if ($attempt -lt 8) { Start-Sleep -Milliseconds 500 }
     }
     $details = ($processes | ForEach-Object { "PID=$($_.ProcessId) $($_.Name)" }) -join '; '
     throw "BiliRecorder process(es) are running under ${InstallRoot}: $details. Exit them normally; the installer will not kill processes."

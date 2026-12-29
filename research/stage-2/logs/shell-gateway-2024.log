@@ -1,0 +1,23 @@
+2026-11-28T21:46:27.8062046+08:00 {"time":"2026-11-28T13:46:27.7907744+00:00","name":"mock-gateway-ready","gatewayPid":41936,"data":{"origin":"http://127.0.0.1:2789","backendPid":22064,"shutdownPipe":"birecorder-shell-test-41936-60a25661c09f428396ffb99462dce38d","sessionPath":"C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-shell\\.runtime\\selftest-03\\gateway-session.json"}}
+2026-11-28T21:46:27.8661665+08:00 [mock-backend] {"name":"mock-backend-ready","backendPid":22064}
+2026-11-28T21:46:29.6561534+08:00 {"time":"2026-11-28T13:46:29.6532255+00:00","name":"http-request","gatewayPid":41936,"data":{"path":"/health"}}
+2026-11-28T21:46:31.1284672+08:00 {"time":"2026-11-28T13:46:31.1273771+00:00","name":"http-request","gatewayPid":41936,"data":{"path":"/health"}}
+2026-11-28T21:46:32.6347862+08:00 {"time":"2026-11-28T13:46:32.6337203+00:00","name":"http-request","gatewayPid":41936,"data":{"path":"/health"}}
+2026-11-28T21:46:34.1291047+08:00 {"time":"2026-11-28T13:46:34.1281338+00:00","name":"http-request","gatewayPid":41936,"data":{"path":"/health"}}
+2026-11-28T21:46:35.6274539+08:00 {"time":"2026-11-28T13:46:35.6266814+00:00","name":"http-request","gatewayPid":41936,"data":{"path":"/health"}}
+2026-11-28T21:46:37.1251266+08:00 {"time":"2026-11-28T13:46:37.1227332+00:00","name":"http-request","gatewayPid":41936,"data":{"path":"/health"}}
+2026-11-28T21:46:38.6222420+08:00 {"time":"2026-11-28T13:46:38.6213569+00:00","name":"http-request","gatewayPid":41936,"data":{"path":"/health"}}
+2026-11-28T21:46:40.1350102+08:00 {"time":"2026-11-28T13:46:40.1341049+00:00","name":"http-request","gatewayPid":41936,"data":{"path":"/health"}}
+2026-11-28T21:46:41.6319778+08:00 {"time":"2026-11-28T13:46:41.6312233+00:00","name":"http-request","gatewayPid":41936,"data":{"path":"/health"}}
+2026-11-28T21:46:43.1273948+08:00 {"time":"2026-11-28T13:46:43.1265446+00:00","name":"http-request","gatewayPid":41936,"data":{"path":"/health"}}
+2026-11-28T21:46:44.6247179+08:00 {"time":"2026-11-28T13:46:44.6235801+00:00","name":"http-request","gatewayPid":41936,"data":{"path":"/health"}}
+2026-11-28T21:46:46.1360562+08:00 {"time":"2026-11-28T13:46:46.1346856+00:00","name":"http-request","gatewayPid":41936,"data":{"path":"/health"}}
+2026-11-28T21:46:47.6289208+08:00 {"time":"2026-11-28T13:46:47.6269374+00:00","name":"http-request","gatewayPid":41936,"data":{"path":"/health"}}
+2026-11-28T21:46:49.1222757+08:00 {"time":"2026-11-28T13:46:49.1211674+00:00","name":"http-request","gatewayPid":41936,"data":{"path":"/health"}}
+2026-11-28T21:46:50.6301598+08:00 {"time":"2026-11-28T13:46:50.6290673+00:00","name":"http-request","gatewayPid":41936,"data":{"path":"/health"}}
+2026-11-28T21:46:52.1232997+08:00 {"time":"2026-11-28T13:46:52.1219319+00:00","name":"http-request","gatewayPid":41936,"data":{"path":"/health"}}
+2026-11-28T21:46:53.6325238+08:00 {"time":"2026-11-28T13:46:53.631089+00:00","name":"http-request","gatewayPid":41936,"data":{"path":"/health"}}
+2026-11-28T21:46:54.1343770+08:00 {"time":"2026-11-28T13:46:54.1306384+00:00","name":"http-request","gatewayPid":41936,"data":{"path":"/health"}}
+2026-11-28T21:46:54.5418173+08:00 {"time":"2026-11-28T13:46:54.5386028+00:00","name":"mock-gateway-shutdown-received","gatewayPid":41936,"data":{"requestId":"5d6c815168164530b97d3d4fa883f229"}}
+2026-11-28T21:46:54.5534797+08:00 [mock-backend] {"name":"mock-backend-graceful-stop","backendPid":22064,"command":"shutdown"}
+2026-11-28T21:46:54.5759170+08:00 {"time":"2026-11-28T13:46:54.5723422+00:00","name":"mock-gateway-stopped","gatewayPid":41936,"data":{"backendExitCode":0}}

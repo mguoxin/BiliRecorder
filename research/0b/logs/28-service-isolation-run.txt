@@ -1,0 +1,9 @@
+file:///C:/Users/kglpl/Desktop/BiliRecorder/experiments/0b-harness/service-isolation.mjs:32
+  throw new Error('service readiness timeout');
+        ^
+
+Error: service readiness timeout
+    at waitReady (file:///C:/Users/kglpl/Desktop/BiliRecorder/experiments/0b-harness/service-isolation.mjs:32:9)
+    at async file:///C:/Users/kglpl/Desktop/BiliRecorder/experiments/0b-harness/service-isolation.mjs:36:3
+
+Node.js v24.22.3

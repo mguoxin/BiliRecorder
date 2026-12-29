@@ -1,0 +1,72 @@
+{
+  "name": "crash",
+  "status": "PASS",
+  "pid": 36140,
+  "apiBaseUrl": "http://127.0.0.1:12998",
+  "growth": {
+    "first": [
+      {
+        "file": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\prototypes\\lifecycle\\runs\\2026-11-28T11-43-05-371Z\\crash\\output\\987654321-LifecycleMock\\录制-987654321-20261128-194329-985-Synthetic lifecycle stream.flv",
+        "size": 234744,
+        "mtimeMs": 1795866210051.874
+      }
+    ],
+    "second": [
+      {
+        "file": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\prototypes\\lifecycle\\runs\\2026-11-28T11-43-05-371Z\\crash\\output\\987654321-LifecycleMock\\录制-987654321-20261128-194329-985-Synthetic lifecycle stream.flv",
+        "size": 350248,
+        "mtimeMs": 1795866211381.956
+      }
+    ],
+    "grew": true
+  },
+  "beforeKill": [
+    {
+      "file": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\prototypes\\lifecycle\\runs\\2026-11-28T11-43-05-371Z\\crash\\output\\987654321-LifecycleMock\\录制-987654321-20261128-194329-985-Synthetic lifecycle stream.flv",
+      "size": 350248,
+      "mtimeMs": 1795866211381.956
+    }
+  ],
+  "kill": {
+    "code": 1,
+    "signal": null,
+    "requestedSignal": "SIGKILL",
+    "cliPid": 36140
+  },
+  "killedAt": "2026-11-28T11:43:31.646Z",
+  "exitedAt": "2026-11-28T11:43:31.693Z",
+  "afterKill": [
+    {
+      "file": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\prototypes\\lifecycle\\runs\\2026-11-28T11-43-05-371Z\\crash\\output\\987654321-LifecycleMock\\录制-987654321-20261128-194329-985-Synthetic lifecycle stream.flv",
+      "size": 350248,
+      "mtimeMs": 1795866211381.956
+    }
+  ],
+  "ffmpeg": {
+    "readable": true,
+    "exitCode": 0,
+    "log": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-43-05-371Z-crash-recorded-ffmpeg-validate",
+    "size": 350248,
+    "sha256": "29e8f0ab030421bfb466ab1ff206c30bad1074760e648679aaee055e2bffd135",
+    "warnings": [
+      "[in#0/flv @ 00000155150b0780] Invalid keyframes object, skipping."
+    ]
+  },
+  "coreLog": {
+    "exists": true,
+    "path": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-43-05-371Z-core-crash20261128.jsonl",
+    "requestedPath": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-43-05-371Z-core-crash.jsonl",
+    "bytes": 9670,
+    "lines": 16,
+    "validJsonLines": 16,
+    "invalidJsonLines": [],
+    "text": "{\"@t\":\"2026-11-28T11:43:26.2926483Z\",\"@mt\":\"Starting, {Version}, {CommandLine}\",\"Version\":\"2.20.0+Branch.experiment-synthetic-stream.Sha.a27640a33bcc35e09c76111c14e1d3627805e483\",\"CommandLine\":[\"portable\",\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\prototypes\\\\lifecycle\\\\runs\\\\2026-11-28T11-43-05-371Z\\\\crash\\\\output\",\"987654321\",\"--live-api-host\",\"http://127.0.0.1:13581\",\"--http-bind\",\"http://127.0.0.1:12998\",\"--danmaku\",\"None\",\"--loglevel\",\"Debug\",\"--flog\",\"Debug\"],\"ProcessId\":36140,\"ThreadId\":1}\r\n{\"@t\":\"2026-11-28T11:43:26.5369386Z\",\"@mt\":\"Recorder created with {RoomCount} rooms\",\"@l\":\"Debug\",\"RoomCount\":1,\"ProcessId\":36140,\"ThreadId\":1}\r\n{\"@t\":\"2026-11-28T11:43:26.6050497Z\",\"@mt\":\"Skipping write config because DisableConfigSave is true.\",\"@l\":\"Debug\",\"SourceContext\":\"BililiveRecorder.Core.Config.ConfigParser\",\"ProcessId\":36140,\"ThreadId\":1}\r\n{\"@t\":\"2026-11-28T11:43:26.7134801Z\",\"@mt\":\"Web host started.\",\"ProcessId\":36140,\"ThreadId\":1}\r\n{\"@t\":\"2026-11-28T11:43:28.1949533Z\",\"@mt\":\"拉取房间信息成功: {@room}\",\"@l\":\"Debug\",\"room\":{\"Room\":{\"Uid\":123456789,\"RoomId\":987654321,\"ShortId\":987654321,\"LiveStatus\":1,\"AreaId\":1,\"ParentAreaId\":0,\"AreaName\":\"Synthetic\",\"ParentAreaName\":\"Test\",\"Title\":\"Synthetic lifecycle stream\",\"$type\":\"InnerRoomInfo\"},\"User\":{\"BaseInfo\":{\"Name\":\"LifecycleMock\",\"$type\":\"UserBaseInfo\"},\"$type\":\"UserInfo\"},\"$type\":\"RoomInfo\"},\"RoomId\":987654321,\"SourceContext\":\"BililiveRecorder.Core.Room\",\"ProcessId\":36140,\"ThreadId\":8,\"ThreadName\":\".NET TP Worker\"}\r\n{\"@t\":\"2026-11-28T11:43:28.2005832Z\",\"@mt\":\"Create record task with mode {RecordMode} for room {RoomId}, override: {Override}\",\"@l\":\"Debug\",\"RecordMode\":\"Standard\",\"RoomId\":987654321,\"Override\":null,\"SourceContext\":\"BililiveRecorder.Core.Recording.RecordTaskFactory\",\"ProcessId\":36140,\"ThreadId\":8,\"ThreadName\":\".NET TP Worker\"}\r\n{\"@t\":\"2026-11-28T11:43:28.3025445Z\",\"@mt\":\"拉取房间信息成功: {@room}\",\"@l\":\"Debug\",\"room\":{\"Room\":{\"Uid\":123456789,\"RoomId\":987654321,\"ShortId\":987654321,\"LiveStatus\":1,\"AreaId\":1,\"ParentAreaId\":0,\"AreaName\":\"Synthetic\",\"ParentAreaName\":\"Test\",\"Title\":\"Synthetic lifecycle stream\",\"$type\":\"InnerRoomInfo\"},\"User\":{\"BaseInfo\":{\"Name\":\"LifecycleMock\",\"$type\":\"UserBaseInfo\"},\"$type\":\"UserInfo\"},\"$type\":\"RoomInfo\"},\"RoomId\":987654321,\"SourceContext\":\"BililiveRecorder.Core.Room\",\"ProcessId\":36140,\"ThreadId\":12,\"ThreadName\":\".NET TP Worker\"}\r\n{\"@t\":\"2026-11-28T11:43:28.3195738Z\",\"@mt\":\"连接弹幕服务器 {Mode} {Host}:{Port} 房间: {RoomId} TokenLength: {TokenLength}\",\"@l\":\"Debug\",\"Mode\":\"Wss\",\"Host\":\"127.0.0.1\",\"Port\":9,\"RoomId\":987654321,\"TokenLength\":20,\"SourceContext\":\"BililiveRecorder.Core.Api.Danmaku.DanmakuClient\",\"ProcessId\":36140,\"ThreadId\":6,\"ThreadName\":\".NET TP Worker\"}\r\n{\"@t\":\"2026-11-28T11:43:28.3240811Z\",\"@mt\":\"设置画质 {QnSettings}, 可用画质 {AcceptQn}, 最终选择 {SelectedQn}\",\"@l\":\"Debug\",\"QnSettings\":[\"AVC:10000\",\"HEVC:10000\"],\"AcceptQn\":[\"AVC:10000\"],\"SelectedQn\":\"AVC:10000\",\"RoomId\":987654321,\"SourceContext\":\"BililiveRecorder.Core.Recording.StandardRecordTask\",\"ProcessId\":36140,\"ThreadId\":13,\"ThreadName\":\".NET TP Worker\"}\r\n{\"@t\":\"2026-11-28T11:43:28.3268385Z\",\"@mt\":\"连接直播服务器 {Host} 录制画质 {Qn} ({QnDescription})\",\"Host\":\"127.0.0.1\",\"Qn\":\"AVC:10000\",\"QnDescription\":\"原画\",\"RoomId\":987654321,\"SourceContext\":\"BililiveRecorder.Core.Recording.StandardRecordTask\",\"ProcessId\":36140,\"ThreadId\":13,\"ThreadName\":\".NET TP Worker\"}\r\n{\"@t\":\"2026-11-28T11:43:28.3269884Z\",\"@mt\":\"直播流地址 {Url}\",\"@l\":\"Debug\",\"Url\":\"http://127.0.0.1:13581/synthetic.flv\",\"RoomId\":987654321,\"SourceContext\":\"BililiveRecorder.Core.Recording.StandardRecordTask\",\"ProcessId\":36140,\"ThreadId\":13,\"ThreadName\":\".NET TP Worker\"}\r\n{\"@t\":\"2026-11-28T11:43:28.3285669Z\",\"@mt\":\"指定直播服务器地址 {DnsHost}: {SelectedIp}, Allowed: {AllowedAddressFamily}, {IPAddresses}\",\"@l\":\"Debug\",\"DnsHost\":\"127.0.0.1\",\"SelectedIp\":\"127.0.0.1\",\"AllowedAddressFamily\":\"Any\",\"IPAddresses\":[\"127.0.0.1\"],\"RoomId\":987654321,\"SourceContext\":\"BililiveRecorder.Core.Recording.StandardRecordTask\",\"ProcessId\":36140,\"ThreadId\":13,\"ThreadName\":\".NET TP Worker\"}\r\n{\"@t\":\"2026-11-28T11:43:28.5426741Z\",\"@mt\":\"开始接收直播流\",\"RoomId\":987654321,\"SourceContext\":\"BililiveRecorder.Core.Recording.StandardRecordTask\",\"ProcessId\":36140,\"ThreadId\":6,\"ThreadName\":\".NET TP Worker\"}\r\n{\"@t\":\"2026-11-28T11:43:28.5715548Z\",\"@mt\":\"修复逻辑输出 {@Comments}\",\"@l\":\"Debug\",\"Comments\":[\"(OnMetaData,C): 收到了 onMetaData\"],\"RoomId\":987654321,\"SourceContext\":\"BililiveRecorder.Core.Recording.StandardRecordTask\",\"ProcessId\":36140,\"ThreadId\":13,\"ThreadName\":\".NET TP Worker\"}\r\n{\"@t\":\"2026-11-28T11:43:30.0349743Z\",\"@mt\":\"新建录制文件 {Path}\",\"Path\":\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\prototypes\\\\lifecycle\\\\runs\\\\2026-11-28T11-43-05-371Z\\\\crash\\\\output\\\\987654321-LifecycleMock\\\\录制-987654321-20261128-194329-985-Synthetic lifecycle stream.flv\",\"RoomId\":987654321,\"SourceContext\":\"BililiveRecorder.Core.Recording.StandardRecordTask\",\"ProcessId\":36140,\"ThreadId\":12,\"ThreadName\":\".NET TP Worker\"}\r\n{\"@t\":\"2026-11-28T11:43:30.3687471Z\",\"@mt\":\"连接弹幕服务器时出错\",\"@l\":\"Warning\",\"@x\":\"System.Net.WebSockets.WebSocketException (0x80004005): Unable to connect to the remote server\\r\\n ---> System.Net.Http.HttpRequestException: 由于目标计算机积极拒绝，无法连接。 (127.0.0.1:9)\\r\\n ---> System.Net.Sockets.SocketException (10061): 由于目标计算机积极拒绝，无法连接。\\r\\n   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)\\r\\n   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)\\r\\n   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)\\r\\n   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)\\r\\n   --- End of inner exception stack trace ---\\r\\n   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)\\r\\n   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)\\r\\n   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)\\r\\n   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)\\r\\n   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)\\r\\n   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)\\r\\n   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)\\r\\n   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)\\r\\n   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)\\r\\n   at System.Net.WebSockets.ClientWebSocket.ConnectAsyncCore(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken)\\r\\n   at BililiveRecorder.Core.Api.Danmaku.DanmakuTransportWebSocket.ConnectAsync(String host, Int32 port, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\BililiveRecorder-lifecycle\\\\BililiveRecorder.Core\\\\Api\\\\Danmaku\\\\DanmakuTransportWebSocket.cs:line 85\\r\\n   at BililiveRecorder.Core.Api.Danmaku.DanmakuClient.ConnectAsync(Int32 roomId, DanmakuTransportMode transportMode, String bindAddress, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\BililiveRecorder-lifecycle\\\\BililiveRecorder.Core\\\\Api\\\\Danmaku\\\\DanmakuClient.cs:line 100\\r\\n   at BililiveRecorder.Core.Room.<>c__DisplayClass106_0.<<StartDamakuConnection>b__0>d.MoveNext() in C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\BililiveRecorder-lifecycle\\\\BililiveRecorder.Core\\\\Room.cs:line 436\",\"RoomId\":987654321,\"SourceContext\":\"BililiveRecorder.Core.Room\",\"ProcessId\":36140,\"ThreadId\":14,\"ThreadName\":\".NET TP Worker\",\"ExceptionDetail\":{\"HResult\":-2147467259,\"Message\":\"Unable to connect to the remote server\",\"Source\":\"System.Net.WebSockets.Client\",\"TargetSite\":\"Void MoveNext()\",\"InnerException\":{\"HResult\":-2147467259,\"Message\":\"由于目标计算机积极拒绝，无法连接。 (127.0.0.1:9)\",\"Source\":\"System.Net.Http\",\"TargetSite\":\"Void MoveNext()\",\"InnerException\":{\"Type\":\"System.Net.Sockets.SocketException\",\"HResult\":-2147467259,\"Message\":\"由于目标计算机积极拒绝，无法连接。\",\"Source\":\"System.Net.Sockets\",\"TargetSite\":\"Void ThrowException(System.Net.Sockets.SocketError, System.Threading.CancellationToken)\",\"SocketErrorCode\":\"ConnectionRefused\",\"SocketErrorCodeMessage\":\"The remote host is actively refusing a connection.\"},\"HttpRequestError\":\"ConnectionError\",\"StatusCode\":null,\"Type\":\"System.Net.Http.HttpRequestException\"},\"ErrorCode\":0,\"WebSocketErrorCode\":\"Faulted\",\"NativeErrorCode\":0,\"Type\":\"System.Net.WebSockets.WebSocketException\"}}\r\n"
+  },
+  "cleanup": {
+    "cliPid": 36140,
+    "cliAliveAfterKill": false,
+    "host": {
+      "alreadyExited": true
+    }
+  }
+}

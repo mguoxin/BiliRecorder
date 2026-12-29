@@ -1,0 +1,181 @@
+{
+  "schema": "bilirecorder-pyside6-prototype-v1",
+  "started_at_utc": "2026-11-28T11:31:24.627227+00:00",
+  "environment": {
+    "python": "3.12.16 (main, Nov 11 2026, 00:20:04) [MSC v.1944 64 bit (AMD64)]",
+    "python_version": "3.12.16",
+    "pyside6_version": "6.12.0",
+    "qt_version": "6.12.0",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cli_path": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\BililiveRecorder\\BililiveRecorder.Cli\\bin\\Debug\\net8.0\\BililiveRecorder.Cli.dll",
+    "dotnet_path": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\experiments\\tools\\dotnet\\dotnet.exe",
+    "work_dir": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\prototypes\\pyside\\.runtime\\selftest-20261128-193124-33192",
+    "cli_log_path_env": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\prototypes\\pyside\\.runtime\\selftest-20261128-193124-33192\\cli-logs\\bilirec.txt"
+  },
+  "pyside6_installation": {
+    "path": "C:\\Users\\kglpl\\Desktop\\DouyinLiveRecorder-Desktop\\.venv\\Lib\\site-packages\\PySide6",
+    "files": 2516,
+    "bytes": 219002370,
+    "mib": 208.86,
+    "method": "os.walk followlinks=False; regular non-symlink files; st_size",
+    "errors": []
+  },
+  "pid": 29144,
+  "gui_pid": 33192,
+  "port": 14357,
+  "checks": [
+    {
+      "name": "cli_process_started",
+      "status": "PASS",
+      "detail": {
+        "pid": 29144,
+        "port": 14357
+      }
+    },
+    {
+      "name": "api_version",
+      "status": "PASS",
+      "detail": {
+        "semVer": "2.20.0",
+        "majorMinorPatch": "2.20.0",
+        "sha": "a27640a33bcc35e09c76111c14e1d3627805e483"
+      }
+    },
+    {
+      "name": "api_room_empty_list",
+      "status": "PASS",
+      "detail": {
+        "room_count": 0
+      }
+    },
+    {
+      "name": "buttons_disabled_without_room",
+      "status": "PASS",
+      "detail": {
+        "start": false,
+        "stop": false,
+        "split": false
+      }
+    },
+    {
+      "name": "window_visible",
+      "status": "PASS",
+      "detail": {
+        "visible": true
+      }
+    },
+    {
+      "name": "window_close_hides",
+      "status": "PASS",
+      "detail": {
+        "visible": false,
+        "close_count": 1
+      }
+    },
+    {
+      "name": "close_keeps_cli_alive",
+      "status": "PASS",
+      "detail": {
+        "pid": 29144,
+        "alive": true
+      }
+    },
+    {
+      "name": "api_alive_after_close",
+      "status": "PASS",
+      "detail": {
+        "port": 14357,
+        "rooms_after_close": []
+      }
+    },
+    {
+      "name": "window_reopen_restores_api",
+      "status": "PASS",
+      "detail": {
+        "visible": true,
+        "connection": "已连接",
+        "reopen_count": 1
+      }
+    },
+    {
+      "name": "exit_reason_recorded",
+      "status": "PASS",
+      "detail": {
+        "reason": "self_test_exit"
+      }
+    },
+    {
+      "name": "exit_stops_cli",
+      "status": "PASS",
+      "detail": {
+        "reason": "self_test_exit",
+        "cli_stopped": true,
+        "cli_return_code": 0,
+        "shutdown_method": "ctrl_break",
+        "shutdown_seconds": 3.047,
+        "port_closed_after_exit": true,
+        "port": 14357
+      }
+    },
+    {
+      "name": "exit_port_closed",
+      "status": "PASS",
+      "detail": {
+        "port": 14357,
+        "closed": true
+      }
+    }
+  ],
+  "exit": {
+    "reason": "self_test_exit",
+    "cli_stopped": true,
+    "cli_return_code": 0,
+    "shutdown_method": "ctrl_break",
+    "shutdown_seconds": 3.047,
+    "port_closed_after_exit": true,
+    "port": 14357
+  },
+  "startup_seconds": 1.516,
+  "process_memory_after_ready": {
+    "cli": {
+      "pid": 29144,
+      "working_set_bytes": 78643200,
+      "working_set_mib": 75.0,
+      "private_bytes": 26255360,
+      "private_mib": 25.04
+    },
+    "gui": {
+      "pid": 33192,
+      "working_set_bytes": 66375680,
+      "working_set_mib": 63.3,
+      "private_bytes": 34648064,
+      "private_mib": 33.04
+    }
+  },
+  "close_reopen": {
+    "close_hid_window": true,
+    "close_count": 1,
+    "reopen_count": 1,
+    "cli_pid_unchanged": 29144,
+    "api_restored": true
+  },
+  "process_memory_after_reopen": {
+    "cli": {
+      "pid": 29144,
+      "working_set_bytes": 83914752,
+      "working_set_mib": 80.03,
+      "private_bytes": 30625792,
+      "private_mib": 29.21
+    },
+    "gui": {
+      "pid": 33192,
+      "working_set_bytes": 68800512,
+      "working_set_mib": 65.61,
+      "private_bytes": 36962304,
+      "private_mib": 35.25
+    }
+  },
+  "duration_seconds": 3.953,
+  "finished_at_utc": "2026-11-28T11:31:29.847838+00:00",
+  "overall": "PASS"
+}

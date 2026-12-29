@@ -1,0 +1,12 @@
+[17:11:05 INF (Microsoft.Hosting.Lifetime)] [] Now listening on: http://127.0.0.1:12057
+[17:11:05 INF (Microsoft.Hosting.Lifetime)] [] Application started. Press Ctrl+C to shut down.
+[17:11:05 INF (Microsoft.Hosting.Lifetime)] [] Hosting environment: Production
+[17:11:05 INF (Microsoft.Hosting.Lifetime)] [] Content root path: C:\Users\kglpl\Desktop\BiliRecorder\experiments\0b-v2.20.0\BililiveRecorder.Cli\bin\Debug\net8.0\
+[17:11:05 INF ()] [] Web host started.
+[17:11:05 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:12057/api/version - null null
+[17:11:05 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[17:11:05 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetVersion", controller = "Version"}. Executing controller action with signature BililiveRecorder.Web.Models.RecorderVersion GetVersion() on controller BililiveRecorder.Web.Api.VersionController (BililiveRecorder.Web).
+[17:11:05 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor)] [] Executing ObjectResult, writing value of type 'BililiveRecorder.Web.Models.RecorderVersion'.
+[17:11:05 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web) in 39.266ms
+[17:11:05 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[17:11:05 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:12057/api/version - 200 1055 application/json; charset=utf-8 74.8027ms

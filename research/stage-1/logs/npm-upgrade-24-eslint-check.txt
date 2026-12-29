@@ -1,0 +1,74 @@
+
+C:\Users\kglpl\Desktop\BiliRecorder\project\prototypes\npm-upgrade\src\components\LogLine.tsx
+  1:10  error  'JSX' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\kglpl\Desktop\BiliRecorder\project\prototypes\npm-upgrade\src\components\NetworkInterfaceInput.vue
+  22:27  error  'onMounted' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\kglpl\Desktop\BiliRecorder\project\prototypes\npm-upgrade\src\components\RoomCard.vue
+  260:7  error  Unexpected lexical declaration in case block  no-case-declarations
+
+C:\Users\kglpl\Desktop\BiliRecorder\project\prototypes\npm-upgrade\src\components\ServerOption.vue
+  90:3  error  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+
+C:\Users\kglpl\Desktop\BiliRecorder\project\prototypes\npm-upgrade\src\components\SideMenu.vue
+  186:3  error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+
+C:\Users\kglpl\Desktop\BiliRecorder\project\prototypes\npm-upgrade\src\components\TopBar.vue
+  22:38  error  The `Function` type accepts any function-like value.
+Prefer explicitly defining any function parameters and return type  @typescript-eslint/no-unsafe-function-type
+
+C:\Users\kglpl\Desktop\BiliRecorder\project\prototypes\npm-upgrade\src\env.d.ts
+  3:1   warning  Unused eslint-disable directive (no problems were reported from 'no-unused-vars')
+  6:3   error    Definition for rule '@typescript-eslint/ban-types' was not found                                                                                                                                                                                                                                                                                                                           @typescript-eslint/ban-types
+  6:3   warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-explicit-any')
+  7:36  error    The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  7:40  error    The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+
+C:\Users\kglpl\Desktop\BiliRecorder\project\prototypes\npm-upgrade\src\router.ts
+  42:5  error  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+
+C:\Users\kglpl\Desktop\BiliRecorder\project\prototypes\npm-upgrade\src\utils\RecorderController.ts
+  102:5  error  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+
+C:\Users\kglpl\Desktop\BiliRecorder\project\prototypes\npm-upgrade\src\utils\version.ts
+  87:12  error  'error' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\kglpl\Desktop\BiliRecorder\project\prototypes\npm-upgrade\src\views\About.vue
+    1:1   error  Component name "About" should always be multi-word  vue/multi-word-component-names
+   97:18  error  'error' is defined but never used                   @typescript-eslint/no-unused-vars
+  121:14  error  'error' is defined but never used                   @typescript-eslint/no-unused-vars
+
+C:\Users\kglpl\Desktop\BiliRecorder\project\prototypes\npm-upgrade\src\views\Blank.vue
+  1:1  error  Component name "Blank" should always be multi-word  vue/multi-word-component-names
+
+C:\Users\kglpl\Desktop\BiliRecorder\project\prototypes\npm-upgrade\src\views\Home.vue
+    1:1   error  Component name "Home" should always be multi-word                      vue/multi-word-component-names
+  166:5   error  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  198:12  error  'error' is defined but never used                                      @typescript-eslint/no-unused-vars
+  250:39  error  'ev' is defined but never used                                         @typescript-eslint/no-unused-vars
+  276:18  error  'error' is defined but never used                                      @typescript-eslint/no-unused-vars
+
+C:\Users\kglpl\Desktop\BiliRecorder\project\prototypes\npm-upgrade\src\views\recorder\Dashboard.vue
+  1:1  error  Component name "Dashboard" should always be multi-word  vue/multi-word-component-names
+
+C:\Users\kglpl\Desktop\BiliRecorder\project\prototypes\npm-upgrade\src\views\recorder\FileBrowser.vue
+  93:7  error  Unreachable code  no-unreachable
+
+C:\Users\kglpl\Desktop\BiliRecorder\project\prototypes\npm-upgrade\src\views\recorder\RoomList.vue
+  144:19   error  Empty block statement             no-empty
+  379:107  error  Unnecessary escape character: \?  no-useless-escape
+
+C:\Users\kglpl\Desktop\BiliRecorder\project\prototypes\npm-upgrade\src\views\toolbox\FindSameRoom.vue
+  120:7  error  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+
+✖ 28 problems (26 errors, 2 warnings)
+  0 errors and 2 warnings potentially fixable with the `--fix` option.
+
+EXIT_CODE=1

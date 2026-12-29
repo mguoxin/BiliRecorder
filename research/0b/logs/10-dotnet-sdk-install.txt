@@ -1,0 +1,10 @@
+=== dotnet-install.ps1 download retry via PowerShell ===
+dotnet-install: Remote file https://builds.dotnet.microsoft.com/dotnet/Sdk/8.0.100/dotnet-sdk-8.0.100-win-x64.zip size is 282629917 bytes.
+dotnet-install: Downloaded file https://builds.dotnet.microsoft.com/dotnet/Sdk/8.0.100/dotnet-sdk-8.0.100-win-x64.zip size is 282629917 bytes.
+dotnet-install: The remote and local file sizes are equal.
+dotnet-install: Extracting the archive.
+dotnet-install: Binaries of dotnet can be found in C:\Users\kglpl\Desktop\BiliRecorder\experiments\tools\dotnet\
+dotnet-install: Note that the script does not ensure your Windows version is supported during the installation.
+dotnet-install: To check the list of supported versions, go to https://learn.microsoft.com/dotnet/core/install/windows#supported-versions
+dotnet-install: Installed version is 8.0.100
+dotnet-install: Installation finished

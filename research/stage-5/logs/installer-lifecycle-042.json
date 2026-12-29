@@ -1,0 +1,502 @@
+{
+    "schemaVersion":  1,
+    "suite":  "BiliRecorder Windows installer lifecycle",
+    "status":  "PASS",
+    "startedContext":  {
+                           "powershell":  "5.1.26100.9818",
+                           "platform":  "win32",
+                           "runId":  "installer-20261129T162626737Z-fd8daa54",
+                           "os":  "Microsoft Windows NT 10.0.26300.0"
+                       },
+    "sandbox":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T162626737Z-fd8daa54",
+    "evidenceDirectory":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\tests\\stage-3\\installer\\results\\installer-20261129T162626737Z-fd8daa54",
+    "noRegisterEnforced":  true,
+    "realBilibiliVerified":  false,
+    "steps":  [
+                  {
+                      "name":  "package-preflight",
+                      "status":  "PASS",
+                      "exitCode":  0,
+                      "data":  {
+                                   "v1":  "0.4.1",
+                                   "sandbox":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T162626737Z-fd8daa54",
+                                   "v2":  "0.4.2"
+                               }
+                  },
+                  {
+                      "name":  "running-process-rejected-without-kill",
+                      "status":  "PASS",
+                      "exitCode":  1,
+                      "data":  {
+                                   "output":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\install.ps1 : INSTALL FAILED: BiliRecorder process(es)\n are running under C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T1626267\n37Z-fd8daa54\\Install Root: PID=19032 process-blocker.exe. Exit them normally; the installer will not kill processes.\n在 Assert-BirecorderNotRunning、C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\common.ps1 中: 第 200 \n行\n在 \u003cScriptBlock\u003e、C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\install.ps1 中: 第 20 行\n所在位置 C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\install.ps1:142 字符: 5\n+     Write-Error (\"INSTALL FAILED: \" + $_.Exception.Message + \"`n\" + $ ...\n+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : NotSpecified: (:) [Write-Error], WriteErrorException\n    + FullyQualifiedErrorId : Microsoft.PowerShell.Commands.WriteErrorException,install.ps1\n ",
+                                   "expectedExitCode":  1,
+                                   "actualExitCode":  1
+                               }
+                  },
+                  {
+                      "name":  "initial-install-v1",
+                      "status":  "PASS",
+                      "exitCode":  0,
+                      "data":  {
+                                   "output":  "{\n    \"status\":  \"PASS\",\n    \"operation\":  \"install\",\n    \"version\":  \"0.4.1\",\n    \"installRoot\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\birecorder-installer\\\\.runtime\\\\installer-20261129T162626737Z-fd8daa54\\\\Install Root\",\n    \"dataDir\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\birecorder-installer\\\\.runtime\\\\installer-20261129T162626737Z-fd8daa54\\\\Data Root\",\n    \"executable\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\birecorder-installer\\\\.runtime\\\\installer-20261129T162626737Z-fd8daa54\\\\Install Root\\\\app\\\\0.4.1\\\\birecorder-shell\\\\birecorder-shell.exe\",\n    \"registered\":  false,\n    \"shortcutsCreated\":  true,\n    \"previousBackup\":  null,\n    \"webView2\":  {\n                     \"status\":  \"PRESENT\",\n                     \"detectedBy\":  [\n                                        \"machine32:158.0.4370.45\"\n                                    ],\n                     \"message\":  \"WebView2 Runtime detected (read-only check).\"\n                 },\n    \"migration\":  null,\n    \"diagnosticsTool\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\birecorder-installer\\\\.runtime\\\\installer-20261129T162626737Z-fd8daa54\\\\Install Root\\\\diagnostics\\\\diagnostics.ps1\"\n}"
+                               }
+                  },
+                  {
+                      "name":  "create-user-data-sentinel",
+                      "status":  "PASS",
+                      "exitCode":  0,
+                      "data":  {
+                                   "path":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T162626737Z-fd8daa54\\Data Root\\recordings\\preserve-me.bin"
+                               }
+                  },
+                  {
+                      "name":  "repeat-install-v1",
+                      "status":  "PASS",
+                      "exitCode":  0,
+                      "data":  {
+                                   "output":  "{\n    \"status\":  \"PASS\",\n    \"operation\":  \"install\",\n    \"version\":  \"0.4.1\",\n    \"installRoot\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\birecorder-installer\\\\.runtime\\\\installer-20261129T162626737Z-fd8daa54\\\\Install Root\",\n    \"dataDir\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\birecorder-installer\\\\.runtime\\\\installer-20261129T162626737Z-fd8daa54\\\\Data Root\",\n    \"executable\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\birecorder-installer\\\\.runtime\\\\installer-20261129T162626737Z-fd8daa54\\\\Install Root\\\\app\\\\0.4.1\\\\birecorder-shell\\\\birecorder-shell.exe\",\n    \"registered\":  false,\n    \"shortcutsCreated\":  true,\n    \"previousBackup\":  {\n                           \"version\":  \"0.4.1\",\n                           \"path\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\birecorder-installer\\\\.runtime\\\\installer-20261129T162626737Z-fd8daa54\\\\Install Root\\\\backups\\\\app\\\\20261129T162757286Z-0.4.1-0a1f031f\",\n                           \"createdUtc\":  \"2026-11-29T16:28:15.4205480Z\"\n                       },\n    \"webView2\":  {\n                     \"status\":  \"PRESENT\",\n                     \"detectedBy\":  [\n                                        \"machine32:158.0.4370.45\"\n                                    ],\n                     \"message\":  \"WebView2 Runtime detected (read-only check).\"\n                 },\n    \"migration\":  {\n                      \"status\":  \"MIGRATED\",\n                      \"operation\":  \"migrate-data\",\n                      \"dryRun\":  false,\n                      \"dataDir\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\birecorder-installer\\\\.runtime\\\\installer-20261129T162626737Z-fd8daa54\\\\Data Root\",\n                      \"fromVersion\":  0,\n                      \"toVersion\":  1,\n                      \"packageVersion\":  \"0.4.1\",\n                      \"changed\":  true,\n                      \"backup\":  {\n                                     \"path\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\birecorder-installer\\\\.runtime\\\\installer-20261129T162626737Z-fd8daa54\\\\Install Root\\\\backups\\\\data-migration\\\\BiliRecorder-pre-migration-20261129T162757128Z-aa4fa2fd.zip\",\n                                     \"sha256\":  \"9c5890f2f9784ba9b054d5374fc4eb06da4469f7ed0129348a1d38db0fd9d9a3\",\n                                     \"fileCount\":  2\n                                 },\n                      \"manifest\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\birecorder-installer\\\\.runtime\\\\installer-20261129T162626737Z-fd8daa54\\\\Data Root\\\\data-manifest.json\",\n                      \"log\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\birecorder-installer\\\\.runtime\\\\installer-20261129T162626737Z-fd8daa54\\\\Data Root\\\\logs\\\\data-migration.log\",\n                      \"completedUtc\":  \"2026-11-29T16:27:57.2468236Z\"\n                  },\n    \"diagnosticsTool\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\birecorder-installer\\\\.runtime\\\\installer-20261129T162626737Z-fd8daa54\\\\Install Root\\\\diagnostics\\\\diagnostics.ps1\"\n}"
+                               }
+                  },
+                  {
+                      "name":  "repeat-install-data-preserved",
+                      "status":  "PASS",
+                      "exitCode":  0,
+                      "data":  {
+                                   "currentVersion":  "0.4.1"
+                               }
+                  },
+                  {
+                      "name":  "real-gateway-selftest-v1",
+                      "status":  "PASS",
+                      "exitCode":  0,
+                      "data":  {
+                                   "scope":  "desktop-shell-with-real-gateway-and-official-cli",
+                                   "exitCode":  0,
+                                   "status":  "PASS",
+                                   "checks":  37,
+                                   "report":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T162626737Z-fd8daa54\\selftest-v1.json"
+                               }
+                  },
+                  {
+                      "name":  "upgrade-install-v2",
+                      "status":  "PASS",
+                      "exitCode":  0,
+                      "data":  {
+                                   "output":  "{\n    \"status\":  \"PASS\",\n    \"operation\":  \"install\",\n    \"version\":  \"0.4.2\",\n    \"installRoot\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\birecorder-installer\\\\.runtime\\\\installer-20261129T162626737Z-fd8daa54\\\\Install Root\",\n    \"dataDir\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\birecorder-installer\\\\.runtime\\\\installer-20261129T162626737Z-fd8daa54\\\\Data Root\",\n    \"executable\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\birecorder-installer\\\\.runtime\\\\installer-20261129T162626737Z-fd8daa54\\\\Install Root\\\\app\\\\0.4.2\\\\birecorder-shell\\\\birecorder-shell.exe\",\n    \"registered\":  false,\n    \"shortcutsCreated\":  true,\n    \"previousBackup\":  {\n                           \"version\":  \"0.4.1\",\n                           \"path\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\birecorder-installer\\\\.runtime\\\\installer-20261129T162626737Z-fd8daa54\\\\Install Root\\\\backups\\\\app\\\\20261129T162922430Z-0.4.1-64320e6f\",\n                           \"createdUtc\":  \"2026-11-29T16:29:42.1931453Z\"\n                       },\n    \"webView2\":  {\n                     \"status\":  \"PRESENT\",\n                     \"detectedBy\":  [\n                                        \"machine32:158.0.4370.45\"\n                                    ],\n                     \"message\":  \"WebView2 Runtime detected (read-only check).\"\n                 },\n    \"migration\":  {\n                      \"status\":  \"NOOP\",\n                      \"operation\":  \"migrate-data\",\n                      \"dryRun\":  false,\n                      \"dataDir\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\birecorder-installer\\\\.runtime\\\\installer-20261129T162626737Z-fd8daa54\\\\Data Root\",\n                      \"fromVersion\":  1,\n                      \"toVersion\":  1,\n                      \"packageVersion\":  \"0.4.1\",\n                      \"changed\":  false,\n                      \"backup\":  null,\n                      \"manifest\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\birecorder-installer\\\\.runtime\\\\installer-20261129T162626737Z-fd8daa54\\\\Data Root\\\\data-manifest.json\",\n                      \"completedUtc\":  \"2026-11-29T16:29:22.3779376Z\"\n                  },\n    \"diagnosticsTool\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\birecorder-installer\\\\.runtime\\\\installer-20261129T162626737Z-fd8daa54\\\\Install Root\\\\diagnostics\\\\diagnostics.ps1\"\n}"
+                               }
+                  },
+                  {
+                      "name":  "upgrade-data-and-old-version-preserved",
+                      "status":  "PASS",
+                      "exitCode":  0,
+                      "data":  {
+                                   "currentVersion":  "0.4.2",
+                                   "oldVersion":  "0.4.1"
+                               }
+                  },
+                  {
+                      "name":  "shortcuts-after-upgrade",
+                      "status":  "PASS",
+                      "exitCode":  0,
+                      "data":  {
+                                   "startMenu":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T162626737Z-fd8daa54\\Start Menu",
+                                   "arguments":  "--runtime-dir \"C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T162626737Z-fd8daa54\\Data Root\\runtime\" --log-dir \"C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T162626737Z-fd8daa54\\Data Root\\logs\"",
+                                   "desktop":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T162626737Z-fd8daa54\\Desktop"
+                               }
+                  },
+                  {
+                      "name":  "backup-data",
+                      "status":  "PASS",
+                      "exitCode":  0,
+                      "data":  {
+                                   "output":  "{\n    \"path\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\birecorder-installer\\\\.runtime\\\\installer-20261129T162626737Z-fd8daa54\\\\Data Backups\\\\BiliRecorder-data-20261129T162950938Z-f82bf7ce.zip\",\n    \"sha256\":  \"31102291312d21e37252059883915bb24c155f15d5485b4c9324be07da61b245\",\n    \"fileCount\":  226\n}"
+                               }
+                  },
+                  {
+                      "name":  "restore-data-to-empty",
+                      "status":  "PASS",
+                      "exitCode":  0,
+                      "data":  {
+                                   "output":  "{\n    \"status\":  \"PASS\",\n    \"destination\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\birecorder-installer\\\\.runtime\\\\installer-20261129T162626737Z-fd8daa54\\\\Restored Data\",\n    \"restoredFiles\":  226\n}"
+                               }
+                  },
+                  {
+                      "name":  "restore-refuses-overwrite",
+                      "status":  "PASS",
+                      "exitCode":  1,
+                      "data":  {
+                                   "output":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\restore-data.ps1 : DATA RESTORE FAILED: Restore refuse\ns to overwrite existing file(s): data-manifest.json, settings.json, logs/data-migration.log, logs/gateway-backend-stdou\nt.log, logs/gateway-backend-stdout.log.1, logs/gateway-backend20261130.txt, logs/gateway-backendhost-events.jsonl, logs\n/gateway-backendhost-stderr.log, logs/gateway-events.jsonl, logs/shell-ux-20261130-002819-48740.log, logs/shell-ux-2026\n1130-002834-49960.log, logs/shell-ux-20261130-002841-49520.log, logs/shell-ux-gateway-48740.log, logs/shell-ux-gateway-\n49520.log, recordings/preserve-me.bin, runtime/gateway-control.json, runtime/gateway-session.json, runtime/gateway.lock\n, runtime/init-failure-result.json, runtime/shell-state.json, runtime/init-failure/gateway-control.json, runtime/init-f\nailure/gateway-session.json, runtime/init-failure/gateway.lock, runtime/init-failure/shell-state.json, runtime/webview2\n-data/EBWebView/Last Version, runtime/webview2-data/EBWebView/Local State, runtime/webview2-data/EBWebView/Variations, \nruntime/webview2-data/EBWebView/VariationsRuntimeSeedV2, runtime/webview2-data/EBWebView/VariationsSafeSeedV2, runtime/\nwebview2-data/EBWebView/VariationsSeedV2, runtime/webview2-data/EBWebView/component_crx_cache/metadata.json, runtime/we\nbview2-data/EBWebView/Crashpad/metadata, runtime/webview2-data/EBWebView/Crashpad/settings.dat, runtime/webview2-data/E\nBWebView/Crashpad/throttle_store.dat, runtime/webview2-data/EBWebView/Crashpad/watson_metadata, runtime/webview2-data/E\nBWebView/Crashpad/reports/82650565-724f-43a4-9f1b-5cef2bd0abe1.dmp, runtime/webview2-data/EBWebView/Crashpad/temp/edge_\nshutdown_crash.txt, runtime/webview2-data/EBWebView/Default/BookmarkMergedSurfaceOrdering, runtime/webview2-data/EBWebV\niew/Default/declarative_performance_observer.db, runtime/webview2-data/EBWebView/Default/declarative_performance_observ\ner.db-journal, runtime/webview2-data/EBWebView/Default/DIPS, runtime/webview2-data/EBWebView/Default/ExtensionActivityE\ndge, runtime/webview2-data/EBWebView/Default/ExtensionActivityEdge-journal, runtime/webview2-data/EBWebView/Default/Fav\nicons, runtime/webview2-data/EBWebView/Default/Favicons-journal, runtime/webview2-data/EBWebView/Default/favorites_diag\nnostic.log, runtime/webview2-data/EBWebView/Default/History, runtime/webview2-data/EBWebView/Default/History-journal, r\nuntime/webview2-data/EBWebView/Default/LOCK, runtime/webview2-data/EBWebView/Default/LOG, runtime/webview2-data/EBWebVi\new/Default/LOG.old, runtime/webview2-data/EBWebView/Default/Login Data, runtime/webview2-data/EBWebView/Default/Login D\nata For Account, runtime/webview2-data/EBWebView/Default/Login Data For Account-journal, runtime/webview2-data/EBWebVie\nw/Default/Login Data-journal, runtime/webview2-data/EBWebView/Default/Network Action Predictor, runtime/webview2-data/E\nBWebView/Default/Network Action Predictor-journal, runtime/webview2-data/EBWebView/Default/Preferences, runtime/webview\n2-data/EBWebView/Default/Preferences.bak, runtime/webview2-data/EBWebView/Default/README, runtime/webview2-data/EBWebVi\new/Default/Secure Preferences, runtime/webview2-data/EBWebView/Default/ServerCertificate, runtime/webview2-data/EBWebVi\new/Default/ServerCertificate-journal, runtime/webview2-data/EBWebView/Default/settings_diagnostic.log, runtime/webview2\n-data/EBWebView/Default/Top Sites, runtime/webview2-data/EBWebView/Default/Top Sites-journal, runtime/webview2-data/EBW\nebView/Default/Vpn Tokens, runtime/webview2-data/EBWebView/Default/Vpn Tokens-journal, runtime/webview2-data/EBWebView/\nDefault/Web Data, runtime/webview2-data/EBWebView/Default/Web Data-journal, runtime/webview2-data/EBWebView/Default/Aut\nofillAiModelCache/LOCK, runtime/webview2-data/EBWebView/Default/AutofillAiModelCache/LOG, runtime/webview2-data/EBWebVi\new/Default/AutofillAiModelCache/LOG.old, runtime/webview2-data/EBWebView/Default/AutofillStrikeDatabase/LOCK, runtime/w\nebview2-data/EBWebView/Default/AutofillStrikeDatabase/LOG, runtime/webview2-data/EBWebView/Default/AutofillStrikeDataba\nse/LOG.old, runtime/webview2-data/EBWebView/Default/BudgetDatabase/LOCK, runtime/webview2-data/EBWebView/Default/Budget\nDatabase/LOG, runtime/webview2-data/EBWebView/Default/BudgetDatabase/LOG.old, runtime/webview2-data/EBWebView/Default/C\nache/Cache_Data/data_0, runtime/webview2-data/EBWebView/Default/Cache/Cache_Data/data_1, runtime/webview2-data/EBWebVie\nw/Default/Cache/Cache_Data/data_2, runtime/webview2-data/EBWebView/Default/Cache/Cache_Data/data_3, runtime/webview2-da\nta/EBWebView/Default/Cache/Cache_Data/index, runtime/webview2-data/EBWebView/Default/Cache/No_Vary_Search/journal.baj, \nruntime/webview2-data/EBWebView/Default/Cache/No_Vary_Search/snapshot.baf, runtime/webview2-data/EBWebView/Default/Clie\nntCertificates/LOCK, runtime/webview2-data/EBWebView/Default/ClientCertificates/LOG, runtime/webview2-data/EBWebView/De\nfault/ClientCertificates/LOG.old, runtime/webview2-data/EBWebView/Default/Code Cache/js/17cbcf4436e8dcda_0, runtime/web\nview2-data/EBWebView/Default/Code Cache/js/fc245814c9af9911_0, runtime/webview2-data/EBWebView/Default/Code Cache/js/in\ndex, runtime/webview2-data/EBWebView/Default/Code Cache/js/index-dir/the-real-index, runtime/webview2-data/EBWebView/De\nfault/Code Cache/wasm/index, runtime/webview2-data/EBWebView/Default/Code Cache/wasm/index-dir/the-real-index, runtime/\nwebview2-data/EBWebView/Default/commerce_subscription_db/LOCK, runtime/webview2-data/EBWebView/Default/commerce_subscri\nption_db/LOG, runtime/webview2-data/EBWebView/Default/commerce_subscription_db/LOG.old, runtime/webview2-data/EBWebView\n/Default/DawnGraphiteCache/data_0, runtime/webview2-data/EBWebView/Default/DawnGraphiteCache/data_1, runtime/webview2-d\nata/EBWebView/Default/DawnGraphiteCache/data_2, runtime/webview2-data/EBWebView/Default/DawnGraphiteCache/data_3, runti\nme/webview2-data/EBWebView/Default/DawnGraphiteCache/index, runtime/webview2-data/EBWebView/Default/DawnWebGPUCache/dat\na_0, runtime/webview2-data/EBWebView/Default/DawnWebGPUCache/data_1, runtime/webview2-data/EBWebView/Default/DawnWebGPU\nCache/data_2, runtime/webview2-data/EBWebView/Default/DawnWebGPUCache/data_3, runtime/webview2-data/EBWebView/Default/D\nawnWebGPUCache/index, runtime/webview2-data/EBWebView/Default/discounts_db/LOCK, runtime/webview2-data/EBWebView/Defaul\nt/discounts_db/LOG, runtime/webview2-data/EBWebView/Default/discounts_db/LOG.old, runtime/webview2-data/EBWebView/Defau\nlt/discount_infos_db/LOCK, runtime/webview2-data/EBWebView/Default/discount_infos_db/LOG, runtime/webview2-data/EBWebVi\new/Default/discount_infos_db/LOG.old, runtime/webview2-data/EBWebView/Default/EdgeSessions/SessionRestoreLog, runtime/w\nebview2-data/EBWebView/Default/Extension Rules/000003.log, runtime/webview2-data/EBWebView/Default/Extension Rules/CURR\nENT, runtime/webview2-data/EBWebView/Default/Extension Rules/LOCK, runtime/webview2-data/EBWebView/Default/Extension Ru\nles/LOG, runtime/webview2-data/EBWebView/Default/Extension Rules/LOG.old, runtime/webview2-data/EBWebView/Default/Exten\nsion Rules/MANIFEST-000001, runtime/webview2-data/EBWebView/Default/Extension Scripts/000003.log, runtime/webview2-data\n/EBWebView/Default/Extension Scripts/CURRENT, runtime/webview2-data/EBWebView/Default/Extension Scripts/LOCK, runtime/w\nebview2-data/EBWebView/Default/Extension Scripts/LOG, runtime/webview2-data/EBWebView/Default/Extension Scripts/LOG.old\n, runtime/webview2-data/EBWebView/Default/Extension Scripts/MANIFEST-000001, runtime/webview2-data/EBWebView/Default/Ex\ntension State/000003.log, runtime/webview2-data/EBWebView/Default/Extension State/CURRENT, runtime/webview2-data/EBWebV\niew/Default/Extension State/LOCK, runtime/webview2-data/EBWebView/Default/Extension State/LOG, runtime/webview2-data/EB\nWebView/Default/Extension State/LOG.old, runtime/webview2-data/EBWebView/Default/Extension State/MANIFEST-000001, runti\nme/webview2-data/EBWebView/Default/Feature Engagement Tracker/AvailabilityDB/LOCK, runtime/webview2-data/EBWebView/Defa\nult/Feature Engagement Tracker/AvailabilityDB/LOG, runtime/webview2-data/EBWebView/Default/Feature Engagement Tracker/A\nvailabilityDB/LOG.old, runtime/webview2-data/EBWebView/Default/Feature Engagement Tracker/EventDB/LOCK, runtime/webview\n2-data/EBWebView/Default/Feature Engagement Tracker/EventDB/LOG, runtime/webview2-data/EBWebView/Default/Feature Engage\nment Tracker/EventDB/LOG.old, runtime/webview2-data/EBWebView/Default/GPUCache/data_0, runtime/webview2-data/EBWebView/\nDefault/GPUCache/data_1, runtime/webview2-data/EBWebView/Default/GPUCache/data_2, runtime/webview2-data/EBWebView/Defau\nlt/GPUCache/data_3, runtime/webview2-data/EBWebView/Default/GPUCache/index, runtime/webview2-data/EBWebView/Default/Loc\nal Storage/leveldb/000003.log, runtime/webview2-data/EBWebView/Default/Local Storage/leveldb/CURRENT, runtime/webview2-\ndata/EBWebView/Default/Local Storage/leveldb/LOCK, runtime/webview2-data/EBWebView/Default/Local Storage/leveldb/LOG, r\nuntime/webview2-data/EBWebView/Default/Local Storage/leveldb/LOG.old, runtime/webview2-data/EBWebView/Default/Local Sto\nrage/leveldb/MANIFEST-000001, runtime/webview2-data/EBWebView/Default/Network/Cookies, runtime/webview2-data/EBWebView/\nDefault/Network/Cookies-journal, runtime/webview2-data/EBWebView/Default/Network/Device Bound Sessions, runtime/webview\n2-data/EBWebView/Default/Network/Device Bound Sessions-journal, runtime/webview2-data/EBWebView/Default/Network/Network\n Persistent State, runtime/webview2-data/EBWebView/Default/Network/NetworkDataMigrated, runtime/webview2-data/EBWebView\n/Default/Network/Reporting and NEL, runtime/webview2-data/EBWebView/Default/Network/Reporting and NEL-journal, runtime/\nwebview2-data/EBWebView/Default/Network/SCT Auditing Pending Reports, runtime/webview2-data/EBWebView/Default/Network/S\ndch Dictionaries, runtime/webview2-data/EBWebView/Default/Network/Trust Tokens, runtime/webview2-data/EBWebView/Default\n/Network/Trust Tokens-journal, runtime/webview2-data/EBWebView/Default/optimization_guide_hint_cache_store/LOCK, runtim\ne/webview2-data/EBWebView/Default/optimization_guide_hint_cache_store/LOG, runtime/webview2-data/EBWebView/Default/opti\nmization_guide_hint_cache_store/LOG.old, runtime/webview2-data/EBWebView/Default/parcel_tracking_db/LOCK, runtime/webvi\new2-data/EBWebView/Default/parcel_tracking_db/LOG, runtime/webview2-data/EBWebView/Default/parcel_tracking_db/LOG.old, \nruntime/webview2-data/EBWebView/Default/PersistentOriginTrials/LOCK, runtime/webview2-data/EBWebView/Default/Persistent\nOriginTrials/LOG, runtime/webview2-data/EBWebView/Default/PersistentOriginTrials/LOG.old, runtime/webview2-data/EBWebVi\new/Default/Session Storage/000003.log, runtime/webview2-data/EBWebView/Default/Session Storage/CURRENT, runtime/webview\n2-data/EBWebView/Default/Session Storage/LOCK, runtime/webview2-data/EBWebView/Default/Session Storage/LOG, runtime/web\nview2-data/EBWebView/Default/Session Storage/MANIFEST-000001, runtime/webview2-data/EBWebView/Default/Shared Dictionary\n/db, runtime/webview2-data/EBWebView/Default/Shared Dictionary/db-journal, runtime/webview2-data/EBWebView/Default/Shar\ned Dictionary/cache/index, runtime/webview2-data/EBWebView/Default/Shared Dictionary/cache/index-dir/the-real-index, ru\nntime/webview2-data/EBWebView/Default/shared_proto_db/000003.log, runtime/webview2-data/EBWebView/Default/shared_proto_\ndb/CURRENT, runtime/webview2-data/EBWebView/Default/shared_proto_db/LOCK, runtime/webview2-data/EBWebView/Default/share\nd_proto_db/LOG, runtime/webview2-data/EBWebView/Default/shared_proto_db/LOG.old, runtime/webview2-data/EBWebView/Defaul\nt/shared_proto_db/MANIFEST-000001, runtime/webview2-data/EBWebView/Default/shared_proto_db/metadata/000003.log, runtime\n/webview2-data/EBWebView/Default/shared_proto_db/metadata/CURRENT, runtime/webview2-data/EBWebView/Default/shared_proto\n_db/metadata/LOCK, runtime/webview2-data/EBWebView/Default/shared_proto_db/metadata/LOG, runtime/webview2-data/EBWebVie\nw/Default/shared_proto_db/metadata/LOG.old, runtime/webview2-data/EBWebView/Default/shared_proto_db/metadata/MANIFEST-0\n00001, runtime/webview2-data/EBWebView/Default/Site Characteristics Database/000003.log, runtime/webview2-data/EBWebVie\nw/Default/Site Characteristics Database/CURRENT, runtime/webview2-data/EBWebView/Default/Site Characteristics Database/\nLOCK, runtime/webview2-data/EBWebView/Default/Site Characteristics Database/LOG, runtime/webview2-data/EBWebView/Defaul\nt/Site Characteristics Database/LOG.old, runtime/webview2-data/EBWebView/Default/Site Characteristics Database/MANIFEST\n-000001, runtime/webview2-data/EBWebView/Default/Sync Data/LevelDB/000003.log, runtime/webview2-data/EBWebView/Default/\nSync Data/LevelDB/CURRENT, runtime/webview2-data/EBWebView/Default/Sync Data/LevelDB/LOCK, runtime/webview2-data/EBWebV\niew/Default/Sync Data/LevelDB/LOG, runtime/webview2-data/EBWebView/Default/Sync Data/LevelDB/LOG.old, runtime/webview2-\ndata/EBWebView/Default/Sync Data/LevelDB/MANIFEST-000001, runtime/webview2-data/EBWebView/GPUPersistentCache/DawnGraphi\nteCache/NDWEEXLJMJ6C2FVOJVYE645YJQVCYHRX/cache.db, runtime/webview2-data/EBWebView/GPUPersistentCache/DawnGraphiteCache\n/NDWEEXLJMJ6C2FVOJVYE645YJQVCYHRX/cache.db-wal, runtime/webview2-data/EBWebView/GPUPersistentCache/DawnGraphiteCache/ND\nWEEXLJMJ6C2FVOJVYE645YJQVCYHRX/cache.journal, runtime/webview2-data/EBWebView/GrShaderCache/data_0, runtime/webview2-da\nta/EBWebView/GrShaderCache/data_1, runtime/webview2-data/EBWebView/GrShaderCache/data_2, runtime/webview2-data/EBWebVie\nw/GrShaderCache/data_3, runtime/webview2-data/EBWebView/GrShaderCache/f_000001, runtime/webview2-data/EBWebView/GrShade\nrCache/index, runtime/webview2-data/EBWebView/ShaderCache/data_0, runtime/webview2-data/EBWebView/ShaderCache/data_1, r\nuntime/webview2-data/EBWebView/ShaderCache/data_2, runtime/webview2-data/EBWebView/ShaderCache/data_3, runtime/webview2\n-data/EBWebView/ShaderCache/index, runtime/webview2-data/EBWebView/SmartScreen/local/uriCache, runtime/webview2-data/EB\nWebView/SmartScreen/local/uriCache_, runtime/webview2-data/EBWebView/SmartScreen/RemoteData/customSettings, runtime/web\nview2-data/EBWebView/SmartScreen/RemoteData/customSettings_F95BA787499AB4FA9EFFF472CE383A14, runtime/webview2-data/EBWe\nbView/SmartScreen/RemoteData/edgeSettings, runtime/webview2-data/EBWebView/SmartScreen/RemoteData/edgeSettings_2.0-0, r\nuntime/webview2-data/EBWebView/SmartScreen/RemoteData/topTraffic, runtime/webview2-data/EBWebView/SmartScreen/RemoteDat\na/topTraffic_638004170464094982\n所在位置 C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\restore-data.ps1:14 字符: 5\n+     Write-Error (\"DATA RESTORE FAILED: \" + $_.Exception.Message)\n+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : NotSpecified: (:) [Write-Error], WriteErrorException\n    + FullyQualifiedErrorId : Microsoft.PowerShell.Commands.WriteErrorException,restore-data.ps1\n ",
+                                   "expectedExitCode":  1,
+                                   "actualExitCode":  1
+                               }
+                  },
+                  {
+                      "name":  "backup-restore-hash-and-no-overwrite",
+                      "status":  "PASS",
+                      "exitCode":  0,
+                      "data":  {
+                                   "backup":  {
+                                                  "path":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T162626737Z-fd8daa54\\Data Backups\\BiliRecorder-data-20261129T162950938Z-f82bf7ce.zip",
+                                                  "sha256":  "31102291312d21e37252059883915bb24c155f15d5485b4c9324be07da61b245",
+                                                  "fileCount":  226
+                                              },
+                                   "restored":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T162626737Z-fd8daa54\\Restored Data"
+                               }
+                  },
+                  {
+                      "name":  "remove-data-requires-confirmation",
+                      "status":  "PASS",
+                      "exitCode":  1,
+                      "data":  {
+                                   "output":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\uninstall.ps1 : UNINSTALL FAILED: -RemoveData requires\n -ConfirmRemoveData. No files were changed.\n所在位置 C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\uninstall.ps1:76 字符: 5\n+     Write-Error (\"UNINSTALL FAILED: \" + $_.Exception.Message)\n+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : NotSpecified: (:) [Write-Error], WriteErrorException\n    + FullyQualifiedErrorId : Microsoft.PowerShell.Commands.WriteErrorException,uninstall.ps1\n ",
+                                   "expectedExitCode":  1,
+                                   "actualExitCode":  1
+                               }
+                  },
+                  {
+                      "name":  "rollback-to-v1",
+                      "status":  "PASS",
+                      "exitCode":  0,
+                      "data":  {
+                                   "output":  "{\n    \"status\":  \"PASS\",\n    \"operation\":  \"rollback\",\n    \"version\":  \"0.4.1\",\n    \"rolledBackFrom\":  \"0.4.2\",\n    \"backupPath\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\birecorder-installer\\\\.runtime\\\\installer-20261129T162626737Z-fd8daa54\\\\Install Root\\\\backups\\\\app\\\\20261129T162922430Z-0.4.1-64320e6f\",\n    \"safetyBackup\":  {\n                         \"version\":  \"0.4.2\",\n                         \"path\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\birecorder-installer\\\\.runtime\\\\installer-20261129T162626737Z-fd8daa54\\\\Install Root\\\\backups\\\\app\\\\20261129T163004155Z-0.4.2-500fb531\",\n                         \"createdUtc\":  \"2026-11-29T16:30:22.8833706Z\"\n                     },\n    \"dataDir\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\birecorder-installer\\\\.runtime\\\\installer-20261129T162626737Z-fd8daa54\\\\Data Root\",\n    \"shortcutsUpdated\":  true\n}"
+                               }
+                  },
+                  {
+                      "name":  "rollback-and-shortcut-update",
+                      "status":  "PASS",
+                      "exitCode":  0,
+                      "data":  {
+                                   "version":  "0.4.1",
+                                   "rolledBackFrom":  "0.4.2"
+                               }
+                  },
+                  {
+                      "name":  "uninstall-preserve-data",
+                      "status":  "PASS",
+                      "exitCode":  0,
+                      "data":  {
+                                   "output":  "{\n    \"status\":  \"PASS\",\n    \"operation\":  \"uninstall\",\n    \"installRoot\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\birecorder-installer\\\\.runtime\\\\installer-20261129T162626737Z-fd8daa54\\\\Install Root\",\n    \"version\":  \"0.4.1\",\n    \"dataPreserved\":  true,\n    \"dataRemoved\":  false,\n    \"dataBackup\":  null,\n    \"backupsPreserved\":  true,\n    \"diagnosticsTool\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\birecorder-installer\\\\.runtime\\\\installer-20261129T162626737Z-fd8daa54\\\\Install Root\\\\diagnostics\\\\diagnostics.ps1\",\n    \"diagnosticsPreserved\":  true\n}"
+                               }
+                  },
+                  {
+                      "name":  "uninstall-preserve-data-and-no-register",
+                      "status":  "PASS",
+                      "exitCode":  0,
+                      "data":  {
+                                   "backupsPreserved":  true,
+                                   "registrationUnchanged":  true,
+                                   "dataPreserved":  true
+                               }
+                  },
+                  {
+                      "name":  "reinstall-for-remove-data-test",
+                      "status":  "PASS",
+                      "exitCode":  0,
+                      "data":  {
+                                   "output":  "{\n    \"status\":  \"PASS\",\n    \"operation\":  \"install\",\n    \"version\":  \"0.4.1\",\n    \"installRoot\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\birecorder-installer\\\\.runtime\\\\installer-20261129T162626737Z-fd8daa54\\\\Install Root\",\n    \"dataDir\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\birecorder-installer\\\\.runtime\\\\installer-20261129T162626737Z-fd8daa54\\\\Data Root\",\n    \"executable\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\birecorder-installer\\\\.runtime\\\\installer-20261129T162626737Z-fd8daa54\\\\Install Root\\\\app\\\\0.4.1\\\\birecorder-shell\\\\birecorder-shell.exe\",\n    \"registered\":  false,\n    \"shortcutsCreated\":  true,\n    \"previousBackup\":  null,\n    \"webView2\":  {\n                     \"status\":  \"PRESENT\",\n                     \"detectedBy\":  [\n                                        \"machine32:158.0.4370.45\"\n                                    ],\n                     \"message\":  \"WebView2 Runtime detected (read-only check).\"\n                 },\n    \"migration\":  null,\n    \"diagnosticsTool\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\birecorder-installer\\\\.runtime\\\\installer-20261129T162626737Z-fd8daa54\\\\Install Root\\\\diagnostics\\\\diagnostics.ps1\"\n}"
+                               }
+                  },
+                  {
+                      "name":  "uninstall-remove-data-with-backup",
+                      "status":  "PASS",
+                      "exitCode":  0,
+                      "data":  {
+                                   "output":  "{\n    \"status\":  \"PASS\",\n    \"operation\":  \"uninstall\",\n    \"installRoot\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\birecorder-installer\\\\.runtime\\\\installer-20261129T162626737Z-fd8daa54\\\\Install Root\",\n    \"version\":  \"0.4.1\",\n    \"dataPreserved\":  false,\n    \"dataRemoved\":  true,\n    \"dataBackup\":  {\n                       \"path\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\birecorder-installer\\\\.runtime\\\\installer-20261129T162626737Z-fd8daa54\\\\Install Root\\\\backups\\\\data\\\\BiliRecorder-uninstall-data-20261129T163057137Z-f5ea09b8.zip\",\n                       \"sha256\":  \"9b9f5a10c0216c286e74386466de10583531d13a6d8469e156d8615c0feca230\",\n                       \"fileCount\":  226\n                   },\n    \"backupsPreserved\":  true,\n    \"diagnosticsTool\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\birecorder-installer\\\\.runtime\\\\installer-20261129T162626737Z-fd8daa54\\\\Install Root\\\\diagnostics\\\\diagnostics.ps1\",\n    \"diagnosticsPreserved\":  true\n}"
+                               }
+                  },
+                  {
+                      "name":  "uninstall-remove-data-creates-verified-backup",
+                      "status":  "PASS",
+                      "exitCode":  0,
+                      "data":  {
+                                   "backup":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T162626737Z-fd8daa54\\Install Root\\backups\\data\\BiliRecorder-uninstall-data-20261129T163057137Z-f5ea09b8.zip",
+                                   "dataRemoved":  true
+                               }
+                  },
+                  {
+                      "name":  "overall",
+                      "status":  "PASS",
+                      "exitCode":  0,
+                      "data":  {
+                                   "sandbox":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T162626737Z-fd8daa54",
+                                   "realBilibiliVerified":  false
+                               }
+                  }
+              ],
+    "commands":  [
+                     {
+                         "name":  "running-process-rejected-without-kill",
+                         "file":  "powershell.exe",
+                         "arguments":  [
+                                           "-NoProfile",
+                                           "-NonInteractive",
+                                           "-ExecutionPolicy",
+                                           "Bypass",
+                                           "-File",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\install.ps1",
+                                           "-PackagePath",
+                                           "project/birecorder-installer/dist/BiliRecorder-0.4.1-win-x64.zip",
+                                           "-InstallRoot",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T162626737Z-fd8daa54\\Install Root",
+                                           "-DataDir",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T162626737Z-fd8daa54\\Data Root",
+                                           "-ShortcutRoot",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T162626737Z-fd8daa54\\Start Menu",
+                                           "-DesktopShortcutDir",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T162626737Z-fd8daa54\\Desktop",
+                                           "-NoRegister"
+                                       ],
+                         "exitCode":  1
+                     },
+                     {
+                         "name":  "initial-install-v1",
+                         "file":  "powershell.exe",
+                         "arguments":  [
+                                           "-NoProfile",
+                                           "-NonInteractive",
+                                           "-ExecutionPolicy",
+                                           "Bypass",
+                                           "-File",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\install.ps1",
+                                           "-PackagePath",
+                                           "project/birecorder-installer/dist/BiliRecorder-0.4.1-win-x64.zip",
+                                           "-InstallRoot",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T162626737Z-fd8daa54\\Install Root",
+                                           "-DataDir",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T162626737Z-fd8daa54\\Data Root",
+                                           "-ShortcutRoot",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T162626737Z-fd8daa54\\Start Menu",
+                                           "-DesktopShortcutDir",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T162626737Z-fd8daa54\\Desktop",
+                                           "-NoRegister"
+                                       ],
+                         "exitCode":  0
+                     },
+                     {
+                         "name":  "repeat-install-v1",
+                         "file":  "powershell.exe",
+                         "arguments":  [
+                                           "-NoProfile",
+                                           "-NonInteractive",
+                                           "-ExecutionPolicy",
+                                           "Bypass",
+                                           "-File",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\install.ps1",
+                                           "-PackagePath",
+                                           "project/birecorder-installer/dist/BiliRecorder-0.4.1-win-x64.zip",
+                                           "-InstallRoot",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T162626737Z-fd8daa54\\Install Root",
+                                           "-DataDir",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T162626737Z-fd8daa54\\Data Root",
+                                           "-ShortcutRoot",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T162626737Z-fd8daa54\\Start Menu",
+                                           "-DesktopShortcutDir",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T162626737Z-fd8daa54\\Desktop",
+                                           "-NoRegister"
+                                       ],
+                         "exitCode":  0
+                     },
+                     {
+                         "name":  "real-gateway-selftest-v1",
+                         "file":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T162626737Z-fd8daa54\\Install Root\\app\\0.4.1\\birecorder-shell\\birecorder-shell.exe",
+                         "arguments":  [
+                                           "--selftest-real-gateway --runtime-dir \"C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T162626737Z-fd8daa54\\Data Root\\runtime\" --log-dir \"C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T162626737Z-fd8daa54\\Data Root\\logs\" --selftest-results \"C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T162626737Z-fd8daa54\\selftest-v1.json\" --gateway-script \"C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T162626737Z-fd8daa54\\Install Root\\app\\0.4.1\\birecorder-gateway\\gateway.js\" --node \"C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T162626737Z-fd8daa54\\Install Root\\app\\0.4.1\\runtime\\node.exe\" --cli \"C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T162626737Z-fd8daa54\\Install Root\\app\\0.4.1\\backend\\BililiveRecorder.Cli.dll\" --dotnet \"C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T162626737Z-fd8daa54\\Install Root\\app\\0.4.1\\runtime\\dotnet.exe\""
+                                       ],
+                         "exitCode":  0
+                     },
+                     {
+                         "name":  "upgrade-install-v2",
+                         "file":  "powershell.exe",
+                         "arguments":  [
+                                           "-NoProfile",
+                                           "-NonInteractive",
+                                           "-ExecutionPolicy",
+                                           "Bypass",
+                                           "-File",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\install.ps1",
+                                           "-PackagePath",
+                                           "project/birecorder-installer/dist/BiliRecorder-0.4.2-win-x64.zip",
+                                           "-InstallRoot",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T162626737Z-fd8daa54\\Install Root",
+                                           "-DataDir",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T162626737Z-fd8daa54\\Data Root",
+                                           "-ShortcutRoot",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T162626737Z-fd8daa54\\Start Menu",
+                                           "-DesktopShortcutDir",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T162626737Z-fd8daa54\\Desktop",
+                                           "-NoRegister"
+                                       ],
+                         "exitCode":  0
+                     },
+                     {
+                         "name":  "backup-data",
+                         "file":  "powershell.exe",
+                         "arguments":  [
+                                           "-NoProfile",
+                                           "-NonInteractive",
+                                           "-ExecutionPolicy",
+                                           "Bypass",
+                                           "-File",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\backup-data.ps1",
+                                           "-SourceDir",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T162626737Z-fd8daa54\\Data Root",
+                                           "-DestinationDirectory",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T162626737Z-fd8daa54\\Data Backups"
+                                       ],
+                         "exitCode":  0
+                     },
+                     {
+                         "name":  "restore-data-to-empty",
+                         "file":  "powershell.exe",
+                         "arguments":  [
+                                           "-NoProfile",
+                                           "-NonInteractive",
+                                           "-ExecutionPolicy",
+                                           "Bypass",
+                                           "-File",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\restore-data.ps1",
+                                           "-ArchivePath",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T162626737Z-fd8daa54\\Data Backups\\BiliRecorder-data-20261129T162950938Z-f82bf7ce.zip",
+                                           "-DestinationDir",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T162626737Z-fd8daa54\\Restored Data",
+                                           "-RequireEmpty"
+                                       ],
+                         "exitCode":  0
+                     },
+                     {
+                         "name":  "restore-refuses-overwrite",
+                         "file":  "powershell.exe",
+                         "arguments":  [
+                                           "-NoProfile",
+                                           "-NonInteractive",
+                                           "-ExecutionPolicy",
+                                           "Bypass",
+                                           "-File",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\restore-data.ps1",
+                                           "-ArchivePath",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T162626737Z-fd8daa54\\Data Backups\\BiliRecorder-data-20261129T162950938Z-f82bf7ce.zip",
+                                           "-DestinationDir",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T162626737Z-fd8daa54\\Restored Data"
+                                       ],
+                         "exitCode":  1
+                     },
+                     {
+                         "name":  "remove-data-requires-confirmation",
+                         "file":  "powershell.exe",
+                         "arguments":  [
+                                           "-NoProfile",
+                                           "-NonInteractive",
+                                           "-ExecutionPolicy",
+                                           "Bypass",
+                                           "-File",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\uninstall.ps1",
+                                           "-InstallRoot",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T162626737Z-fd8daa54\\Install Root",
+                                           "-DataDir",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T162626737Z-fd8daa54\\Data Root",
+                                           "-ShortcutRoot",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T162626737Z-fd8daa54\\Start Menu",
+                                           "-DesktopShortcutDir",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T162626737Z-fd8daa54\\Desktop",
+                                           "-NoRegister",
+                                           "-RemoveData"
+                                       ],
+                         "exitCode":  1
+                     },
+                     {
+                         "name":  "rollback-to-v1",
+                         "file":  "powershell.exe",
+                         "arguments":  [
+                                           "-NoProfile",
+                                           "-NonInteractive",
+                                           "-ExecutionPolicy",
+                                           "Bypass",
+                                           "-File",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\rollback.ps1",
+                                           "-InstallRoot",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T162626737Z-fd8daa54\\Install Root",
+                                           "-DataDir",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T162626737Z-fd8daa54\\Data Root",
+                                           "-ShortcutRoot",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T162626737Z-fd8daa54\\Start Menu",
+                                           "-DesktopShortcutDir",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T162626737Z-fd8daa54\\Desktop",
+                                           "-NoRegister"
+                                       ],
+                         "exitCode":  0
+                     },
+                     {
+                         "name":  "uninstall-preserve-data",
+                         "file":  "powershell.exe",
+                         "arguments":  [
+                                           "-NoProfile",
+                                           "-NonInteractive",
+                                           "-ExecutionPolicy",
+                                           "Bypass",
+                                           "-File",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\uninstall.ps1",
+                                           "-InstallRoot",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T162626737Z-fd8daa54\\Install Root",
+                                           "-DataDir",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T162626737Z-fd8daa54\\Data Root",
+                                           "-ShortcutRoot",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T162626737Z-fd8daa54\\Start Menu",
+                                           "-DesktopShortcutDir",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T162626737Z-fd8daa54\\Desktop",
+                                           "-NoRegister"
+                                       ],
+                         "exitCode":  0
+                     },
+                     {
+                         "name":  "reinstall-for-remove-data-test",
+                         "file":  "powershell.exe",
+                         "arguments":  [
+                                           "-NoProfile",
+                                           "-NonInteractive",
+                                           "-ExecutionPolicy",
+                                           "Bypass",
+                                           "-File",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\install.ps1",
+                                           "-PackagePath",
+                                           "project/birecorder-installer/dist/BiliRecorder-0.4.1-win-x64.zip",
+                                           "-InstallRoot",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T162626737Z-fd8daa54\\Install Root",
+                                           "-DataDir",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T162626737Z-fd8daa54\\Data Root",
+                                           "-ShortcutRoot",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T162626737Z-fd8daa54\\Start Menu",
+                                           "-DesktopShortcutDir",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T162626737Z-fd8daa54\\Desktop",
+                                           "-NoRegister"
+                                       ],
+                         "exitCode":  0
+                     },
+                     {
+                         "name":  "uninstall-remove-data-with-backup",
+                         "file":  "powershell.exe",
+                         "arguments":  [
+                                           "-NoProfile",
+                                           "-NonInteractive",
+                                           "-ExecutionPolicy",
+                                           "Bypass",
+                                           "-File",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\uninstall.ps1",
+                                           "-InstallRoot",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T162626737Z-fd8daa54\\Install Root",
+                                           "-DataDir",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T162626737Z-fd8daa54\\Data Root",
+                                           "-ShortcutRoot",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T162626737Z-fd8daa54\\Start Menu",
+                                           "-DesktopShortcutDir",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T162626737Z-fd8daa54\\Desktop",
+                                           "-NoRegister",
+                                           "-RemoveData",
+                                           "-ConfirmRemoveData"
+                                       ],
+                         "exitCode":  0
+                     }
+                 ],
+    "log":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\tests\\stage-3\\installer\\results\\installer-20261129T162626737Z-fd8daa54\\installer-test.log",
+    "commandLog":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\tests\\stage-3\\installer\\results\\installer-20261129T162626737Z-fd8daa54\\installer-commands.log",
+    "completedUtc":  "2026-11-29T16:30:59.7891686Z"
+}

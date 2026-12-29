@@ -1,0 +1,38 @@
+BiliRecorder stage-1 synthetic-stream lifecycle final verification
+Verified at: 2026-11-28T11:45:00Z (local time 2026-11-28 19:45:00 +08:00)
+
+Result: PASS (18 PASS, 0 FAIL, 0 BLOCKED)
+Final evidence: C:/Users/kglpl/Desktop/BiliRecorder/research/stage-1/logs/lifecycle-2026-11-28T11-44-40-354Z-result.json
+
+Source integrity:
+- Formal worktree branch: birecorder/stage-1
+- Formal worktree HEAD: a27640a33bcc35e09c76111c14e1d3627805e483
+- Formal worktree status: clean
+- Experiment worktree branch: experiment/synthetic-stream
+- Experiment worktree HEAD: a27640a33bcc35e09c76111c14e1d3627805e483
+- Experiment changed files: 1 (BililiveRecorder.Core/Api/Http/HttpApiClient.cs; 4 insertions, 2 deletions)
+- git diff --check: PASS
+
+Processes:
+- graceful console host PID 11996: exited
+- graceful CLI PID 22984: exited (code 0 after CTRL_BREAK_EVENT)
+- initial UI client PID 41028: exited
+- restarted UI client PID 33356: exited
+- crash console host PID 4184: exited
+- crash CLI PID 44124: exited (force-killed for crash test)
+
+Media:
+- Synthetic source: 30 seconds, H264/AAC FLV, 1766624 bytes, FFmpeg decode PASS
+- Graceful recording: 584374 bytes, FFmpeg decode PASS, no warnings
+- Graceful SHA-256: 3a7c37a72e40173a06f1affd90ff74561cf9a330aad3477ab8b16d27a5d0a605
+- Crash recording: 350248 bytes, FFmpeg decode PASS, one recoverable "Invalid keyframes object, skipping" warning
+- Crash SHA-256: 3601fff47074595ab86e2fad572fa97c9570e6205ed041b52fcce37658f62a00
+
+Network boundary:
+- Final run used loopback only for API, media and danmaku endpoints.
+- Earlier failed harness attempt 11-34-29 unexpectedly attempted the upstream default danmaku hostname because the empty mock host list triggered fallback. No account or cookie was used. The harness was then corrected to return 127.0.0.1:9 and the final run contains no external Bilibili danmaku hostname.
+
+SHA-256:
+- result.json: 1af147f99e8e36c67e93f49d20c228f8beab9c8d1198d5e377386d6049651d1c
+- experimental.patch: eca839e05c4cd466c801d706bbdeb3f12156bbd8dfda1815074497a682f7a884
+- modified HttpApiClient.cs: 55671a651910f5364703a72201dc4eb0c887df23386a6f13153e22ddf4fc825e

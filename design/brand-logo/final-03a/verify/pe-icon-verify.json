@@ -1,0 +1,55 @@
+﻿{
+    "status":  "PASS",
+    "extractedAt":  "2026-12-28T20:47:02.5241120+08:00",
+    "shellExe":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-shell\\bin\\Release\\net8.0-windows\\BiliRecorder.Shell.exe",
+    "setupExe":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-setup\\bin\\Release\\net8.0-windows\\win-x64\\BiliRecorder.Setup.exe",
+    "icons":  [
+                  {
+                      "file":  "BiliRecorder.Shell.exe",
+                      "requestedSize":  256,
+                      "extractedPng":  "shell-exe-256.png",
+                      "visiblePixels":  11425,
+                      "pinkPixels":  6048,
+                      "rosePixels":  5377,
+                      "oldBluePixels":  0,
+                      "pinkOrRosePct":  100
+                  },
+                  {
+                      "file":  "BiliRecorder.Shell.exe",
+                      "requestedSize":  32,
+                      "extractedPng":  "shell-exe-32.png",
+                      "visiblePixels":  188,
+                      "pinkPixels":  104,
+                      "rosePixels":  84,
+                      "oldBluePixels":  0,
+                      "pinkOrRosePct":  100
+                  },
+                  {
+                      "file":  "BiliRecorder.Setup.exe",
+                      "requestedSize":  256,
+                      "extractedPng":  "setup-exe-256.png",
+                      "visiblePixels":  11425,
+                      "pinkPixels":  6048,
+                      "rosePixels":  5377,
+                      "oldBluePixels":  0,
+                      "pinkOrRosePct":  100
+                  },
+                  {
+                      "file":  "BiliRecorder.Setup.exe",
+                      "requestedSize":  32,
+                      "extractedPng":  "setup-exe-32.png",
+                      "visiblePixels":  188,
+                      "pinkPixels":  104,
+                      "rosePixels":  84,
+                      "oldBluePixels":  0,
+                      "pinkOrRosePct":  100
+                  }
+              ],
+    "shortcut":  {
+                     "file":  "temporary-verify-shortcut",
+                     "requestedSize":  0,
+                     "iconLocation":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-shell\\assets\\app.ico,0",
+                     "targetExists":  true,
+                     "realDesktopShortcutModified":  false
+                 }
+}

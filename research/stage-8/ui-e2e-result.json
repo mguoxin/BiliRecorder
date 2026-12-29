@@ -1,0 +1,75 @@
+{
+  "status": "PASS",
+  "scope": "custom-ui-production-build-with-isolated-mock-api",
+  "productionGatewayVerified": false,
+  "startedUtc": "2026-11-30T00:38:19.219Z",
+  "elapsedSeconds": 4.62,
+  "checks": [
+    {
+      "name": "rooms-load",
+      "status": "PASS",
+      "detail": "生产构建在独立 Chrome 中载入 4 个 mock 直播间，未使用真实服务。"
+    },
+    {
+      "name": "system-theme-dark",
+      "status": "PASS",
+      "detail": "首次快照后跟随系统深色主题，背景为深色。"
+    },
+    {
+      "name": "theme-switching",
+      "status": "PASS",
+      "detail": "浅色、深色与跟随系统按钮均改变实际文档主题。"
+    },
+    {
+      "name": "theme-persistence",
+      "status": "PASS",
+      "detail": "显式深色偏好在页面重载后保留，未被首次 mock 快照覆盖。"
+    },
+    {
+      "name": "room-search",
+      "status": "PASS",
+      "detail": "主播搜索将 4 张卡片过滤为 1 张匹配卡片。"
+    },
+    {
+      "name": "room-view-switch",
+      "status": "PASS",
+      "detail": "卡片与表格视图切换保留搜索结果。"
+    },
+    {
+      "name": "room-form-validation",
+      "status": "PASS",
+      "detail": "空房间号被客户端拒绝，未产生新增记录。"
+    },
+    {
+      "name": "room-create-mock",
+      "status": "PASS",
+      "detail": "合法房间通过 mock API 添加，卡片计数从 4 增至 5。"
+    },
+    {
+      "name": "page-navigation",
+      "status": "PASS",
+      "detail": "五个主页面均可通过侧栏导航并显示对应一级标题，已保存全部页面实际运行截图。"
+    },
+    {
+      "name": "settings-theme-preview",
+      "status": "PASS",
+      "detail": "设置页主题预览立即生效，并保存深色设置页截图。"
+    },
+    {
+      "name": "mobile-layout",
+      "status": "PASS",
+      "detail": "390px 视口下抽屉导航可打开/关闭，页面无横向溢出。"
+    },
+    {
+      "name": "button-accessible-names",
+      "status": "PASS",
+      "detail": "当前页面所有图标按钮均具有可访问名称。"
+    },
+    {
+      "name": "runtime-console",
+      "status": "PASS",
+      "detail": "浏览器运行期间未捕获异常或 console.error。"
+    }
+  ],
+  "consoleErrors": []
+}

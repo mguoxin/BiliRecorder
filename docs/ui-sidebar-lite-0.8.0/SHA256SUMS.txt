@@ -1,0 +1,13 @@
+8031c5da1b0de64480c41e84848dff4abb91c28b53ef1e36926e8c613ea030c2  final-delivery-v0.8.0/BiliRecorder-Setup-0.8.0.exe
+fe04326c9083e3eeb183212a9c7083d599a3039e6d7970a6a2d955b9c1c2e35d  final-delivery-v0.8.0/BiliRecorder-0.8.0-win-x64.zip
+734b2ce941c224f20e82ce111dfcfb1a0bd44f33c2e0a21c084455c86b9b5031  final-delivery-v0.8.0/BiliRecorder-0.8.0-win-x64.tar
+1b342b637be03bdf53aac8b41766feb6056725b22b1c14140e05ce6fdd12d4a6  docs/ui-sidebar-lite-0.8.0/DELIVERY_REPORT.md
+fd1dc9e56f788e4b65fdb7e77f8695cb54a87536cd0182a3246af7041c242e7a  artifacts/ui-sidebar-lite-0.8.0/perf-0.7.1.json
+e04066b6ab890f80aa4607cbb9350f63aab139537f063b4e8f84114144f0dfa5  artifacts/ui-sidebar-lite-0.8.0/perf-0.8.0.json
+a4e8dc04ca18b2b4c1f30b1d7241bf20716532afd91b620effa493ed5bc05aaa  artifacts/ui-sidebar-lite-0.8.0/perf-ui-0.7.1.json
+700222e206fd11e3d08d15b81a2e05834f44369cc0cf3a7e9f9e59d03da2afae  artifacts/ui-sidebar-lite-0.8.0/perf-ui-0.8.0.json
+ae79ce019ce0450ebcbad83d55b4f155c84a38e7cf0af5470bb510be67461f31  artifacts/ui-sidebar-lite-0.8.0/soak-gateway-080.json
+ab3ccb9ca978b363f6c7473d9b2cc4c93f03e488cb0d83bbde79aa113940071e  artifacts/ui-sidebar-lite-0.8.0/soak-ui-080.json
+570a1bb4cd8e37adde08115b8cbdf01e2490c5cd36c41e82be85517430eca2c9  artifacts/ui-sidebar-lite-0.8.0/standalone-verify-080.json
+a2904e8578286a07a972a563f3a5cc9e8c00f0c7d056a5ae27532c71b17f9ded  artifacts/ui-sidebar-lite-0.8.0/shell-selftest-080.json
+ecba8fa237cc3fb4141a20a41399a42360d7f4631d95d8417b5522c9929defe6  artifacts/ui-sidebar-lite-0.8.0/sidebar-unified-e2e.json

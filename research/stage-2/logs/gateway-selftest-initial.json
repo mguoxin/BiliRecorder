@@ -1,0 +1,31 @@
+{
+  "task": "BiliRecorder stage 2 task 3 secure gateway selftest",
+  "startedAt": "2026-11-28T13:52:54.539Z",
+  "finishedAt": "2026-11-28T13:52:55.143Z",
+  "environment": {
+    "node": "v24.22.3",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "overall": "FAIL",
+  "passed": 0,
+  "failed": 1,
+  "total": 1,
+  "limits": {
+    "bodyBytes": 262144,
+    "concurrentRequests": 32,
+    "webSockets": 8,
+    "rate": "120/10s"
+  },
+  "notes": [
+    "Mock tests verify gateway policy; official CLI tests use portable mode with no room IDs and no real account, Cookie, or live-service calls.",
+    "ACL verification reads back the Windows DACL and requires protected inheritance plus exactly one current-user FullControl allow rule."
+  ],
+  "results": [
+    {
+      "name": "selftest setup or cleanup",
+      "status": "FAIL",
+      "error": "Error: Command failed: C:\\WINDOWS/System32/WindowsPowerShell/v1.0/powershell.exe -NoLogo -NoProfile -NonInteractive -EncodedCommand CgAkAEUAcgByAG8AcgBBAGMAdABpAG8AbgBQAHIAZQBmAGUAcgBlAG4AYwBlACAAPQAgACcAUwB0AG8AcAAnAAoAJABwAGEAdABoACAAPQAgACQAZQBuAHYAOgBCAFIARQBDAF8AQQBDAEwAXwBQAEEAVABIAAoAaQBmACAAKABbAHMAdAByAGkAbgBnAF0AOgA6AEkAcwBOAHUAbABsAE8AcgBXAGgAaQB0AGUAUwBwAGEAYwBlACgAJABwAGEAdABoACkAKQAgAHsAIAB0AGgAcgBvAHcAIAAnAG0AaQBzAHMAaQBuAGcAIABwAGEAdABoACcAIAB9AAoAJABpAGQAZQBuAHQAaQB0AHkAIAA9ACAAWwBTAHkAcwB0AGUAbQAuAFMAZQBjAHUAcgBpAHQAeQAuAFAAcgBpAG4AYwBpAHAAYQBsAC4AVwBpAG4AZABvAHcAcwBJAGQAZQBuAHQAaQB0AHkAXQA6ADoARwBlAHQAQwB1AHIAcgBlAG4AdAAoACkACgAkAHMAaQBkACAAPQAgACQAaQBkAGUAbgB0AGkAdAB5AC4AVQBzAGUAcgAuAFYAYQBsAHUAZQAKACQAYQBjAGwAIAA9ACAARwBlAHQALQBBAGMAbAAgAC0ATABpAHQAZQByAGEAbABQAGEAdABoACAAJABwAGEAdABoAAoAJABhAGMAbAAuAFMAZQB0AE8AdwBuAGUAcgAoACQAaQBkAGUAbgB0AGkAdAB5AC4AVQBzAGUAcgApAAoAJABhAGMAbAAuAFMAZQB0AEEAYwBjAGUAcwBzAFIAdQBsAGUAUAByAG8AdABlAGMAdABpAG8AbgAoACQAdAByAHUAZQAsACAAJABm"
+    }
+  ]
+}

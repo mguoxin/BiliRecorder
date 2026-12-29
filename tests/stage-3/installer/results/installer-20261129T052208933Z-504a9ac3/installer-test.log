@@ -1,0 +1,30 @@
+﻿**********************
+Windows PowerShell 脚本开始
+开始时间: 20261129132208
+用户名: REDMIBOOKPRO202\kglpl
+RunAs 用户: REDMIBOOKPRO202\kglpl
+配置名称: 
+计算机: REDMIBOOKPRO202 (Microsoft Windows NT 10.0.26300.0)
+主机应用程序: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command [Console]::OutputEncoding=[Text.UTF8Encoding]::new(); & "C:\Users\kglpl\Desktop\BiliRecorder\tests\stage-3\installer\run-installer-test.ps1" -PackageV1 "C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-installer\dist\BiliRecorder-0.3.0-win-x64.zip" -PackageV2 "C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-installer\dist\BiliRecorder-0.3.1-win-x64.zip"
+进程 ID: 30744
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Installer test run: installer-20261129T052208933Z-504a9ac3
+Sandbox: C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-installer\.runtime\installer-20261129T052208933Z-504a9ac3
+[PASS] package-preflight
+PS>TerminatingError(powershell.exe):“已停止该运行的命令，因为首选项变量“ErrorActionPreference”或通用参数设置为 Stop: C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-installer\install.ps1 : INSTALL FAILED: BiliRecorder process(es)”
+>> TerminatingError(powershell.exe):“已停止该运行的命令，因为首选项变量“ErrorActionPreference”或通用参数设置为 Stop: C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-installer\install.ps1 : INSTALL FAILED: BiliRecorder process(es)”
+>> TerminatingError(powershell.exe):“已停止该运行的命令，因为首选项变量“ErrorActionPreference”或通用参数设置为 Stop: C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-installer\install.ps1 : INSTALL FAILED: BiliRecorder process(es)”
+[FAIL] running-process-rejected-without-kill
+Report: C:\Users\kglpl\Desktop\BiliRecorder\tests\stage-3\installer\results\installer-20261129T052208933Z-504a9ac3\installer-results.json
+**********************
+Windows PowerShell 脚本结束
+结束时间: 20261129132252
+**********************

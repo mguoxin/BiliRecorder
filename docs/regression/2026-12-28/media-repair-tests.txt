@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: media repair creates a new validated file and preserves the source
+ok 1 - media repair creates a new validated file and preserves the source
+  ---
+  duration_ms: 1328.4143
+  type: 'test'
+  ...
+# Subtest: media repair failure preserves a corrupt source and publishes no target
+ok 2 - media repair failure preserves a corrupt source and publishes no target
+  ---
+  duration_ms: 594.467
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2165.1068

@@ -1,0 +1,598 @@
+{
+  "started_at": "2026-12-28T12:44:17.833047+00:00",
+  "backed_up": [
+    {
+      "path": "project/birecorder-brand/assets/png/app-128.png",
+      "sha256_before": "A254B38EAF9C89D09072981FC71B17C295447FE0B1BFAEB3BAF6F43EADD1AC0B",
+      "backup": "files/project/birecorder-brand/assets/png/app-128.png",
+      "preservation": "copied_before_replace"
+    },
+    {
+      "path": "project/birecorder-brand/assets/png/app-16.png",
+      "sha256_before": "0B1A3C5AB2AA0202084E0950F51EEE4EBA498736ED783D9BDC8160AAD947E36C",
+      "backup": "files/project/birecorder-brand/assets/png/app-16.png",
+      "preservation": "copied_before_replace"
+    },
+    {
+      "path": "project/birecorder-brand/assets/png/app-24.png",
+      "sha256_before": "2ED814DA26261E98D818C8BAF5C739212DC387EACBBFDD7ED9D4C83EA1E825FF",
+      "backup": "files/project/birecorder-brand/assets/png/app-24.png",
+      "preservation": "copied_before_replace"
+    },
+    {
+      "path": "project/birecorder-brand/assets/png/app-256.png",
+      "sha256_before": "D22901411651DE8FE12CC96662DC8A4A9A242F3B1A7C7D40CADD57FD4973DDDB",
+      "backup": "files/project/birecorder-brand/assets/png/app-256.png",
+      "preservation": "copied_before_replace"
+    },
+    {
+      "path": "project/birecorder-brand/assets/png/app-32.png",
+      "sha256_before": "4EC0E67B8152A4743F51672D440B349FE5E8979829C67C24E94ED79EA7D07B86",
+      "backup": "files/project/birecorder-brand/assets/png/app-32.png",
+      "preservation": "copied_before_replace"
+    },
+    {
+      "path": "project/birecorder-brand/assets/png/app-40.png",
+      "sha256_before": "59995A93680AFBACE54B80EEDC88073A2042533DCEBC80F30743F48F7FCA7DE2",
+      "backup": "files/project/birecorder-brand/assets/png/app-40.png",
+      "preservation": "copied_before_replace"
+    },
+    {
+      "path": "project/birecorder-brand/assets/png/app-48.png",
+      "sha256_before": "DA9FF3FA9A89304E9AD67F0A1497F146A1D994A4E8FC645CF57F3E33709FA5C8",
+      "backup": "files/project/birecorder-brand/assets/png/app-48.png",
+      "preservation": "copied_before_replace"
+    },
+    {
+      "path": "project/birecorder-brand/assets/png/app-64.png",
+      "sha256_before": "103A326A6ECFD8B824C562B10E953788A9B417BD59798A93B1929DDF81538366",
+      "backup": "files/project/birecorder-brand/assets/png/app-64.png",
+      "preservation": "copied_before_replace"
+    },
+    {
+      "path": "project/birecorder-brand/assets/kit/svg/lockup-dark.svg",
+      "sha256_before": "C02088B1108096569412F91EB4749A668C5E486F3C9ABCD14BA1963A4250E469",
+      "backup": "files/project/birecorder-brand/assets/kit/svg/lockup-dark.svg",
+      "preservation": "copied_before_replace"
+    },
+    {
+      "path": "project/birecorder-brand/assets/kit/svg/lockup-light.svg",
+      "sha256_before": "59A790B99B679ED810E1021D9B9424EDA7046F26AAA6FD1945108DB1E55A247F",
+      "backup": "files/project/birecorder-brand/assets/kit/svg/lockup-light.svg",
+      "preservation": "copied_before_replace"
+    },
+    {
+      "path": "project/birecorder-brand/assets/kit/svg/mark-dark.svg",
+      "sha256_before": "FDD54F3D1C9281CCDD117AF7C84EF8B74315EEBCE5C22B28409267810E229EED",
+      "backup": "files/project/birecorder-brand/assets/kit/svg/mark-dark.svg",
+      "preservation": "copied_before_replace"
+    },
+    {
+      "path": "project/birecorder-brand/assets/kit/svg/mark-full.svg",
+      "sha256_before": "F47816ABCF80B52E881F50A2D3C6602B6699298D138C151C2A09199DF939D78E",
+      "backup": "files/project/birecorder-brand/assets/kit/svg/mark-full.svg",
+      "preservation": "copied_before_replace"
+    },
+    {
+      "path": "project/birecorder-brand/assets/kit/svg/mark-mono-ink.svg",
+      "sha256_before": "0156767EC4C2A99E2259D6D4CF6E1AD764B39DB529C379E074AE5387E2089220",
+      "backup": "files/project/birecorder-brand/assets/kit/svg/mark-mono-ink.svg",
+      "preservation": "copied_before_replace"
+    },
+    {
+      "path": "project/birecorder-brand/assets/kit/svg/mark-mono-white.svg",
+      "sha256_before": "8AF05586A0F50E3892A441973EB580DE3EFCC4F2CF9580D53756E0BE471958F6",
+      "backup": "files/project/birecorder-brand/assets/kit/svg/mark-mono-white.svg",
+      "preservation": "copied_before_replace"
+    },
+    {
+      "path": "project/birecorder-brand/assets/kit/svg/mark-small.svg",
+      "sha256_before": "1C72F27042E73292A1A8C0E128B0DFE809B292A0E882EBF9C4605662A8B44262",
+      "backup": "files/project/birecorder-brand/assets/kit/svg/mark-small.svg",
+      "preservation": "copied_before_replace"
+    },
+    {
+      "path": "project/birecorder-brand/assets/kit/png/lockup-dark.png",
+      "sha256_before": "499C52F596231CACCB08C467846BFA9DC8C148B891BA2F203429007E261B694B",
+      "backup": "files/project/birecorder-brand/assets/kit/png/lockup-dark.png",
+      "preservation": "copied_before_replace"
+    },
+    {
+      "path": "project/birecorder-brand/assets/kit/png/lockup-light.png",
+      "sha256_before": "22C36E2A66D63EE6F5AEEBFFB7873E443799036388A6935844521781C25CF4CC",
+      "backup": "files/project/birecorder-brand/assets/kit/png/lockup-light.png",
+      "preservation": "copied_before_replace"
+    },
+    {
+      "path": "project/birecorder-brand/assets/kit/png/mark-mono-ink-512.png",
+      "sha256_before": "1DF8B7AF15B5F39BDC969FBE3FE9F28A7A7A8F2F958812C3E65BFFE49E00F2E5",
+      "backup": "files/project/birecorder-brand/assets/kit/png/mark-mono-ink-512.png",
+      "preservation": "copied_before_replace"
+    },
+    {
+      "path": "project/birecorder-brand/assets/kit/png/mark-mono-white-512.png",
+      "sha256_before": "67C74D241B9AD7339BE7136921CC877422B4F48F2FB729AC647CA383A475A5EC",
+      "backup": "files/project/birecorder-brand/assets/kit/png/mark-mono-white-512.png",
+      "preservation": "copied_before_replace"
+    },
+    {
+      "path": "project/birecorder-brand/assets/kit/png/mark-on-dark-512.png",
+      "sha256_before": "1EEB43D494EAC30CA6ADDE75BE36EA8A2A63AF06CBF28AD7B080013FC89E79E6",
+      "backup": "files/project/birecorder-brand/assets/kit/png/mark-on-dark-512.png",
+      "preservation": "copied_before_replace"
+    },
+    {
+      "path": "project/birecorder-brand/assets/kit/png/mark-on-light-512.png",
+      "sha256_before": "F499131DA9A5002E6580D8211A28C1BAB914B1816AA560553324A4C84A5971C9",
+      "backup": "files/project/birecorder-brand/assets/kit/png/mark-on-light-512.png",
+      "preservation": "copied_before_replace"
+    },
+    {
+      "path": "project/birecorder-ui/public/brand/app-128.png",
+      "sha256_before": "A254B38EAF9C89D09072981FC71B17C295447FE0B1BFAEB3BAF6F43EADD1AC0B",
+      "backup": "files/project/birecorder-ui/public/brand/app-128.png",
+      "preservation": "copied_before_replace"
+    },
+    {
+      "path": "project/birecorder-ui/public/brand/app-16.png",
+      "sha256_before": "0B1A3C5AB2AA0202084E0950F51EEE4EBA498736ED783D9BDC8160AAD947E36C",
+      "backup": "files/project/birecorder-ui/public/brand/app-16.png",
+      "preservation": "copied_before_replace"
+    },
+    {
+      "path": "project/birecorder-ui/public/brand/app-24.png",
+      "sha256_before": "2ED814DA26261E98D818C8BAF5C739212DC387EACBBFDD7ED9D4C83EA1E825FF",
+      "backup": "files/project/birecorder-ui/public/brand/app-24.png",
+      "preservation": "copied_before_replace"
+    },
+    {
+      "path": "project/birecorder-ui/public/brand/app-256.png",
+      "sha256_before": "D22901411651DE8FE12CC96662DC8A4A9A242F3B1A7C7D40CADD57FD4973DDDB",
+      "backup": "files/project/birecorder-ui/public/brand/app-256.png",
+      "preservation": "copied_before_replace"
+    },
+    {
+      "path": "project/birecorder-ui/public/brand/app-32.png",
+      "sha256_before": "4EC0E67B8152A4743F51672D440B349FE5E8979829C67C24E94ED79EA7D07B86",
+      "backup": "files/project/birecorder-ui/public/brand/app-32.png",
+      "preservation": "copied_before_replace"
+    },
+    {
+      "path": "project/birecorder-ui/public/brand/app-48.png",
+      "sha256_before": "DA9FF3FA9A89304E9AD67F0A1497F146A1D994A4E8FC645CF57F3E33709FA5C8",
+      "backup": "files/project/birecorder-ui/public/brand/app-48.png",
+      "preservation": "copied_before_replace"
+    },
+    {
+      "path": "project/birecorder-ui/public/brand/app-64.png",
+      "sha256_before": "103A326A6ECFD8B824C562B10E953788A9B417BD59798A93B1929DDF81538366",
+      "backup": "files/project/birecorder-ui/public/brand/app-64.png",
+      "preservation": "copied_before_replace"
+    },
+    {
+      "path": "project/birecorder-ui/public/brand/app.ico",
+      "sha256_before": "4CCFBA2C7D082E212B5F62D3A6DD1CA5BDA993E7D602DEA19C855C8D94D4B255",
+      "backup": "files/project/birecorder-ui/public/brand/app.ico",
+      "preservation": "copied_before_replace"
+    },
+    {
+      "path": "project/birecorder-ui/public/brand/app.svg",
+      "sha256_before": "F47816ABCF80B52E881F50A2D3C6602B6699298D138C151C2A09199DF939D78E",
+      "backup": "files/project/birecorder-ui/public/brand/app.svg",
+      "preservation": "copied_before_replace"
+    },
+    {
+      "path": "project/birecorder-ui/public/brand/favicon.svg",
+      "sha256_before": "1C72F27042E73292A1A8C0E128B0DFE809B292A0E882EBF9C4605662A8B44262",
+      "backup": "files/project/birecorder-ui/public/brand/favicon.svg",
+      "preservation": "copied_before_replace"
+    },
+    {
+      "path": "project/birecorder-ui/src/assets/brand/about-mark.svg",
+      "sha256_before": "F47816ABCF80B52E881F50A2D3C6602B6699298D138C151C2A09199DF939D78E",
+      "backup": "files/project/birecorder-ui/src/assets/brand/about-mark.svg",
+      "preservation": "copied_before_replace"
+    },
+    {
+      "path": "project/birecorder-ui/src/assets/brand/app.svg",
+      "sha256_before": "1C72F27042E73292A1A8C0E128B0DFE809B292A0E882EBF9C4605662A8B44262",
+      "backup": "files/project/birecorder-ui/src/assets/brand/app.svg",
+      "preservation": "copied_before_replace"
+    },
+    {
+      "path": "project/birecorder-ui/src/assets/brand/lockup-dark.svg",
+      "sha256_before": "C02088B1108096569412F91EB4749A668C5E486F3C9ABCD14BA1963A4250E469",
+      "backup": "files/project/birecorder-ui/src/assets/brand/lockup-dark.svg",
+      "preservation": "copied_before_replace"
+    },
+    {
+      "path": "project/birecorder-ui/src/assets/brand/lockup-light.svg",
+      "sha256_before": "59A790B99B679ED810E1021D9B9424EDA7046F26AAA6FD1945108DB1E55A247F",
+      "backup": "files/project/birecorder-ui/src/assets/brand/lockup-light.svg",
+      "preservation": "copied_before_replace"
+    },
+    {
+      "path": "assets/brand/app-256.png",
+      "sha256_before": "D22901411651DE8FE12CC96662DC8A4A9A242F3B1A7C7D40CADD57FD4973DDDB",
+      "backup": "files/assets/brand/app-256.png",
+      "preservation": "copied_before_replace"
+    },
+    {
+      "path": "assets/brand/app.ico",
+      "sha256_before": "4CCFBA2C7D082E212B5F62D3A6DD1CA5BDA993E7D602DEA19C855C8D94D4B255",
+      "backup": "files/assets/brand/app.ico",
+      "preservation": "copied_before_replace"
+    },
+    {
+      "path": "assets/brand/app.svg",
+      "sha256_before": "F47816ABCF80B52E881F50A2D3C6602B6699298D138C151C2A09199DF939D78E",
+      "backup": "files/assets/brand/app.svg",
+      "preservation": "copied_before_replace"
+    },
+    {
+      "path": "project/birecorder-brand/assets/app.svg",
+      "sha256_before": "F47816ABCF80B52E881F50A2D3C6602B6699298D138C151C2A09199DF939D78E",
+      "backup": "files/project/birecorder-brand/assets/app.svg",
+      "preservation": "copied_before_replace"
+    },
+    {
+      "path": "project/birecorder-brand/assets/favicon.svg",
+      "sha256_before": "1C72F27042E73292A1A8C0E128B0DFE809B292A0E882EBF9C4605662A8B44262",
+      "backup": "files/project/birecorder-brand/assets/favicon.svg",
+      "preservation": "copied_before_replace"
+    },
+    {
+      "path": "project/birecorder-brand/assets/app.ico",
+      "sha256_before": "4CCFBA2C7D082E212B5F62D3A6DD1CA5BDA993E7D602DEA19C855C8D94D4B255",
+      "backup": "files/project/birecorder-brand/assets/app.ico",
+      "preservation": "copied_before_replace"
+    },
+    {
+      "path": "project/birecorder-shell/assets/app.ico",
+      "sha256_before": "4CCFBA2C7D082E212B5F62D3A6DD1CA5BDA993E7D602DEA19C855C8D94D4B255",
+      "backup": "files/project/birecorder-shell/assets/app.ico",
+      "preservation": "copied_before_replace"
+    },
+    {
+      "path": "project/birecorder-brand/assets/app.svg",
+      "sha256_before": "F47816ABCF80B52E881F50A2D3C6602B6699298D138C151C2A09199DF939D78E",
+      "backup": "files/project/birecorder-brand/assets/app.svg",
+      "preservation": "first_backup_already_exists"
+    },
+    {
+      "path": "project/birecorder-brand/assets/favicon.svg",
+      "sha256_before": "1C72F27042E73292A1A8C0E128B0DFE809B292A0E882EBF9C4605662A8B44262",
+      "backup": "files/project/birecorder-brand/assets/favicon.svg",
+      "preservation": "first_backup_already_exists"
+    },
+    {
+      "path": "project/birecorder-brand/assets/app.ico",
+      "sha256_before": "4CCFBA2C7D082E212B5F62D3A6DD1CA5BDA993E7D602DEA19C855C8D94D4B255",
+      "backup": "files/project/birecorder-brand/assets/app.ico",
+      "preservation": "first_backup_already_exists"
+    },
+    {
+      "path": "project/birecorder-shell/assets/app.ico",
+      "sha256_before": "4CCFBA2C7D082E212B5F62D3A6DD1CA5BDA993E7D602DEA19C855C8D94D4B255",
+      "backup": "files/project/birecorder-shell/assets/app.ico",
+      "preservation": "first_backup_already_exists"
+    },
+    {
+      "path": "project/birecorder-ui/src/design-system/tokens.css",
+      "sha256_before": "8A7FB8CDAA4C185511BAE3BCD454069B023BFCD278ECC67144FD82DA1497EE6C",
+      "backup": "files/project/birecorder-ui/src/design-system/tokens.css",
+      "preservation": "copied_before_replace"
+    },
+    {
+      "path": "project/birecorder-ui/src/pages/SettingsPage.vue",
+      "sha256_before": "5341494787F812BAC00AF5473E3A5058A5C70D9A534FA6A3E255069CF241EBFA",
+      "backup": "files/project/birecorder-ui/src/pages/SettingsPage.vue",
+      "preservation": "copied_before_replace"
+    }
+  ],
+  "removed_stale": [
+    "project/birecorder-brand/assets/png/app-128.png",
+    "project/birecorder-brand/assets/png/app-16.png",
+    "project/birecorder-brand/assets/png/app-24.png",
+    "project/birecorder-brand/assets/png/app-256.png",
+    "project/birecorder-brand/assets/png/app-32.png",
+    "project/birecorder-brand/assets/png/app-40.png",
+    "project/birecorder-brand/assets/png/app-48.png",
+    "project/birecorder-brand/assets/png/app-64.png",
+    "project/birecorder-brand/assets/kit/svg/lockup-dark.svg",
+    "project/birecorder-brand/assets/kit/svg/lockup-light.svg",
+    "project/birecorder-brand/assets/kit/svg/mark-dark.svg",
+    "project/birecorder-brand/assets/kit/svg/mark-full.svg",
+    "project/birecorder-brand/assets/kit/svg/mark-mono-ink.svg",
+    "project/birecorder-brand/assets/kit/svg/mark-mono-white.svg",
+    "project/birecorder-brand/assets/kit/svg/mark-small.svg",
+    "project/birecorder-brand/assets/kit/png/lockup-dark.png",
+    "project/birecorder-brand/assets/kit/png/lockup-light.png",
+    "project/birecorder-brand/assets/kit/png/mark-mono-ink-512.png",
+    "project/birecorder-brand/assets/kit/png/mark-mono-white-512.png",
+    "project/birecorder-brand/assets/kit/png/mark-on-dark-512.png",
+    "project/birecorder-brand/assets/kit/png/mark-on-light-512.png",
+    "project/birecorder-ui/public/brand/app-128.png",
+    "project/birecorder-ui/public/brand/app-16.png",
+    "project/birecorder-ui/public/brand/app-24.png",
+    "project/birecorder-ui/public/brand/app-256.png",
+    "project/birecorder-ui/public/brand/app-32.png",
+    "project/birecorder-ui/public/brand/app-48.png",
+    "project/birecorder-ui/public/brand/app-64.png",
+    "project/birecorder-ui/public/brand/app.ico",
+    "project/birecorder-ui/public/brand/app.svg",
+    "project/birecorder-ui/public/brand/favicon.svg",
+    "project/birecorder-ui/src/assets/brand/about-mark.svg",
+    "project/birecorder-ui/src/assets/brand/app.svg",
+    "project/birecorder-ui/src/assets/brand/lockup-dark.svg",
+    "project/birecorder-ui/src/assets/brand/lockup-light.svg",
+    "assets/brand/app-256.png",
+    "assets/brand/app.ico",
+    "assets/brand/app.svg"
+  ],
+  "copied": [
+    {
+      "from": "svg/app.svg",
+      "to": "project/birecorder-brand/assets/app.svg",
+      "sha256": "3034E75ED9BA1C16341B5CCC6481CCFAE185E21BF60CF03A1C536E14FBCEB031"
+    },
+    {
+      "from": "svg/favicon.svg",
+      "to": "project/birecorder-brand/assets/favicon.svg",
+      "sha256": "6D78705D4B06EDE03830FA81F93F03AB476EB86B5CEF07419F835477D740A752"
+    },
+    {
+      "from": "ico/app.ico",
+      "to": "project/birecorder-brand/assets/app.ico",
+      "sha256": "C950D995E38C3460D12ACFA40B8A79766CCB8365E3D8C5FCD1ACCC366B13C364"
+    },
+    {
+      "from": "png/app-128.png",
+      "to": "project/birecorder-brand/assets/png/app-128.png",
+      "sha256": "BAF209FC6719F856BAB9FAFF91F979E3385A2353177AED5E17A7DA6D1EC71E56"
+    },
+    {
+      "from": "png/app-16.png",
+      "to": "project/birecorder-brand/assets/png/app-16.png",
+      "sha256": "9ADAAAE4A606022EEB9837D7BFA1CC1E1D40F9DE13B787DA0EE148ADF62D4E60"
+    },
+    {
+      "from": "png/app-24.png",
+      "to": "project/birecorder-brand/assets/png/app-24.png",
+      "sha256": "65CB94ED4D85CE4723696E0253F986967AB34BD8EA6480F7B9BC8C7AD295725E"
+    },
+    {
+      "from": "png/app-256.png",
+      "to": "project/birecorder-brand/assets/png/app-256.png",
+      "sha256": "B8ABA31C58BFAF22F419B7C4D64B51F03D19D797C9A85B3590CC7820392E3626"
+    },
+    {
+      "from": "png/app-32.png",
+      "to": "project/birecorder-brand/assets/png/app-32.png",
+      "sha256": "5B566BC2FC6202AD3CD8E1207EA2798978FB73FFC99CA2FC6406CF6DCF95B1DA"
+    },
+    {
+      "from": "png/app-40.png",
+      "to": "project/birecorder-brand/assets/png/app-40.png",
+      "sha256": "E26E6C135A7CFD7541C1BF5BA0ADDCA9521E2FD61D7874CD44FDDC5BBCFAA0D0"
+    },
+    {
+      "from": "png/app-48.png",
+      "to": "project/birecorder-brand/assets/png/app-48.png",
+      "sha256": "FECF57459FDD234FDB604F2EF4DDFDDAB4C1E7E77F8ABC507F3CEB8F66C37757"
+    },
+    {
+      "from": "png/app-512.png",
+      "to": "project/birecorder-brand/assets/png/app-512.png",
+      "sha256": "6317395D485B7E1C056DD2D171EEB60E03BD14555D887B89274DABB5B55C7174"
+    },
+    {
+      "from": "png/app-64.png",
+      "to": "project/birecorder-brand/assets/png/app-64.png",
+      "sha256": "010453AA9EFDFA6C3F2191E9C09EC7E14C2E2C35D7EB8EC0D5586CE94CF2D671"
+    },
+    {
+      "from": "svg/about-mark.svg",
+      "to": "project/birecorder-brand/assets/kit/svg/about-mark.svg",
+      "sha256": "3034E75ED9BA1C16341B5CCC6481CCFAE185E21BF60CF03A1C536E14FBCEB031"
+    },
+    {
+      "from": "svg/app.svg",
+      "to": "project/birecorder-brand/assets/kit/svg/app.svg",
+      "sha256": "3034E75ED9BA1C16341B5CCC6481CCFAE185E21BF60CF03A1C536E14FBCEB031"
+    },
+    {
+      "from": "svg/favicon.svg",
+      "to": "project/birecorder-brand/assets/kit/svg/favicon.svg",
+      "sha256": "6D78705D4B06EDE03830FA81F93F03AB476EB86B5CEF07419F835477D740A752"
+    },
+    {
+      "from": "svg/optical-16-24.svg",
+      "to": "project/birecorder-brand/assets/kit/svg/optical-16-24.svg",
+      "sha256": "37D214516A8A0B3CCEAB51FA19B36580DD0B2FA35FB684C2FD377326E25C7544"
+    },
+    {
+      "from": "svg/optical-32-48.svg",
+      "to": "project/birecorder-brand/assets/kit/svg/optical-32-48.svg",
+      "sha256": "6D78705D4B06EDE03830FA81F93F03AB476EB86B5CEF07419F835477D740A752"
+    },
+    {
+      "from": "png/app-128.png",
+      "to": "project/birecorder-brand/assets/kit/png/app-128.png",
+      "sha256": "BAF209FC6719F856BAB9FAFF91F979E3385A2353177AED5E17A7DA6D1EC71E56"
+    },
+    {
+      "from": "png/app-16.png",
+      "to": "project/birecorder-brand/assets/kit/png/app-16.png",
+      "sha256": "9ADAAAE4A606022EEB9837D7BFA1CC1E1D40F9DE13B787DA0EE148ADF62D4E60"
+    },
+    {
+      "from": "png/app-24.png",
+      "to": "project/birecorder-brand/assets/kit/png/app-24.png",
+      "sha256": "65CB94ED4D85CE4723696E0253F986967AB34BD8EA6480F7B9BC8C7AD295725E"
+    },
+    {
+      "from": "png/app-256.png",
+      "to": "project/birecorder-brand/assets/kit/png/app-256.png",
+      "sha256": "B8ABA31C58BFAF22F419B7C4D64B51F03D19D797C9A85B3590CC7820392E3626"
+    },
+    {
+      "from": "png/app-32.png",
+      "to": "project/birecorder-brand/assets/kit/png/app-32.png",
+      "sha256": "5B566BC2FC6202AD3CD8E1207EA2798978FB73FFC99CA2FC6406CF6DCF95B1DA"
+    },
+    {
+      "from": "png/app-40.png",
+      "to": "project/birecorder-brand/assets/kit/png/app-40.png",
+      "sha256": "E26E6C135A7CFD7541C1BF5BA0ADDCA9521E2FD61D7874CD44FDDC5BBCFAA0D0"
+    },
+    {
+      "from": "png/app-48.png",
+      "to": "project/birecorder-brand/assets/kit/png/app-48.png",
+      "sha256": "FECF57459FDD234FDB604F2EF4DDFDDAB4C1E7E77F8ABC507F3CEB8F66C37757"
+    },
+    {
+      "from": "png/app-512.png",
+      "to": "project/birecorder-brand/assets/kit/png/app-512.png",
+      "sha256": "6317395D485B7E1C056DD2D171EEB60E03BD14555D887B89274DABB5B55C7174"
+    },
+    {
+      "from": "png/app-64.png",
+      "to": "project/birecorder-brand/assets/kit/png/app-64.png",
+      "sha256": "010453AA9EFDFA6C3F2191E9C09EC7E14C2E2C35D7EB8EC0D5586CE94CF2D671"
+    },
+    {
+      "from": "lockups/lockup-light.svg",
+      "to": "project/birecorder-brand/assets/kit/svg/lockup-light.svg",
+      "sha256": "A5889DC084C360A218EF1AC1A08B0E281C0FDC3564BB16281887AE4354D2F2C8"
+    },
+    {
+      "from": "lockups/lockup-dark.svg",
+      "to": "project/birecorder-brand/assets/kit/svg/lockup-dark.svg",
+      "sha256": "83A964CA38CBD00E521495EF6DC5B10F7926525431BD474BE73A1963AF87D244"
+    },
+    {
+      "from": "ico/app.ico",
+      "to": "project/birecorder-shell/assets/app.ico",
+      "sha256": "C950D995E38C3460D12ACFA40B8A79766CCB8365E3D8C5FCD1ACCC366B13C364"
+    },
+    {
+      "from": "svg/app.svg",
+      "to": "project/birecorder-ui/public/brand/app.svg",
+      "sha256": "3034E75ED9BA1C16341B5CCC6481CCFAE185E21BF60CF03A1C536E14FBCEB031"
+    },
+    {
+      "from": "svg/favicon.svg",
+      "to": "project/birecorder-ui/public/brand/favicon.svg",
+      "sha256": "6D78705D4B06EDE03830FA81F93F03AB476EB86B5CEF07419F835477D740A752"
+    },
+    {
+      "from": "ico/app.ico",
+      "to": "project/birecorder-ui/public/brand/app.ico",
+      "sha256": "C950D995E38C3460D12ACFA40B8A79766CCB8365E3D8C5FCD1ACCC366B13C364"
+    },
+    {
+      "from": "png/app-16.png",
+      "to": "project/birecorder-ui/public/brand/app-16.png",
+      "sha256": "9ADAAAE4A606022EEB9837D7BFA1CC1E1D40F9DE13B787DA0EE148ADF62D4E60"
+    },
+    {
+      "from": "png/app-24.png",
+      "to": "project/birecorder-ui/public/brand/app-24.png",
+      "sha256": "65CB94ED4D85CE4723696E0253F986967AB34BD8EA6480F7B9BC8C7AD295725E"
+    },
+    {
+      "from": "png/app-32.png",
+      "to": "project/birecorder-ui/public/brand/app-32.png",
+      "sha256": "5B566BC2FC6202AD3CD8E1207EA2798978FB73FFC99CA2FC6406CF6DCF95B1DA"
+    },
+    {
+      "from": "png/app-40.png",
+      "to": "project/birecorder-ui/public/brand/app-40.png",
+      "sha256": "E26E6C135A7CFD7541C1BF5BA0ADDCA9521E2FD61D7874CD44FDDC5BBCFAA0D0"
+    },
+    {
+      "from": "png/app-48.png",
+      "to": "project/birecorder-ui/public/brand/app-48.png",
+      "sha256": "FECF57459FDD234FDB604F2EF4DDFDDAB4C1E7E77F8ABC507F3CEB8F66C37757"
+    },
+    {
+      "from": "png/app-64.png",
+      "to": "project/birecorder-ui/public/brand/app-64.png",
+      "sha256": "010453AA9EFDFA6C3F2191E9C09EC7E14C2E2C35D7EB8EC0D5586CE94CF2D671"
+    },
+    {
+      "from": "png/app-128.png",
+      "to": "project/birecorder-ui/public/brand/app-128.png",
+      "sha256": "BAF209FC6719F856BAB9FAFF91F979E3385A2353177AED5E17A7DA6D1EC71E56"
+    },
+    {
+      "from": "png/app-256.png",
+      "to": "project/birecorder-ui/public/brand/app-256.png",
+      "sha256": "B8ABA31C58BFAF22F419B7C4D64B51F03D19D797C9A85B3590CC7820392E3626"
+    },
+    {
+      "from": "svg/app.svg",
+      "to": "project/birecorder-ui/src/assets/brand/app.svg",
+      "sha256": "3034E75ED9BA1C16341B5CCC6481CCFAE185E21BF60CF03A1C536E14FBCEB031"
+    },
+    {
+      "from": "svg/about-mark.svg",
+      "to": "project/birecorder-ui/src/assets/brand/about-mark.svg",
+      "sha256": "3034E75ED9BA1C16341B5CCC6481CCFAE185E21BF60CF03A1C536E14FBCEB031"
+    },
+    {
+      "from": "lockups/lockup-light.svg",
+      "to": "project/birecorder-ui/src/assets/brand/lockup-light.svg",
+      "sha256": "A5889DC084C360A218EF1AC1A08B0E281C0FDC3564BB16281887AE4354D2F2C8"
+    },
+    {
+      "from": "lockups/lockup-dark.svg",
+      "to": "project/birecorder-ui/src/assets/brand/lockup-dark.svg",
+      "sha256": "83A964CA38CBD00E521495EF6DC5B10F7926525431BD474BE73A1963AF87D244"
+    },
+    {
+      "from": "svg/app.svg",
+      "to": "assets/brand/app.svg",
+      "sha256": "3034E75ED9BA1C16341B5CCC6481CCFAE185E21BF60CF03A1C536E14FBCEB031"
+    },
+    {
+      "from": "ico/app.ico",
+      "to": "assets/brand/app.ico",
+      "sha256": "C950D995E38C3460D12ACFA40B8A79766CCB8365E3D8C5FCD1ACCC366B13C364"
+    },
+    {
+      "from": "png/app-256.png",
+      "to": "assets/brand/app-256.png",
+      "sha256": "B8ABA31C58BFAF22F419B7C4D64B51F03D19D797C9A85B3590CC7820392E3626"
+    }
+  ],
+  "modified": [
+    {
+      "path": "project/birecorder-ui/src/design-system/tokens.css",
+      "strategy": "replace color blocks, preserve layout tokens"
+    },
+    {
+      "path": "project/birecorder-ui/src/pages/SettingsPage.vue",
+      "replacements": {
+        "#3B7BEF": {
+          "new": "#D23A66",
+          "occurrences": 1
+        },
+        "#3BA55D": {
+          "new": "#1F9D55",
+          "occurrences": 1
+        },
+        "#0F1115": {
+          "new": "#14161A",
+          "occurrences": 1
+        },
+        "#D94A43": {
+          "new": "#D5433C",
+          "occurrences": 1
+        }
+      }
+    }
+  ],
+  "finished_at": "2026-12-28T12:44:18.996043+00:00"
+}

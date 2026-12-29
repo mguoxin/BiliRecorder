@@ -1,0 +1,22 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { spawnSync } from 'node:child_process';
+
+const repo = process.cwd();
+const staging = path.join(repo, 'artifacts', 'release-assets', 'licenses');
+const output = path.join(repo, 'final-delivery', 'BiliRecorder-0.5.1-licenses.zip');
+fs.rmSync(staging, { recursive: true, force: true });
+fs.mkdirSync(staging, { recursive: true });
+fs.copyFileSync(path.join(repo, 'LICENSE'), path.join(staging, 'LICENSE'));
+fs.copyFileSync(path.join(repo, 'NOTICE.md'), path.join(staging, 'NOTICE.md'));
+fs.copyFileSync(path.join(repo, 'final-delivery', 'REPRODUCIBLE_BUILD.md'), path.join(staging, 'REPRODUCIBLE_BUILD.md'));
+fs.copyFileSync(path.join(repo, 'final-delivery', 'relink-ffmpeg.ps1'), path.join(staging, 'relink-ffmpeg.ps1'));
+fs.cpSync(path.join(repo, 'final-delivery', 'licenses'), path.join(staging, 'licenses'), { recursive: true });
+fs.cpSync(path.join(repo, 'third-party', 'ffmpeg'), path.join(staging, 'third-party', 'ffmpeg'), { recursive: true });
+if (fs.existsSync(output)) fs.rmSync(output, { force: true });
+const command = '& { param($source,$destination) Add-Type -AssemblyName System.IO.Compression.FileSystem; [IO.Compression.ZipFile]::CreateFromDirectory($source,$destination,[IO.Compression.CompressionLevel]::Optimal,$false) }';
+const result = spawnSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', command, staging, output], { encoding: 'utf8', windowsHide: true });
+if (result.status !== 0) throw new Error(result.stderr || result.stdout);
+const hash = crypto.createHash('sha256').update(fs.readFileSync(output)).digest('hex');
+console.log(JSON.stringify({ status: 'PASS', output, bytes: fs.statSync(output).size, sha256: hash }, null, 2));

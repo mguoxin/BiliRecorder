@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 440" width="1500" height="440">
+  <image x="30" y="40" width="360" height="360" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDI0IDEwMjQiIHdpZHRoPSIxMDI0IiBoZWlnaHQ9IjEwMjQiPgogIDxyZWN0IHg9IjIwOCIgeT0iMzUyIiB3aWR0aD0iMTQwIiBoZWlnaHQ9IjM1NiIgcng9IjcwIiBmaWxsPSIjRkI3Mjk5Ii8+CiAgPHJlY3QgeD0iNjc2IiB5PSIzNTIiIHdpZHRoPSIxNDAiIGhlaWdodD0iMzU2IiByeD0iNzAiIGZpbGw9IiNGQjcyOTkiLz4KICA8cmVjdCB4PSI0MzYiIHk9IjI0OCIgd2lkdGg9IjE1MiIgaGVpZ2h0PSI1NjQiIHJ4PSI3NiIgZmlsbD0iI0U4NEE3NCIvPgogIDxwYXRoIGQ9Ik00NjcuMSA0NzkuMCBMNDY3LjEgNTg1LjAgTDU2MC44IDUzMi4wIFoiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSIxOC4wIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPg=="/>
+  <text x="440" y="226" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="168"
+        font-weight="700" dominant-baseline="middle">
+    <tspan fill="#FFFFFF">Bili</tspan><tspan fill="#FB7299">Recorder</tspan>
+  </text>
+</svg>

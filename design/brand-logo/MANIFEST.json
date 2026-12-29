@@ -1,0 +1,178 @@
+{
+  "version": "0.7.0-brand",
+  "files": {
+    "svg/mark-full.svg": {
+      "bytes": 1767,
+      "sha256": "f47816abcf80b52e881f50a2d3c6602b6699298d138c151c2a09199df939d78e"
+    },
+    "svg/mark-small.svg": {
+      "bytes": 1629,
+      "sha256": "1c72f27042e73292a1a8c0e128b0dfe809b292a0e882ebf9c4605662a8b44262"
+    },
+    "svg/mark-dark.svg": {
+      "bytes": 1766,
+      "sha256": "fdd54f3d1c9281ccdd117af7c84ef8b74315eebce5c22b28409267810e229eed"
+    },
+    "svg/mark-mono-ink.svg": {
+      "bytes": 874,
+      "sha256": "0156767ec4c2a99e2259d6d4cf6e1ad764b39db529c379e074ae5387e2089220"
+    },
+    "svg/mark-mono-white.svg": {
+      "bytes": 874,
+      "sha256": "8af05586a0f50e3892a441973eb580de3efcc4f2cf9580d53756e0be471958f6"
+    },
+    "svg/lockup-light.svg": {
+      "bytes": 2317,
+      "sha256": "59a790b99b679ed810e1021d9b9424eda7046f26aaa6fd1945108db1e55a247f"
+    },
+    "svg/lockup-dark.svg": {
+      "bytes": 2316,
+      "sha256": "c02088b1108096569412f91eb4749a668c5e486f3c9abcd14ba1963a4250e469"
+    },
+    "png/mark-16.png": {
+      "bytes": 593,
+      "sha256": "0b1a3c5ab2aa0202084e0950f51eee4eba498736ed783d9bdc8160aad947e36c"
+    },
+    "png/mark-20.png": {
+      "bytes": 785,
+      "sha256": "b79d85537112e1c604cae408439a742bb46fc467888b6aa9355a4fc7eca24d8e"
+    },
+    "png/mark-24.png": {
+      "bytes": 940,
+      "sha256": "2ed814da26261e98d818c8baf5c739212dc387eacbbfdd7ed9d4c83ea1e825ff"
+    },
+    "png/mark-32.png": {
+      "bytes": 1306,
+      "sha256": "4ec0e67b8152a4743f51672d440b349fe5e8979829c67c24e94ed79ea7d07b86"
+    },
+    "png/mark-40.png": {
+      "bytes": 1823,
+      "sha256": "59995a93680afbace54b80eedc88073a2042533dcebc80f30743f48f7fca7de2"
+    },
+    "png/mark-48.png": {
+      "bytes": 2284,
+      "sha256": "da9ff3fa9a89304e9ad67f0a1497f146a1d994a4e8fc645cf57f3e33709fa5c8"
+    },
+    "png/mark-64.png": {
+      "bytes": 3183,
+      "sha256": "103a326a6ecfd8b824c562b10e953788a9b417bd59798a93b1929ddf81538366"
+    },
+    "png/mark-128.png": {
+      "bytes": 7669,
+      "sha256": "a254b38eaf9c89d09072981fc71b17c295447fe0b1bfaeb3baf6f43eadd1ac0b"
+    },
+    "png/mark-256.png": {
+      "bytes": 16899,
+      "sha256": "d22901411651de8fe12cc96662dc8a4a9a242f3b1a7c7d40cadd57fd4973dddb"
+    },
+    "png/mark-512.png": {
+      "bytes": 37587,
+      "sha256": "f499131da9a5002e6580d8211a28c1bab914b1816aa560553324a4c84a5971c9"
+    },
+    "png/mark-1024.png": {
+      "bytes": 90630,
+      "sha256": "5b01336d764fa908260dcd1aec6f79447b9159216b6c8524c65f1fdf93ad9e47"
+    },
+    "png/mark-on-dark-512.png": {
+      "bytes": 35711,
+      "sha256": "1eeb43d494eac30ca6adde75be36ea8a2a63af06cbf28ad7b080013fc89e79e6"
+    },
+    "png/mark-on-light-512.png": {
+      "bytes": 37587,
+      "sha256": "f499131da9a5002e6580d8211a28c1bab914b1816aa560553324a4c84a5971c9"
+    },
+    "png/mark-mono-ink-512.png": {
+      "bytes": 17310,
+      "sha256": "1df8b7af15b5f39bdc969fbe3fe9f28a7a7a8f2f958812c3e65bffe49e00f2e5"
+    },
+    "png/mark-mono-white-512.png": {
+      "bytes": 12815,
+      "sha256": "67c74d241b9ad7339be7136921cc877422b4f48f2fb729ac647ca383a475a5ec"
+    },
+    "png/lockup-light.png": {
+      "bytes": 169237,
+      "sha256": "22c36e2a66d63ee6f5aeebffb7873e443799036388a6935844521781c25cf4cc"
+    },
+    "png/lockup-dark.png": {
+      "bytes": 174447,
+      "sha256": "499c52f596231caccb08c467846bfa9dc8c148b891ba2f203429007e261b694b"
+    },
+    "ico/bili-recorder.ico": {
+      "bytes": 35632,
+      "sha256": "4ccfba2c7d082e212b5f62d3a6dd1ca5bda993e7d602dea19c855c8d94d4b255",
+      "frames": [
+        16,
+        20,
+        24,
+        32,
+        40,
+        48,
+        64,
+        128,
+        256
+      ]
+    }
+  },
+  "checks": [
+    {
+      "size": [
+        16,
+        16
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        16,
+        15
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "red_pixels": 0,
+      "pass": true
+    },
+    {
+      "size": [
+        32,
+        32
+      ],
+      "alpha_bbox": [
+        2,
+        3,
+        30,
+        28
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "red_pixels": 0,
+      "pass": true
+    },
+    {
+      "size": [
+        256,
+        256
+      ],
+      "alpha_bbox": [
+        35,
+        42,
+        230,
+        203
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "red_pixels": 129,
+      "pass": true
+    }
+  ]
+}

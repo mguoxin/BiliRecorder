@@ -1,0 +1,28 @@
+﻿
+=== running-process-rejected-without-kill (exit 1) ===
+powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-installer\install.ps1 -PackagePath project/birecorder-installer/dist/BiliRecorder-0.3.5-win-x64.zip -InstallRoot C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-installer\.runtime\installer-20261129T083835180Z-cb4a5431\Install Root -DataDir C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-installer\.runtime\installer-20261129T083835180Z-cb4a5431\Data Root -ShortcutRoot C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-installer\.runtime\installer-20261129T083835180Z-cb4a5431\Start Menu -DesktopShortcutDir C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-installer\.runtime\installer-20261129T083835180Z-cb4a5431\Desktop -NoRegister
+C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-installer\install.ps1 : INSTALL FAILED: BiliRecorder process(es)
+ are running under C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-installer\.runtime\installer-20261129T0838351
+80Z-cb4a5431\Install Root: PID=41200 process-blocker.exe. Exit them normally; the installer will not kill processes.
+在 Assert-BirecorderNotRunning、C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-installer\common.ps1 中: 第 195 
+行
+在 <ScriptBlock>、C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-installer\install.ps1 中: 第 20 行
+所在位置 C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-installer\install.ps1:130 字符: 5
++     Write-Error ("INSTALL FAILED: " + $_.Exception.Message + "`n" + $ ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [Write-Error], WriteErrorException
+    + FullyQualifiedErrorId : Microsoft.PowerShell.Commands.WriteErrorException,install.ps1
+ 
+
+=== initial-install-v1 (exit 1) ===
+powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-installer\install.ps1 -PackagePath project/birecorder-installer/dist/BiliRecorder-0.3.5-win-x64.zip -InstallRoot C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-installer\.runtime\installer-20261129T083835180Z-cb4a5431\Install Root -DataDir C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-installer\.runtime\installer-20261129T083835180Z-cb4a5431\Data Root -ShortcutRoot C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-installer\.runtime\installer-20261129T083835180Z-cb4a5431\Start Menu -DesktopShortcutDir C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-installer\.runtime\installer-20261129T083835180Z-cb4a5431\Desktop -NoRegister
+C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-installer\install.ps1 : INSTALL FAILED: 找不到路径“C:\Users\kglp
+l\Desktop\BiliRecorder\project\birecorder-installer\.runtime\installer-20261129T083835180Z-cb4a5431\Install Root\.packa
+ge-d53d16d1ccd448b5bad5e41877af19d8\package-a618289133d146c3a047a00a7130bccf\migrate-data.ps1”，因为该路径不存在。
+在 <ScriptBlock>、C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-installer\install.ps1 中: 第 89 行
+所在位置 C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-installer\install.ps1:130 字符: 5
++     Write-Error ("INSTALL FAILED: " + $_.Exception.Message + "`n" + $ ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [Write-Error], WriteErrorException
+    + FullyQualifiedErrorId : Microsoft.PowerShell.Commands.WriteErrorException,install.ps1
+ 

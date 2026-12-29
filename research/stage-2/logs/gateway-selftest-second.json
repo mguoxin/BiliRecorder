@@ -1,0 +1,219 @@
+{
+  "task": "BiliRecorder stage 2 task 3 secure gateway selftest",
+  "startedAt": "2026-11-28T14:00:06.858Z",
+  "finishedAt": "2026-11-28T14:00:26.052Z",
+  "environment": {
+    "node": "v24.22.3",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "overall": "FAIL",
+  "passed": 16,
+  "failed": 8,
+  "total": 24,
+  "limits": {
+    "bodyBytes": 262144,
+    "concurrentRequests": 32,
+    "webSockets": 8,
+    "rate": "120/10s"
+  },
+  "notes": [
+    "Mock tests verify gateway policy; official CLI tests use portable mode with no room IDs and no real account, Cookie, or live-service calls.",
+    "ACL verification reads back the Windows DACL and requires protected inheritance plus exactly one current-user FullControl allow rule."
+  ],
+  "results": [
+    {
+      "name": "loopback random port and minimal session schema",
+      "status": "PASS",
+      "detail": {
+        "host": "127.0.0.1",
+        "randomPort": true,
+        "sessionFieldCount": 4,
+        "acl": "windows-acl"
+      }
+    },
+    {
+      "name": "session and lock Windows ACL verified independently",
+      "status": "PASS",
+      "detail": {
+        "platform": "windows-acl",
+        "currentUserOnly": true
+      }
+    },
+    {
+      "name": "unauthorized API and missing Origin rejected",
+      "status": "PASS",
+      "detail": {
+        "statuses": [
+          401,
+          401,
+          401
+        ]
+      }
+    },
+    {
+      "name": "exact Origin and Host validation",
+      "status": "PASS",
+      "detail": {
+        "statuses": [
+          403,
+          403,
+          421
+        ]
+      }
+    },
+    {
+      "name": "one-time bootstrap sets HttpOnly Strict WS cookie",
+      "status": "PASS",
+      "detail": {
+        "issued": true,
+        "replayStatus": 403,
+        "cookie": "HttpOnly; SameSite=Strict"
+      }
+    },
+    {
+      "name": "precise preflight without wildcard CORS",
+      "status": "PASS",
+      "detail": {
+        "evilStatus": 403,
+        "goodStatus": 204
+      }
+    },
+    {
+      "name": "CSRF required for state-changing requests",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ '[redacted]'\n- null\n\n    at file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-gateway/test/selftest.js:240:12\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async test (file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-gateway/test/selftest.js:34:20)\n    at async file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-gateway/test/selftest.js:224:3"
+    },
+    {
+      "name": "REST and GraphQL JSON recursively redacted",
+      "status": "PASS",
+      "detail": {
+        "restStatus": 200,
+        "graphqlStatus": 200,
+        "recursivelyRedacted": true
+      }
+    },
+    {
+      "name": "security headers and CSP nonce on static HTML",
+      "status": "PASS",
+      "detail": {
+        "csp": true,
+        "nonceBound": true,
+        "htmlContainsCredentials": false
+      }
+    },
+    {
+      "name": "file APIs disabled before proxying",
+      "status": "PASS",
+      "detail": {
+        "statuses": [
+          404,
+          404,
+          404,
+          404,
+          404,
+          404
+        ]
+      }
+    },
+    {
+      "name": "encoded and literal static traversal rejected",
+      "status": "PASS",
+      "detail": {
+        "statuses": [
+          404,
+          404,
+          404,
+          404,
+          404,
+          404
+        ]
+      }
+    },
+    {
+      "name": "static junction and symlink escape rejected",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n404 !== 403\n\n    at file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-gateway/test/selftest.js:317:14\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async test (file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-gateway/test/selftest.js:34:20)\n    at async file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-gateway/test/selftest.js:305:3"
+    },
+    {
+      "name": "WebSocket rejects missing cookie, evil Origin and wrong protocol",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: The input did not match the regular expression /403/. Input:\n\n'TypeError [ERR_HTTP_INVALID_HEADER_VALUE]: Invalid value \"undefined\" for header \"cookie\"'\n\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-gateway/test/selftest.js:330:37\n    at async test (file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-gateway/test/selftest.js:34:20)\n    at async file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-gateway/test/selftest.js:324:3"
+    },
+    {
+      "name": "WebSocket cookie handshake, protocol and frame redaction",
+      "status": "FAIL",
+      "error": "Error: websocket handshake HTTP 502\n    at ClientRequest.<anonymous> (file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-gateway/test/ws-client.js:55:14)\n    at ClientRequest.wrapper (node:events:639:12)\n    at ClientRequest.emit (node:events:514:28)\n    at HTTPParser.parserOnIncomingClient (node:_http_client:979:27)\n    at HTTPParser.parserOnHeadersComplete (node:_http_common:125:17)\n    at Socket.socketOnData (node:_http_client:814:22)\n    at Socket.emit (node:events:514:28)\n    at addChunk (node:internal/streams/readable:569:12)\n    at readableAddChunkPushByteMode (node:internal/streams/readable:520:3)\n    at Readable.push (node:internal/streams/readable:400:5)"
+    },
+    {
+      "name": "request body limit returns 413",
+      "status": "PASS",
+      "detail": {
+        "status": 413,
+        "limitBytes": 256
+      }
+    },
+    {
+      "name": "duplicate live instance rejected without disturbing original",
+      "status": "PASS",
+      "detail": {
+        "duplicateRejected": true,
+        "originalHealthy": true
+      }
+    },
+    {
+      "name": "graceful close removes owned session and lock",
+      "status": "PASS",
+      "detail": {
+        "sessionRemoved": true,
+        "lockRemoved": true
+      }
+    },
+    {
+      "name": "concurrency cap returns 503",
+      "status": "PASS",
+      "detail": {
+        "statuses": [
+          200,
+          503
+        ]
+      }
+    },
+    {
+      "name": "simple rate limit returns 429 with Retry-After",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n200 !== 429\n\n    at file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-gateway/test/selftest.js:399:12\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async test (file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-gateway/test/selftest.js:34:20)\n    at async file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-gateway/test/selftest.js:395:3"
+    },
+    {
+      "name": "stale PID lock and session recovered",
+      "status": "PASS",
+      "detail": {
+        "recovered": true,
+        "healthStatus": 200
+      }
+    },
+    {
+      "name": "official CLI duplicate startup rejected",
+      "status": "FAIL",
+      "error": "Error: gateway child exited before ready (code 1, signal null): file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-gateway/src/backend.js:50\r\n    const onExit = (code, signal) => finish(new Error(`BackendHost exited before child readiness (code ${code}, signal ${signal})`));\r\n                                            ^\r\n\r\nError: BackendHost exited before child readiness (code 4, signal null)\r\n    at ChildProcess.onExit (file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-gateway/src/backend.js:50:45)\r\n    at ChildProcess.wrapper (node:events:639:12)\r\n    at ChildProcess.emit (node:events:514:28)\r\n    at ChildProcess._handle.onexit (node:internal/child_process:324:12)\r\n\r\nNode.js v24.22.3\r\n\n    at ChildProcess.<anonymous> (file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-gateway/test/selftest.js:102:14)\n    at ChildProcess.wrapper (node:events:639:12)\n    at ChildProcess.emit (node:events:514:28)\n    at ChildProcess._handle.onexit (node:internal/chi"
+    },
+    {
+      "name": "official CLI GraphQL HTTP and WebSocket handshake",
+      "status": "FAIL",
+      "error": "Error: gateway child exited before ready (code 1, signal null): file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-gateway/src/backend.js:50\r\n    const onExit = (code, signal) => finish(new Error(`BackendHost exited before child readiness (code ${code}, signal ${signal})`));\r\n                                            ^\r\n\r\nError: BackendHost exited before child readiness (code 4, signal null)\r\n    at ChildProcess.onExit (file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-gateway/src/backend.js:50:45)\r\n    at ChildProcess.wrapper (node:events:639:12)\r\n    at ChildProcess.emit (node:events:514:28)\r\n    at ChildProcess._handle.onexit (node:internal/child_process:324:12)\r\n\r\nNode.js v24.22.3\r\n\n    at ChildProcess.<anonymous> (file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-gateway/test/selftest.js:102:14)\n    at ChildProcess.wrapper (node:events:639:12)\n    at ChildProcess.emit (node:events:514:28)\n    at ChildProcess._handle.onexit (node:internal/chi"
+    },
+    {
+      "name": "gateway crash triggers backend cleanup and stale restart",
+      "status": "FAIL",
+      "error": "Error: gateway child exited before ready (code 1, signal null): file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-gateway/src/backend.js:50\r\n    const onExit = (code, signal) => finish(new Error(`BackendHost exited before child readiness (code ${code}, signal ${signal})`));\r\n                                            ^\r\n\r\nError: BackendHost exited before child readiness (code 4, signal null)\r\n    at ChildProcess.onExit (file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-gateway/src/backend.js:50:45)\r\n    at ChildProcess.wrapper (node:events:639:12)\r\n    at ChildProcess.emit (node:events:514:28)\r\n    at ChildProcess._handle.onexit (node:internal/child_process:324:12)\r\n\r\nNode.js v24.22.3\r\n\n    at ChildProcess.<anonymous> (file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-gateway/test/selftest.js:102:14)\n    at ChildProcess.wrapper (node:events:639:12)\n    at ChildProcess.emit (node:events:514:28)\n    at ChildProcess._handle.onexit (node:internal/chi"
+    },
+    {
+      "name": "logs and sessions contain no in-memory credentials",
+      "status": "PASS",
+      "detail": {
+        "scannedFiles": 7,
+        "secretsChecked": 12
+      }
+    }
+  ]
+}

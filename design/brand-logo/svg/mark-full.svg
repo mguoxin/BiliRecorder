@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024"
+ viewBox="0 0 1024 1024" role="img" aria-label="BiliRecorder">
+  <title>BiliRecorder mark</title>
+  <defs>
+  <linearGradient id="body" x1="180" y1="180" x2="844" y2="824" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#57A8FF"/><stop offset="0.48" stop-color="#2F7DF6"/><stop offset="1" stop-color="#1B4FD6"/>
+  </linearGradient>
+  <linearGradient id="play" x1="470" y1="478" x2="600" y2="602" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#3B8BFF"/>
+    <stop offset="1" stop-color="#1D4ED8"/>
+  </linearGradient>
+  <linearGradient id="screen" x1="236" y1="380" x2="788" y2="700" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#FFFFFF"/>
+    <stop offset="1" stop-color="#E9F2FF"/>
+  </linearGradient>
+  <radialGradient id="rec" cx="0.38" cy="0.32" r="0.85">
+    <stop offset="0" stop-color="#FF6B78"/>
+    <stop offset="1" stop-color="#EF3D4E"/>
+  </radialGradient>
+</defs>
+  <g fill="none" stroke="url(#body)" stroke-width="58" stroke-linecap="round"><path d="M400 322 L356 206"/><path d="M624 322 L668 206"/></g>
+  <rect x="150" y="300" width="724" height="502" rx="112" fill="url(#body)"/>
+  <rect x="152" y="302" width="720" height="498" rx="110" fill="none" stroke="#BBD8FF" stroke-opacity="0.55" stroke-width="3"/>
+  <rect x="236" y="380" width="552" height="320" rx="64" fill="url(#screen)" stroke="#D6E6FF" stroke-width="3"/>
+  <polygon points="472.0,478.0 472.0,602.0 596.0,540.0" fill="url(#play)" stroke="url(#play)" stroke-width="22" stroke-linejoin="round"/>
+  <circle cx="824" cy="300" r="82" fill="#FFFFFF" stroke="#D8E6FF" stroke-width="4"/><circle cx="824" cy="300" r="54" fill="url(#rec)"/>
+</svg>

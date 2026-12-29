@@ -1,0 +1,18 @@
+2026-11-28T19:44:28.7952860+08:00 gateway-start {"pid":6740,"script":"C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\prototypes\\security-gateway\\secure-gateway.mjs"}
+2026-11-28T19:44:29.0984554+08:00 session {"origin":"http://127.0.0.1:3413","gatewayPid":6740,"backendPid":23000}
+2026-11-28T19:44:29.7062340+08:00 webview-init {"success":true,"error":null}
+2026-11-28T19:44:29.7151336+08:00 navigation {"uri":"http://127.0.0.1:3413/ui/","allowed":true,"cancelled":false}
+2026-11-28T19:44:29.8056176+08:00 navigation-completed {"success":true,"status":200}
+2026-11-28T19:44:30.9259672+08:00 location "LOC-http://127.0.0.1:3413/ui/"
+2026-11-28T19:44:31.1392293+08:00 api "API-{\u0022major\u0022:\u00222\u0022,\u0022minor\u0022:\u002220\u0022,\u0022patch\u0022:\u00220\u0022,\u0022preReleaseTag\u0022:\u0022\u0022,\u0022preReleaseTagWithDash\u0022:\u0022\u0022,\u0022preReleaseLabel\u0022:\u0022\u0022,\u0022preReleaseLabelWithDash\u0022:\u0022\u0022,\u0022preReleaseNumber\u0022:\u0022\u0022,\u0022weightedPreReleaseNumbe"
+2026-11-28T19:44:31.3420062+08:00 static "STATIC-200"
+2026-11-28T19:44:31.3484694+08:00 navigation {"uri":"https://example.com/","allowed":false,"cancelled":true}
+2026-11-28T19:44:31.7557665+08:00 window-hidden {"gatewayAlive":true}
+2026-11-28T19:44:32.0410394+08:00 after-close {"gatewayAlive":true,"status":200}
+2026-11-28T19:44:32.1273241+08:00 webview-init {"success":true,"error":null}
+2026-11-28T19:44:32.1339563+08:00 navigation {"uri":"http://127.0.0.1:3413/ui/","allowed":true,"cancelled":false}
+2026-11-28T19:44:32.1989875+08:00 navigation-completed {"success":true,"status":200}
+2026-11-28T19:44:33.5390473+08:00 after-reopen "RECONNECT-{\u0022major\u0022:\u00222\u0022,\u0022minor\u0022:\u002220\u0022,\u0022patch\u0022:\u00220\u0022,\u0022preReleaseTag\u0022:\u0022\u0022,\u0022preReleaseTagWithDash\u0022:\u0022\u0022,\u0022preReleaseLabel\u0022:\u0022\u0022,\u0022preReleaseLabelWithDash\u0022:\u0022\u0022,\u0022preReleaseNumber\u0022:\u0022\u0022,\u0022weightedPreReleaseNumbe"
+2026-11-28T19:44:33.5405691+08:00 dpi {"current":96,"autoScaleDimensions":"{Width=0, Height=0}","autoScale":"Inherit"}
+2026-11-28T19:44:33.5676137+08:00 memory {"guiMiB":84.08,"gatewayMiB":68.41,"backendMiB":81.08,"webview2AllMiB":1135.48}
+2026-11-28T19:44:38.6602119+08:00 elapsed {"milliseconds":9908}

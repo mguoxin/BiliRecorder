@@ -37,6 +37,32 @@ internal static class FileOperations
             var targetAttributes = ValidateExistingPath(target, requireDirectory: false);
             var targetType = (targetAttributes & FileAttributes.Directory) != 0 ? "directory" : "file";
 
+            if (operation == "file-closed-check")
+            {
+                if (targetType != "file") throw new FileOperationRejectedException();
+                using var handle = CreateFileW(
+                    @"\\?\" + target,
+                    0x80000000, // GENERIC_READ
+                    0x00000001, // FILE_SHARE_READ: fail if another handle has write/delete access
+                    IntPtr.Zero,
+                    OpenExisting,
+                    FileFlagBackupSemantics | FileFlagOpenReparsePoint,
+                    IntPtr.Zero);
+                if (handle.IsInvalid)
+                {
+                    var error = Marshal.GetLastWin32Error();
+                    if (error is 32 or 33 or 5) // SHARING_VIOLATION, LOCK_VIOLATION, ACCESS_DENIED
+                    {
+                        WriteJson(new { operation, targetType, closed = false, reason = "WRITER_OPEN" });
+                        return 0;
+                    }
+                    if (error is 2 or 3) throw new FileOperationRejectedException();
+                    throw new Win32Exception(error);
+                }
+                WriteJson(new { operation, targetType, closed = true, reason = "NO_WRITER" });
+                return 0;
+            }
+
             if (operation == "file-open")
             {
                 OpenWithExplorer(target, targetType);

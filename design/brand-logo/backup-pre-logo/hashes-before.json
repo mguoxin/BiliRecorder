@@ -1,0 +1,62 @@
+[
+  {
+    "path": "project\\birecorder-brand\\assets\\app.svg",
+    "sha256_before": "07C4E51E436882E3294509E8B1BF52A9CFBED9B74E43F71F7FA90219DD9BB20C"
+  },
+  {
+    "path": "project\\birecorder-brand\\assets\\app.ico",
+    "sha256_before": "A5BF2FDBCECA98FD256B73B27D87107AC917D657D74B460B96357A66E13515D6"
+  },
+  {
+    "path": "project\\birecorder-brand\\assets\\png\\app-16.png",
+    "sha256_before": "DA1BCE2CAF5743817C239155F52C8491243733A6737761D5B28C4CB6F3B243BD"
+  },
+  {
+    "path": "project\\birecorder-brand\\assets\\png\\app-24.png",
+    "sha256_before": "2ED814DA26261E98D818C8BAF5C739212DC387EACBBFDD7ED9D4C83EA1E825FF"
+  },
+  {
+    "path": "project\\birecorder-brand\\assets\\png\\app-32.png",
+    "sha256_before": "80CD8BEEF3FD0556E8235E24BB6229B180B4503A1C5080F9CB6B9FBB401AB8AF"
+  },
+  {
+    "path": "project\\birecorder-brand\\assets\\png\\app-48.png",
+    "sha256_before": "5147C570B8D67CAF37401044BAD58EF07492956C9367EA9FFE2D69BF5623329E"
+  },
+  {
+    "path": "project\\birecorder-brand\\assets\\png\\app-256.png",
+    "sha256_before": "8C7E1DD62DFFABB55505F9BDCE4DC5F45B9F68B3A35076C354D4297703C37540"
+  },
+  {
+    "path": "project\\birecorder-shell\\assets\\app.ico",
+    "sha256_before": "A5BF2FDBCECA98FD256B73B27D87107AC917D657D74B460B96357A66E13515D6"
+  },
+  {
+    "path": "project\\birecorder-ui\\public\\brand\\app.svg",
+    "sha256_before": "07C4E51E436882E3294509E8B1BF52A9CFBED9B74E43F71F7FA90219DD9BB20C"
+  },
+  {
+    "path": "project\\birecorder-ui\\public\\brand\\app.ico",
+    "sha256_before": "A5BF2FDBCECA98FD256B73B27D87107AC917D657D74B460B96357A66E13515D6"
+  },
+  {
+    "path": "project\\birecorder-ui\\public\\brand\\app-256.png",
+    "sha256_before": "8C7E1DD62DFFABB55505F9BDCE4DC5F45B9F68B3A35076C354D4297703C37540"
+  },
+  {
+    "path": "project\\birecorder-ui\\src\\assets\\brand\\app.svg",
+    "sha256_before": "07C4E51E436882E3294509E8B1BF52A9CFBED9B74E43F71F7FA90219DD9BB20C"
+  },
+  {
+    "path": "assets\\brand\\app.svg",
+    "sha256_before": "07C4E51E436882E3294509E8B1BF52A9CFBED9B74E43F71F7FA90219DD9BB20C"
+  },
+  {
+    "path": "assets\\brand\\app.ico",
+    "sha256_before": "A5BF2FDBCECA98FD256B73B27D87107AC917D657D74B460B96357A66E13515D6"
+  },
+  {
+    "path": "assets\\brand\\app-256.png",
+    "sha256_before": "8C7E1DD62DFFABB55505F9BDCE4DC5F45B9F68B3A35076C354D4297703C37540"
+  }
+]

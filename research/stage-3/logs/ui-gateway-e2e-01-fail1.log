@@ -1,0 +1,17 @@
+
+> birecorder-ui-prototype@0.1.0 test:gateway
+> node tests/gateway-ui-e2e.mjs
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+2 !== 1
+
+    at file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-ui/tests/gateway-ui-e2e.mjs:188:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 2,
+  expected: 1,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+Evidence: C:/Users/kglpl/Desktop/BiliRecorder/research/stage-3/logs/ui-gateway-e2e-result-01.json

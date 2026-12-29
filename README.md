@@ -2,7 +2,7 @@
 
 BiliRecorder 是一款面向 Windows 的 B 站直播录播桌面软件。项目以官方 [BililiveRecorder](https://github.com/BililiveRecorder/BililiveRecorder) `v2.20.0` 为录制核心，在其上增加独立桌面壳、房间管理、安全网关、录制库、媒体修复、安装升级与回滚能力。
 
-> 当前版本：0.5.1。真实 B 站授权验收仍为 `WAITING_FOR_USER_AUTHORIZATION`，长期稳定性未完成。请勿将本软件作为重要直播的唯一录制保障。
+> 当前版本：**BiliRecorder V0.8.3 Portable（正式便携版）**。真实 B 站账号/直播录制仍需用户自行授权，2/6/24 小时长期稳定性与部分系统级兼容测试未在本轮发布窗口内完成，已在发布说明中披露。请勿将本软件作为重要直播的唯一录制保障。
 
 ## 功能
 
@@ -16,19 +16,17 @@ BiliRecorder 是一款面向 Windows 的 B 站直播录播桌面软件。项目�
 - 桌面壳与录制核心解耦；界面异常退出不直接中断录制。
 - 深海军蓝 / 电光蓝 / 青色品牌主题，多尺寸 Windows 应用图标。
 
-## 安装
+## 运行（便携版）
 
-系统要求：Windows 10 / 11 x64、Microsoft Edge WebView2 Runtime、足够磁盘空间。
+系统要求：Windows 10 / 11 x64、Microsoft Edge WebView2 Runtime（程序启动时检测，缺失会显示官方安装指引）、足够磁盘空间。
 
-1. 从 [Releases](https://github.com/mguoxin/BiliRecorder/releases) 下载 `BiliRecorder-Setup-0.5.1.exe`。
-2. 双击 EXE，在中文向导中点击“下一步”。
-3. 保持默认目录或选择安装目录、用户数据目录。
-4. 点击“开始安装”，完成后可选择“立即启动 BiliRecorder”。
-5. 首次使用在“直播间”页面添加数字房间号；如需登录授权，再填写 B 站凭据。
+1. 取得 `release/v0.8.3-portable/BiliRecorder-V0.8.3-Portable.zip`（或 GitHub Release `v0.8.3` 中的同名便携包）。
+2. 解压到任意可写目录（无需管理员权限、无需安装、无需开发工具）。
+3. 双击目录中的 `BiliRecorder.exe`。
+4. 默认数据保存在解压目录的 `data/`；可用 `--data-dir`、`portable-config.json` 或环境变量 `BILIRECORDER_PORTABLE_DATA_DIR` 自定义，详见 [docs/PORTABLE.md](docs/PORTABLE.md)。
+5. 首次使用在“主播管理”页面添加数字房间号；真实 B 站登录授权需用户自行在界面中操作。
 
-EXE 安装器会自动检查 WebView2 Runtime，缺失时下载并安装官方运行时，并自动创建桌面和开始菜单快捷方式。不需要 PowerShell 命令。
-
-ZIP 包保留为高级备用方式：`BiliRecorder-0.5.1-win-x64.zip`。普通用户推荐直接使用 EXE 安装器。
+历史 Setup 安装器与旧版 ZIP 已归档到 `archive/`，当前唯一推荐应用交付形式为便携版 ZIP。WebView2 Runtime 由系统提供，便携包不会把开发机 Runtime 误当作自身组件。
 
 ## 使用
 
@@ -49,7 +47,7 @@ BiliRecorder Shell (WinForms + WebView2)
                  v
           BiliRecorder Gateway (Node.js)
             |                  |
-            |                  +--> BackendHost (.NET 8)
+            |                  +--> BackendHost (.NET 10)
             |                         |
             |                         v
             |                BililiveRecorder CLI/Core
@@ -73,7 +71,7 @@ BiliRecorder Shell (WinForms + WebView2)
 - 上游提交：`a27640a33bcc35e09c76111c14e1d3627805e483`
 - WebUI 子模块：`08fd0be31c7d4a496f9202199ff3b4a9e05e8d56`
 - test-data 子模块：`28aa6c68ae6abf3242e42db703ef1676ecbb22fd`
-- Core 补丁 HEAD：`7b9b359d8bf8f6bc277af1319dc5a92a9b07cfd8`
+- Core 补丁 HEAD：`d31b6e180d9de5f6ef4311256c1cdfa32644c3fb`
 
 本地工具和完整命令见 [构建说明](docs/BUILD.md)，源码输入与可重复构建限制见 [REPRODUCIBLE_BUILD.md](docs/REPRODUCIBLE_BUILD.md)。每个公开二进制 Release 同时提供精确对应源代码、锁文件、构建脚本和第三方许可证。
 
@@ -83,8 +81,8 @@ BiliRecorder Shell (WinForms + WebView2)
 | --- | --- |
 | UI 类型检查、构建和页面回归 | PASS |
 | 网关单元/集成/安全回归 | PASS |
-| 品牌壳与安装后壳自测 | PASS |
-| 0.5.0 → 0.5.1 安装、升级、回滚、卸载 | PASS |
+| 品牌壳与便携版自测 | PASS |
+| 0.8.3 便携版独立运行、Remux、数据路径与生命周期回归 | PASS |
 | 最终包结构、许可证和内部 SHA-256 | PASS |
 | 60 秒合成录制、完整解码和 Remux | PASS |
 | 短时故障与配置恢复 | PASS |

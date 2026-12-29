@@ -1,0 +1,28 @@
+2026-11-28T19:43:19.8284427+08:00 gateway-start {"pid":21652,"script":"C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\prototypes\\security-gateway\\secure-gateway.mjs"}
+2026-11-28T19:43:20.1346608+08:00 session {"origin":"http://127.0.0.1:13647","gatewayPid":21652,"backendPid":43316}
+2026-11-28T19:43:20.9103134+08:00 webview-init {"success":true,"error":null}
+2026-11-28T19:43:20.9273436+08:00 navigation {"uri":"http://127.0.0.1:13647/ui/","allowed":true,"cancelled":false}
+2026-11-28T19:43:21.1047714+08:00 navigation-completed {"success":true,"status":200}
+2026-11-28T19:43:22.1345462+08:00 location "LOC-http://127.0.0.1:13647/ui/"
+2026-11-28T19:43:22.3491971+08:00 api "API-{\u0022major\u0022:\u00222\u0022,\u0022minor\u0022:\u002220\u0022,\u0022patch\u0022:\u00220\u0022,\u0022preReleaseTag\u0022:\u0022\u0022,\u0022preReleaseTagWithDash\u0022:\u0022\u0022,\u0022preReleaseLabel\u0022:\u0022\u0022,\u0022preReleaseLabelWithDash\u0022:\u0022\u0022,\u0022preReleaseNumber\u0022:\u0022\u0022,\u0022weightedPreReleaseNumbe"
+2026-11-28T19:43:22.5661118+08:00 static "STATIC-200"
+2026-11-28T19:43:22.5738408+08:00 navigation {"uri":"https://example.com/","allowed":false,"cancelled":true}
+2026-11-28T19:43:22.9824196+08:00 window-hidden {"gatewayAlive":true}
+2026-11-28T19:43:23.2722843+08:00 after-close {"gatewayAlive":true,"status":200}
+2026-11-28T19:43:23.3571338+08:00 webview-init {"success":true,"error":null}
+2026-11-28T19:43:23.3618240+08:00 navigation {"uri":"http://127.0.0.1:13647/ui/","allowed":true,"cancelled":false}
+2026-11-28T19:43:23.4331231+08:00 navigation-completed {"success":true,"status":200}
+2026-11-28T19:43:24.7660084+08:00 after-reopen "RECONNECT-{\u0022major\u0022:\u00222\u0022,\u0022minor\u0022:\u002220\u0022,\u0022patch\u0022:\u00220\u0022,\u0022preReleaseTag\u0022:\u0022\u0022,\u0022preReleaseTagWithDash\u0022:\u0022\u0022,\u0022preReleaseLabel\u0022:\u0022\u0022,\u0022preReleaseLabelWithDash\u0022:\u0022\u0022,\u0022preReleaseNumber\u0022:\u0022\u0022,\u0022weightedPreReleaseNumbe"
+2026-11-28T19:43:24.7687606+08:00 dpi {"current":96,"autoScaleDimensions":"{Width=0, Height=0}","autoScale":"Inherit"}
+2026-11-28T19:43:24.8031762+08:00 memory {"guiMiB":83.5,"gatewayMiB":69.17,"webview2MiB":1143.16,"dotnetMiB":1252.22}
+Unhandled exception. 2026-11-28T19:43:29.8988073+08:00 elapsed {"milliseconds":10115}
+System.IO.IOException: The process cannot access the file 'C:\Users\kglpl\Desktop\BiliRecorder\research\stage-1\logs\22-webview2-gateway.log' because it is being used by another process.
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.CreateFile(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options)
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.File.OpenHandle(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize)
+   at System.IO.File.WriteToFile(String path, FileMode mode, String contents, Encoding encoding)
+   at Program.<>c__DisplayClass4_0.<RunAsync>b__10(Object _, DataReceivedEventArgs e) in C:\Users\kglpl\Desktop\BiliRecorder\project\prototypes\webview2\Program.cs:line 157
+   at System.Diagnostics.AsyncStreamReader.FlushMessageQueue(Boolean rethrowInNewThread)
+--- End of stack trace from previous location ---
+   at System.Threading.ThreadPoolWorkQueue.Dispatch()
+   at System.Threading.PortableThreadPool.WorkerThread.WorkerThreadStart()

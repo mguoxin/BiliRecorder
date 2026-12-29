@@ -1,7 +1,7 @@
 import type { AppSettings, AppStatus } from './types'
 
 export const defaultSettings: AppSettings = {
-  theme: 'system',
+  theme: 'dark',
   autoRecord: false,
   closeToTray: true,
   minimizeToTray: true,
@@ -14,6 +14,12 @@ export const defaultSettings: AppSettings = {
   retainOriginals: true,
   confirmDestructive: true,
   logLevel: 'info',
+  autoRemux: true,
+  remuxConcurrency: 1,
+  remuxStabilityMs: 5000,
+  remuxMaxAttempts: 3,
+  remuxRetryBaseDelayMs: 2000,
+  notificationsEnabled: true,
 }
 
 export const initialStatus: AppStatus = {

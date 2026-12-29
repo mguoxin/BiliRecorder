@@ -1,0 +1,136 @@
+[19:34:42 DBG ()] [] Recorder created with 1 rooms
+[19:34:42 DBG (BililiveRecorder.Core.Config.ConfigParser)] [] Skipping write config because DisableConfigSave is true.
+[19:34:43 INF ()] [] Web host started.
+[19:34:44 DBG (BililiveRecorder.Core.Room)] [987654321] 拉取房间信息成功: {"Room": {"Uid": 123456789, "RoomId": 987654321, "ShortId": 987654321, "LiveStatus": 1, "AreaId": 1, "ParentAreaId": 0, "AreaName": "Synthetic", "ParentAreaName": "Test", "Title": "Synthetic lifecycle stream", "$type": "InnerRoomInfo"}, "User": {"BaseInfo": {"Name": "LifecycleMock", "$type": "UserBaseInfo"}, "$type": "UserInfo"}, "$type": "RoomInfo"}
+[19:34:44 DBG (BililiveRecorder.Core.Recording.RecordTaskFactory)] [987654321] Create record task with mode Standard for room 987654321, override: null
+[19:34:44 DBG (BililiveRecorder.Core.Room)] [987654321] 拉取房间信息成功: {"Room": {"Uid": 123456789, "RoomId": 987654321, "ShortId": 987654321, "LiveStatus": 1, "AreaId": 1, "ParentAreaId": 0, "AreaName": "Synthetic", "ParentAreaName": "Test", "Title": "Synthetic lifecycle stream", "$type": "InnerRoomInfo"}, "User": {"BaseInfo": {"Name": "LifecycleMock", "$type": "UserBaseInfo"}, "$type": "UserInfo"}, "$type": "RoomInfo"}
+[19:34:44 DBG (BililiveRecorder.Core.Recording.StandardRecordTask)] [987654321] 设置画质 ["AVC:10000", "HEVC:10000"], 可用画质 ["AVC:10000"], 最终选择 AVC:10000
+[19:34:44 INF (BililiveRecorder.Core.Recording.StandardRecordTask)] [987654321] 连接直播服务器 127.0.0.1 录制画质 AVC:10000 (原画)
+[19:34:44 DBG (BililiveRecorder.Core.Recording.StandardRecordTask)] [987654321] 直播流地址 http://127.0.0.1:11492/synthetic.flv
+[19:34:44 DBG (BililiveRecorder.Core.Recording.StandardRecordTask)] [987654321] 指定直播服务器地址 127.0.0.1: 127.0.0.1, Allowed: Any, ["127.0.0.1"]
+[19:34:44 WRN (BililiveRecorder.Core.Room)] [987654321] 连接弹幕服务器时出错
+System.Net.Http.HttpRequestException: Response status code does not indicate success: 404 (Not Found).
+   at System.Net.Http.HttpResponseMessage.EnsureSuccessStatusCode()
+   at BililiveRecorder.Core.Api.Http.HttpApiClient.FetchAsTextAsync(String url) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Http\HttpApiClient.cs:line 159
+   at BililiveRecorder.Core.Api.Http.HttpApiClient.FetchAsync[T](String url) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Http\HttpApiClient.cs:line 166
+   at BililiveRecorder.Core.Api.Http.HttpApiClient.GetDanmakuServerAsync(Int32 roomid) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Http\HttpApiClient.cs:line 250
+   at Polly.CircuitBreaker.AsyncCircuitBreakerPolicy.<>c__DisplayClass8_0`1.<<ImplementationAsync>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Polly.CircuitBreaker.AsyncCircuitBreakerEngine.ImplementationAsync[TResult](Func`3 action, Context context, CancellationToken cancellationToken, Boolean continueOnCapturedContext, ExceptionPredicates shouldHandleExceptionPredicates, ResultPredicates`1 shouldHandleResultPredicates, ICircuitController`1 breakerController)
+   at Polly.CircuitBreaker.AsyncCircuitBreakerPolicy.ImplementationAsync[TResult](Func`3 action, Context context, CancellationToken cancellationToken, Boolean continueOnCapturedContext)
+   at Polly.AsyncPolicy.ExecuteAsync[TResult](Func`3 action, Context context, CancellationToken cancellationToken, Boolean continueOnCapturedContext)
+   at Polly.Wrap.AsyncPolicyWrapEngine.<>c__DisplayClass3_0`1.<<ImplementationAsync>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Polly.CircuitBreaker.AsyncCircuitBreakerPolicy.<>c__DisplayClass8_0`1.<<ImplementationAsync>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Polly.CircuitBreaker.AsyncCircuitBreakerEngine.ImplementationAsync[TResult](Func`3 action, Context context, CancellationToken cancellationToken, Boolean continueOnCapturedContext, ExceptionPredicates shouldHandleExceptionPredicates, ResultPredicates`1 shouldHandleResultPredicates, ICircuitController`1 breakerController)
+   at Polly.CircuitBreaker.AsyncCircuitBreakerPolicy.ImplementationAsync[TResult](Func`3 action, Context context, CancellationToken cancellationToken, Boolean continueOnCapturedContext)
+   at Polly.AsyncPolicy.ExecuteAsync[TResult](Func`3 action, Context context, CancellationToken cancellationToken, Boolean continueOnCapturedContext)
+   at Polly.Wrap.AsyncPolicyWrapEngine.ImplementationAsync[TResult](Func`3 func, Context context, CancellationToken cancellationToken, Boolean continueOnCapturedContext, IAsyncPolicy outerPolicy, IAsyncPolicy innerPolicy)
+   at Polly.AsyncPolicy.ExecuteAsync[TResult](Func`3 action, Context context, CancellationToken cancellationToken, Boolean continueOnCapturedContext)
+   at Polly.Wrap.AsyncPolicyWrapEngine.<>c__DisplayClass3_0`1.<<ImplementationAsync>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Polly.Retry.AsyncRetryEngine.ImplementationAsync[TResult](Func`3 action, Context context, CancellationToken cancellationToken, ExceptionPredicates shouldRetryExceptionPredicates, ResultPredicates`1 shouldRetryResultPredicates, Func`5 onRetryAsync, Int32 permittedRetryCount, IEnumerable`1 sleepDurationsEnumerable, Func`4 sleepDurationProvider, Boolean continueOnCapturedContext)
+   at Polly.AsyncPolicy.ExecuteAsync[TResult](Func`3 action, Context context, CancellationToken cancellationToken, Boolean continueOnCapturedContext)
+   at Polly.Wrap.AsyncPolicyWrapEngine.ImplementationAsync[TResult](Func`3 func, Context context, CancellationToken cancellationToken, Boolean continueOnCapturedContext, IAsyncPolicy outerPolicy, IAsyncPolicy innerPolicy)
+   at Polly.AsyncPolicy.ExecuteAsync[TResult](Func`3 action, Context context, CancellationToken cancellationToken, Boolean continueOnCapturedContext)
+   at Polly.Wrap.AsyncPolicyWrapEngine.<>c__DisplayClass3_0`1.<<ImplementationAsync>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Polly.Bulkhead.AsyncBulkheadEngine.ImplementationAsync[TResult](Func`3 action, Context context, Func`2 onBulkheadRejectedAsync, SemaphoreSlim maxParallelizationSemaphore, SemaphoreSlim maxQueuedActionsSemaphore, CancellationToken cancellationToken, Boolean continueOnCapturedContext)
+   at Polly.AsyncPolicy.ExecuteAsync[TResult](Func`3 action, Context context, CancellationToken cancellationToken, Boolean continueOnCapturedContext)
+   at Polly.Wrap.AsyncPolicyWrapEngine.ImplementationAsync[TResult](Func`3 func, Context context, CancellationToken cancellationToken, Boolean continueOnCapturedContext, IAsyncPolicy outerPolicy, IAsyncPolicy innerPolicy)
+   at Polly.AsyncPolicy.ExecuteAsync[TResult](Func`3 action, Context context, CancellationToken cancellationToken, Boolean continueOnCapturedContext)
+   at Polly.Wrap.AsyncPolicyWrapEngine.<>c__DisplayClass3_0`1.<<ImplementationAsync>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Polly.Caching.AsyncCacheEngine.ImplementationAsync[TResult](IAsyncCacheProvider`1 cacheProvider, ITtlStrategy`1 ttlStrategy, Func`2 cacheKeyStrategy, Func`3 action, Context context, CancellationToken cancellationToken, Boolean continueOnCapturedContext, Action`2 onCacheGet, Action`2 onCacheMiss, Action`2 onCachePut, Action`3 onCacheGetError, Action`3 onCachePutError)
+   at Polly.AsyncPolicy.ExecuteAsync[TResult](Func`3 action, Context context, CancellationToken cancellationToken, Boolean continueOnCapturedContext)
+   at Polly.Wrap.AsyncPolicyWrapEngine.ImplementationAsync[TResult](Func`3 func, Context context, CancellationToken cancellationToken, Boolean continueOnCapturedContext, IAsyncPolicy outerPolicy, IAsyncPolicy innerPolicy)
+   at Polly.AsyncPolicy.ExecuteAsync[TResult](Func`3 action, Context context, CancellationToken cancellationToken, Boolean continueOnCapturedContext)
+   at BililiveRecorder.Core.Api.PolicyWrappedApiClient`1.GetDanmakuServerAsync(Int32 roomid) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\PolicyWrappedApiClient.cs:line 23
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuClient.ConnectAsync(Int32 roomId, DanmakuTransportMode transportMode, String bindAddress, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuClient.cs:line 84
+   at BililiveRecorder.Core.Room.<>c__DisplayClass106_0.<<StartDamakuConnection>b__0>d.MoveNext() in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Room.cs:line 436
+[19:34:44 INF (BililiveRecorder.Core.Recording.StandardRecordTask)] [987654321] 开始接收直播流
+[19:34:45 DBG (BililiveRecorder.Core.Recording.StandardRecordTask)] [987654321] 修复逻辑输出 ["(OnMetaData,C): 收到了 onMetaData"]
+[19:34:46 INF (BililiveRecorder.Core.Recording.StandardRecordTask)] [987654321] 新建录制文件 C:\Users\kglpl\Desktop\BiliRecorder\project\prototypes\lifecycle\runs\2026-11-28T11-34-29-284Z\graceful\output\987654321-LifecycleMock\录制-987654321-20261128-193446-325-Synthetic lifecycle stream.flv
+[19:34:53 WRN (BililiveRecorder.Core.Room)] [987654321] 连接弹幕服务器时出错
+System.Net.Http.HttpRequestException: Response status code does not indicate success: 404 (Not Found).
+   at System.Net.Http.HttpResponseMessage.EnsureSuccessStatusCode()
+   at BililiveRecorder.Core.Api.Http.HttpApiClient.FetchAsTextAsync(String url) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Http\HttpApiClient.cs:line 159
+   at BililiveRecorder.Core.Api.Http.HttpApiClient.FetchAsync[T](String url) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Http\HttpApiClient.cs:line 166
+   at BililiveRecorder.Core.Api.Http.HttpApiClient.GetDanmakuServerAsync(Int32 roomid) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Http\HttpApiClient.cs:line 250
+   at Polly.CircuitBreaker.AsyncCircuitBreakerPolicy.<>c__DisplayClass8_0`1.<<ImplementationAsync>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Polly.CircuitBreaker.AsyncCircuitBreakerEngine.ImplementationAsync[TResult](Func`3 action, Context context, CancellationToken cancellationToken, Boolean continueOnCapturedContext, ExceptionPredicates shouldHandleExceptionPredicates, ResultPredicates`1 shouldHandleResultPredicates, ICircuitController`1 breakerController)
+   at Polly.CircuitBreaker.AsyncCircuitBreakerPolicy.ImplementationAsync[TResult](Func`3 action, Context context, CancellationToken cancellationToken, Boolean continueOnCapturedContext)
+   at Polly.AsyncPolicy.ExecuteAsync[TResult](Func`3 action, Context context, CancellationToken cancellationToken, Boolean continueOnCapturedContext)
+   at Polly.Wrap.AsyncPolicyWrapEngine.<>c__DisplayClass3_0`1.<<ImplementationAsync>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Polly.CircuitBreaker.AsyncCircuitBreakerPolicy.<>c__DisplayClass8_0`1.<<ImplementationAsync>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Polly.CircuitBreaker.AsyncCircuitBreakerEngine.ImplementationAsync[TResult](Func`3 action, Context context, CancellationToken cancellationToken, Boolean continueOnCapturedContext, ExceptionPredicates shouldHandleExceptionPredicates, ResultPredicates`1 shouldHandleResultPredicates, ICircuitController`1 breakerController)
+   at Polly.CircuitBreaker.AsyncCircuitBreakerPolicy.ImplementationAsync[TResult](Func`3 action, Context context, CancellationToken cancellationToken, Boolean continueOnCapturedContext)
+   at Polly.AsyncPolicy.ExecuteAsync[TResult](Func`3 action, Context context, CancellationToken cancellationToken, Boolean continueOnCapturedContext)
+   at Polly.Wrap.AsyncPolicyWrapEngine.ImplementationAsync[TResult](Func`3 func, Context context, CancellationToken cancellationToken, Boolean continueOnCapturedContext, IAsyncPolicy outerPolicy, IAsyncPolicy innerPolicy)
+   at Polly.AsyncPolicy.ExecuteAsync[TResult](Func`3 action, Context context, CancellationToken cancellationToken, Boolean continueOnCapturedContext)
+   at Polly.Wrap.AsyncPolicyWrapEngine.<>c__DisplayClass3_0`1.<<ImplementationAsync>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Polly.Retry.AsyncRetryEngine.ImplementationAsync[TResult](Func`3 action, Context context, CancellationToken cancellationToken, ExceptionPredicates shouldRetryExceptionPredicates, ResultPredicates`1 shouldRetryResultPredicates, Func`5 onRetryAsync, Int32 permittedRetryCount, IEnumerable`1 sleepDurationsEnumerable, Func`4 sleepDurationProvider, Boolean continueOnCapturedContext)
+   at Polly.AsyncPolicy.ExecuteAsync[TResult](Func`3 action, Context context, CancellationToken cancellationToken, Boolean continueOnCapturedContext)
+   at Polly.Wrap.AsyncPolicyWrapEngine.ImplementationAsync[TResult](Func`3 func, Context context, CancellationToken cancellationToken, Boolean continueOnCapturedContext, IAsyncPolicy outerPolicy, IAsyncPolicy innerPolicy)
+   at Polly.AsyncPolicy.ExecuteAsync[TResult](Func`3 action, Context context, CancellationToken cancellationToken, Boolean continueOnCapturedContext)
+   at Polly.Wrap.AsyncPolicyWrapEngine.<>c__DisplayClass3_0`1.<<ImplementationAsync>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Polly.Bulkhead.AsyncBulkheadEngine.ImplementationAsync[TResult](Func`3 action, Context context, Func`2 onBulkheadRejectedAsync, SemaphoreSlim maxParallelizationSemaphore, SemaphoreSlim maxQueuedActionsSemaphore, CancellationToken cancellationToken, Boolean continueOnCapturedContext)
+   at Polly.AsyncPolicy.ExecuteAsync[TResult](Func`3 action, Context context, CancellationToken cancellationToken, Boolean continueOnCapturedContext)
+   at Polly.Wrap.AsyncPolicyWrapEngine.ImplementationAsync[TResult](Func`3 func, Context context, CancellationToken cancellationToken, Boolean continueOnCapturedContext, IAsyncPolicy outerPolicy, IAsyncPolicy innerPolicy)
+   at Polly.AsyncPolicy.ExecuteAsync[TResult](Func`3 action, Context context, CancellationToken cancellationToken, Boolean continueOnCapturedContext)
+   at Polly.Wrap.AsyncPolicyWrapEngine.<>c__DisplayClass3_0`1.<<ImplementationAsync>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Polly.Caching.AsyncCacheEngine.ImplementationAsync[TResult](IAsyncCacheProvider`1 cacheProvider, ITtlStrategy`1 ttlStrategy, Func`2 cacheKeyStrategy, Func`3 action, Context context, CancellationToken cancellationToken, Boolean continueOnCapturedContext, Action`2 onCacheGet, Action`2 onCacheMiss, Action`2 onCachePut, Action`3 onCacheGetError, Action`3 onCachePutError)
+   at Polly.AsyncPolicy.ExecuteAsync[TResult](Func`3 action, Context context, CancellationToken cancellationToken, Boolean continueOnCapturedContext)
+   at Polly.Wrap.AsyncPolicyWrapEngine.ImplementationAsync[TResult](Func`3 func, Context context, CancellationToken cancellationToken, Boolean continueOnCapturedContext, IAsyncPolicy outerPolicy, IAsyncPolicy innerPolicy)
+   at Polly.AsyncPolicy.ExecuteAsync[TResult](Func`3 action, Context context, CancellationToken cancellationToken, Boolean continueOnCapturedContext)
+   at BililiveRecorder.Core.Api.PolicyWrappedApiClient`1.GetDanmakuServerAsync(Int32 roomid) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\PolicyWrappedApiClient.cs:line 23
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuClient.ConnectAsync(Int32 roomId, DanmakuTransportMode transportMode, String bindAddress, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuClient.cs:line 84
+   at BililiveRecorder.Core.Room.<>c__DisplayClass106_0.<<StartDamakuConnection>b__0>d.MoveNext() in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Room.cs:line 436
+[19:35:02 WRN (BililiveRecorder.Core.Room)] [987654321] 连接弹幕服务器时出错
+System.Net.Http.HttpRequestException: Response status code does not indicate success: 404 (Not Found).
+   at System.Net.Http.HttpResponseMessage.EnsureSuccessStatusCode()
+   at BililiveRecorder.Core.Api.Http.HttpApiClient.FetchAsTextAsync(String url) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Http\HttpApiClient.cs:line 159
+   at BililiveRecorder.Core.Api.Http.HttpApiClient.FetchAsync[T](String url) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Http\HttpApiClient.cs:line 166
+   at BililiveRecorder.Core.Api.Http.HttpApiClient.GetDanmakuServerAsync(Int32 roomid) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Http\HttpApiClient.cs:line 250
+   at Polly.CircuitBreaker.AsyncCircuitBreakerPolicy.<>c__DisplayClass8_0`1.<<ImplementationAsync>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Polly.CircuitBreaker.AsyncCircuitBreakerEngine.ImplementationAsync[TResult](Func`3 action, Context context, CancellationToken cancellationToken, Boolean continueOnCapturedContext, ExceptionPredicates shouldHandleExceptionPredicates, ResultPredicates`1 shouldHandleResultPredicates, ICircuitController`1 breakerController)
+   at Polly.CircuitBreaker.AsyncCircuitBreakerPolicy.ImplementationAsync[TResult](Func`3 action, Context context, CancellationToken cancellationToken, Boolean continueOnCapturedContext)
+   at Polly.AsyncPolicy.ExecuteAsync[TResult](Func`3 action, Context context, CancellationToken cancellationToken, Boolean continueOnCapturedContext)
+   at Polly.Wrap.AsyncPolicyWrapEngine.<>c__DisplayClass3_0`1.<<ImplementationAsync>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Polly.CircuitBreaker.AsyncCircuitBreakerPolicy.<>c__DisplayClass8_0`1.<<ImplementationAsync>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Polly.CircuitBreaker.AsyncCircuitBreakerEngine.ImplementationAsync[TResult](Func`3 action, Context context, CancellationToken cancellationToken, Boolean continueOnCapturedContext, ExceptionPredicates shouldHandleExceptionPredicates, ResultPredicates`1 shouldHandleResultPredicates, ICircuitController`1 breakerController)
+   at Polly.CircuitBreaker.AsyncCircuitBreakerPolicy.ImplementationAsync[TResult](Func`3 action, Context context, CancellationToken cancellationToken, Boolean continueOnCapturedContext)
+   at Polly.AsyncPolicy.ExecuteAsync[TResult](Func`3 action, Context context, CancellationToken cancellationToken, Boolean continueOnCapturedContext)
+   at Polly.Wrap.AsyncPolicyWrapEngine.ImplementationAsync[TResult](Func`3 func, Context context, CancellationToken cancellationToken, Boolean continueOnCapturedContext, IAsyncPolicy outerPolicy, IAsyncPolicy innerPolicy)
+   at Polly.AsyncPolicy.ExecuteAsync[TResult](Func`3 action, Context context, CancellationToken cancellationToken, Boolean continueOnCapturedContext)
+   at Polly.Wrap.AsyncPolicyWrapEngine.<>c__DisplayClass3_0`1.<<ImplementationAsync>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Polly.Retry.AsyncRetryEngine.ImplementationAsync[TResult](Func`3 action, Context context, CancellationToken cancellationToken, ExceptionPredicates shouldRetryExceptionPredicates, ResultPredicates`1 shouldRetryResultPredicates, Func`5 onRetryAsync, Int32 permittedRetryCount, IEnumerable`1 sleepDurationsEnumerable, Func`4 sleepDurationProvider, Boolean continueOnCapturedContext)
+   at Polly.AsyncPolicy.ExecuteAsync[TResult](Func`3 action, Context context, CancellationToken cancellationToken, Boolean continueOnCapturedContext)
+   at Polly.Wrap.AsyncPolicyWrapEngine.ImplementationAsync[TResult](Func`3 func, Context context, CancellationToken cancellationToken, Boolean continueOnCapturedContext, IAsyncPolicy outerPolicy, IAsyncPolicy innerPolicy)
+   at Polly.AsyncPolicy.ExecuteAsync[TResult](Func`3 action, Context context, CancellationToken cancellationToken, Boolean continueOnCapturedContext)
+   at Polly.Wrap.AsyncPolicyWrapEngine.<>c__DisplayClass3_0`1.<<ImplementationAsync>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Polly.Bulkhead.AsyncBulkheadEngine.ImplementationAsync[TResult](Func`3 action, Context context, Func`2 onBulkheadRejectedAsync, SemaphoreSlim maxParallelizationSemaphore, SemaphoreSlim maxQueuedActionsSemaphore, CancellationToken cancellationToken, Boolean continueOnCapturedContext)
+   at Polly.AsyncPolicy.ExecuteAsync[TResult](Func`3 action, Context context, CancellationToken cancellationToken, Boolean continueOnCapturedContext)
+   at Polly.Wrap.AsyncPolicyWrapEngine.ImplementationAsync[TResult](Func`3 func, Context context, CancellationToken cancellationToken, Boolean continueOnCapturedContext, IAsyncPolicy outerPolicy, IAsyncPolicy innerPolicy)
+   at Polly.AsyncPolicy.ExecuteAsync[TResult](Func`3 action, Context context, CancellationToken cancellationToken, Boolean continueOnCapturedContext)
+   at Polly.Wrap.AsyncPolicyWrapEngine.<>c__DisplayClass3_0`1.<<ImplementationAsync>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Polly.Caching.AsyncCacheEngine.ImplementationAsync[TResult](IAsyncCacheProvider`1 cacheProvider, ITtlStrategy`1 ttlStrategy, Func`2 cacheKeyStrategy, Func`3 action, Context context, CancellationToken cancellationToken, Boolean continueOnCapturedContext, Action`2 onCacheGet, Action`2 onCacheMiss, Action`2 onCachePut, Action`3 onCacheGetError, Action`3 onCachePutError)
+   at Polly.AsyncPolicy.ExecuteAsync[TResult](Func`3 action, Context context, CancellationToken cancellationToken, Boolean continueOnCapturedContext)
+   at Polly.Wrap.AsyncPolicyWrapEngine.ImplementationAsync[TResult](Func`3 func, Context context, CancellationToken cancellationToken, Boolean continueOnCapturedContext, IAsyncPolicy outerPolicy, IAsyncPolicy innerPolicy)
+   at Polly.AsyncPolicy.ExecuteAsync[TResult](Func`3 action, Context context, CancellationToken cancellationToken, Boolean continueOnCapturedContext)
+   at BililiveRecorder.Core.Api.PolicyWrappedApiClient`1.GetDanmakuServerAsync(Int32 roomid) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\PolicyWrappedApiClient.cs:line 23
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuClient.ConnectAsync(Int32 roomId, DanmakuTransportMode transportMode, String bindAddress, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuClient.cs:line 84
+   at BililiveRecorder.Core.Room.<>c__DisplayClass106_0.<<StartDamakuConnection>b__0>d.MoveNext() in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Room.cs:line 436

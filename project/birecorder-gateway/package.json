@@ -10,7 +10,7 @@
     "check": "node scripts/check.mjs",
     "start": "node gateway.js",
     "test": "node test/selftest.js",
-    "test:unit": "node --test test/file-index.test.mjs test/security.test.mjs"
+    "test:unit": "node --test test/file-index.test.mjs test/security.test.mjs test/file-ops.test.mjs test/websocket-proxy.test.mjs"
   },
   "engines": {
     "node": ">=20"

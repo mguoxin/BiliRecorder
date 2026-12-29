@@ -1,0 +1,7 @@
+适用于 .NET MSBuild 版本 17.8.3+195e7f5a3
+  正在确定要还原的项目…
+  已还原 C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-shell\test-fixtures\MockGateway\MockGateway.csproj (用时 4.95 min)。
+  已还原 C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-shell\BiliRecorder.Shell.csproj (用时 4.95 min)。
+  MockGateway -> C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-shell\test-fixtures\MockGateway\bin\Release\net8.0\win-x64\MockGateway.dll
+  BiliRecorder.Shell -> C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-shell\bin\Release\net8.0-windows\win-x64\BiliRecorder.Shell.dll
+  BiliRecorder.Shell -> C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-installer\.runtime\publish-shell\

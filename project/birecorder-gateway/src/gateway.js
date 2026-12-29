@@ -30,12 +30,12 @@ function defaults() {
     runtimeDir: process.env.BIRECORDER_RUNTIME_DIR ? path.resolve(process.env.BIRECORDER_RUNTIME_DIR) : path.join(gatewayRoot, '.runtime'),
     logDir: process.env.BIRECORDER_LOG_DIR ? path.resolve(process.env.BIRECORDER_LOG_DIR) : path.resolve(gatewayRoot, '../../research/stage-2/logs'),
     staticRoot: path.resolve(gatewayRoot, '../../project/BililiveRecorder/webui/source/dist'),
-    appVersion: '0.5.1',
-    dotnetPath: path.resolve(gatewayRoot, '../../experiments/tools/dotnet/dotnet.exe'),
-    hostDll: path.join(gatewayRoot, 'BackendHost/bin/Release/net8.0/BackendHost.dll'),
+    appVersion: '0.8.3',
+    dotnetPath: process.env.BILIRECORDER_DOTNET ? path.resolve(process.env.BILIRECORDER_DOTNET) : path.resolve(gatewayRoot, '../../experiments/tools/dotnet/dotnet.exe'),
+    hostDll: path.join(gatewayRoot, 'BackendHost/bin/Release/net10.0/BackendHost.dll'),
     mediaCliPath: path.resolve(gatewayRoot, '../birecorder-media/media-cli.mjs'),
     ffmpegPath: path.resolve(gatewayRoot, '../runtime/ffmpeg/ffmpeg.exe'),
-    cliDll: path.resolve(gatewayRoot, '../../project/BililiveRecorder/BililiveRecorder.Cli/bin/Debug/net8.0/BililiveRecorder.Cli.dll'),
+    cliDll: path.resolve(gatewayRoot, '../../project/BililiveRecorder/BililiveRecorder.Cli/bin/Release/net10.0/BililiveRecorder.Cli.dll'),
     startupTimeoutMs: 30_000,
     gracefulTimeoutMs: 25_000,
     maxBodyBytes: 1024 * 1024,
@@ -127,6 +127,7 @@ export async function createGateway(options = {}) {
   let controlWritten = false;
   let backendRestartTimer;
   const backendRestartTimes = [];
+  const sseResponses = new Set();
   const upgradeSockets = new Set();
   const backendStartOptions = {
     root: gatewayRoot, runtimeDir, logDir, logger, gatewayPid: process.pid,
@@ -139,6 +140,7 @@ export async function createGateway(options = {}) {
 
   const cleanup = async () => {
     clearInterval(sweepTimer);
+    if (uiAdapter) await uiAdapter.close().catch(() => {});
     if (sessionWritten) await removeSessionIfOwned(sessionPath, process.pid).catch(() => {});
     if (controlWritten) await removeControlIfOwned(controlPath, process.pid).catch(() => {});
     await lock.release().catch(() => {});
@@ -174,7 +176,7 @@ export async function createGateway(options = {}) {
 
     uiAdapter = new UiAdapter({
       backend, runtimeDir, appVersion: config.appVersion, maxResponseBytes: config.maxResponseBytes,
-      mediaCliPath: config.mediaCliPath, ffmpegPath: config.ffmpegPath, repairMedia,
+      mediaCliPath: config.mediaCliPath, ffmpegPath: config.ffmpegPath, repairMedia, logger,
       fileOps: config.fileOps || new BackendHostFileOps({
         backendHostPath: path.resolve(config.hostExe || config.hostDll.replace(/\.dll$/i, '.exe')),
       }),
@@ -460,6 +462,51 @@ export async function createGateway(options = {}) {
             return;
           }
           const sameOriginFetch = requestOrigin === undefined && req.headers['sec-fetch-site'] === 'same-origin';
+          if (pathname === '/api/v1/events' && req.method === 'GET') {
+            const cookieHeader = String(req.headers.cookie || '');
+            const cookieToken = cookieHeader.split(';').map(part => part.trim()).find(part => part.startsWith('brec_ws='))?.slice('brec_ws='.length) || '';
+            const suppliedToken = String(req.headers['x-brec-token'] || '') || decodeURIComponent(cookieToken);
+            if ((requestOrigin !== `http://127.0.0.1:${port}` && !sameOriginFetch) || !safeEqual(suppliedToken, token)) {
+              sendJson(req, res, 401, { error: 'unauthorized' });
+              return;
+            }
+            if (activeWebSockets >= config.maxWebSockets) {
+              sendJson(req, res, 503, { error: 'too many event streams' });
+              return;
+            }
+            activeWebSockets += 1;
+            res.writeHead(200, {
+              ...baseHeaders(requestOrigin),
+              'content-type': 'text/event-stream; charset=utf-8',
+              'cache-control': 'no-store, no-transform',
+              'x-accel-buffering': 'no',
+              connection: 'keep-alive',
+            });
+            res.write(': connected\n\n');
+            let closed = false;
+            const unsubscribe = uiAdapter.product.subscribe(event => {
+              if (closed) return;
+              try { res.write(`event: ${event.type}\ndata: ${JSON.stringify(event)}\n\n`); } catch { /* stream closed */ }
+            });
+            const heartbeat = setInterval(() => {
+              if (!closed) { try { res.write(': heartbeat\n\n'); } catch { /* stream closed */ } }
+            }, 15_000);
+            heartbeat.unref?.();
+            const finish = () => {
+              if (closed) return;
+              closed = true;
+              clearInterval(heartbeat);
+              unsubscribe?.();
+              sseResponses.delete(res);
+              activeWebSockets = Math.max(0, activeWebSockets - 1);
+              try { res.end(); } catch { /* already ended */ }
+            };
+            sseResponses.add(res);
+            req.once('close', finish);
+            res.once('close', finish);
+            logger.log('sse-connected');
+            return;
+          }
           if ((requestOrigin !== `http://127.0.0.1:${port}` && !sameOriginFetch) || !safeEqual(req.headers['x-brec-token'], token)) {
             sendJson(req, res, 401, { error: 'unauthorized' });
             logger.log('request-rejected', { reason: requestOrigin || sameOriginFetch ? 'token' : 'origin-required', method: req.method, path: pathname });
@@ -475,6 +522,27 @@ export async function createGateway(options = {}) {
           if (body.length) {
             try { parsedBody = JSON.parse(body.toString('utf8')); }
             catch { throw Object.assign(new Error('invalid JSON body'), { statusCode: 400 }); }
+          }
+          if (pathname === '/api/v1/credentials') {
+            const requestId = randomSecret(6);
+            if (req.method === 'GET') {
+              sendJson(req, res, 200, { data: await credentialStore.status(), meta: { requestId } });
+              return;
+            }
+            if (req.method === 'PUT') {
+              const status = await credentialStore.save(parsedBody?.cookie);
+              sendJson(req, res, 200, { data: status, meta: { requestId } });
+              logger.log('credential-saved', { restartRequired: true });
+              return;
+            }
+            if (req.method === 'DELETE') {
+              const status = await credentialStore.clear();
+              sendJson(req, res, 200, { data: status, meta: { requestId } });
+              logger.log('credential-cleared', { restartRequired: true });
+              return;
+            }
+            sendJson(req, res, 405, { error: { code: 'METHOD_NOT_ALLOWED', message: '请求方法不受支持。', requestId } });
+            return;
           }
           if (pathname === '/api/credentials') {
             if (req.method === 'GET') {
@@ -496,6 +564,19 @@ export async function createGateway(options = {}) {
           }
           const adapted = await uiAdapter.handle(req, pathname, requestUrl.searchParams, parsedBody);
           if (adapted) {
+            if (adapted.binary) {
+              const body = adapted.body || Buffer.alloc(0);
+              res.writeHead(adapted.status, {
+                'Content-Type': adapted.contentType || 'application/octet-stream',
+                'Content-Length': body.length,
+                'Cache-Control': 'private, max-age=60, must-revalidate',
+                'X-Content-Type-Options': 'nosniff',
+                ...(adapted.etag ? { ETag: `"${adapted.etag}"` } : {}),
+              });
+              res.end(body);
+              logger.log('ui-adapter', { method: req.method, path: pathname, status: adapted.status, durationMs: Date.now() - started });
+              return;
+            }
             if (pathname === '/api/snapshot') adapted.value.credentials = await credentialStore.status();
             sendJson(req, res, adapted.status, adapted.value);
             logger.log('ui-adapter', { method: req.method, path: pathname, status: adapted.status, durationMs: Date.now() - started });
@@ -513,7 +594,14 @@ export async function createGateway(options = {}) {
           }
           await readRequestBody(req, 4096);
           sendJson(req, res, 200, { ok: true });
-          setImmediate(() => closeGateway('http-shutdown'));
+          setImmediate(() => {
+            if (typeof config.onHttpShutdown === 'function') {
+              try { config.onHttpShutdown(); }
+              catch { closeGateway('http-shutdown').catch(() => {}); }
+            } else {
+              closeGateway('http-shutdown').catch(() => {});
+            }
+          });
           return;
         }
 
@@ -588,7 +676,7 @@ export async function createGateway(options = {}) {
     sessionWritten = true;
     logger.log('gateway-ready', { port, gatewayPid: process.pid, backendPid: backend.backendPid, sessionAcl: session.acl.platform, controlAcl: control.acl.platform });
 
-    const closeGateway = async reason => {
+    async function closeGateway(reason) {
       if (closePromise) return closePromise;
       closing = true;
       if (backendRestartTimer) clearTimeout(backendRestartTimer);
@@ -604,6 +692,8 @@ export async function createGateway(options = {}) {
           new Promise(resolve => setTimeout(resolve, 3000)),
         ]);
         const serverClosed = new Promise(resolve => server.close(() => resolve()));
+        for (const sse of sseResponses) { try { sse.end(); } catch { /* ignore */ } }
+        sseResponses.clear();
         await Promise.race([serverClosed, new Promise(resolve => setTimeout(resolve, 5000))]);
         if (backend.kind === 'hosted' && reason !== 'backend-host-exit') {
           try {
@@ -624,7 +714,7 @@ export async function createGateway(options = {}) {
         await cleanup();
       })();
       return closePromise;
-    };
+    }
 
     attachBackendMonitor(backend);
     if (backend.kind === 'hosted' && (backend.host.exitCode !== null || backend.host.signalCode !== null)) {

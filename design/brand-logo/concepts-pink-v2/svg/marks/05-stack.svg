@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <mask id="stack-back" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+      <rect x="0" y="0" width="1024" height="1024" fill="white"/>
+      <rect x="214" y="350" width="470" height="340" rx="80" fill="black"/>
+    </mask>
+  </defs>
+  <g mask="url(#stack-back)">
+    <rect x="356" y="190" width="400" height="282" rx="72" fill="none"
+          stroke="#C9CFDB" stroke-width="48"/>
+  </g>
+  <rect x="214" y="350" width="470" height="340" rx="80" fill="none"
+        stroke="#FB7299" stroke-width="56"/>
+  <circle cx="449" cy="486" r="72" fill="#FFFFFF"/>
+  <circle cx="449" cy="486" r="46" fill="#E84A74"/>
+  <rect x="300" y="606" width="298" height="28" rx="14" fill="#E2E6EF"/>
+  <rect x="300" y="606" width="172" height="28" rx="14" fill="#FB7299"/>
+</svg>

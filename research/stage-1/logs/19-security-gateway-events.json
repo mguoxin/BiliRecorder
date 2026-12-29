@@ -1,0 +1,191 @@
+[
+  {
+    "time": "2026-11-28T11:44:28.922Z",
+    "name": "backend-start",
+    "pid": 23000,
+    "port": 3412
+  },
+  {
+    "time": "2026-11-28T11:44:28.929Z",
+    "name": "gateway-listen",
+    "port": 3413,
+    "origin": "http://127.0.0.1:3413"
+  },
+  {
+    "time": "2026-11-28T11:44:29.731Z",
+    "name": "request",
+    "method": "GET",
+    "path": "/ui/",
+    "origin": null,
+    "hasToken": false,
+    "hasCsrf": false
+  },
+  {
+    "time": "2026-11-28T11:44:29.797Z",
+    "name": "request",
+    "method": "GET",
+    "path": "/assets/index-CZt3ZwRS.js",
+    "origin": "http://127.0.0.1:3413",
+    "hasToken": false,
+    "hasCsrf": false
+  },
+  {
+    "time": "2026-11-28T11:44:29.799Z",
+    "name": "request",
+    "method": "GET",
+    "path": "/assets/is-browser-D-i7FcU5.js",
+    "origin": "http://127.0.0.1:3413",
+    "hasToken": false,
+    "hasCsrf": false
+  },
+  {
+    "time": "2026-11-28T11:44:29.800Z",
+    "name": "request",
+    "method": "GET",
+    "path": "/assets/Button-CkIripCS.js",
+    "origin": "http://127.0.0.1:3413",
+    "hasToken": false,
+    "hasCsrf": false
+  },
+  {
+    "time": "2026-11-28T11:44:29.801Z",
+    "name": "request",
+    "method": "GET",
+    "path": "/assets/get-slot-DVcd6PYC.js",
+    "origin": "http://127.0.0.1:3413",
+    "hasToken": false,
+    "hasCsrf": false
+  },
+  {
+    "time": "2026-11-28T11:44:29.801Z",
+    "name": "request",
+    "method": "GET",
+    "path": "/assets/index-CLNpOYP6.css",
+    "origin": "http://127.0.0.1:3413",
+    "hasToken": false,
+    "hasCsrf": false
+  },
+  {
+    "time": "2026-11-28T11:44:29.807Z",
+    "name": "request",
+    "method": "GET",
+    "path": "/favicon.ico",
+    "origin": null,
+    "hasToken": false,
+    "hasCsrf": false
+  },
+  {
+    "time": "2026-11-28T11:44:30.079Z",
+    "name": "backend-ready",
+    "pid": 23000,
+    "port": 3412
+  },
+  {
+    "time": "2026-11-28T11:44:30.935Z",
+    "name": "request",
+    "method": "GET",
+    "path": "/api/version",
+    "origin": null,
+    "hasToken": true,
+    "hasCsrf": true
+  },
+  {
+    "time": "2026-11-28T11:44:31.140Z",
+    "name": "request",
+    "method": "GET",
+    "path": "/ui/",
+    "origin": null,
+    "hasToken": false,
+    "hasCsrf": false
+  },
+  {
+    "time": "2026-11-28T11:44:32.032Z",
+    "name": "request",
+    "method": "GET",
+    "path": "/api/version",
+    "origin": null,
+    "hasToken": true,
+    "hasCsrf": false
+  },
+  {
+    "time": "2026-11-28T11:44:32.140Z",
+    "name": "request",
+    "method": "GET",
+    "path": "/ui/",
+    "origin": null,
+    "hasToken": false,
+    "hasCsrf": false
+  },
+  {
+    "time": "2026-11-28T11:44:32.193Z",
+    "name": "request",
+    "method": "GET",
+    "path": "/assets/index-CZt3ZwRS.js",
+    "origin": "http://127.0.0.1:3413",
+    "hasToken": false,
+    "hasCsrf": false
+  },
+  {
+    "time": "2026-11-28T11:44:32.193Z",
+    "name": "request",
+    "method": "GET",
+    "path": "/assets/is-browser-D-i7FcU5.js",
+    "origin": "http://127.0.0.1:3413",
+    "hasToken": false,
+    "hasCsrf": false
+  },
+  {
+    "time": "2026-11-28T11:44:32.194Z",
+    "name": "request",
+    "method": "GET",
+    "path": "/assets/Button-CkIripCS.js",
+    "origin": "http://127.0.0.1:3413",
+    "hasToken": false,
+    "hasCsrf": false
+  },
+  {
+    "time": "2026-11-28T11:44:32.194Z",
+    "name": "request",
+    "method": "GET",
+    "path": "/assets/get-slot-DVcd6PYC.js",
+    "origin": "http://127.0.0.1:3413",
+    "hasToken": false,
+    "hasCsrf": false
+  },
+  {
+    "time": "2026-11-28T11:44:32.195Z",
+    "name": "request",
+    "method": "GET",
+    "path": "/assets/index-CLNpOYP6.css",
+    "origin": "http://127.0.0.1:3413",
+    "hasToken": false,
+    "hasCsrf": false
+  },
+  {
+    "time": "2026-11-28T11:44:32.201Z",
+    "name": "request",
+    "method": "GET",
+    "path": "/favicon.ico",
+    "origin": null,
+    "hasToken": false,
+    "hasCsrf": false
+  },
+  {
+    "time": "2026-11-28T11:44:33.337Z",
+    "name": "request",
+    "method": "GET",
+    "path": "/api/version",
+    "origin": null,
+    "hasToken": true,
+    "hasCsrf": true
+  },
+  {
+    "time": "2026-11-28T11:44:33.634Z",
+    "name": "request",
+    "method": "POST",
+    "path": "/__shutdown",
+    "origin": null,
+    "hasToken": true,
+    "hasCsrf": true
+  }
+]

@@ -1,0 +1,35 @@
+{
+  "status": "FAIL",
+  "scope": "0.4.1 isolated recording fault injection",
+  "realBilibiliVerified": false,
+  "realBilibiliStatus": "WAITING_FOR_USER_AUTHORIZATION",
+  "startedAt": "2026-11-29T14:38:28.528Z",
+  "finishedAt": "2026-11-29T14:39:48.991Z",
+  "checks": [
+    {
+      "name": "core-kill-recovery-and-duplicate-start",
+      "status": "PASS",
+      "detail": "Core killed; gateway restarted it, recording resumed, duplicate shell was rejected",
+      "data": {
+        "previousBackendPid": 47596,
+        "backendPid": 39752
+      }
+    },
+    {
+      "name": "gateway-crash-recovery",
+      "status": "PASS",
+      "detail": "Gateway killed; shell restarted it, old backend cleaned up, recording resumed",
+      "data": {
+        "previousGatewayPid": 49696,
+        "gatewayPid": 12252,
+        "previousBackendPid": 48296,
+        "backendPid": 31552
+      }
+    },
+    {
+      "name": "fault-suite",
+      "status": "FAIL",
+      "detail": "AssertionError [ERR_ASSERTION]: FLV did not grow: 469738 -> 469738\n    at waitForGrowth (file:///C:/Users/kglpl/Desktop/BiliRecorder/tests/stage-4/reliability/harness.mjs:150:10)\n    at async file:///C:/Users/kglpl/Desktop/BiliRecorder/tests/stage-4/reliability/run-faults.mjs:124:5\n    at async scenario (file:///C:/Users/kglpl/Desktop/BiliRecorder/tests/stage-4/reliability/run-faults.mjs:56:5)\n    at async file:///C:/Users/kglpl/Desktop/BiliRecorder/tests/stage-4/reliability/run-faults.mjs:115:3"
+    }
+  ]
+}

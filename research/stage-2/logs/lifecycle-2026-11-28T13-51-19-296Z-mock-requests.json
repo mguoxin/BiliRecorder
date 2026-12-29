@@ -1,0 +1,104 @@
+[
+  {
+    "at": "2026-11-28T13:51:33.477Z",
+    "method": "GET",
+    "path": "/x/web-interface/nav",
+    "query": ""
+  },
+  {
+    "at": "2026-11-28T13:51:33.514Z",
+    "method": "GET",
+    "path": "/xlive/web-room/v1/index/getInfoByRoom",
+    "query": "?room_id=987654321&web_location=444.8&w_rid=619c14a7bd0663e8f05cee4842198d82&wts=1795873893"
+  },
+  {
+    "at": "2026-11-28T13:51:33.643Z",
+    "method": "GET",
+    "path": "/xlive/web-room/v1/index/getInfoByRoom",
+    "query": "?room_id=987654321&web_location=444.8&w_rid=619c14a7bd0663e8f05cee4842198d82&wts=1795873893"
+  },
+  {
+    "at": "2026-11-28T13:51:33.651Z",
+    "method": "GET",
+    "path": "/xlive/web-room/v1/index/getDanmuInfo",
+    "query": "?id=987654321&type=0&web_location=444.8&w_rid=d0c5e93359dd8b770f7ce1af9ed1b7b1&wts=1795873893"
+  },
+  {
+    "at": "2026-11-28T13:51:33.655Z",
+    "method": "GET",
+    "path": "/xlive/web-room/v2/index/getRoomPlayInfo",
+    "query": "?room_id=987654321&no_playurl=0&mask=1&qn=10000&platform=web&protocol=0,1&format=0,1,2&codec=0,1,2&dolby=5&panorama=1&hdr_type=0,1&web_location=444.8&w_rid=e13cb7dfeae78555274b24c6b161e001&wts=1795873893"
+  },
+  {
+    "at": "2026-11-28T13:51:33.676Z",
+    "method": "GET",
+    "path": "/synthetic.flv",
+    "query": ""
+  },
+  {
+    "at": "2026-11-28T13:51:39.997Z",
+    "method": "GET",
+    "path": "/__pause",
+    "query": ""
+  },
+  {
+    "at": "2026-11-28T13:51:41.817Z",
+    "method": "GET",
+    "path": "/__resume",
+    "query": ""
+  },
+  {
+    "at": "2026-11-28T13:53:35.304Z",
+    "method": "GET",
+    "path": "/xlive/web-room/v1/index/getDanmuInfo",
+    "query": "?id=987654321&type=0&web_location=444.8&w_rid=31ec16f57e57ab4108ce85d40f0d2b15&wts=1795874015"
+  },
+  {
+    "at": "2026-11-28T13:54:33.467Z",
+    "method": "GET",
+    "path": "/xlive/web-room/v1/index/getInfoByRoom",
+    "query": "?room_id=987654321&web_location=444.8&w_rid=02dd5f10b79de6882340fc5fb9971615&wts=1795874073"
+  },
+  {
+    "at": "2026-11-28T13:55:36.878Z",
+    "method": "GET",
+    "path": "/xlive/web-room/v1/index/getDanmuInfo",
+    "query": "?id=987654321&type=0&web_location=444.8&w_rid=7ba3ac821ec913f9b9b740e5aa99b16b&wts=1795874136"
+  },
+  {
+    "at": "2026-11-28T13:56:49.186Z",
+    "method": "GET",
+    "path": "/x/web-interface/nav",
+    "query": ""
+  },
+  {
+    "at": "2026-11-28T13:56:49.217Z",
+    "method": "GET",
+    "path": "/xlive/web-room/v1/index/getInfoByRoom",
+    "query": "?room_id=987654321&web_location=444.8&w_rid=64f4416369f61e975d4b1841e183eef8&wts=1795874209"
+  },
+  {
+    "at": "2026-11-28T13:56:49.336Z",
+    "method": "GET",
+    "path": "/xlive/web-room/v1/index/getInfoByRoom",
+    "query": "?room_id=987654321&web_location=444.8&w_rid=64f4416369f61e975d4b1841e183eef8&wts=1795874209"
+  },
+  {
+    "at": "2026-11-28T13:56:49.343Z",
+    "method": "GET",
+    "path": "/xlive/web-room/v1/index/getDanmuInfo",
+    "query": "?id=987654321&type=0&web_location=444.8&w_rid=93b324628c8e49f8446997478c3911c1&wts=1795874209"
+  },
+  {
+    "at": "2026-11-28T13:56:49.347Z",
+    "method": "GET",
+    "path": "/xlive/web-room/v2/index/getRoomPlayInfo",
+    "query": "?room_id=987654321&no_playurl=0&mask=1&qn=10000&platform=web&protocol=0,1&format=0,1,2&codec=0,1,2&dolby=5&panorama=1&hdr_type=0,1&web_location=444.8&w_rid=3a67a938aa7497d8b03847a2f54814a8&wts=1795874209"
+  },
+  {
+    "at": "2026-11-28T13:56:49.367Z",
+    "method": "GET",
+    "path": "/synthetic.flv",
+    "query": ""
+  }
+]

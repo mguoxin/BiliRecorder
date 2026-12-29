@@ -1,0 +1,19 @@
+The command could not be loaded, possibly because:
+  * You intended to execute a .NET application:
+      The application 'test' does not exist or is not a managed .dll or .exe.
+  * You intended to execute a .NET SDK command:
+      A compatible .NET SDK was not found.
+
+Requested SDK version: 8.0.100
+global.json file: C:\Users\kglpl\Desktop\BiliRecorder\experiments\0b-v2.20.0\global.json
+
+Installed SDKs:
+No .NET SDKs were found.
+
+Install the [8.0.100] .NET SDK or update [C:\Users\kglpl\Desktop\BiliRecorder\experiments\0b-v2.20.0\global.json] to match an installed SDK.
+
+Download a .NET SDK:
+https://aka.ms/dotnet/download
+
+Learn about SDK resolution:
+https://aka.ms/dotnet/sdk-not-found

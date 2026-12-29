@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "C:\Users\kglpl\Desktop\BiliRecorder\project\prototypes\pyside\app.py", line 801, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "C:\Users\kglpl\Desktop\BiliRecorder\project\prototypes\pyside\app.py", line 772, in main
+    window = MainWindow(service)
+             ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kglpl\Desktop\BiliRecorder\project\prototypes\pyside\app.py", line 484, in __init__
+    clear_button.clicked.connect(self.log_box.clear)
+                                 ^^^^^^^^^^^^
+AttributeError: 'MainWindow' object has no attribute 'log_box'

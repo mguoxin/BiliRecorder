@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "scope": "0.4.1 isolated recording fault injection",
+  "realBilibiliVerified": false,
+  "realBilibiliStatus": "WAITING_FOR_USER_AUTHORIZATION",
+  "startedAt": "2026-11-29T14:56:19.902Z",
+  "finishedAt": "2026-11-29T14:58:49.776Z",
+  "checks": [
+    {
+      "name": "core-kill-recovery-and-duplicate-start",
+      "status": "PASS",
+      "detail": "Core killed; gateway restarted it, recording resumed, duplicate shell was rejected",
+      "data": {
+        "previousBackendPid": 47196,
+        "backendPid": 26204
+      }
+    },
+    {
+      "name": "gateway-crash-recovery",
+      "status": "PASS",
+      "detail": "Gateway killed; shell restarted it, old backend cleaned up, recording resumed",
+      "data": {
+        "previousGatewayPid": 44308,
+        "gatewayPid": 46472,
+        "previousBackendPid": 45304,
+        "backendPid": 19368
+      }
+    },
+    {
+      "name": "shell-crash-recovery",
+      "status": "PASS",
+      "detail": "Shell killed; gateway/Core survived and restarted shell adopted the same session",
+      "data": {
+        "gatewayPid": 8432,
+        "backendPid": 3208
+      }
+    },
+    {
+      "name": "chinese-long-path-and-junction",
+      "status": "PASS",
+      "detail": "Recorded under 279-character Chinese path; junction target excluded; media decoded",
+      "data": {
+        "pathLength": 279,
+        "rejectedLinks": 1,
+        "hash": "47d415609cc0d058af10833826847888fc94d471e123b6e0f0347f82cf29743d",
+        "decodeExitCode": 0
+      }
+    },
+    {
+      "name": "acl-write-failure-recovery",
+      "status": "PASS",
+      "detail": "Write-denied recordings directory produced explicit I/O failure without killing gateway; recording recovered after ACL restore"
+    }
+  ]
+}

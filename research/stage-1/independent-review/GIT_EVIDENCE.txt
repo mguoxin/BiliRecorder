@@ -1,0 +1,648 @@
+=== ROOT REPOSITORY ===
+branch:
+stage-1
+head:
+63f7caf98789f58bf215d1da228d6e064c31fe82
+status:
+?? research/stage-1/independent-review/GIT_EVIDENCE.txt
+history:
+63f7caf (HEAD -> stage-1) feat: freeze stage 1 baseline and architecture prototypes
+7d04903 chore: establish stage 1 workspace and fixed upstream baseline
+remotes:
+=== FORMAL SOURCE REPOSITORY ===
+branch:
+birecorder/stage-1
+head:
+a27640a33bcc35e09c76111c14e1d3627805e483
+tags:
+baseline-v2.20.0
+v2.20.0
+status:
+remotes:
+upstream	https://github.com/BililiveRecorder/BililiveRecorder.git (fetch)
+upstream	https://github.com/BililiveRecorder/BililiveRecorder.git (push)
+submodules:
+ 28aa6c68ae6abf3242e42db703ef1676ecbb22fd test/data (heads/main)
+ 08fd0be31c7d4a496f9202199ff3b4a9e05e8d56 webui/source (08fd0be)
+worktrees:
+worktree C:/Users/kglpl/Desktop/BiliRecorder/project/BililiveRecorder
+HEAD a27640a33bcc35e09c76111c14e1d3627805e483
+branch refs/heads/birecorder/stage-1
+
+worktree C:/Users/kglpl/Desktop/BiliRecorder/project/BililiveRecorder-lifecycle
+HEAD a27640a33bcc35e09c76111c14e1d3627805e483
+branch refs/heads/experiment/synthetic-stream
+
+=== LIFECYCLE WORKTREE ===
+branch:
+experiment/synthetic-stream
+head:
+a27640a33bcc35e09c76111c14e1d3627805e483
+status:
+ M BililiveRecorder.Core/Api/Http/HttpApiClient.cs
+=== COMMIT 63f7caf SUMMARY ===
+63f7caf (HEAD -> stage-1) feat: freeze stage 1 baseline and architecture prototypes
+ .gitignore                                         |    4 +
+ docs/ACCEPTANCE_MATRIX.md                          |   93 +
+ docs/ARCHITECTURE.md                               |  294 +-
+ docs/BASELINE_INTEGRATION.md                       |  146 +
+ docs/DECISIONS.md                                  |  108 +-
+ docs/DEVELOPMENT_PLAN.md                           |  189 +
+ docs/MEDIA_PIPELINE.md                             |  115 +
+ docs/PROJECT_OVERVIEW.md                           |   16 +-
+ docs/REQUIREMENTS.md                               |   24 +-
+ docs/ROADMAP.md                                    |   95 +-
+ docs/SECURITY_ARCHITECTURE.md                      |  136 +
+ project/prototypes/lifecycle/CtrlSignal.csproj     |    8 +
+ project/prototypes/lifecycle/Program.cs            |  133 +
+ project/prototypes/lifecycle/run-lifecycle.js      |  548 +++
+ project/prototypes/lifecycle/ui-client.js          |   63 +
+ project/prototypes/media-pipeline/secure-remux.mjs |   89 +
+ project/prototypes/pyside/app.py                   |  804 ++++
+ .../prototypes/security-gateway/secure-gateway.mjs |  210 +
+ project/prototypes/webview2/Program.cs             |  224 +
+ .../prototypes/webview2/WebView2Prototype.csproj   |   13 +
+ research/stage-1/SHA256SUMS.txt                    | 2338 +++++++++
+ research/stage-1/STAGE_1_REPORT.md                 |  198 +
+ research/stage-1/formal-baseline-key-files.sha256  |    8 +
+ research/stage-1/logs/02-formal-baseline.txt       |   19 +
+ research/stage-1/logs/03-webui-npm-ci.txt          |   16 +
+ research/stage-1/logs/04-webui-build.txt           |   35 +
+ research/stage-1/logs/05-webui-typecheck.txt       |    0
+ research/stage-1/logs/06-cli-build-debug.txt       |   29 +
+ research/stage-1/logs/07-tests-debug.txt           |    8 +
+ research/stage-1/logs/09-restore-solution.txt      |    6 +
+ research/stage-1/logs/10-tests-debug-retry.txt     |   46 +
+ research/stage-1/logs/11-tests-release-retry.txt   |   47 +
+ research/stage-1/logs/12-build-artifacts.txt       |   10 +
+ research/stage-1/logs/13-cli-build-release.txt     |   12 +
+ research/stage-1/logs/14-media-pipeline-tests.txt  |  111 +
+ .../stage-1/logs/15-media-pipeline-tests-retry.txt |  112 +
+ .../stage-1/logs/16-media-pipeline-tests-final.txt |  103 +
+ .../stage-1/logs/17-security-gateway-backend.log   |   33 +
+ .../stage-1/logs/18-security-gateway-selftest.json |   50 +
+ .../stage-1/logs/19-security-gateway-events.json   |  191 +
+ .../stage-1/logs/20-security-gateway-selftest.txt  |   62 +
+ .../logs/21-security-gateway-selftest-full.txt     |   62 +
+ research/stage-1/logs/22-webview2-gateway.log      |   55 +
+ .../stage-1/logs/23-webview2-stage1-results.json   |  141 +
+ research/stage-1/logs/24-webview2-stage1-build.txt |   36 +
+ .../logs/25-webview2-stage1-build-retry.txt        |   31 +
+ .../logs/26-webview2-stage1-run-async-failure.txt  |    1 +
+ research/stage-1/logs/26-webview2-stage1-run.txt   |    1 +
+ .../logs/27-webview2-stage1-build-final.txt        |   32 +
+ .../logs/29-webview2-stage1-build-final2.txt       |   31 +
+ .../stage-1/logs/30-webview2-stage1-run-final2.txt |    3 +
+ .../logs/31-webview2-stage1-build-final3.txt       |   31 +
+ .../stage-1/logs/32-webview2-stage1-run-final3.txt |    7 +
+ .../logs/33-webview2-stage1-build-final4.txt       |   31 +
+ .../stage-1/logs/34-webview2-stage1-run-final4.txt |   28 +
+ .../logs/35-webview2-stage1-build-final5.txt       |   31 +
+ .../stage-1/logs/36-webview2-stage1-run-final5.txt |   18 +
+ research/stage-1/logs/37-build-server-shutdown.txt |    4 +
+ research/stage-1/logs/38-process-cleanup.txt       |    9 +
+ research/stage-1/logs/39-final-git-status.txt      |    9 +
+ .../lifecycle-2026-11-28T11-32-10-783Z-baseline    |    1 +
+ ...cle-2026-11-28T11-32-10-783Z-experimental.patch |   17 +
+ ...cle-2026-11-28T11-32-10-783Z-mock-requests.json |    1 +
+ .../lifecycle-2026-11-28T11-32-10-783Z-patch-diff  |   17 +
+ .../lifecycle-2026-11-28T11-32-10-783Z-restore-cli |   60 +
+ .../lifecycle-2026-11-28T11-32-10-783Z-result.json |   58 +
+ .../lifecycle-2026-11-28T11-33-01-141Z-baseline    |    1 +
+ .../lifecycle-2026-11-28T11-33-01-141Z-build-cli   |   12 +
+ ...ycle-2026-11-28T11-33-01-141Z-build-ctrl-signal |   10 +
+ ...cle-2026-11-28T11-33-01-141Z-experimental.patch |   17 +
+ ...cle-2026-11-28T11-33-01-141Z-mock-requests.json |    1 +
+ .../lifecycle-2026-11-28T11-33-01-141Z-patch-diff  |   17 +
+ .../lifecycle-2026-11-28T11-33-01-141Z-restore-cli |    3 +
+ ...le-2026-11-28T11-33-01-141Z-restore-ctrl-signal |    2 +
+ .../lifecycle-2026-11-28T11-33-01-141Z-result.json |   85 +
+ .../lifecycle-2026-11-28T11-33-33-981Z-baseline    |    1 +
+ .../lifecycle-2026-11-28T11-33-33-981Z-build-cli   |   12 +
+ ...ycle-2026-11-28T11-33-33-981Z-build-ctrl-signal |    8 +
+ ...cle-2026-11-28T11-33-33-981Z-experimental.patch |   17 +
+ ...ecycle-2026-11-28T11-33-33-981Z-ffmpeg-generate |   10 +
+ ...cle-2026-11-28T11-33-33-981Z-mock-requests.json |    1 +
+ .../lifecycle-2026-11-28T11-33-33-981Z-patch-diff  |   17 +
+ .../lifecycle-2026-11-28T11-33-33-981Z-restore-cli |    2 +
+ ...le-2026-11-28T11-33-33-981Z-restore-ctrl-signal |    2 +
+ .../lifecycle-2026-11-28T11-33-33-981Z-result.json |  114 +
+ .../lifecycle-2026-11-28T11-34-08-142Z-baseline    |    1 +
+ .../lifecycle-2026-11-28T11-34-08-142Z-build-cli   |   12 +
+ ...ycle-2026-11-28T11-34-08-142Z-build-ctrl-signal |    8 +
+ ...cle-2026-11-28T11-34-08-142Z-experimental.patch |   17 +
+ ...ecycle-2026-11-28T11-34-08-142Z-ffmpeg-generate |   26 +
+ ...cle-2026-11-28T11-34-08-142Z-mock-requests.json |    1 +
+ .../lifecycle-2026-11-28T11-34-08-142Z-patch-diff  |   17 +
+ .../lifecycle-2026-11-28T11-34-08-142Z-restore-cli |    2 +
+ ...le-2026-11-28T11-34-08-142Z-restore-ctrl-signal |    2 +
+ .../lifecycle-2026-11-28T11-34-08-142Z-result.json |  123 +
+ ...2026-11-28T11-34-08-142Z-source-ffmpeg-validate |    0
+ .../lifecycle-2026-11-28T11-34-29-284Z-baseline    |    1 +
+ .../lifecycle-2026-11-28T11-34-29-284Z-build-cli   |   12 +
+ ...ycle-2026-11-28T11-34-29-284Z-build-ctrl-signal |    8 +
+ ...e-2026-11-28T11-34-29-284Z-cli-crash-stderr.log |    0
+ ...e-2026-11-28T11-34-29-284Z-cli-crash-stdout.log |   54 +
+ ...026-11-28T11-34-29-284Z-cli-graceful-stderr.log |    0
+ ...026-11-28T11-34-29-284Z-cli-graceful-stdout.log |  136 +
+ ...26-11-28T11-34-29-284Z-core-crash20261128.jsonl |   15 +
+ ...11-28T11-34-29-284Z-core-graceful20261128.jsonl |   17 +
+ ...28T11-34-29-284Z-crash-recorded-ffmpeg-validate |    1 +
+ ...le-2026-11-28T11-34-29-284Z-crash-scenario.json |   59 +
+ ...cle-2026-11-28T11-34-29-284Z-experimental.patch |   17 +
+ ...ecycle-2026-11-28T11-34-29-284Z-ffmpeg-generate |   26 +
+ ...26-11-28T11-34-29-284Z-graceful-ctrl-signal.txt |    7 +
+ ...11-34-29-284Z-graceful-recorded-ffmpeg-validate |    0
+ ...2026-11-28T11-34-29-284Z-graceful-scenario.json |  135 +
+ ...28T11-34-29-284Z-graceful-ui-initial-stderr.log |    0
+ ...28T11-34-29-284Z-graceful-ui-initial-stdout.log |    0
+ ...-34-29-284Z-graceful-ui-initial-ui-client.jsonl |    5 +
+ ...28T11-34-29-284Z-graceful-ui-restart-stderr.log |    0
+ ...28T11-34-29-284Z-graceful-ui-restart-stdout.log |    0
+ ...-34-29-284Z-graceful-ui-restart-ui-client.jsonl |    5 +
+ ...cle-2026-11-28T11-34-29-284Z-mock-requests.json |  110 +
+ ...le-2026-11-28T11-34-29-284Z-mock-requests.jsonl |   18 +
+ .../lifecycle-2026-11-28T11-34-29-284Z-patch-diff  |   17 +
+ .../lifecycle-2026-11-28T11-34-29-284Z-restore-cli |    2 +
+ ...le-2026-11-28T11-34-29-284Z-restore-ctrl-signal |    2 +
+ .../lifecycle-2026-11-28T11-34-29-284Z-result.json |  657 +++
+ ...2026-11-28T11-34-29-284Z-source-ffmpeg-validate |    0
+ .../lifecycle-2026-11-28T11-38-31-270Z-baseline    |    1 +
+ .../lifecycle-2026-11-28T11-38-31-270Z-build-cli   |   12 +
+ ...ycle-2026-11-28T11-38-31-270Z-build-ctrl-signal |    8 +
+ ...e-2026-11-28T11-38-31-270Z-cli-crash-stderr.log |    0
+ ...e-2026-11-28T11-38-31-270Z-cli-crash-stdout.log |   29 +
+ ...026-11-28T11-38-31-270Z-cli-graceful-stderr.log |    0
+ ...026-11-28T11-38-31-270Z-cli-graceful-stdout.log |   67 +
+ ...26-11-28T11-38-31-270Z-core-crash20261128.jsonl |   18 +
+ ...11-28T11-38-31-270Z-core-graceful20261128.jsonl |   33 +
+ ...28T11-38-31-270Z-crash-recorded-ffmpeg-validate |    1 +
+ ...le-2026-11-28T11-38-31-270Z-crash-scenario.json |   67 +
+ ...cle-2026-11-28T11-38-31-270Z-experimental.patch |   17 +
+ ...ecycle-2026-11-28T11-38-31-270Z-ffmpeg-generate |   26 +
+ ...26-11-28T11-38-31-270Z-graceful-ctrl-signal.txt |    7 +
+ ...11-38-31-270Z-graceful-recorded-ffmpeg-validate |    0
+ ...2026-11-28T11-38-31-270Z-graceful-scenario.json |  149 +
+ ...28T11-38-31-270Z-graceful-ui-initial-stderr.log |    0
+ ...28T11-38-31-270Z-graceful-ui-initial-stdout.log |    0
+ ...-38-31-270Z-graceful-ui-initial-ui-client.jsonl |    5 +
+ ...28T11-38-31-270Z-graceful-ui-restart-stderr.log |    0
+ ...28T11-38-31-270Z-graceful-ui-restart-stdout.log |    0
+ ...-38-31-270Z-graceful-ui-restart-ui-client.jsonl |    5 +
+ ...cle-2026-11-28T11-38-31-270Z-mock-requests.json |   92 +
+ ...le-2026-11-28T11-38-31-270Z-mock-requests.jsonl |   15 +
+ .../lifecycle-2026-11-28T11-38-31-270Z-patch-diff  |   17 +
+ .../lifecycle-2026-11-28T11-38-31-270Z-restore-cli |    2 +
+ ...le-2026-11-28T11-38-31-270Z-restore-ctrl-signal |    2 +
+ .../lifecycle-2026-11-28T11-38-31-270Z-result.json |  639 +++
+ ...2026-11-28T11-38-31-270Z-source-ffmpeg-validate |    0
+ .../lifecycle-2026-11-28T11-42-21-240Z-baseline    |    1 +
+ .../lifecycle-2026-11-28T11-42-21-240Z-build-cli   |   12 +
+ ...ycle-2026-11-28T11-42-21-240Z-build-ctrl-signal |   10 +
+ ...cle-2026-11-28T11-42-21-240Z-experimental.patch |   17 +
+ ...cle-2026-11-28T11-42-21-240Z-mock-requests.json |    1 +
+ .../lifecycle-2026-11-28T11-42-21-240Z-patch-diff  |   17 +
+ .../lifecycle-2026-11-28T11-42-21-240Z-restore-cli |    2 +
+ ...le-2026-11-28T11-42-21-240Z-restore-ctrl-signal |    2 +
+ .../lifecycle-2026-11-28T11-42-21-240Z-result.json |   85 +
+ .../lifecycle-2026-11-28T11-43-05-371Z-baseline    |    1 +
+ .../lifecycle-2026-11-28T11-43-05-371Z-build-cli   |   12 +
+ ...ycle-2026-11-28T11-43-05-371Z-build-ctrl-signal |    8 +
+ ...-43-05-371Z-cli-crash-console-control.exit.json |    1 +
+ ...1-43-05-371Z-cli-crash-console-control.pid.json |    1 +
+ ...11-43-05-371Z-cli-crash-console-host-stderr.log |    0
+ ...11-43-05-371Z-cli-crash-console-host-stdout.log |    0
+ ...1-28T11-43-05-371Z-cli-crash-process-stderr.log |    0
+ ...1-28T11-43-05-371Z-cli-crash-process-stdout.log |   36 +
+ ...5-371Z-cli-graceful-console-control-signal.json |    1 +
+ ...-05-371Z-cli-graceful-console-control.exit.json |    1 +
+ ...3-05-371Z-cli-graceful-console-control.pid.json |    1 +
+ ...-43-05-371Z-cli-graceful-console-control.signal |    1 +
+ ...43-05-371Z-cli-graceful-console-host-stderr.log |    0
+ ...43-05-371Z-cli-graceful-console-host-stdout.log |    0
+ ...8T11-43-05-371Z-cli-graceful-process-stderr.log |    0
+ ...8T11-43-05-371Z-cli-graceful-process-stdout.log |   49 +
+ ...26-11-28T11-43-05-371Z-core-crash20261128.jsonl |   16 +
+ ...11-28T11-43-05-371Z-core-graceful20261128.jsonl |   22 +
+ ...28T11-43-05-371Z-crash-recorded-ffmpeg-validate |    1 +
+ ...le-2026-11-28T11-43-05-371Z-crash-scenario.json |   72 +
+ ...cle-2026-11-28T11-43-05-371Z-experimental.patch |   17 +
+ ...ecycle-2026-11-28T11-43-05-371Z-ffmpeg-generate |   26 +
+ ...26-11-28T11-43-05-371Z-graceful-ctrl-signal.txt |   13 +
+ ...11-43-05-371Z-graceful-recorded-ffmpeg-validate |    0
+ ...2026-11-28T11-43-05-371Z-graceful-scenario.json |  159 +
+ ...28T11-43-05-371Z-graceful-ui-initial-stderr.log |    0
+ ...28T11-43-05-371Z-graceful-ui-initial-stdout.log |    0
+ ...-43-05-371Z-graceful-ui-initial-ui-client.jsonl |    5 +
+ ...28T11-43-05-371Z-graceful-ui-restart-stderr.log |    0
+ ...28T11-43-05-371Z-graceful-ui-restart-stdout.log |    0
+ ...-43-05-371Z-graceful-ui-restart-ui-client.jsonl |    5 +
+ ...cle-2026-11-28T11-43-05-371Z-mock-requests.json |   74 +
+ ...le-2026-11-28T11-43-05-371Z-mock-requests.jsonl |   12 +
+ .../lifecycle-2026-11-28T11-43-05-371Z-patch-diff  |   17 +
+ .../lifecycle-2026-11-28T11-43-05-371Z-restore-cli |    2 +
+ ...le-2026-11-28T11-43-05-371Z-restore-ctrl-signal |    2 +
+ .../lifecycle-2026-11-28T11-43-05-371Z-result.json |  693 +++
+ ...2026-11-28T11-43-05-371Z-source-ffmpeg-validate |    0
+ .../lifecycle-2026-11-28T11-44-40-354Z-baseline    |    1 +
+ .../lifecycle-2026-11-28T11-44-40-354Z-build-cli   |   12 +
+ ...ycle-2026-11-28T11-44-40-354Z-build-ctrl-signal |    8 +
+ ...-44-40-354Z-cli-crash-console-control.exit.json |    1 +
+ ...1-44-40-354Z-cli-crash-console-control.pid.json |    1 +
+ ...11-44-40-354Z-cli-crash-console-host-stderr.log |    0
+ ...11-44-40-354Z-cli-crash-console-host-stdout.log |    0
+ ...1-28T11-44-40-354Z-cli-crash-process-stderr.log |    0
+ ...1-28T11-44-40-354Z-cli-crash-process-stdout.log |   36 +
+ ...0-354Z-cli-graceful-console-control-signal.json |    1 +
+ ...-40-354Z-cli-graceful-console-control.exit.json |    1 +
+ ...4-40-354Z-cli-graceful-console-control.pid.json |    1 +
+ ...-44-40-354Z-cli-graceful-console-control.signal |    1 +
+ ...44-40-354Z-cli-graceful-console-host-stderr.log |    0
+ ...44-40-354Z-cli-graceful-console-host-stdout.log |    0
+ ...8T11-44-40-354Z-cli-graceful-process-stderr.log |    0
+ ...8T11-44-40-354Z-cli-graceful-process-stdout.log |   49 +
+ ...26-11-28T11-44-40-354Z-core-crash20261128.jsonl |   16 +
+ ...11-28T11-44-40-354Z-core-graceful20261128.jsonl |   22 +
+ ...28T11-44-40-354Z-crash-recorded-ffmpeg-validate |    1 +
+ ...le-2026-11-28T11-44-40-354Z-crash-scenario.json |   72 +
+ ...cle-2026-11-28T11-44-40-354Z-experimental.patch |   17 +
+ ...ecycle-2026-11-28T11-44-40-354Z-ffmpeg-generate |   26 +
+ ...26-11-28T11-44-40-354Z-graceful-ctrl-signal.txt |   13 +
+ ...11-44-40-354Z-graceful-recorded-ffmpeg-validate |    0
+ ...2026-11-28T11-44-40-354Z-graceful-scenario.json |  159 +
+ ...28T11-44-40-354Z-graceful-ui-initial-stderr.log |    0
+ ...28T11-44-40-354Z-graceful-ui-initial-stdout.log |    0
+ ...-44-40-354Z-graceful-ui-initial-ui-client.jsonl |    5 +
+ ...28T11-44-40-354Z-graceful-ui-restart-stderr.log |    0
+ ...28T11-44-40-354Z-graceful-ui-restart-stdout.log |    0
+ ...-44-40-354Z-graceful-ui-restart-ui-client.jsonl |    5 +
+ ...cle-2026-11-28T11-44-40-354Z-mock-requests.json |   74 +
+ ...le-2026-11-28T11-44-40-354Z-mock-requests.jsonl |   12 +
+ .../lifecycle-2026-11-28T11-44-40-354Z-patch-diff  |   17 +
+ .../lifecycle-2026-11-28T11-44-40-354Z-restore-cli |    2 +
+ ...le-2026-11-28T11-44-40-354Z-restore-ctrl-signal |    2 +
+ .../lifecycle-2026-11-28T11-44-40-354Z-result.json |  699 +++
+ ...2026-11-28T11-44-40-354Z-source-ffmpeg-validate |    0
+ .../stage-1/logs/lifecycle-final-verification.txt  |   38 +
+ .../logs/npm-upgrade-00-baseline-npm-ci.txt        |   23 +
+ .../logs/npm-upgrade-01-baseline-audit.exit.txt    |    1 +
+ .../logs/npm-upgrade-01-baseline-audit.json        |  469 ++
+ .../logs/npm-upgrade-01-baseline-audit.stderr.txt  |    0
+ .../stage-1/logs/npm-upgrade-02-baseline-build.txt |   41 +
+ .../logs/npm-upgrade-03-baseline-vite-build.txt    |   15 +
+ .../logs/npm-upgrade-03b-baseline-vite-build.txt   |   37 +
+ .../logs/npm-upgrade-04-target-metadata.txt        |  145 +
+ .../logs/npm-upgrade-10-install-minimatch.txt      |   20 +
+ .../logs/npm-upgrade-10-lock-minimatch.json        | 4915 +++++++++++++++++++
+ .../npm-upgrade-11-install-brace-expansion.txt     |   20 +
+ .../logs/npm-upgrade-11-lock-brace-expansion.json  | 4916 +++++++++++++++++++
+ ...-upgrade-12-install-postcss-selector-parser.txt |   20 +
+ ...pm-upgrade-12-lock-postcss-selector-parser.json | 4903 +++++++++++++++++++
+ .../logs/npm-upgrade-13-install-source-map-js.txt  |   20 +
+ .../logs/npm-upgrade-13-lock-source-map-js.json    | 4904 +++++++++++++++++++
+ ...npm-upgrade-14-install-@vue_server-renderer.txt |   20 +
+ .../npm-upgrade-14-lock-@vue_server-renderer.json  | 4994 +++++++++++++++++++
+ .../stage-1/logs/npm-upgrade-15-install-vue.txt    |   20 +
+ research/stage-1/logs/npm-upgrade-15-lock-vue.json | 4905 +++++++++++++++++++
+ .../stage-1/logs/npm-upgrade-16-install-vite.txt   |   20 +
+ .../stage-1/logs/npm-upgrade-16-lock-vite.json     | 4960 +++++++++++++++++++
+ .../stage-1/logs/npm-upgrade-17-install-eslint.txt |   20 +
+ .../stage-1/logs/npm-upgrade-17-lock-eslint.json   | 5018 ++++++++++++++++++++
+ .../npm-upgrade-18-install-typescript-eslint.txt   |   15 +
+ .../npm-upgrade-18-lock-typescript-eslint.json     | 5008 +++++++++++++++++++
+ .../logs/npm-upgrade-20-after-audit.exit.txt       |    1 +
+ .../stage-1/logs/npm-upgrade-20-after-audit.json   |   22 +
+ .../logs/npm-upgrade-20-after-audit.stderr.txt     |    0
+ .../stage-1/logs/npm-upgrade-21-after-build.txt    |   43 +
+ .../logs/npm-upgrade-22-after-npm-ls.exit.txt      |    1 +
+ .../stage-1/logs/npm-upgrade-22-after-npm-ls.json  |  161 +
+ .../logs/npm-upgrade-23-after-vite-build.txt       |   28 +
+ .../stage-1/logs/npm-upgrade-24-eslint-check.txt   |   74 +
+ .../stage-1/logs/npm-upgrade-24-eslint-version.txt |    3 +
+ .../stage-1/logs/npm-upgrade-25-final-npm-ci.txt   |   13 +
+ .../stage-1/logs/npm-upgrade-26-clean-build.txt    |   43 +
+ ...rade-27-bundle-isolation-vite-8.2.2-install.txt |    6 +
+ .../stage-1/logs/npm-upgrade-29-environment.txt    |   14 +
+ .../stage-1/logs/npm-upgrade-30-version-diff.json  |  425 ++
+ .../stage-1/logs/npm-upgrade-30-version-diff.txt   |   88 +
+ .../stage-1/logs/npm-upgrade-31-audit-summary.json |  144 +
+ .../stage-1/logs/npm-upgrade-31-audit-summary.txt  |   27 +
+ research/stage-1/logs/npm-upgrade-32-summary.txt   |   44 +
+ .../stage-1/logs/npm-upgrade-33-final-restore.txt  |   13 +
+ .../logs/npm-upgrade-34-final-npm-ls.exit.txt      |    1 +
+ .../stage-1/logs/npm-upgrade-34-final-npm-ls.json  |  161 +
+ .../logs/npm-upgrade-35-manifest-sha256.txt        |    4 +
+ .../logs/npm-upgrade-36-evidence-sha256.txt        |   52 +
+ .../logs/npm-upgrade-after-package-lock.json       | 5008 +++++++++++++++++++
+ .../stage-1/logs/npm-upgrade-after-package.json    |   43 +
+ .../logs/npm-upgrade-before-package-lock.json      | 4858 +++++++++++++++++++
+ .../stage-1/logs/npm-upgrade-before-package.json   |   38 +
+ research/stage-1/logs/pyside6-selftest-final.json  |  181 +
+ research/stage-1/logs/pyside6-selftest-final.txt   |  118 +
+ research/stage-1/logs/pyside6-selftest-run1.txt    |   11 +
+ research/stage-1/logs/pyside6-selftest-run2.json   |  181 +
+ research/stage-1/logs/pyside6-selftest-run2.txt    |   16 +
+ research/stage-1/ui-comparison-metrics.json        |   84 +
+ 301 files changed, 70344 insertions(+), 196 deletions(-)
+=== COMMIT 63f7caf FILE LIST ===
+M	.gitignore
+A	docs/ACCEPTANCE_MATRIX.md
+M	docs/ARCHITECTURE.md
+A	docs/BASELINE_INTEGRATION.md
+M	docs/DECISIONS.md
+A	docs/DEVELOPMENT_PLAN.md
+A	docs/MEDIA_PIPELINE.md
+M	docs/PROJECT_OVERVIEW.md
+M	docs/REQUIREMENTS.md
+M	docs/ROADMAP.md
+A	docs/SECURITY_ARCHITECTURE.md
+A	project/prototypes/lifecycle/CtrlSignal.csproj
+A	project/prototypes/lifecycle/Program.cs
+A	project/prototypes/lifecycle/run-lifecycle.js
+A	project/prototypes/lifecycle/ui-client.js
+A	project/prototypes/media-pipeline/secure-remux.mjs
+A	project/prototypes/pyside/app.py
+A	project/prototypes/security-gateway/secure-gateway.mjs
+A	project/prototypes/webview2/Program.cs
+A	project/prototypes/webview2/WebView2Prototype.csproj
+A	research/stage-1/SHA256SUMS.txt
+A	research/stage-1/STAGE_1_REPORT.md
+A	research/stage-1/formal-baseline-key-files.sha256
+A	research/stage-1/logs/02-formal-baseline.txt
+A	research/stage-1/logs/03-webui-npm-ci.txt
+A	research/stage-1/logs/04-webui-build.txt
+A	research/stage-1/logs/05-webui-typecheck.txt
+A	research/stage-1/logs/06-cli-build-debug.txt
+A	research/stage-1/logs/07-tests-debug.txt
+A	research/stage-1/logs/09-restore-solution.txt
+A	research/stage-1/logs/10-tests-debug-retry.txt
+A	research/stage-1/logs/11-tests-release-retry.txt
+A	research/stage-1/logs/12-build-artifacts.txt
+A	research/stage-1/logs/13-cli-build-release.txt
+A	research/stage-1/logs/14-media-pipeline-tests.txt
+A	research/stage-1/logs/15-media-pipeline-tests-retry.txt
+A	research/stage-1/logs/16-media-pipeline-tests-final.txt
+A	research/stage-1/logs/17-security-gateway-backend.log
+A	research/stage-1/logs/18-security-gateway-selftest.json
+A	research/stage-1/logs/19-security-gateway-events.json
+A	research/stage-1/logs/20-security-gateway-selftest.txt
+A	research/stage-1/logs/21-security-gateway-selftest-full.txt
+A	research/stage-1/logs/22-webview2-gateway.log
+A	research/stage-1/logs/23-webview2-stage1-results.json
+A	research/stage-1/logs/24-webview2-stage1-build.txt
+A	research/stage-1/logs/25-webview2-stage1-build-retry.txt
+A	research/stage-1/logs/26-webview2-stage1-run-async-failure.txt
+A	research/stage-1/logs/26-webview2-stage1-run.txt
+A	research/stage-1/logs/27-webview2-stage1-build-final.txt
+A	research/stage-1/logs/29-webview2-stage1-build-final2.txt
+A	research/stage-1/logs/30-webview2-stage1-run-final2.txt
+A	research/stage-1/logs/31-webview2-stage1-build-final3.txt
+A	research/stage-1/logs/32-webview2-stage1-run-final3.txt
+A	research/stage-1/logs/33-webview2-stage1-build-final4.txt
+A	research/stage-1/logs/34-webview2-stage1-run-final4.txt
+A	research/stage-1/logs/35-webview2-stage1-build-final5.txt
+A	research/stage-1/logs/36-webview2-stage1-run-final5.txt
+A	research/stage-1/logs/37-build-server-shutdown.txt
+A	research/stage-1/logs/38-process-cleanup.txt
+A	research/stage-1/logs/39-final-git-status.txt
+A	research/stage-1/logs/lifecycle-2026-11-28T11-32-10-783Z-baseline
+A	research/stage-1/logs/lifecycle-2026-11-28T11-32-10-783Z-experimental.patch
+A	research/stage-1/logs/lifecycle-2026-11-28T11-32-10-783Z-mock-requests.json
+A	research/stage-1/logs/lifecycle-2026-11-28T11-32-10-783Z-patch-diff
+A	research/stage-1/logs/lifecycle-2026-11-28T11-32-10-783Z-restore-cli
+A	research/stage-1/logs/lifecycle-2026-11-28T11-32-10-783Z-result.json
+A	research/stage-1/logs/lifecycle-2026-11-28T11-33-01-141Z-baseline
+A	research/stage-1/logs/lifecycle-2026-11-28T11-33-01-141Z-build-cli
+A	research/stage-1/logs/lifecycle-2026-11-28T11-33-01-141Z-build-ctrl-signal
+A	research/stage-1/logs/lifecycle-2026-11-28T11-33-01-141Z-experimental.patch
+A	research/stage-1/logs/lifecycle-2026-11-28T11-33-01-141Z-mock-requests.json
+A	research/stage-1/logs/lifecycle-2026-11-28T11-33-01-141Z-patch-diff
+A	research/stage-1/logs/lifecycle-2026-11-28T11-33-01-141Z-restore-cli
+A	research/stage-1/logs/lifecycle-2026-11-28T11-33-01-141Z-restore-ctrl-signal
+A	research/stage-1/logs/lifecycle-2026-11-28T11-33-01-141Z-result.json
+A	research/stage-1/logs/lifecycle-2026-11-28T11-33-33-981Z-baseline
+A	research/stage-1/logs/lifecycle-2026-11-28T11-33-33-981Z-build-cli
+A	research/stage-1/logs/lifecycle-2026-11-28T11-33-33-981Z-build-ctrl-signal
+A	research/stage-1/logs/lifecycle-2026-11-28T11-33-33-981Z-experimental.patch
+A	research/stage-1/logs/lifecycle-2026-11-28T11-33-33-981Z-ffmpeg-generate
+A	research/stage-1/logs/lifecycle-2026-11-28T11-33-33-981Z-mock-requests.json
+A	research/stage-1/logs/lifecycle-2026-11-28T11-33-33-981Z-patch-diff
+A	research/stage-1/logs/lifecycle-2026-11-28T11-33-33-981Z-restore-cli
+A	research/stage-1/logs/lifecycle-2026-11-28T11-33-33-981Z-restore-ctrl-signal
+A	research/stage-1/logs/lifecycle-2026-11-28T11-33-33-981Z-result.json
+A	research/stage-1/logs/lifecycle-2026-11-28T11-34-08-142Z-baseline
+A	research/stage-1/logs/lifecycle-2026-11-28T11-34-08-142Z-build-cli
+A	research/stage-1/logs/lifecycle-2026-11-28T11-34-08-142Z-build-ctrl-signal
+A	research/stage-1/logs/lifecycle-2026-11-28T11-34-08-142Z-experimental.patch
+A	research/stage-1/logs/lifecycle-2026-11-28T11-34-08-142Z-ffmpeg-generate
+A	research/stage-1/logs/lifecycle-2026-11-28T11-34-08-142Z-mock-requests.json
+A	research/stage-1/logs/lifecycle-2026-11-28T11-34-08-142Z-patch-diff
+A	research/stage-1/logs/lifecycle-2026-11-28T11-34-08-142Z-restore-cli
+A	research/stage-1/logs/lifecycle-2026-11-28T11-34-08-142Z-restore-ctrl-signal
+A	research/stage-1/logs/lifecycle-2026-11-28T11-34-08-142Z-result.json
+A	research/stage-1/logs/lifecycle-2026-11-28T11-34-08-142Z-source-ffmpeg-validate
+A	research/stage-1/logs/lifecycle-2026-11-28T11-34-29-284Z-baseline
+A	research/stage-1/logs/lifecycle-2026-11-28T11-34-29-284Z-build-cli
+A	research/stage-1/logs/lifecycle-2026-11-28T11-34-29-284Z-build-ctrl-signal
+A	research/stage-1/logs/lifecycle-2026-11-28T11-34-29-284Z-cli-crash-stderr.log
+A	research/stage-1/logs/lifecycle-2026-11-28T11-34-29-284Z-cli-crash-stdout.log
+A	research/stage-1/logs/lifecycle-2026-11-28T11-34-29-284Z-cli-graceful-stderr.log
+A	research/stage-1/logs/lifecycle-2026-11-28T11-34-29-284Z-cli-graceful-stdout.log
+A	research/stage-1/logs/lifecycle-2026-11-28T11-34-29-284Z-core-crash20261128.jsonl
+A	research/stage-1/logs/lifecycle-2026-11-28T11-34-29-284Z-core-graceful20261128.jsonl
+A	research/stage-1/logs/lifecycle-2026-11-28T11-34-29-284Z-crash-recorded-ffmpeg-validate
+A	research/stage-1/logs/lifecycle-2026-11-28T11-34-29-284Z-crash-scenario.json
+A	research/stage-1/logs/lifecycle-2026-11-28T11-34-29-284Z-experimental.patch
+A	research/stage-1/logs/lifecycle-2026-11-28T11-34-29-284Z-ffmpeg-generate
+A	research/stage-1/logs/lifecycle-2026-11-28T11-34-29-284Z-graceful-ctrl-signal.txt
+A	research/stage-1/logs/lifecycle-2026-11-28T11-34-29-284Z-graceful-recorded-ffmpeg-validate
+A	research/stage-1/logs/lifecycle-2026-11-28T11-34-29-284Z-graceful-scenario.json
+A	research/stage-1/logs/lifecycle-2026-11-28T11-34-29-284Z-graceful-ui-initial-stderr.log
+A	research/stage-1/logs/lifecycle-2026-11-28T11-34-29-284Z-graceful-ui-initial-stdout.log
+A	research/stage-1/logs/lifecycle-2026-11-28T11-34-29-284Z-graceful-ui-initial-ui-client.jsonl
+A	research/stage-1/logs/lifecycle-2026-11-28T11-34-29-284Z-graceful-ui-restart-stderr.log
+A	research/stage-1/logs/lifecycle-2026-11-28T11-34-29-284Z-graceful-ui-restart-stdout.log
+A	research/stage-1/logs/lifecycle-2026-11-28T11-34-29-284Z-graceful-ui-restart-ui-client.jsonl
+A	research/stage-1/logs/lifecycle-2026-11-28T11-34-29-284Z-mock-requests.json
+A	research/stage-1/logs/lifecycle-2026-11-28T11-34-29-284Z-mock-requests.jsonl
+A	research/stage-1/logs/lifecycle-2026-11-28T11-34-29-284Z-patch-diff
+A	research/stage-1/logs/lifecycle-2026-11-28T11-34-29-284Z-restore-cli
+A	research/stage-1/logs/lifecycle-2026-11-28T11-34-29-284Z-restore-ctrl-signal
+A	research/stage-1/logs/lifecycle-2026-11-28T11-34-29-284Z-result.json
+A	research/stage-1/logs/lifecycle-2026-11-28T11-34-29-284Z-source-ffmpeg-validate
+A	research/stage-1/logs/lifecycle-2026-11-28T11-38-31-270Z-baseline
+A	research/stage-1/logs/lifecycle-2026-11-28T11-38-31-270Z-build-cli
+A	research/stage-1/logs/lifecycle-2026-11-28T11-38-31-270Z-build-ctrl-signal
+A	research/stage-1/logs/lifecycle-2026-11-28T11-38-31-270Z-cli-crash-stderr.log
+A	research/stage-1/logs/lifecycle-2026-11-28T11-38-31-270Z-cli-crash-stdout.log
+A	research/stage-1/logs/lifecycle-2026-11-28T11-38-31-270Z-cli-graceful-stderr.log
+A	research/stage-1/logs/lifecycle-2026-11-28T11-38-31-270Z-cli-graceful-stdout.log
+A	research/stage-1/logs/lifecycle-2026-11-28T11-38-31-270Z-core-crash20261128.jsonl
+A	research/stage-1/logs/lifecycle-2026-11-28T11-38-31-270Z-core-graceful20261128.jsonl
+A	research/stage-1/logs/lifecycle-2026-11-28T11-38-31-270Z-crash-recorded-ffmpeg-validate
+A	research/stage-1/logs/lifecycle-2026-11-28T11-38-31-270Z-crash-scenario.json
+A	research/stage-1/logs/lifecycle-2026-11-28T11-38-31-270Z-experimental.patch
+A	research/stage-1/logs/lifecycle-2026-11-28T11-38-31-270Z-ffmpeg-generate
+A	research/stage-1/logs/lifecycle-2026-11-28T11-38-31-270Z-graceful-ctrl-signal.txt
+A	research/stage-1/logs/lifecycle-2026-11-28T11-38-31-270Z-graceful-recorded-ffmpeg-validate
+A	research/stage-1/logs/lifecycle-2026-11-28T11-38-31-270Z-graceful-scenario.json
+A	research/stage-1/logs/lifecycle-2026-11-28T11-38-31-270Z-graceful-ui-initial-stderr.log
+A	research/stage-1/logs/lifecycle-2026-11-28T11-38-31-270Z-graceful-ui-initial-stdout.log
+A	research/stage-1/logs/lifecycle-2026-11-28T11-38-31-270Z-graceful-ui-initial-ui-client.jsonl
+A	research/stage-1/logs/lifecycle-2026-11-28T11-38-31-270Z-graceful-ui-restart-stderr.log
+A	research/stage-1/logs/lifecycle-2026-11-28T11-38-31-270Z-graceful-ui-restart-stdout.log
+A	research/stage-1/logs/lifecycle-2026-11-28T11-38-31-270Z-graceful-ui-restart-ui-client.jsonl
+A	research/stage-1/logs/lifecycle-2026-11-28T11-38-31-270Z-mock-requests.json
+A	research/stage-1/logs/lifecycle-2026-11-28T11-38-31-270Z-mock-requests.jsonl
+A	research/stage-1/logs/lifecycle-2026-11-28T11-38-31-270Z-patch-diff
+A	research/stage-1/logs/lifecycle-2026-11-28T11-38-31-270Z-restore-cli
+A	research/stage-1/logs/lifecycle-2026-11-28T11-38-31-270Z-restore-ctrl-signal
+A	research/stage-1/logs/lifecycle-2026-11-28T11-38-31-270Z-result.json
+A	research/stage-1/logs/lifecycle-2026-11-28T11-38-31-270Z-source-ffmpeg-validate
+A	research/stage-1/logs/lifecycle-2026-11-28T11-42-21-240Z-baseline
+A	research/stage-1/logs/lifecycle-2026-11-28T11-42-21-240Z-build-cli
+A	research/stage-1/logs/lifecycle-2026-11-28T11-42-21-240Z-build-ctrl-signal
+A	research/stage-1/logs/lifecycle-2026-11-28T11-42-21-240Z-experimental.patch
+A	research/stage-1/logs/lifecycle-2026-11-28T11-42-21-240Z-mock-requests.json
+A	research/stage-1/logs/lifecycle-2026-11-28T11-42-21-240Z-patch-diff
+A	research/stage-1/logs/lifecycle-2026-11-28T11-42-21-240Z-restore-cli
+A	research/stage-1/logs/lifecycle-2026-11-28T11-42-21-240Z-restore-ctrl-signal
+A	research/stage-1/logs/lifecycle-2026-11-28T11-42-21-240Z-result.json
+A	research/stage-1/logs/lifecycle-2026-11-28T11-43-05-371Z-baseline
+A	research/stage-1/logs/lifecycle-2026-11-28T11-43-05-371Z-build-cli
+A	research/stage-1/logs/lifecycle-2026-11-28T11-43-05-371Z-build-ctrl-signal
+A	research/stage-1/logs/lifecycle-2026-11-28T11-43-05-371Z-cli-crash-console-control.exit.json
+A	research/stage-1/logs/lifecycle-2026-11-28T11-43-05-371Z-cli-crash-console-control.pid.json
+A	research/stage-1/logs/lifecycle-2026-11-28T11-43-05-371Z-cli-crash-console-host-stderr.log
+A	research/stage-1/logs/lifecycle-2026-11-28T11-43-05-371Z-cli-crash-console-host-stdout.log
+A	research/stage-1/logs/lifecycle-2026-11-28T11-43-05-371Z-cli-crash-process-stderr.log
+A	research/stage-1/logs/lifecycle-2026-11-28T11-43-05-371Z-cli-crash-process-stdout.log
+A	research/stage-1/logs/lifecycle-2026-11-28T11-43-05-371Z-cli-graceful-console-control-signal.json
+A	research/stage-1/logs/lifecycle-2026-11-28T11-43-05-371Z-cli-graceful-console-control.exit.json
+A	research/stage-1/logs/lifecycle-2026-11-28T11-43-05-371Z-cli-graceful-console-control.pid.json
+A	research/stage-1/logs/lifecycle-2026-11-28T11-43-05-371Z-cli-graceful-console-control.signal
+A	research/stage-1/logs/lifecycle-2026-11-28T11-43-05-371Z-cli-graceful-console-host-stderr.log
+A	research/stage-1/logs/lifecycle-2026-11-28T11-43-05-371Z-cli-graceful-console-host-stdout.log
+A	research/stage-1/logs/lifecycle-2026-11-28T11-43-05-371Z-cli-graceful-process-stderr.log
+A	research/stage-1/logs/lifecycle-2026-11-28T11-43-05-371Z-cli-graceful-process-stdout.log
+A	research/stage-1/logs/lifecycle-2026-11-28T11-43-05-371Z-core-crash20261128.jsonl
+A	research/stage-1/logs/lifecycle-2026-11-28T11-43-05-371Z-core-graceful20261128.jsonl
+A	research/stage-1/logs/lifecycle-2026-11-28T11-43-05-371Z-crash-recorded-ffmpeg-validate
+A	research/stage-1/logs/lifecycle-2026-11-28T11-43-05-371Z-crash-scenario.json
+A	research/stage-1/logs/lifecycle-2026-11-28T11-43-05-371Z-experimental.patch
+A	research/stage-1/logs/lifecycle-2026-11-28T11-43-05-371Z-ffmpeg-generate
+A	research/stage-1/logs/lifecycle-2026-11-28T11-43-05-371Z-graceful-ctrl-signal.txt
+A	research/stage-1/logs/lifecycle-2026-11-28T11-43-05-371Z-graceful-recorded-ffmpeg-validate
+A	research/stage-1/logs/lifecycle-2026-11-28T11-43-05-371Z-graceful-scenario.json
+A	research/stage-1/logs/lifecycle-2026-11-28T11-43-05-371Z-graceful-ui-initial-stderr.log
+A	research/stage-1/logs/lifecycle-2026-11-28T11-43-05-371Z-graceful-ui-initial-stdout.log
+A	research/stage-1/logs/lifecycle-2026-11-28T11-43-05-371Z-graceful-ui-initial-ui-client.jsonl
+A	research/stage-1/logs/lifecycle-2026-11-28T11-43-05-371Z-graceful-ui-restart-stderr.log
+A	research/stage-1/logs/lifecycle-2026-11-28T11-43-05-371Z-graceful-ui-restart-stdout.log
+A	research/stage-1/logs/lifecycle-2026-11-28T11-43-05-371Z-graceful-ui-restart-ui-client.jsonl
+A	research/stage-1/logs/lifecycle-2026-11-28T11-43-05-371Z-mock-requests.json
+A	research/stage-1/logs/lifecycle-2026-11-28T11-43-05-371Z-mock-requests.jsonl
+A	research/stage-1/logs/lifecycle-2026-11-28T11-43-05-371Z-patch-diff
+A	research/stage-1/logs/lifecycle-2026-11-28T11-43-05-371Z-restore-cli
+A	research/stage-1/logs/lifecycle-2026-11-28T11-43-05-371Z-restore-ctrl-signal
+A	research/stage-1/logs/lifecycle-2026-11-28T11-43-05-371Z-result.json
+A	research/stage-1/logs/lifecycle-2026-11-28T11-43-05-371Z-source-ffmpeg-validate
+A	research/stage-1/logs/lifecycle-2026-11-28T11-44-40-354Z-baseline
+A	research/stage-1/logs/lifecycle-2026-11-28T11-44-40-354Z-build-cli
+A	research/stage-1/logs/lifecycle-2026-11-28T11-44-40-354Z-build-ctrl-signal
+A	research/stage-1/logs/lifecycle-2026-11-28T11-44-40-354Z-cli-crash-console-control.exit.json
+A	research/stage-1/logs/lifecycle-2026-11-28T11-44-40-354Z-cli-crash-console-control.pid.json
+A	research/stage-1/logs/lifecycle-2026-11-28T11-44-40-354Z-cli-crash-console-host-stderr.log
+A	research/stage-1/logs/lifecycle-2026-11-28T11-44-40-354Z-cli-crash-console-host-stdout.log
+A	research/stage-1/logs/lifecycle-2026-11-28T11-44-40-354Z-cli-crash-process-stderr.log
+A	research/stage-1/logs/lifecycle-2026-11-28T11-44-40-354Z-cli-crash-process-stdout.log
+A	research/stage-1/logs/lifecycle-2026-11-28T11-44-40-354Z-cli-graceful-console-control-signal.json
+A	research/stage-1/logs/lifecycle-2026-11-28T11-44-40-354Z-cli-graceful-console-control.exit.json
+A	research/stage-1/logs/lifecycle-2026-11-28T11-44-40-354Z-cli-graceful-console-control.pid.json
+A	research/stage-1/logs/lifecycle-2026-11-28T11-44-40-354Z-cli-graceful-console-control.signal
+A	research/stage-1/logs/lifecycle-2026-11-28T11-44-40-354Z-cli-graceful-console-host-stderr.log
+A	research/stage-1/logs/lifecycle-2026-11-28T11-44-40-354Z-cli-graceful-console-host-stdout.log
+A	research/stage-1/logs/lifecycle-2026-11-28T11-44-40-354Z-cli-graceful-process-stderr.log
+A	research/stage-1/logs/lifecycle-2026-11-28T11-44-40-354Z-cli-graceful-process-stdout.log
+A	research/stage-1/logs/lifecycle-2026-11-28T11-44-40-354Z-core-crash20261128.jsonl
+A	research/stage-1/logs/lifecycle-2026-11-28T11-44-40-354Z-core-graceful20261128.jsonl
+A	research/stage-1/logs/lifecycle-2026-11-28T11-44-40-354Z-crash-recorded-ffmpeg-validate
+A	research/stage-1/logs/lifecycle-2026-11-28T11-44-40-354Z-crash-scenario.json
+A	research/stage-1/logs/lifecycle-2026-11-28T11-44-40-354Z-experimental.patch
+A	research/stage-1/logs/lifecycle-2026-11-28T11-44-40-354Z-ffmpeg-generate
+A	research/stage-1/logs/lifecycle-2026-11-28T11-44-40-354Z-graceful-ctrl-signal.txt
+A	research/stage-1/logs/lifecycle-2026-11-28T11-44-40-354Z-graceful-recorded-ffmpeg-validate
+A	research/stage-1/logs/lifecycle-2026-11-28T11-44-40-354Z-graceful-scenario.json
+A	research/stage-1/logs/lifecycle-2026-11-28T11-44-40-354Z-graceful-ui-initial-stderr.log
+A	research/stage-1/logs/lifecycle-2026-11-28T11-44-40-354Z-graceful-ui-initial-stdout.log
+A	research/stage-1/logs/lifecycle-2026-11-28T11-44-40-354Z-graceful-ui-initial-ui-client.jsonl
+A	research/stage-1/logs/lifecycle-2026-11-28T11-44-40-354Z-graceful-ui-restart-stderr.log
+A	research/stage-1/logs/lifecycle-2026-11-28T11-44-40-354Z-graceful-ui-restart-stdout.log
+A	research/stage-1/logs/lifecycle-2026-11-28T11-44-40-354Z-graceful-ui-restart-ui-client.jsonl
+A	research/stage-1/logs/lifecycle-2026-11-28T11-44-40-354Z-mock-requests.json
+A	research/stage-1/logs/lifecycle-2026-11-28T11-44-40-354Z-mock-requests.jsonl
+A	research/stage-1/logs/lifecycle-2026-11-28T11-44-40-354Z-patch-diff
+A	research/stage-1/logs/lifecycle-2026-11-28T11-44-40-354Z-restore-cli
+A	research/stage-1/logs/lifecycle-2026-11-28T11-44-40-354Z-restore-ctrl-signal
+A	research/stage-1/logs/lifecycle-2026-11-28T11-44-40-354Z-result.json
+A	research/stage-1/logs/lifecycle-2026-11-28T11-44-40-354Z-source-ffmpeg-validate
+A	research/stage-1/logs/lifecycle-final-verification.txt
+A	research/stage-1/logs/npm-upgrade-00-baseline-npm-ci.txt
+A	research/stage-1/logs/npm-upgrade-01-baseline-audit.exit.txt
+A	research/stage-1/logs/npm-upgrade-01-baseline-audit.json
+A	research/stage-1/logs/npm-upgrade-01-baseline-audit.stderr.txt
+A	research/stage-1/logs/npm-upgrade-02-baseline-build.txt
+A	research/stage-1/logs/npm-upgrade-03-baseline-vite-build.txt
+A	research/stage-1/logs/npm-upgrade-03b-baseline-vite-build.txt
+A	research/stage-1/logs/npm-upgrade-04-target-metadata.txt
+A	research/stage-1/logs/npm-upgrade-10-install-minimatch.txt
+A	research/stage-1/logs/npm-upgrade-10-lock-minimatch.json
+A	research/stage-1/logs/npm-upgrade-11-install-brace-expansion.txt
+A	research/stage-1/logs/npm-upgrade-11-lock-brace-expansion.json
+A	research/stage-1/logs/npm-upgrade-12-install-postcss-selector-parser.txt
+A	research/stage-1/logs/npm-upgrade-12-lock-postcss-selector-parser.json
+A	research/stage-1/logs/npm-upgrade-13-install-source-map-js.txt
+A	research/stage-1/logs/npm-upgrade-13-lock-source-map-js.json
+A	research/stage-1/logs/npm-upgrade-14-install-@vue_server-renderer.txt
+A	research/stage-1/logs/npm-upgrade-14-lock-@vue_server-renderer.json
+A	research/stage-1/logs/npm-upgrade-15-install-vue.txt
+A	research/stage-1/logs/npm-upgrade-15-lock-vue.json
+A	research/stage-1/logs/npm-upgrade-16-install-vite.txt
+A	research/stage-1/logs/npm-upgrade-16-lock-vite.json
+A	research/stage-1/logs/npm-upgrade-17-install-eslint.txt
+A	research/stage-1/logs/npm-upgrade-17-lock-eslint.json
+A	research/stage-1/logs/npm-upgrade-18-install-typescript-eslint.txt
+A	research/stage-1/logs/npm-upgrade-18-lock-typescript-eslint.json
+A	research/stage-1/logs/npm-upgrade-20-after-audit.exit.txt
+A	research/stage-1/logs/npm-upgrade-20-after-audit.json
+A	research/stage-1/logs/npm-upgrade-20-after-audit.stderr.txt
+A	research/stage-1/logs/npm-upgrade-21-after-build.txt
+A	research/stage-1/logs/npm-upgrade-22-after-npm-ls.exit.txt
+A	research/stage-1/logs/npm-upgrade-22-after-npm-ls.json
+A	research/stage-1/logs/npm-upgrade-23-after-vite-build.txt
+A	research/stage-1/logs/npm-upgrade-24-eslint-check.txt
+A	research/stage-1/logs/npm-upgrade-24-eslint-version.txt
+A	research/stage-1/logs/npm-upgrade-25-final-npm-ci.txt
+A	research/stage-1/logs/npm-upgrade-26-clean-build.txt
+A	research/stage-1/logs/npm-upgrade-27-bundle-isolation-vite-8.2.2-install.txt
+A	research/stage-1/logs/npm-upgrade-29-environment.txt
+A	research/stage-1/logs/npm-upgrade-30-version-diff.json
+A	research/stage-1/logs/npm-upgrade-30-version-diff.txt
+A	research/stage-1/logs/npm-upgrade-31-audit-summary.json
+A	research/stage-1/logs/npm-upgrade-31-audit-summary.txt
+A	research/stage-1/logs/npm-upgrade-32-summary.txt
+A	research/stage-1/logs/npm-upgrade-33-final-restore.txt
+A	research/stage-1/logs/npm-upgrade-34-final-npm-ls.exit.txt
+A	research/stage-1/logs/npm-upgrade-34-final-npm-ls.json
+A	research/stage-1/logs/npm-upgrade-35-manifest-sha256.txt
+A	research/stage-1/logs/npm-upgrade-36-evidence-sha256.txt
+A	research/stage-1/logs/npm-upgrade-after-package-lock.json
+A	research/stage-1/logs/npm-upgrade-after-package.json
+A	research/stage-1/logs/npm-upgrade-before-package-lock.json
+A	research/stage-1/logs/npm-upgrade-before-package.json
+A	research/stage-1/logs/pyside6-selftest-final.json
+A	research/stage-1/logs/pyside6-selftest-final.txt
+A	research/stage-1/logs/pyside6-selftest-run1.txt
+A	research/stage-1/logs/pyside6-selftest-run2.json
+A	research/stage-1/logs/pyside6-selftest-run2.txt
+A	research/stage-1/ui-comparison-metrics.json

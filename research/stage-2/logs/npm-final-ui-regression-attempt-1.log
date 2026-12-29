@@ -1,0 +1,14 @@
+{
+  "status": "FAIL",
+  "error": "Error: Timed out waiting for regular/home\n    at waitFor (file:///C:/Users/kglpl/Desktop/BiliRecorder/tests/stage-2/npm-ui/npm-final-ui-regression.mjs:188:9)\n    at async inspectPage (file:///C:/Users/kglpl/Desktop/BiliRecorder/tests/stage-2/npm-ui/npm-final-ui-regression.mjs:209:3)\n    at async run (file:///C:/Users/kglpl/Desktop/BiliRecorder/tests/stage-2/npm-ui/npm-final-ui-regression.mjs:281:29)\n    at async file:///C:/Users/kglpl/Desktop/BiliRecorder/tests/stage-2/npm-ui/npm-final-ui-regression.mjs:365:1",
+  "suites": [
+    {
+      "name": "regular",
+      "status": "FAIL",
+      "pages": 0,
+      "overflow": []
+    }
+  ]
+}
+
+EXIT_CODE=1

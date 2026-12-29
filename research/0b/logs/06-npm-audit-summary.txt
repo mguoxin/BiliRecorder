@@ -1,0 +1,117 @@
+{
+  "vulnerabilities": {
+    "info": 0,
+    "low": 0,
+    "moderate": 10,
+    "high": 5,
+    "critical": 0,
+    "total": 15
+  },
+  "packages": [
+    {
+      "name": "@eslint/config-array",
+      "severity": "moderate",
+      "isDirect": false,
+      "range": "0.23.0 - 0.23.5",
+      "fixAvailable": true
+    },
+    {
+      "name": "@typescript-eslint/eslint-plugin",
+      "severity": "moderate",
+      "isDirect": false,
+      "range": "6.16.0 - 8.72.2",
+      "fixAvailable": true
+    },
+    {
+      "name": "@typescript-eslint/parser",
+      "severity": "moderate",
+      "isDirect": false,
+      "range": "6.16.0 - 8.72.2",
+      "fixAvailable": true
+    },
+    {
+      "name": "@typescript-eslint/type-utils",
+      "severity": "moderate",
+      "isDirect": false,
+      "range": "6.16.0 - 8.72.2",
+      "fixAvailable": true
+    },
+    {
+      "name": "@typescript-eslint/typescript-estree",
+      "severity": "moderate",
+      "isDirect": false,
+      "range": "6.16.0 - 8.72.2",
+      "fixAvailable": true
+    },
+    {
+      "name": "@typescript-eslint/utils",
+      "severity": "moderate",
+      "isDirect": false,
+      "range": "6.16.0 - 8.72.2",
+      "fixAvailable": true
+    },
+    {
+      "name": "@vue/server-renderer",
+      "severity": "high",
+      "isDirect": false,
+      "range": "<3.5.42",
+      "fixAvailable": true
+    },
+    {
+      "name": "brace-expansion",
+      "severity": "high",
+      "isDirect": false,
+      "range": "4.0.0 - 5.0.11",
+      "fixAvailable": true
+    },
+    {
+      "name": "eslint",
+      "severity": "moderate",
+      "isDirect": true,
+      "range": "10.0.0-alpha.0 - 10.14.0",
+      "fixAvailable": true
+    },
+    {
+      "name": "minimatch",
+      "severity": "moderate",
+      "isDirect": false,
+      "range": "7.0.0 - 11.0.0",
+      "fixAvailable": true
+    },
+    {
+      "name": "postcss-selector-parser",
+      "severity": "moderate",
+      "isDirect": false,
+      "range": "7.0.0 - 7.1.5",
+      "fixAvailable": true
+    },
+    {
+      "name": "source-map-js",
+      "severity": "high",
+      "isDirect": false,
+      "range": "1.0.0 - 1.2.1",
+      "fixAvailable": true
+    },
+    {
+      "name": "typescript-eslint",
+      "severity": "moderate",
+      "isDirect": true,
+      "range": "<=8.72.2",
+      "fixAvailable": true
+    },
+    {
+      "name": "vite",
+      "severity": "high",
+      "isDirect": true,
+      "range": "8.2.0 - 8.2.2",
+      "fixAvailable": true
+    },
+    {
+      "name": "vue",
+      "severity": "high",
+      "isDirect": true,
+      "range": "3.2.13 - 3.5.41",
+      "fixAvailable": true
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+
+> birecorder-ui-prototype@0.1.0 lint
+> eslint .
+
+
+C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-ui\src\App.vue
+  83:7  error  'connectionTone' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-ui\src\components\RoomFormDialog.vue
+  31:1  error  Duplicate key 'submit'. May cause name collision in script or template tag  vue/no-dupe-keys
+
+C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-ui\src\pages\LibraryPage.vue
+  28:7  error  'verified' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-ui\src\pages\RoomsPage.vue
+  52:7  error  'totalViewers' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+✖ 4 problems (4 errors, 0 warnings)
+

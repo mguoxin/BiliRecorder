@@ -1,0 +1,4 @@
+
+> birecorder-ui-prototype@0.1.0 typecheck
+> vue-tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json
+

@@ -1,0 +1,21 @@
+[PASS] patched-cli-build: Release CLI built at C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Cli\bin\Release\net8.0\BililiveRecorder.Cli.dll
+[PASS] synthetic-flv-generated: 35283349 bytes; FFmpeg decoded H264/AAC
+[PASS] mock-server-loopback: http://127.0.0.1:10997
+[PASS] graceful-file-growth: 234744 -> 350248 bytes in 1514 ms
+[PASS] graceful-ui-initial-client: PID 40852 terminated; 5 valid API samples
+[PASS] graceful-recording-survives-ui-exit: FLV 350248 -> 469723 bytes after UI client exit (507 ms)
+[PASS] graceful-ui-restart-client: PID 46988 terminated; 5 valid API samples
+[PASS] graceful-api-after-ui-restart: Restarted independent API client observed synthetic room recording
+[PASS] network-interrupt-recovery: FLV 702939 -> 819657 bytes after media resume
+[PASS] long-soak: {"requestedSeconds":300,"elapsedSeconds":312,"samples":60,"apiOk":true,"startSize":819657,"maxSize":25049097,"endSize":25049097}
+[PASS] graceful-cli-exit: {"exited":{"code":0,"signal":null},"signal":{"pid":27824,"eventName":"CTRL_BREAK_EVENT","sent":true,"win32Error":0,"sentAt":"2026-11-28T13:56:42.8733925+00:00"}}
+[PASS] graceful-log-flush: 101 valid JSON log lines; shutdown markers {"Ctrl+C pressed. Exiting":true,"Shutdown in progress.":true}
+[PASS] crash-file-growth: 234744 -> 350248 bytes in 1530 ms
+[PASS] crash-process-terminated: {"code":1,"signal":null,"requestedSignal":"SIGKILL","cliPid":43876}
+[PASS] crash-file-retained: 1 FLV file(s) retained after force kill
+[PASS] crash-log-recorded: startup=true, roomEvents=true, gracefulMarker=false, validLines=16/16
+[PASS] no-orphan-processes: All 6 spawned processes exited
+[PASS] loopback-only-final-run: Final-run media and danmaku endpoints are loopback only
+[PASS] mock-api-route-coverage: Observed 15 API requests across required routes
+[PASS] no-unexpected-mock-routes: 0 unexpected API routes
+Evidence: C:\Users\kglpl\Desktop\BiliRecorder\research\stage-2\logs\lifecycle-2026-11-28T13-51-19-296Z-result.json

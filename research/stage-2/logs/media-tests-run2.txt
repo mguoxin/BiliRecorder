@@ -1,0 +1,239 @@
+AUDIT_RUNTIME_DIR=C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-media\runtime\media-test-NdbjSR
+▶ BiliRecorder 阶段 2 任务 5：媒体文件保护
+  ✖ 成功：只读源、Remux、容器/轨道/完整解码、哈希与原子发布 (638.1879ms)
+  ✖ 非法输入：损坏媒体被拒绝，源哈希不变并保留失败清单 (430.8284ms)
+  ✔ 禁覆盖：已有目标逐字节保留，默认拒绝且不调用 FFmpeg (224.4009ms)
+  ✖ 并发竞争：同目标仅一个持有锁，另一个明确 LOCK_BUSY (547.2948ms)
+  ✖ 强制终止：保留临时产物/运行清单/源；重启回收陈旧锁且不删除残留 (1054.1392ms)
+  ✔ 磁盘不足模拟：SIMULATED_ENOSPC 安全停止，不启动 Remux、不生成目标 (343.0782ms)
+  ✖ 无音频 allow：视频轨保留且完整解码后成功 (716.8308ms)
+  ✔ 无音频 require：默认策略拒绝；reject：拒绝带音频输入 (957.5949ms)
+  ✖ 验证失败：临时产物被截断时不发布，保留源/临时文件/失败清单 (3790.4149ms)
+  ✖ 提交前竞态：验证期间出现目标也拒绝覆盖，保留临时产物 (3330.3429ms)
+  ✔ 路径保护：源与目标同路径被拒绝 (218.0895ms)
+✖ BiliRecorder 阶段 2 任务 5：媒体文件保护 (12256.3661ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 4
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12675.428
+
+✖ failing tests:
+
+test at test\media.test.mjs:112:11
+✖ 成功：只读源、Remux、容器/轨道/完整解码、哈希与原子发布 (638.1879ms)
+  AssertionError [ERR_ASSERTION]: {
+    "status": "failed",
+    "exitCode": 1,
+    "manifestPath": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-media\\runtime\\media-test-NdbjSR\\success\\remux-2026-11-28T13-37-14-893Z-19052-651eef92c583.manifest.json",
+    "operationId": "remux-2026-11-28T13-37-14-893Z-19052-651eef92c583",
+    "outputPath": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-media\\runtime\\media-test-NdbjSR\\success\\result.mp4",
+    "outputHash": null,
+    "error": {
+      "code": "CONTAINER_MISMATCH",
+      "message": "expected mp4, detected null",
+      "exitCode": 1,
+      "details": {
+        "expected": "mp4",
+        "detected": null
+      },
+      "stack": "MediaError: expected mp4, detected null\n    at runRemux (file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-media/src/remux.mjs:281:13)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async main (file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-media/media-cli.mjs:72:20)\n    at async file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-media/media-cli.mjs:93:20"
+    }
+  }
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-media/test/media.test.mjs:120:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-media/test/media.test.mjs:112:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+      at async file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-media/test/media.test.mjs:111:1 {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\media.test.mjs:153:11
+✖ 非法输入：损坏媒体被拒绝，源哈希不变并保留失败清单 (430.8284ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-media/test/media.test.mjs:168:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-media/test/media.test.mjs:153:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+      at async file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-media/test/media.test.mjs:111:1 {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\media.test.mjs:186:11
+✖ 并发竞争：同目标仅一个持有锁，另一个明确 LOCK_BUSY (547.2948ms)
+  AssertionError [ERR_ASSERTION]: {
+    "status": "failed",
+    "exitCode": 1,
+    "manifestPath": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-media\\runtime\\media-test-NdbjSR\\concurrency\\remux-2026-11-28T13-37-16-235Z-41904-9a4e8bf9500e.manifest.json",
+    "operationId": "remux-2026-11-28T13-37-16-235Z-41904-9a4e8bf9500e",
+    "outputPath": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-media\\runtime\\media-test-NdbjSR\\concurrency\\result.mp4",
+    "outputHash": null,
+    "error": {
+      "code": "EPERM",
+      "message": "EPERM: operation not permitted, rename 'C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-media\\runtime\\media-test-NdbjSR\\concurrency\\remux-2026-11-28T13-37-16-235Z-41904-9a4e8bf9500e.manifest.json.writing-41904-a1b74144' -> 'C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-media\\runtime\\media-test-NdbjSR\\concurrency\\remux-2026-11-28T13-37-16-235Z-41904-9a4e8bf9500e.manifest.json'",
+      "exitCode": 1,
+      "details": null,
+      "stack": "Error: EPERM: operation not permitted, rename 'C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-media\\runtime\\media-test-NdbjSR\\concurrency\\remux-2026-11-28T13-37-16-235Z-41904-9a4e8bf9500e.manifest.json.writing-41904-a1b74144' -> 'C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-media\\runtime\\media-test-NdbjSR\\concurrency\\remux-2026-11-28T13-37-16-235Z-41904-9a4e8bf9500e.manifest.json'\n    at Object.renameSync (node:fs:1073:11)\n    at atomicWriteJson (file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-media/src/util.mjs:51:6)\n    at saveManifest (file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-media/src/remux.mjs:141:30)\n    at runTool (file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-media/src/util.mjs:87:9)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async execute (file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-media/src/remux.mjs:143:21)\n    at async runRemux (file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-media/src/remux.mjs:247:19)\n    at async main (file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-media/media-cli.mjs:72:20)\n    at async file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-media/media-cli.mjs:93:20"
+    }
+  }
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-media/test/media.test.mjs:197:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-media/test/media.test.mjs:186:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+      at async file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-media/test/media.test.mjs:111:1 {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\media.test.mjs:206:11
+✖ 强制终止：保留临时产物/运行清单/源；重启回收陈旧锁且不删除残留 (1054.1392ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'a013cb9bb6c90144f2f55d42fd00f267abbf5a144f3e6683c8699a113f7ddacb'
+  - 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+  
+      at TestContext.<anonymous> (file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-media/test/media.test.mjs:225:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-media/test/media.test.mjs:206:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+      at async file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-media/test/media.test.mjs:111:1 {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'a013cb9bb6c90144f2f55d42fd00f267abbf5a144f3e6683c8699a113f7ddacb',
+    expected: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\media.test.mjs:261:11
+✖ 无音频 allow：视频轨保留且完整解码后成功 (716.8308ms)
+  AssertionError [ERR_ASSERTION]: {
+    "status": "failed",
+    "exitCode": 1,
+    "manifestPath": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-media\\runtime\\media-test-NdbjSR\\silent-allow\\remux-2026-11-28T13-37-18-158Z-39952-5c311b6c1bcb.manifest.json",
+    "operationId": "remux-2026-11-28T13-37-18-158Z-39952-5c311b6c1bcb",
+    "outputPath": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-media\\runtime\\media-test-NdbjSR\\silent-allow\\result.mp4",
+    "outputHash": null,
+    "error": {
+      "code": "CONTAINER_MISMATCH",
+      "message": "expected mp4, detected null",
+      "exitCode": 1,
+      "details": {
+        "expected": "mp4",
+        "detected": null
+      },
+      "stack": "MediaError: expected mp4, detected null\n    at runRemux (file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-media/src/remux.mjs:281:13)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async main (file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-media/media-cli.mjs:72:20)\n    at async file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-media/media-cli.mjs:93:20"
+    }
+  }
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-media/test/media.test.mjs:267:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-media/test/media.test.mjs:261:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+      at async file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-media/test/media.test.mjs:111:1 {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\media.test.mjs:307:11
+✖ 验证失败：临时产物被截断时不发布，保留源/临时文件/失败清单 (3790.4149ms)
+  AssertionError [ERR_ASSERTION]: CONTAINER_MISMATCH
+      at TestContext.<anonymous> (file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-media/test/media.test.mjs:325:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-media/test/media.test.mjs:307:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+      at async file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-media/test/media.test.mjs:111:1 {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test\media.test.mjs:334:11
+✖ 提交前竞态：验证期间出现目标也拒绝覆盖，保留临时产物 (3330.3429ms)
+  AssertionError [ERR_ASSERTION]: {
+    "status": "failed",
+    "exitCode": 1,
+    "manifestPath": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-media\\runtime\\media-test-NdbjSR\\commit-race\\remux-2026-11-28T13-37-23-681Z-300-1c66ec9bcafd.manifest.json",
+    "operationId": "remux-2026-11-28T13-37-23-681Z-300-1c66ec9bcafd",
+    "outputPath": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-media\\runtime\\media-test-NdbjSR\\commit-race\\result.mp4",
+    "outputHash": null,
+    "error": {
+      "code": "CONTAINER_MISMATCH",
+      "message": "expected mp4, detected null",
+      "exitCode": 1,
+      "details": {
+        "expected": "mp4",
+        "detected": null
+      },
+      "stack": "MediaError: expected mp4, detected null\n    at runRemux (file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-media/src/remux.mjs:281:13)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async main (file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-media/media-cli.mjs:72:20)\n    at async file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-media/media-cli.mjs:93:20"
+    }
+  }
+  
+  
+  1 !== 3
+  
+      at TestContext.<anonymous> (file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-media/test/media.test.mjs:347:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-media/test/media.test.mjs:334:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+      at async file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-media/test/media.test.mjs:111:1 {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 3,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

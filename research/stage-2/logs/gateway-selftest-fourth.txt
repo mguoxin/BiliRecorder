@@ -1,0 +1,43 @@
+PASS loopback random port and minimal session schema
+PASS session and lock Windows ACL verified independently
+PASS unauthorized API and missing Origin rejected
+PASS exact Origin and Host validation
+PASS one-time bootstrap sets HttpOnly Strict WS cookie
+PASS precise preflight without wildcard CORS
+PASS CSRF required for state-changing requests
+PASS REST and GraphQL JSON recursively redacted
+PASS security headers and CSP nonce on static HTML
+PASS file APIs disabled before proxying
+PASS encoded and literal static traversal rejected
+PASS static junction and symlink escape rejected
+PASS WebSocket rejects missing cookie, evil Origin and wrong protocol
+PASS WebSocket cookie handshake, protocol and frame redaction
+PASS request body limit returns 413
+PASS duplicate live instance rejected without disturbing original
+PASS graceful close removes owned session and lock
+PASS concurrency cap returns 503
+PASS simple rate limit returns 429 with Retry-After
+PASS stale PID lock and session recovered
+file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-gateway/test/selftest.js:102
+      reject(new Error(`gateway child exited before ready (code ${code}, signal ${signal}): ${sanitize(stderr.join(''))}`));
+             ^
+
+Error: gateway child exited before ready (code 1, signal null): file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-gateway/src/runtime.js:26
+      if (isProcessAlive(pid)) throw new InstanceAlreadyRunning(pid);
+                                     ^
+
+InstanceAlreadyRunning: gateway instance already running (pid 35912)
+    at acquireInstanceLock (file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-gateway/src/runtime.js:26:38)
+    at async createGateway (file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-gateway/src/gateway.js:97:16)
+    at async file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-gateway/test/gateway-child.mjs:11:17 {
+  pid: 35912
+}
+
+Node.js v24.22.3
+
+    at ChildProcess.<anonymous> (file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-gateway/test/selftest.js:102:14)
+    at ChildProcess.wrapper (node:events:639:12)
+    at ChildProcess.emit (node:events:526:24)
+    at ChildProcess._handle.onexit (node:internal/child_process:324:12)
+
+Node.js v24.22.3

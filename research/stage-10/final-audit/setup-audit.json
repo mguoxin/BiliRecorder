@@ -1,0 +1,12 @@
+{
+  "generatedUtc": "2026-11-30T14:00:48.463Z",
+  "executable": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\final-delivery\\BiliRecorder-Setup-0.5.1.exe",
+  "executableBytes": 385726994,
+  "executableSha256": "673264f45eebd9db107c5237c0d4f5e2b538547b212820901ad01f39dee1515c",
+  "payloadMagic": "BRECSET1",
+  "payloadOffset": "162131390",
+  "payloadBytes": "223595588",
+  "payloadSha256": "3a52052b57e3231470508e416b551214644c60920682f71936cb5205e8e2f86b",
+  "status": "PASS",
+  "failures": []
+}

@@ -1,0 +1,16 @@
+{
+  "status": "FAIL",
+  "scope": "offline-end-to-end-shell-gateway-official-cli-synthetic-stream",
+  "realBilibiliVerified": false,
+  "realBilibiliStatus": "WAITING_FOR_USER_AUTHORIZATION",
+  "startedAt": "2026-11-29T08:24:30.326Z",
+  "finishedAt": "2026-11-29T08:24:30.332Z",
+  "runRoot": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\tests\\integration-runs\\offline-e2e-2026-11-29T08-24-30-325Z",
+  "checks": [
+    {
+      "name": "offline-e2e-suite",
+      "status": "FAIL",
+      "detail": "Error: spawnSync C:\\Users\\kglpl\\Desktop\\project\\birecorder-installer\\.staging\\BiliRecorder-0.3.5\\runtime\\ffmpeg\\ffmpeg.exe ENOENT\n    at Object.spawnSync (node:internal/child_process:1191:20)\n    at spawnSync (node:child_process:929:24)\n    at runSync (file:///C:/Users/kglpl/Desktop/BiliRecorder/tests/stage-3/integration/run-offline-e2e.js:44:18)\n    at file:///C:/Users/kglpl/Desktop/BiliRecorder/tests/stage-3/integration/run-offline-e2e.js:220:3"
+    }
+  ]
+}

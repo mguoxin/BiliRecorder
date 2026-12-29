@@ -1,0 +1,44 @@
+=== source before ===
+d1283f4289a247c92707ce3736ab6a9b7cbc47cca3866e0bf246624df500f08d *C:/Users/kglpl/Desktop/BiliRecorder/experiments/0b-v2.20.0/test/data/flv/TestData/Flv/sample.flv
+=== remux ===
+ffmpeg version git-2025-06-28-cfd1f81 Copyright (c) 2000-2025 the FFmpeg developers
+  built with gcc 11.5.0 (GCC)
+  configuration: --enable-cross-compile --target-os=mingw32 --arch=i686 --cross-prefix=i686-w64-mingw32.static- --prefix=/output --enable-static --enable-version3 --disable-debug --disable-w32threads --disable-everything --disable-autodetect --disable-asm --enable-small --disable-runtime-cpudetect --disable-doc --disable-ffplay --disable-ffprobe --disable-network --disable-filters --disable-avdevice --disable-swresample --disable-swscale --enable-parser='h264,hevc,av1,aac,mp3' --enable-demuxer='mp4,flv,live_flv' --enable-muxer='flv,mp4' --enable-protocol='file,pipe' --enable-bsf='h264_mp4toannexb,aac_adtstoasc'
+  libavutil      60.  3.100 / 60.  3.100
+  libavcodec     62.  4.100 / 62.  4.100
+  libavformat    62.  1.101 / 62.  1.101
+  libavfilter    11.  0.100 / 11.  0.100
+Input #0, flv, from 'C:/Users/kglpl/Desktop/BiliRecorder/experiments/0b-v2.20.0/test/data/flv/TestData/Flv/sample.flv':
+  Metadata:
+    encoder         : Lavf58.29.100
+  Duration: 00:00:10.47, start: 0.067000, bitrate: 116 kb/s
+  Stream #0:0: Video: h264, none(progressive), 426x240, 100 kb/s, 30 fps, 30 tbr, 1k tbn, start 0.067000
+  Stream #0:1: Audio: aac, 44100 Hz, stereo, 160 kb/s, start 0.067000
+Stream mapping:
+  Stream #0:0 -> #0:0 (copy)
+  Stream #0:1 -> #0:1 (copy)
+[mp4 @ 03af0100] track 1: codec frame size is not set
+Output #0, mp4, to 'C:/Users/kglpl/Desktop/BiliRecorder/experiments/0b-media/sample-remux-0b.mp4':
+  Metadata:
+    encoder         : Lavf62.1.101
+  Stream #0:0: Video: h264 (avc1 / 0x31637661), none(progressive), 426x240, q=2-31, 100 kb/s, 30 fps, 30 tbr, 16k tbn
+  Stream #0:1: Audio: aac (mp4a / 0x6134706D), 44100 Hz, stereo, 160 kb/s
+Press [q] to stop, [?] for help
+[out#0/mp4 @ 03af0050] video:131KiB audio:3KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 12.550675%
+frame=  311 fps=0.0 q=-1.0 Lsize=     151KiB time=00:00:10.28 bitrate= 120.1kbits/s speed=3.39e+03x elapsed=0:00:00.00    
+remux_exit=0
+=== output info ===
+ffmpeg version git-2025-06-28-cfd1f81 Copyright (c) 2000-2025 the FFmpeg developers
+  built with gcc 11.5.0 (GCC)
+  configuration: --enable-cross-compile --target-os=mingw32 --arch=i686 --cross-prefix=i686-w64-mingw32.static- --prefix=/output --enable-static --enable-version3 --disable-debug --disable-w32threads --disable-everything --disable-autodetect --disable-asm --enable-small --disable-runtime-cpudetect --disable-doc --disable-ffplay --disable-ffprobe --disable-network --disable-filters --disable-avdevice --disable-swresample --disable-swscale --enable-parser='h264,hevc,av1,aac,mp3' --enable-demuxer='mp4,flv,live_flv' --enable-muxer='flv,mp4' --enable-protocol='file,pipe' --enable-bsf='h264_mp4toannexb,aac_adtstoasc'
+  libavutil      60.  3.100 / 60.  3.100
+  libavcodec     62.  4.100 / 62.  4.100
+  libavformat    62.  1.101 / 62.  1.101
+  libavfilter    11.  0.100 / 11.  0.100
+[in#0 @ 01ffba20] Error opening input: Invalid data found when processing input
+Error opening input file C:/Users/kglpl/Desktop/BiliRecorder/experiments/0b-media/sample-remux-0b.mp4.
+Error opening input files: Invalid data found when processing input
+info_exit=183
+=== hashes after ===
+d1283f4289a247c92707ce3736ab6a9b7cbc47cca3866e0bf246624df500f08d *C:/Users/kglpl/Desktop/BiliRecorder/experiments/0b-v2.20.0/test/data/flv/TestData/Flv/sample.flv
+bc1ce0f6e168f955f6c0e76deec3866668f18946ef61b212b3a4583a9b7b04f8 *C:/Users/kglpl/Desktop/BiliRecorder/experiments/0b-media/sample-remux-0b.mp4

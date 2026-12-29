@@ -1,0 +1,71 @@
+{
+  "status": "FAIL",
+  "scope": "desktop-shell-with-isolated-mock-gateway",
+  "productionGatewayVerified": false,
+  "startedUtc": "2026-11-28T13:46:28.1238894\u002B00:00",
+  "elapsedSeconds": 26.319,
+  "shellPid": 2024,
+  "runtimeDir": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-shell\\.runtime\\selftest-03",
+  "gatewayScript": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-shell\\bin\\Release\\net8.0-windows\\MockGateway.exe",
+  "session": {
+    "origin": "http://127.0.0.1:2789/",
+    "gatewayPid": 41936,
+    "backendPid": 22064,
+    "shutdownPipe": "birecorder-shell-test-41936-60a25661c09f428396ffb99462dce38d"
+  },
+  "dpi": {
+    "mode": "PerMonitorV2",
+    "current": 96,
+    "autoScaleMode": "Dpi"
+  },
+  "checks": [
+    {
+      "Name": "gateway-session-contract",
+      "Status": "PASS",
+      "Detail": "\u4F1A\u8BDD\u5305\u542B\u56DB\u4E2A\u7EA6\u5B9A\u5B57\u6BB5\uFF0Corigin \u4E3A\u56DE\u73AF\u968F\u673A\u7AEF\u53E3\uFF0CPID \u6B63\u5728\u8FD0\u884C\u3002",
+      "Data": null
+    },
+    {
+      "Name": "ui-startup-loaded",
+      "Status": "FAIL",
+      "Detail": "\u7B49\u5F85 /ui/ \u52A0\u8F7D\u8D85\u65F6\u3002",
+      "Data": {
+        "generation": 17
+      }
+    },
+    {
+      "Name": "single-instance-pid-file",
+      "Status": "PASS",
+      "Detail": "named mutex \u6301\u6709\u8005\u4E0E shell.pid \u4E00\u81F4\u3002",
+      "Data": null
+    },
+    {
+      "Name": "duplicate-launch-rejected",
+      "Status": "PASS",
+      "Detail": "\u7B2C\u4E8C\u4E2A\u58F3\u8FDB\u7A0B\u88AB\u62D2\u7EDD\uFF0C\u539F\u5B9E\u4F8B\u548C PID \u6587\u4EF6\u672A\u53D7\u5F71\u54CD\u3002",
+      "Data": {
+        "duplicateExitCode": 0
+      }
+    },
+    {
+      "Name": "window-close-hides-not-stops",
+      "Status": "PASS",
+      "Detail": "\u5173\u95ED\u6309\u94AE\u53EA\u9690\u85CF\u7A97\u53E3\uFF1B\u7F51\u5173\u3001\u540E\u7AEF\u4E0E\u6258\u76D8\u4ECD\u5B58\u6D3B\u3002",
+      "Data": null
+    },
+    {
+      "Name": "tray-restores-window",
+      "Status": "PASS",
+      "Detail": "\u6258\u76D8\u6062\u590D\u52A8\u4F5C\u91CD\u65B0\u663E\u793A\u7A97\u53E3\uFF0C\u670D\u52A1\u672A\u91CD\u542F\u3002",
+      "Data": null
+    },
+    {
+      "Name": "selftest-exception",
+      "Status": "FAIL",
+      "Detail": "Object reference not set to an instance of an object.",
+      "Data": {
+        "type": "NullReferenceException"
+      }
+    }
+  ]
+}

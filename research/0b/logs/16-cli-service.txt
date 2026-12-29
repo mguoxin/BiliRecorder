@@ -1,0 +1,101 @@
+[16:25:02 INF (Microsoft.Hosting.Lifetime)] [] Now listening on: http://127.0.0.1:17654
+[16:25:02 INF (Microsoft.Hosting.Lifetime)] [] Application started. Press Ctrl+C to shut down.
+[16:25:02 INF (Microsoft.Hosting.Lifetime)] [] Hosting environment: Production
+[16:25:02 INF (Microsoft.Hosting.Lifetime)] [] Content root path: C:\Users\kglpl\Desktop\BiliRecorder\experiments\0b-v2.20.0\BililiveRecorder.Cli\bin\Debug\net8.0\
+[16:25:02 INF ()] [] Web host started.
+[16:25:02 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:17654/api/version - null null
+[16:25:02 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[16:25:02 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetVersion", controller = "Version"}. Executing controller action with signature BililiveRecorder.Web.Models.RecorderVersion GetVersion() on controller BililiveRecorder.Web.Api.VersionController (BililiveRecorder.Web).
+[16:25:02 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor)] [] Executing ObjectResult, writing value of type 'BililiveRecorder.Web.Models.RecorderVersion'.
+[16:25:02 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web) in 41.1902ms
+[16:25:02 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[16:25:02 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:17654/api/version - 200 1055 application/json; charset=utf-8 76.5018ms
+[16:25:02 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:17654/api/version - null null
+[16:25:02 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[16:25:02 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetVersion", controller = "Version"}. Executing controller action with signature BililiveRecorder.Web.Models.RecorderVersion GetVersion() on controller BililiveRecorder.Web.Api.VersionController (BililiveRecorder.Web).
+[16:25:02 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor)] [] Executing ObjectResult, writing value of type 'BililiveRecorder.Web.Models.RecorderVersion'.
+[16:25:02 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web) in 0.7891ms
+[16:25:02 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[16:25:02 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:17654/api/version - 200 1055 application/json; charset=utf-8 3.0313ms
+[16:25:02 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:17654/api/room - null null
+[16:25:02 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.Api.RoomController.GetRooms (BililiveRecorder.Web)'
+[16:25:02 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetRooms", controller = "Room"}. Executing controller action with signature BililiveRecorder.Web.Models.Rest.RoomDto[] GetRooms() on controller BililiveRecorder.Web.Api.RoomController (BililiveRecorder.Web).
+[16:25:02 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor)] [] Executing ObjectResult, writing value of type 'BililiveRecorder.Web.Models.Rest.RoomDto[]'.
+[16:25:02 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.Api.RoomController.GetRooms (BililiveRecorder.Web) in 17.7973ms
+[16:25:02 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.Api.RoomController.GetRooms (BililiveRecorder.Web)'
+[16:25:02 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:17654/api/room - 200 2 application/json; charset=utf-8 20.731ms
+[16:25:02 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:17654/ui/ - null null
+[16:25:02 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.DynamicHtmlController.GetWebUIAsync (BililiveRecorder.Web)'
+[16:25:02 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetWebUI", controller = "DynamicHtml"}. Executing controller action with signature System.Threading.Tasks.Task GetWebUIAsync() on controller BililiveRecorder.Web.DynamicHtmlController (BililiveRecorder.Web).
+[16:25:02 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.DynamicHtmlController.GetWebUIAsync (BililiveRecorder.Web) in 133.6997ms
+[16:25:02 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.DynamicHtmlController.GetWebUIAsync (BililiveRecorder.Web)'
+[16:25:02 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:17654/ui/ - 200 null text/html; encoding=utf-8 137.9986ms
+[16:25:02 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:17654/ui/rooms - null null
+[16:25:02 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.DynamicHtmlController.GetWebUIAsync (BililiveRecorder.Web)'
+[16:25:02 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetWebUI", controller = "DynamicHtml"}. Executing controller action with signature System.Threading.Tasks.Task GetWebUIAsync() on controller BililiveRecorder.Web.DynamicHtmlController (BililiveRecorder.Web).
+[16:25:02 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.DynamicHtmlController.GetWebUIAsync (BililiveRecorder.Web) in 1.5542ms
+[16:25:02 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.DynamicHtmlController.GetWebUIAsync (BililiveRecorder.Web)'
+[16:25:02 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:17654/ui/rooms - 200 null text/html; encoding=utf-8 5.2456ms
+[16:25:02 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:17654/ui/0b-marker.txt - null null
+[16:25:02 INF (Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware)] [] Sending file. Request path: '/ui/0b-marker.txt'. Physical path: 'C:\Users\kglpl\Desktop\BiliRecorder\experiments\0b-v2.20.0\BililiveRecorder.Cli\bin\Debug\net8.0\wwwroot\ui\0b-marker.txt'
+[16:25:02 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:17654/ui/0b-marker.txt - 200 55 text/plain 6.5813ms
+[16:25:02 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:17654/ui/ - null null
+[16:25:02 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.DynamicHtmlController.GetWebUIAsync (BililiveRecorder.Web)'
+[16:25:02 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetWebUI", controller = "DynamicHtml"}. Executing controller action with signature System.Threading.Tasks.Task GetWebUIAsync() on controller BililiveRecorder.Web.DynamicHtmlController (BililiveRecorder.Web).
+[16:25:02 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.DynamicHtmlController.GetWebUIAsync (BililiveRecorder.Web) in 1.5406ms
+[16:25:02 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.DynamicHtmlController.GetWebUIAsync (BililiveRecorder.Web)'
+[16:25:02 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:17654/ui/ - 200 null text/html; encoding=utf-8 2.5801ms
+[16:25:02 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:17654/ui/assets/is-browser-D-i7FcU5.js - null null
+[16:25:02 INF (Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware)] [] Sending file. Request path: '/ui/assets/is-browser-D-i7FcU5.js'. Physical path: 'N/A'
+[16:25:02 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:17654/ui/assets/is-browser-D-i7FcU5.js - 200 95238 text/javascript; charset=utf-8 6.0572ms
+[16:25:02 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:17654/ui/assets/Button-CkIripCS.js - null null
+[16:25:02 INF (Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware)] [] Sending file. Request path: '/ui/assets/Button-CkIripCS.js'. Physical path: 'N/A'
+[16:25:02 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:17654/ui/assets/Button-CkIripCS.js - 200 39003 text/javascript; charset=utf-8 0.7171ms
+[16:25:02 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:17654/swagger/v1/swagger.json - null null
+[16:25:02 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'HTTP: GET /swagger/{documentName}/swagger.{json|yaml}'
+[16:25:02 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'HTTP: GET /swagger/{documentName}/swagger.{json|yaml}'
+[16:25:02 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'HTTP: GET /swagger/{documentName}/swagger.{json|yaml}'
+[16:25:02 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'HTTP: GET /swagger/{documentName}/swagger.{json|yaml}'
+[16:25:02 ERR (Microsoft.AspNetCore.Server.Kestrel)] [] Connection id "0HNQD54CN0TJJ", Request id "0HNQD54CN0TJJ:00000005": An unhandled exception was thrown by the application.
+System.InvalidOperationException: The request reached the end of the pipeline without executing the endpoint: 'HTTP: GET /swagger/{documentName}/swagger.{json|yaml}'. Please register the EndpointMiddleware using 'IApplicationBuilder.UseEndpoints(...)' if using routing.
+   at Microsoft.AspNetCore.Builder.ApplicationBuilder.<>c.<Build>b__25_0(HttpContext context)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at BililiveRecorder.Web.Startup.<>c__DisplayClass8_0.<<Configure>b__5>d.MoveNext() in C:\Users\kglpl\Desktop\BiliRecorder\experiments\0b-v2.20.0\BililiveRecorder.Web\Startup.cs:line 171
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Http.HttpProtocol.ProcessRequests[TContext](IHttpApplication`1 application)
+[16:25:02 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:17654/swagger/v1/swagger.json - 500 0 null 25.7556ms
+[16:25:02 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:17654/file/ - null null
+[16:25:03 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:17654/file/ - 200 2324 null 54.9683ms
+[16:25:03 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 POST http://127.0.0.1:17654/api/room - application/json 31
+[16:25:03 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.Api.RoomController.CreateRoom (BililiveRecorder.Web)'
+[16:25:03 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "CreateRoom", controller = "Room"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.ActionResult`1[BililiveRecorder.Web.Models.Rest.RoomDto] CreateRoom(BililiveRecorder.Web.Models.Rest.CreateRoomDto) on controller BililiveRecorder.Web.Api.RoomController (BililiveRecorder.Web).
+[16:25:03 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor)] [] Executing BadRequestObjectResult, writing value of type 'BililiveRecorder.Web.Models.Rest.RestApiError'.
+[16:25:03 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.Api.RoomController.CreateRoom (BililiveRecorder.Web) in 21.7122ms
+[16:25:03 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.Api.RoomController.CreateRoom (BililiveRecorder.Web)'
+[16:25:03 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 POST http://127.0.0.1:17654/api/room - 400 54 application/json; charset=utf-8 26.6535ms
+[16:25:03 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 OPTIONS http://127.0.0.1:17654/api/room - null null
+[16:25:03 INF (Microsoft.AspNetCore.Cors.Infrastructure.CorsService)] [] CORS policy execution successful.
+[16:25:03 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 OPTIONS http://127.0.0.1:17654/api/room - 204 null null 1.279ms
+[16:25:03 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 POST http://127.0.0.1:17654/graphql - application/json 95
+[16:25:03 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'GraphQL'
+[16:25:03 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'GraphQL'
+[16:25:03 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 POST http://127.0.0.1:17654/graphql - 200 null application/json 150.932ms
+[16:25:03 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:17654/graphql - null null
+[16:25:03 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'GraphQL WebSockets'
+[16:25:03 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'GraphQL WebSockets'
+[16:25:03 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:17654/graphql - 101 null null 26.5294ms
+[16:25:03 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:17654/api/version - null null
+[16:25:03 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[16:25:03 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetVersion", controller = "Version"}. Executing controller action with signature BililiveRecorder.Web.Models.RecorderVersion GetVersion() on controller BililiveRecorder.Web.Api.VersionController (BililiveRecorder.Web).
+[16:25:03 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor)] [] Executing ObjectResult, writing value of type 'BililiveRecorder.Web.Models.RecorderVersion'.
+[16:25:03 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web) in 0.6228ms
+[16:25:03 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[16:25:03 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:17654/api/version - 200 1055 application/json; charset=utf-8 1.9439ms
+[16:25:04 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:17654/api/room - null null
+[16:25:04 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.Api.RoomController.GetRooms (BililiveRecorder.Web)'
+[16:25:04 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetRooms", controller = "Room"}. Executing controller action with signature BililiveRecorder.Web.Models.Rest.RoomDto[] GetRooms() on controller BililiveRecorder.Web.Api.RoomController (BililiveRecorder.Web).
+[16:25:04 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor)] [] Executing ObjectResult, writing value of type 'BililiveRecorder.Web.Models.Rest.RoomDto[]'.
+[16:25:04 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.Api.RoomController.GetRooms (BililiveRecorder.Web) in 1.3408ms
+[16:25:04 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.Api.RoomController.GetRooms (BililiveRecorder.Web)'
+[16:25:04 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:17654/api/room - 200 2 application/json; charset=utf-8 2.9219ms

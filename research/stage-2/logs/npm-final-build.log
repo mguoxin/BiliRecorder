@@ -1,0 +1,43 @@
+
+> bililive-recorder-webui@2.19.0 build
+> vue-tsc --noEmit && vite build --outDir C:\Users\kglpl\Desktop\BiliRecorder\tests\stage-2\npm-ui\dist-regular --emptyOutDir
+
+[33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vite.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+[36mvite v8.4.0 [32mbuilding client environment for production...[36m[39m
+transforming...
+✓ 5739 modules transformed.
+rendering chunks...
+computing gzip size...
+../../../../tests/stage-2/npm-ui/dist-regular/index.html                          0.45 kB │ gzip:   0.30 kB
+../../../../tests/stage-2/npm-ui/dist-regular/assets/funthing-C0OF_2TU.png       19.62 kB
+../../../../tests/stage-2/npm-ui/dist-regular/assets/ToolboxHome-D9gPvjv9.css     0.05 kB │ gzip:   0.07 kB
+../../../../tests/stage-2/npm-ui/dist-regular/assets/FindSameRoom-DbkPeSUI.css    0.13 kB │ gzip:   0.09 kB
+../../../../tests/stage-2/npm-ui/dist-regular/assets/VideoPlayer-BOKwEU7k.css     0.39 kB │ gzip:   0.22 kB
+../../../../tests/stage-2/npm-ui/dist-regular/assets/index-CYENgnFJ.css           8.35 kB │ gzip:   1.77 kB
+../../../../tests/stage-2/npm-ui/dist-regular/assets/ToolboxHome-DXFHsufN.js      0.49 kB │ gzip:   0.40 kB
+../../../../tests/stage-2/npm-ui/dist-regular/assets/About-CPCM4Qom.js            4.17 kB │ gzip:   1.34 kB
+../../../../tests/stage-2/npm-ui/dist-regular/assets/FindSameRoom-yzfF0C8m.js    27.74 kB │ gzip:   8.26 kB
+../../../../tests/stage-2/npm-ui/dist-regular/assets/VideoPlayer-yIOF76X0.js    475.97 kB │ gzip: 115.05 kB
+../../../../tests/stage-2/npm-ui/dist-regular/assets/index-Dvjm71KK.js          908.22 kB │ gzip: 258.43 kB
+
+[33m[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+[32m✓ built in 8.62s[39m
+[33m[PLUGIN_TIMINGS] JavaScript callbacks ran for 7.8s of the 8.6s build (91%).
+
+  total  %build  calls  avg  max  callback
+      -       -     16    -    -  plugin vite:css · transform
+      -       -      5    -    -  plugin vite:terser · renderChunk
+
+A "-" means calls of that hook overlapped, so their times include other work.
+To see how much CPU time that hook uses, run the build with `node --cpu-prof`.
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+[39m
+
+EXIT_CODE=0

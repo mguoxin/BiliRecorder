@@ -7,12 +7,14 @@ import { fileURLToPath } from 'node:url';
 
 const projectRoot = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(projectRoot, '../..');
-const publishRoot = path.join(repoRoot, 'artifacts', 'setup', 'publish');
-const buildRoot = path.join(repoRoot, 'artifacts', 'setup', 'build');
-const outputRoot = path.join(repoRoot, 'artifacts', 'setup');
-const finalPath = path.join(repoRoot, 'final-delivery', 'BiliRecorder-Setup-0.5.1.exe');
-const packagePath = path.join(repoRoot, 'final-delivery', 'BiliRecorder-0.5.1-win-x64.zip');
-const logPath = path.join(repoRoot, 'research', 'stage-9', 'release-audit', 'setup-051-build.json');
+const version = process.env.BIRECORDER_SETUP_VERSION || '0.8.3';
+const outputDir = path.resolve(process.env.BIRECORDER_SETUP_OUTPUT_DIR || path.join(repoRoot, 'final-delivery-v0.8.3'));
+const publishRoot = path.resolve(process.env.BIRECORDER_SETUP_PUBLISH_DIR || path.join(repoRoot, 'artifacts', 'setup', 'publish'));
+const buildRoot = path.resolve(process.env.BIRECORDER_SETUP_BUILD_DIR || path.join(repoRoot, 'artifacts', 'setup', 'build'));
+const outputRoot = path.resolve(process.env.BIRECORDER_SETUP_ARTIFACT_DIR || path.join(repoRoot, 'artifacts', 'setup'));
+const finalPath = path.join(outputDir, `BiliRecorder-Setup-${version}.exe`);
+const packagePath = path.resolve(process.env.BIRECORDER_SETUP_PACKAGE || path.join(outputDir, `BiliRecorder-${version}-win-x64.zip`));
+const logPath = path.resolve(process.env.BIRECORDER_SETUP_LOG || path.join(repoRoot, 'artifacts', 'setup-082-build.json'));
 const localDotnet = path.join(repoRoot, 'experiments', 'tools', 'dotnet', 'dotnet.exe');
 const dotnet = process.env.DOTNET_EXE || (fs.existsSync(localDotnet) ? localDotnet : 'dotnet');
 
@@ -54,7 +56,7 @@ fs.appendFileSync(finalPath, footer);
 const report = {
   status: 'PASS',
   generatedUtc: new Date().toISOString(),
-  version: '0.5.1',
+  version,
   executable: finalPath,
   bytes: fs.statSync(finalPath).size,
   sha256: sha256(finalPath),

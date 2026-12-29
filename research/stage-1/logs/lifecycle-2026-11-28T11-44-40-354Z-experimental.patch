@@ -1,0 +1,17 @@
+diff --git a/BililiveRecorder.Core/Api/Http/HttpApiClient.cs b/BililiveRecorder.Core/Api/Http/HttpApiClient.cs
+index 99ea3b3..c043bac 100644
+--- a/BililiveRecorder.Core/Api/Http/HttpApiClient.cs
++++ b/BililiveRecorder.Core/Api/Http/HttpApiClient.cs
+@@ -106,8 +106,10 @@ namespace BililiveRecorder.Core.Api.Http
+                 if (this.wbiLastUpdate + wbiUpdateInterval > DateTimeOffset.UtcNow)
+                     return;
+ 
+-                const string URL = @"https://api.bilibili.com/x/web-interface/nav";
+-                var resp = await this.client.GetAsync(URL).ConfigureAwait(false);
++                // Synthetic-stream experiment only: keep nav on the configured LiveApiHost
++                // so all API traffic can be redirected to a local mock without touching real services.
++                var url = $"{this.config.LiveApiHost}/x/web-interface/nav";
++                var resp = await this.client.GetAsync(url).ConfigureAwait(false);
+                 resp.EnsureSuccessStatusCode();
+                 var text = await resp.Content.ReadAsStringAsync().ConfigureAwait(false);
+                 var jo = JObject.Parse(text);

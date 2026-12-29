@@ -1,0 +1,16 @@
+{
+  "generatedUtc": "2026-11-30T14:03:33.868Z",
+  "status": "PASS",
+  "files": 803,
+  "scannedTextFiles": 783,
+  "manifestFiles": 802,
+  "commits": {
+    "root": "91cadc9d7324e3f0d3279d8e36247f16a247a979",
+    "upstream": "7b9b359d8bf8f6bc277af1319dc5a92a9b07cfd8",
+    "webui": "08fd0be31c7d4a496f9202199ff3b4a9e05e8d56",
+    "testData": "28aa6c68ae6abf3242e42db703ef1676ecbb22fd"
+  },
+  "failures": [],
+  "credentialFindings": [],
+  "privacyFindings": []
+}

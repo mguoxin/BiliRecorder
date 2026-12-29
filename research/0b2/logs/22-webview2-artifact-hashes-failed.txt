@@ -1,0 +1,1 @@
+72973b636b27150857a61cbbb84c8a5de1ca784f8f9dcbd179062c367bdc7f58 *C:/Users/kglpl/Desktop/BiliRecorder/experiments/0b2/webview2-prototype/bin/Debug/net8.0-windows/BiliRecorder0B2WebView2Prototype.dll

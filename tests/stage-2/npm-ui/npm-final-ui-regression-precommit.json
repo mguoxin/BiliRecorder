@@ -1,0 +1,620 @@
+{
+  "startedAt": "2026-11-28T15:08:10.543Z",
+  "status": "PASS",
+  "chrome": {
+    "executable": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+    "version": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "debuggingPort": 7268,
+    "profile": "tests\\stage-2\\npm-ui\\npm-final-chrome-profile"
+  },
+  "suites": [
+    {
+      "name": "regular",
+      "origin": "http://127.0.0.1:7265",
+      "status": "PASS",
+      "pages": [
+        {
+          "url": "http://127.0.0.1:7265/",
+          "path": "/",
+          "title": "mikufans录播姬",
+          "heading": "mikufans录播姬 WebUI",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "scrollWidth": 1440,
+          "bodyScrollWidth": 1440,
+          "horizontalOverflow": false,
+          "overflowElements": [],
+          "appMounted": true,
+          "navLinks": [
+            "/",
+            "/about",
+            "/toolbox"
+          ],
+          "screenshot": "tests\\stage-2\\npm-ui\\npm-final-ui-regular-home-1440.png",
+          "screenshotSha256": "2fcc98c0f0abb3272993e198e107fdbc82c01fd2a346d839b116ce9da4722a61"
+        },
+        {
+          "url": "http://127.0.0.1:7265/recorder/bybt7k",
+          "path": "/recorder/bybt7k",
+          "title": "合成本地服务 - mikufans录播姬",
+          "heading": "mikufans录播姬 v2.20.0",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "scrollWidth": 1440,
+          "bodyScrollWidth": 1440,
+          "horizontalOverflow": false,
+          "overflowElements": [],
+          "appMounted": true,
+          "navLinks": [
+            "/",
+            "/about",
+            "/toolbox",
+            "/recorder/bybt7k",
+            "/recorder/bybt7k",
+            "/recorder/bybt7k/rooms",
+            "/recorder/bybt7k/files",
+            "/recorder/bybt7k/settings",
+            "/recorder/bybt7k/logs"
+          ],
+          "screenshot": "tests\\stage-2\\npm-ui\\npm-final-ui-regular-dashboard-1440.png",
+          "screenshotSha256": "f049614ef96bd4ff5a88afcfd44df35ebecdf564ed1801926d2cceb5888d385a"
+        },
+        {
+          "url": "http://127.0.0.1:7265/recorder/bybt7k/rooms",
+          "path": "/recorder/bybt7k/rooms",
+          "title": "房间列表 - 合成本地服务 - mikufans录播姬",
+          "heading": "房间列表",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "scrollWidth": 1440,
+          "bodyScrollWidth": 1440,
+          "horizontalOverflow": false,
+          "overflowElements": [],
+          "appMounted": true,
+          "navLinks": [
+            "/",
+            "/about",
+            "/toolbox",
+            "/recorder/bybt7k",
+            "/recorder/bybt7k",
+            "/recorder/bybt7k/rooms",
+            "/recorder/bybt7k/files",
+            "/recorder/bybt7k/settings",
+            "/recorder/bybt7k/logs"
+          ],
+          "screenshot": "tests\\stage-2\\npm-ui\\npm-final-ui-regular-rooms-1440.png",
+          "screenshotSha256": "471ae7bb9ded4e26ea2acb8f05fe3c488dc8e1bd0033ca0ea58140770bbbac18"
+        },
+        {
+          "url": "http://127.0.0.1:7265/recorder/bybt7k/files",
+          "path": "/recorder/bybt7k/files",
+          "title": "文件管理器 - 合成本地服务 - mikufans录播姬",
+          "heading": "",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "scrollWidth": 1440,
+          "bodyScrollWidth": 1440,
+          "horizontalOverflow": false,
+          "overflowElements": [],
+          "appMounted": true,
+          "navLinks": [
+            "/",
+            "/about",
+            "/toolbox",
+            "/recorder/bybt7k",
+            "/recorder/bybt7k",
+            "/recorder/bybt7k/rooms",
+            "/recorder/bybt7k/files",
+            "/recorder/bybt7k/settings",
+            "/recorder/bybt7k/logs"
+          ],
+          "screenshot": "tests\\stage-2\\npm-ui\\npm-final-ui-regular-files-1440.png",
+          "screenshotSha256": "81f16e7ad8a48e9e126016aa3d3cedf53431ea3fd3e619b722ab014e6f60dd94"
+        },
+        {
+          "url": "http://127.0.0.1:7265/recorder/bybt7k/settings",
+          "path": "/recorder/bybt7k/settings",
+          "title": "设置 - 合成本地服务 - mikufans录播姬",
+          "heading": "全局设置",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "scrollWidth": 1440,
+          "bodyScrollWidth": 1440,
+          "horizontalOverflow": false,
+          "overflowElements": [],
+          "appMounted": true,
+          "navLinks": [
+            "/",
+            "/about",
+            "/toolbox",
+            "/recorder/bybt7k",
+            "/recorder/bybt7k",
+            "/recorder/bybt7k/rooms",
+            "/recorder/bybt7k/files",
+            "/recorder/bybt7k/settings",
+            "/recorder/bybt7k/logs"
+          ],
+          "screenshot": "tests\\stage-2\\npm-ui\\npm-final-ui-regular-settings-1440.png",
+          "screenshotSha256": "dee71a1378bd87463307684191d70212816f9148c0d241194182b30f064b943e"
+        },
+        {
+          "url": "http://127.0.0.1:7265/recorder/bybt7k/logs",
+          "path": "/recorder/bybt7k/logs",
+          "title": "日志 - 合成本地服务 - mikufans录播姬",
+          "heading": "日志",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "scrollWidth": 1440,
+          "bodyScrollWidth": 1440,
+          "horizontalOverflow": false,
+          "overflowElements": [],
+          "appMounted": true,
+          "navLinks": [
+            "/",
+            "/about",
+            "/toolbox",
+            "/recorder/bybt7k",
+            "/recorder/bybt7k",
+            "/recorder/bybt7k/rooms",
+            "/recorder/bybt7k/files",
+            "/recorder/bybt7k/settings",
+            "/recorder/bybt7k/logs"
+          ],
+          "screenshot": "tests\\stage-2\\npm-ui\\npm-final-ui-regular-logs-1440.png",
+          "screenshotSha256": "7fc0b4086f4ed0d9d7d24d71619ee1b81bc85ba1647ce118530c5b6f0cce136e"
+        },
+        {
+          "url": "http://127.0.0.1:7265/toolbox",
+          "path": "/toolbox",
+          "title": "工具箱 - mikufans录播姬",
+          "heading": "",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "scrollWidth": 1440,
+          "bodyScrollWidth": 1440,
+          "horizontalOverflow": false,
+          "overflowElements": [],
+          "appMounted": true,
+          "navLinks": [
+            "/",
+            "/about",
+            "/toolbox",
+            "/recorder/bybt7k"
+          ],
+          "screenshot": "tests\\stage-2\\npm-ui\\npm-final-ui-regular-toolbox-1440.png",
+          "screenshotSha256": "c69a11f0f63cdb3408d35b741cac69e6f0fb9c17c847a60f792db159450c25c9"
+        },
+        {
+          "url": "http://127.0.0.1:7265/about",
+          "path": "/about",
+          "title": "关于 - mikufans录播姬",
+          "heading": "关于",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "scrollWidth": 1440,
+          "bodyScrollWidth": 1440,
+          "horizontalOverflow": false,
+          "overflowElements": [],
+          "appMounted": true,
+          "navLinks": [
+            "/",
+            "/about",
+            "/toolbox",
+            "/recorder/bybt7k"
+          ],
+          "screenshot": "tests\\stage-2\\npm-ui\\npm-final-ui-regular-about-via-nav-1440.png",
+          "screenshotSha256": "c82db40fc6115267075b04d115abcf593f56b414f68a4df12e235e8642c26499"
+        }
+      ],
+      "checks": {
+        "homeNavLinks": true,
+        "addServer": true,
+        "aboutViaMainNav": true
+      },
+      "consoleErrors": [],
+      "exceptions": [],
+      "networkFailures": [],
+      "failedResponses": [],
+      "warnings": []
+    },
+    {
+      "name": "embedded",
+      "origin": "http://127.0.0.1:7266",
+      "status": "PASS",
+      "pages": [
+        {
+          "url": "http://127.0.0.1:7266/recorder/local",
+          "path": "/recorder/local",
+          "title": "Local - mikufans录播姬",
+          "heading": "mikufans录播姬 v2.20.0",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "scrollWidth": 1440,
+          "bodyScrollWidth": 1440,
+          "horizontalOverflow": false,
+          "overflowElements": [],
+          "appMounted": true,
+          "navLinks": [
+            "/recorder/local",
+            "/recorder/local/rooms",
+            "/recorder/local/files",
+            "/recorder/local/settings",
+            "/recorder/local/logs",
+            "/about"
+          ],
+          "screenshot": "tests\\stage-2\\npm-ui\\npm-final-ui-embedded-dashboard-1440.png",
+          "screenshotSha256": "014cb6764e07eb86a04414f4cd8280186a078af11901f8dd9559fd846937247e"
+        },
+        {
+          "url": "http://127.0.0.1:7266/recorder/local/rooms",
+          "path": "/recorder/local/rooms",
+          "title": "房间列表 - mikufans录播姬",
+          "heading": "房间列表",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "scrollWidth": 1440,
+          "bodyScrollWidth": 1440,
+          "horizontalOverflow": false,
+          "overflowElements": [],
+          "appMounted": true,
+          "navLinks": [
+            "/recorder/local",
+            "/recorder/local/rooms",
+            "/recorder/local/files",
+            "/recorder/local/settings",
+            "/recorder/local/logs",
+            "/about"
+          ],
+          "screenshot": "tests\\stage-2\\npm-ui\\npm-final-ui-embedded-rooms-1440.png",
+          "screenshotSha256": "a63b2e4196228d7f1f8f4608da113a8b5081e8d05587939daa5399c15f57fc8d"
+        },
+        {
+          "url": "http://127.0.0.1:7266/recorder/local/files",
+          "path": "/recorder/local/files",
+          "title": "文件管理器 - mikufans录播姬",
+          "heading": "",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "scrollWidth": 1440,
+          "bodyScrollWidth": 1440,
+          "horizontalOverflow": false,
+          "overflowElements": [],
+          "appMounted": true,
+          "navLinks": [
+            "/recorder/local",
+            "/recorder/local/rooms",
+            "/recorder/local/files",
+            "/recorder/local/settings",
+            "/recorder/local/logs",
+            "/about"
+          ],
+          "screenshot": "tests\\stage-2\\npm-ui\\npm-final-ui-embedded-files-1440.png",
+          "screenshotSha256": "8695fe4b678112de28ab60caadd686d3dc1db2163191be1c1dfde0004f98655b"
+        },
+        {
+          "url": "http://127.0.0.1:7266/recorder/local/settings",
+          "path": "/recorder/local/settings",
+          "title": "设置 - mikufans录播姬",
+          "heading": "全局设置",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "scrollWidth": 1440,
+          "bodyScrollWidth": 1440,
+          "horizontalOverflow": false,
+          "overflowElements": [],
+          "appMounted": true,
+          "navLinks": [
+            "/recorder/local",
+            "/recorder/local/rooms",
+            "/recorder/local/files",
+            "/recorder/local/settings",
+            "/recorder/local/logs",
+            "/about"
+          ],
+          "screenshot": "tests\\stage-2\\npm-ui\\npm-final-ui-embedded-settings-1440.png",
+          "screenshotSha256": "80ba4e6eee45f2c5311f4025e81390eb7a5e0196964f1689b0b8864f66c0fdaf"
+        },
+        {
+          "url": "http://127.0.0.1:7266/recorder/local/logs",
+          "path": "/recorder/local/logs",
+          "title": "日志 - mikufans录播姬",
+          "heading": "日志",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "scrollWidth": 1440,
+          "bodyScrollWidth": 1440,
+          "horizontalOverflow": false,
+          "overflowElements": [],
+          "appMounted": true,
+          "navLinks": [
+            "/recorder/local",
+            "/recorder/local/rooms",
+            "/recorder/local/files",
+            "/recorder/local/settings",
+            "/recorder/local/logs",
+            "/about"
+          ],
+          "screenshot": "tests\\stage-2\\npm-ui\\npm-final-ui-embedded-logs-1440.png",
+          "screenshotSha256": "6282cd03f89adbd8066db138025fedb717d75fba93212706b0e551e95da2e8ce"
+        },
+        {
+          "url": "http://127.0.0.1:7266/about",
+          "path": "/about",
+          "title": "关于 - mikufans录播姬",
+          "heading": "关于",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "scrollWidth": 1440,
+          "bodyScrollWidth": 1440,
+          "horizontalOverflow": false,
+          "overflowElements": [],
+          "appMounted": true,
+          "navLinks": [
+            "/recorder/local",
+            "/recorder/local/rooms",
+            "/recorder/local/files",
+            "/recorder/local/settings",
+            "/recorder/local/logs",
+            "/about"
+          ],
+          "screenshot": "tests\\stage-2\\npm-ui\\npm-final-ui-embedded-about-1440.png",
+          "screenshotSha256": "4f8b316b6388914967c2ae3d69bae8515409922c7a6407cc30aa05b40e482cbf"
+        },
+        {
+          "url": "http://127.0.0.1:7266/recorder/local/rooms",
+          "path": "/recorder/local/rooms",
+          "title": "房间列表 - mikufans录播姬",
+          "heading": "房间列表",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "scrollWidth": 1440,
+          "bodyScrollWidth": 1440,
+          "horizontalOverflow": false,
+          "overflowElements": [],
+          "appMounted": true,
+          "navLinks": [
+            "/recorder/local",
+            "/recorder/local/rooms",
+            "/recorder/local/files",
+            "/recorder/local/settings",
+            "/recorder/local/logs",
+            "/about"
+          ],
+          "screenshot": "tests\\stage-2\\npm-ui\\npm-final-ui-embedded-rooms-via-nav-1440.png",
+          "screenshotSha256": "ec5b6633b9a18ff78c3f53e92c438283c89f372d846edadd1bfa9caf00cf16d8"
+        },
+        {
+          "url": "http://127.0.0.1:7266/recorder/local",
+          "path": "/recorder/local",
+          "title": "Local - mikufans录播姬",
+          "heading": "mikufans录播姬 v2.20.0",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "scrollWidth": 390,
+          "bodyScrollWidth": 390,
+          "horizontalOverflow": false,
+          "overflowElements": [],
+          "appMounted": true,
+          "navLinks": [
+            "/recorder/local",
+            "/recorder/local/rooms",
+            "/recorder/local/files",
+            "/recorder/local/settings",
+            "/recorder/local/logs",
+            "/about"
+          ],
+          "screenshot": "tests\\stage-2\\npm-ui\\npm-final-ui-embedded-dashboard-mobile-390.png",
+          "screenshotSha256": "a74229e31a803fb8d5421a7464966bc4f3eb6df0bb29138739a6c31b2e012b3c"
+        },
+        {
+          "url": "http://127.0.0.1:7266/recorder/local/rooms",
+          "path": "/recorder/local/rooms",
+          "title": "房间列表 - mikufans录播姬",
+          "heading": "房间列表",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "scrollWidth": 390,
+          "bodyScrollWidth": 390,
+          "horizontalOverflow": false,
+          "overflowElements": [],
+          "appMounted": true,
+          "navLinks": [
+            "/recorder/local",
+            "/recorder/local/rooms",
+            "/recorder/local/files",
+            "/recorder/local/settings",
+            "/recorder/local/logs",
+            "/about"
+          ],
+          "screenshot": "tests\\stage-2\\npm-ui\\npm-final-ui-embedded-rooms-mobile-390.png",
+          "screenshotSha256": "f6624f35468c92be6bc18dd0e2e4f41f15a69ed2298112aebb1d5b74a21c788d"
+        },
+        {
+          "url": "http://127.0.0.1:7266/recorder/local/settings",
+          "path": "/recorder/local/settings",
+          "title": "设置 - mikufans录播姬",
+          "heading": "全局设置",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "scrollWidth": 390,
+          "bodyScrollWidth": 390,
+          "horizontalOverflow": false,
+          "overflowElements": [],
+          "appMounted": true,
+          "navLinks": [
+            "/recorder/local",
+            "/recorder/local/rooms",
+            "/recorder/local/files",
+            "/recorder/local/settings",
+            "/recorder/local/logs",
+            "/about"
+          ],
+          "screenshot": "tests\\stage-2\\npm-ui\\npm-final-ui-embedded-settings-mobile-390.png",
+          "screenshotSha256": "a9e9d0a39367faa40442bd7b305989bdbf8da7185942e35247aa8e2215f326a1"
+        }
+      ],
+      "checks": {
+        "roomsViaMainNav": true
+      },
+      "consoleErrors": [],
+      "exceptions": [],
+      "networkFailures": [],
+      "failedResponses": [],
+      "warnings": []
+    }
+  ],
+  "limitations": [
+    "API and GitHub release responses are synthetic; no real account, cookie, live room, or external service is used.",
+    "The official router has no standalone History route; recorded-file browsing and logs are tested instead.",
+    "The embedded HTML retains the upstream hard-coded <base href=\"/\">; this regression serves it from a virtual host root and does not prove file:// loading."
+  ],
+  "interceptedExternal": [
+    "https://api.github.com/repos/BililiveRecorder/BililiveRecorder/releases/latest",
+    "https://api.github.com/repos/BililiveRecorder/BililiveRecorder-WebUI/releases/latest",
+    "https://api.github.com/repos/BililiveRecorder/BililiveRecorder/releases/latest",
+    "https://api.github.com/repos/BililiveRecorder/BililiveRecorder-WebUI/releases/latest"
+  ],
+  "apiRequests": [
+    {
+      "method": "GET",
+      "path": "/api/version"
+    },
+    {
+      "method": "GET",
+      "path": "/api/version"
+    },
+    {
+      "method": "GET",
+      "path": "/api/version"
+    },
+    {
+      "method": "GET",
+      "path": "/api/version"
+    },
+    {
+      "method": "GET",
+      "path": "/api/version"
+    },
+    {
+      "method": "GET",
+      "path": "/api/room"
+    },
+    {
+      "method": "GET",
+      "path": "/api/version"
+    },
+    {
+      "method": "GET",
+      "path": "/api/file?path=%2F"
+    },
+    {
+      "method": "GET",
+      "path": "/api/version"
+    },
+    {
+      "method": "GET",
+      "path": "/api/config/default"
+    },
+    {
+      "method": "GET",
+      "path": "/api/config/global"
+    },
+    {
+      "method": "GET",
+      "path": "/api/version"
+    },
+    {
+      "method": "GET",
+      "path": "/api/log/fetch?after=0"
+    },
+    {
+      "method": "GET",
+      "path": "/api/version"
+    },
+    {
+      "method": "GET",
+      "path": "/api/version"
+    },
+    {
+      "method": "GET",
+      "path": "/api/room"
+    },
+    {
+      "method": "GET",
+      "path": "/api/file?path=%2F"
+    },
+    {
+      "method": "GET",
+      "path": "/api/config/default"
+    },
+    {
+      "method": "GET",
+      "path": "/api/config/global"
+    },
+    {
+      "method": "GET",
+      "path": "/api/log/fetch?after=0"
+    },
+    {
+      "method": "GET",
+      "path": "/api/version"
+    },
+    {
+      "method": "GET",
+      "path": "/api/room"
+    },
+    {
+      "method": "GET",
+      "path": "/api/version"
+    },
+    {
+      "method": "GET",
+      "path": "/api/room"
+    },
+    {
+      "method": "GET",
+      "path": "/api/config/default"
+    },
+    {
+      "method": "GET",
+      "path": "/api/config/global"
+    }
+  ],
+  "finishedAt": "2026-11-28T15:08:25.113Z"
+}

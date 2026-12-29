@@ -1,0 +1,159 @@
+/* BiliRecorder 03-A brand color tokens and unified UI design tokens.
+   Logo identity: #FB7299 / #E84A74; interactive action #D23A66.
+   Do not change brand-primitive values here without brand owner approval. */
+:root {
+  --brand-pink: #FB7299;
+  --brand-rose: #E84A74;
+  --brand-action: #D23A66;
+  --brand-pressed: #A82A4F;
+  --brand-ink: #262A33;
+  --brand-blue-gray: #C9CFDB;
+  --brand-track: #E1E6F0;
+  --brand-white: #FFFFFF;
+}
+
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #14161A;
+  --bg-alt: #101216;
+  --sidebar: #19191B;
+  --surface: #1E2128;
+  --surface-alt: #262A33;
+  --surface-raised: #232730;
+  --surface-sunken: #181B21;
+  --elevated: #2A2E38;
+  --input: #17191F;
+  --border: #303540;
+  --border-subtle: #252A33;
+  --border-strong: #414857;
+  --text: #F2F4F8;
+  --text-secondary: #B6BDCA;
+  --text-muted: #8B94A6;
+  --accent: #D23A66;
+  --accent-hover: #E04A75;
+  --accent-pressed: #B82E55;
+  --accent-fg: #FF9DBB;
+  --accent-soft: #3A2230;
+  --accent-glow: rgba(251, 114, 153, 0.18);
+  --selection: #432436;
+  --hover: #262A33;
+  --success: #46C17B;
+  --success-soft: #173326;
+  --warning: #E0A83A;
+  --warning-soft: #352A12;
+  --danger: #F06A63;
+  --danger-soft: #3A1D1C;
+  --info: #AAB7CF;
+  --info-soft: #263044;
+  --overlay: rgba(5, 7, 10, 0.62);
+  --chart-1: #FB7299;
+  --chart-2: #46C17B;
+  --chart-3: #E0A83A;
+  --chart-4: #AAB7CF;
+  --chart-5: #F06A63;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.24), 0 8px 24px rgba(0, 0, 0, 0.10);
+  --shadow-float: 0 18px 48px rgba(0, 0, 0, 0.42);
+  --shadow-focus: 0 0 0 3px rgba(251, 114, 153, 0.26);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #F6F7FA;
+  --bg-alt: #EEF1F5;
+  --sidebar: #F5F5F4;
+  --surface: #FFFFFF;
+  --surface-alt: #F4F6F9;
+  --surface-raised: #FFFFFF;
+  --surface-sunken: #F8F9FB;
+  --elevated: #FFFFFF;
+  --input: #FFFFFF;
+  --border: #E2E6EF;
+  --border-subtle: #EDF0F5;
+  --border-strong: #CDD3DF;
+  --text: #262A33;
+  --text-secondary: #555D6D;
+  --text-muted: #7A8294;
+  --accent: #D23A66;
+  --accent-hover: #C12F5C;
+  --accent-pressed: #A82A4F;
+  --accent-fg: #C9365E;
+  --accent-soft: #FCE7EF;
+  --accent-glow: rgba(251, 114, 153, 0.20);
+  --selection: #FAD9E5;
+  --hover: #F0F2F6;
+  --success: #1F9D55;
+  --success-soft: #E4F5EC;
+  --warning: #B07412;
+  --warning-soft: #FBF0DA;
+  --danger: #D5433C;
+  --danger-soft: #FBEAE9;
+  --info: #5B6B86;
+  --info-soft: #EAF0F7;
+  --overlay: rgba(18, 24, 34, 0.36);
+  --chart-1: #E84A74;
+  --chart-2: #1F9D55;
+  --chart-3: #B07412;
+  --chart-4: #7C8DB5;
+  --chart-5: #D5433C;
+  --shadow-card: 0 1px 2px rgba(31, 41, 55, 0.05), 0 6px 18px rgba(31, 41, 55, 0.05);
+  --shadow-float: 0 18px 48px rgba(31, 41, 55, 0.18);
+  --shadow-focus: 0 0 0 3px rgba(232, 74, 116, 0.18);
+}
+
+:root {
+  font-family: "Microsoft YaHei UI", "Segoe UI", "PingFang SC", system-ui, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  /* spacing scale (4px base) */
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  /* radius scale */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --radius-card: 11px;
+  --radius-control: 8px;
+  --radius-pill: 999px;
+  --radius: var(--radius-card);
+  /* layout */
+  --sidebar-width: 232px;
+  --sidebar-collapsed-width: 56px;
+  --titlebar-height: 44px;
+  --page-margin-x: 26px;
+  --page-margin-compact-x: 16px;
+  --page-margin-top: 22px;
+  --page-margin-bottom: 34px;
+  --control-height: 32px;
+  --row-height: 48px;
+  --section-header-height: 36px;
+  --mono: "Cascadia Mono", Consolas, monospace;
+  --cyan: var(--info);
+  --cyan-soft: var(--info-soft);
+  /* type scale */
+  --font-page-title: 22px;
+  --font-page-subtitle: 13px;
+  --font-section-title: 14px;
+  --font-card-title: 13px;
+  --font-body: 13px;
+  --font-caption: 11px;
+  --font-table: 12px;
+  --font-table-header: 11px;
+  --font-metric: 22px;
+  --font-eyebrow: 10px;
+  /* motion */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --transition-fast: 120ms var(--ease-out);
+  --transition-base: 180ms var(--ease-out);
+}

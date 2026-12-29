@@ -1,0 +1,76 @@
+﻿**********************
+Windows PowerShell 脚本开始
+开始时间: 20261129162824
+用户名: REDMIBOOKPRO202\kglpl
+RunAs 用户: REDMIBOOKPRO202\kglpl
+配置名称: 
+计算机: REDMIBOOKPRO202 (Microsoft Windows NT 10.0.26300.0)
+主机应用程序: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File tests/stage-3/installer/test-migration-diagnostics.ps1
+进程 ID: 48752
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+[PASS] powershell-5.1
+[PASS] migration-dry-run
+[PASS] migration-apply
+[PASS] migration-backup-restore
+{
+    "status":  "PASS",
+    "destination":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\tests\\stage-3\\installer\\.runtime\\installer-docs-20261129T082823989Z-abe3fb40\\Migration Restored Data",
+    "restoredFiles":  4
+}
+[PASS] migration-refuses-newer-schema
+C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-installer\migrate-data.ps1 : DATA MIGRATION FAILED: DATA-VERSION
+: data schema 99 is newer than supported schema 1; refusing silent downgrade.
+    + CategoryInfo          : NotSpecified: (:) [Write-Error], WriteErrorException
+    + FullyQualifiedErrorId : Microsoft.PowerShell.Commands.WriteErrorException,migrate-data.ps1
+[PASS] diagnostics-create
+[PASS] fixture-install-v1
+{
+    "status":  "PASS",
+    "operation":  "install",
+    "version":  "1.0.0",
+    "installRoot":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\tests\\stage-3\\installer\\.runtime\\installer-docs-20261129T082823989Z-abe3fb40\\Lifecycle Install",
+    "dataDir":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\tests\\stage-3\\installer\\.runtime\\installer-docs-20261129T082823989Z-abe3fb40\\Lifecycle Data",
+    "executable":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\tests\\stage-3\\installer\\.runtime\\installer-docs-20261129T082823989Z-abe3fb40\\Lifecycle Install\\app\\1.0.0\\birecorder-shell\\birecorder-shell.exe",
+    "registered":  false,
+    "shortcutsCreated":  false,
+    "previousBackup":  null,
+    "webView2":  {
+                     "status":  "PRESENT",
+                     "detectedBy":  [
+                                        "machine32:158.0.4370.45"
+                                    ],
+                     "message":  "WebView2 Runtime detected (read-only check)."
+                 },
+    "migration":  null,
+    "diagnosticsTool":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\tests\\stage-3\\installer\\.runtime\\installer-docs-20261129T082823989Z-abe3fb40\\Lifecycle Install\\diagnostics\\diagnostics.ps1"
+}
+[PASS] fixture-upgrade-v2-with-migration
+[PASS] fixture-uninstall-preserves-diagnostics
+{
+    "status":  "PASS",
+    "operation":  "uninstall",
+    "installRoot":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\tests\\stage-3\\installer\\.runtime\\installer-docs-20261129T082823989Z-abe3fb40\\Lifecycle Install",
+    "version":  "1.1.0",
+    "dataPreserved":  true,
+    "dataRemoved":  false,
+    "dataBackup":  null,
+    "backupsPreserved":  true,
+    "diagnosticsTool":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\tests\\stage-3\\installer\\.runtime\\installer-docs-20261129T082823989Z-abe3fb40\\Lifecycle Install\\diagnostics\\diagnostics.ps1",
+    "diagnosticsPreserved":  true
+}
+[PASS] retained-diagnostics-after-uninstall
+[PASS] overall
+Report: C:\Users\kglpl\Desktop\BiliRecorder\tests\stage-3\installer\results\installer-docs-20261129T082823989Z-abe3fb40\installer-docs-results.json
+Research report: C:\Users\kglpl\Desktop\BiliRecorder\research\stage-3\logs\installer-docs-tests-20261129T082824000Z.json
+**********************
+Windows PowerShell 脚本结束
+结束时间: 20261129162835
+**********************

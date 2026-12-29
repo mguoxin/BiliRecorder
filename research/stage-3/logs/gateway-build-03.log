@@ -1,0 +1,13 @@
+
+> birecorder-secure-gateway@0.1.0 build
+> node scripts/build.mjs
+
+  正在确定要还原的项目…
+  所有项目均是最新的，无法还原。
+  BackendHost -> C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-gateway\BackendHost\bin\Release\net8.0\BackendHost.dll
+
+已成功生成。
+    0 个警告
+    0 个错误
+
+已用时间 00:00:01.46

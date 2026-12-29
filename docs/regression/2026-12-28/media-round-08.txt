@@ -1,0 +1,91 @@
+TAP version 13
+# AUDIT_RUNTIME_DIR=C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-media\\runtime\\media-test-K7z6fi
+# Subtest: BiliRecorder 阶段 2 任务 5：媒体文件保护
+    # Subtest: 成功：只读源、Remux、容器/轨道/完整解码、哈希与原子发布
+    ok 1 - 成功：只读源、Remux、容器/轨道/完整解码、哈希与原子发布
+      ---
+      duration_ms: 1847.2348
+      type: 'test'
+      ...
+    # Subtest: 非法输入：损坏媒体被拒绝，源哈希不变并保留失败清单
+    ok 2 - 非法输入：损坏媒体被拒绝，源哈希不变并保留失败清单
+      ---
+      duration_ms: 772.1363
+      type: 'test'
+      ...
+    # Subtest: 禁覆盖：已有目标逐字节保留，默认拒绝且不调用 FFmpeg
+    ok 3 - 禁覆盖：已有目标逐字节保留，默认拒绝且不调用 FFmpeg
+      ---
+      duration_ms: 371.5389
+      type: 'test'
+      ...
+    # Subtest: 并发竞争：同目标仅一个持有锁，另一个明确 LOCK_BUSY
+    ok 4 - 并发竞争：同目标仅一个持有锁，另一个明确 LOCK_BUSY
+      ---
+      duration_ms: 3300.4656
+      type: 'test'
+      ...
+    # Subtest: 强制终止：保留临时产物/运行清单/源；重启回收陈旧锁且不删除残留
+    ok 5 - 强制终止：保留临时产物/运行清单/源；重启回收陈旧锁且不删除残留
+      ---
+      duration_ms: 3278.6002
+      type: 'test'
+      ...
+    # Subtest: 磁盘不足模拟：SIMULATED_ENOSPC 安全停止，不启动 Remux、不生成目标
+    ok 6 - 磁盘不足模拟：SIMULATED_ENOSPC 安全停止，不启动 Remux、不生成目标
+      ---
+      duration_ms: 605.7948
+      type: 'test'
+      ...
+    # Subtest: 无音频 allow：视频轨保留且完整解码后成功
+    ok 7 - 无音频 allow：视频轨保留且完整解码后成功
+      ---
+      duration_ms: 1824.7147
+      type: 'test'
+      ...
+    # Subtest: 无音频 require：默认策略拒绝；reject：拒绝带音频输入
+    ok 8 - 无音频 require：默认策略拒绝；reject：拒绝带音频输入
+      ---
+      duration_ms: 1501.9628
+      type: 'test'
+      ...
+    # Subtest: 验证失败：临时产物被截断时不发布，保留源/临时文件/失败清单
+    ok 9 - 验证失败：临时产物被截断时不发布，保留源/临时文件/失败清单
+      ---
+      duration_ms: 4724.7568
+      type: 'test'
+      ...
+    # Subtest: 提交前竞态：验证期间出现目标也拒绝覆盖，保留临时产物
+    ok 10 - 提交前竞态：验证期间出现目标也拒绝覆盖，保留临时产物
+      ---
+      duration_ms: 3995.7107
+      type: 'test'
+      ...
+    # Subtest: 路径保护：源与目标同路径被拒绝
+    ok 11 - 路径保护：源与目标同路径被拒绝
+      ---
+      duration_ms: 420.4504
+      type: 'test'
+      ...
+    # Subtest: 清单原子性：并发替换下只观察到完整 JSON，失败时清理临时文件
+    ok 12 - 清单原子性：并发替换下只观察到完整 JSON，失败时清理临时文件
+      ---
+      duration_ms: 1757.5521
+      type: 'test'
+      ...
+    1..12
+ok 1 - BiliRecorder 阶段 2 任务 5：媒体文件保护
+  ---
+  duration_ms: 24406.3471
+  type: 'test'
+  ...
+# atomic manifest reads=67, transient filesystem retries observed=3
+1..1
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 25009.2349

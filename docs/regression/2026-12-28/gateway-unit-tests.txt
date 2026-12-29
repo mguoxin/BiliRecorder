@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: indexes media and metadata without inventing checksum or duration
+ok 1 - indexes media and metadata without inventing checksum or duration
+  ---
+  duration_ms: 83.2055
+  type: 'test'
+  ...
+# Subtest: uses recent mtime as inferred recording state and old mtime as complete
+ok 2 - uses recent mtime as inferred recording state and old mtime as complete
+  ---
+  duration_ms: 40.4336
+  type: 'test'
+  ...
+# Subtest: active Core room keeps an old file in recording state during a stream outage
+ok 3 - active Core room keeps an old file in recording state during a stream outage
+  ---
+  duration_ms: 59.4802
+  type: 'test'
+  ...
+# Subtest: enforces entry limit and reports truncation
+ok 4 - enforces entry limit and reports truncation
+  ---
+  duration_ms: 59.3163
+  type: 'test'
+  ...
+# Subtest: credential redaction covers Bilibili fields, Bearer tokens, and invalid JSON fail-closed
+ok 5 - credential redaction covers Bilibili fields, Bearer tokens, and invalid JSON fail-closed
+  ---
+  duration_ms: 2.9738
+  type: 'test'
+  ...
+# Subtest: instance lock uses nonce ownership and does not remove a replacement lock
+ok 6 - instance lock uses nonce ownership and does not remove a replacement lock
+  ---
+  duration_ms: 6139.5142
+  type: 'test'
+  ...
+# Subtest: WebSocket decoder bounds empty fragment floods and frame rate
+ok 7 - WebSocket decoder bounds empty fragment floods and frame rate
+  ---
+  duration_ms: 3.263
+  type: 'test'
+  ...
+# Subtest: WebSocket close payload validation rejects invalid code, length, and UTF-8
+ok 8 - WebSocket close payload validation rejects invalid code, length, and UTF-8
+  ---
+  duration_ms: 0.4975
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6591.5637

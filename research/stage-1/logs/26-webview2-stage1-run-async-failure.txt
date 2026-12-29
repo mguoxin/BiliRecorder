@@ -1,0 +1,1 @@
+2026-11-28T19:37:19.9749499+08:00 gateway-start {"pid":48036,"script":"C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\prototypes\\security-gateway\\secure-gateway.mjs"}

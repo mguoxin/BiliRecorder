@@ -1,0 +1,64 @@
+{
+  "status": "PASS",
+  "scope": "0.4.1 isolated recording fault injection",
+  "realBilibiliVerified": false,
+  "realBilibiliStatus": "WAITING_FOR_USER_AUTHORIZATION",
+  "startedAt": "2026-11-29T16:06:02.613Z",
+  "finishedAt": "2026-11-29T16:09:06.254Z",
+  "checks": [
+    {
+      "name": "core-kill-recovery-and-duplicate-start",
+      "status": "PASS",
+      "detail": "Core killed; gateway restarted it, recording resumed, duplicate shell was rejected",
+      "data": {
+        "previousBackendPid": 30624,
+        "backendPid": 47596
+      }
+    },
+    {
+      "name": "ui-room-persists-core-restart",
+      "status": "PASS",
+      "detail": "Room created through UI API survived Core termination and automatic restore",
+      "data": {
+        "previousBackendPid": 48296,
+        "backendPid": 49764
+      }
+    },
+    {
+      "name": "gateway-crash-recovery",
+      "status": "PASS",
+      "detail": "Gateway killed; shell restarted it, old backend cleaned up, recording resumed",
+      "data": {
+        "previousGatewayPid": 46024,
+        "gatewayPid": 14236,
+        "previousBackendPid": 48660,
+        "backendPid": 10748
+      }
+    },
+    {
+      "name": "shell-crash-recovery",
+      "status": "PASS",
+      "detail": "Shell killed; gateway/Core survived and restarted shell adopted the same session",
+      "data": {
+        "gatewayPid": 12648,
+        "backendPid": 41364
+      }
+    },
+    {
+      "name": "chinese-long-path-and-junction",
+      "status": "PASS",
+      "detail": "Recorded under 279-character Chinese path; junction target excluded; media decoded",
+      "data": {
+        "pathLength": 279,
+        "rejectedLinks": 1,
+        "hash": "67b9db9f182fdb6c47e85b15002776b1e0613728c174a12dae9412d13026fa53",
+        "decodeExitCode": 0
+      }
+    },
+    {
+      "name": "acl-write-failure-recovery",
+      "status": "PASS",
+      "detail": "Write-denied recordings directory produced explicit I/O failure without killing gateway; recording recovered after ACL restore"
+    }
+  ]
+}

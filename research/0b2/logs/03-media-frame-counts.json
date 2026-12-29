@@ -1,0 +1,26 @@
+{
+  "source": {
+    "exitCode": 0,
+    "frame": 311,
+    "outTimeUs": 10400000,
+    "stderr": ""
+  },
+  "mini": {
+    "exitCode": 0,
+    "frame": 311,
+    "outTimeUs": 10400000,
+    "stderr": ""
+  },
+  "miniFast": {
+    "exitCode": 0,
+    "frame": 311,
+    "outTimeUs": 10400000,
+    "stderr": ""
+  },
+  "full": {
+    "exitCode": 0,
+    "frame": 311,
+    "outTimeUs": 10400000,
+    "stderr": ""
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "status": "PASS",
+  "scope": "0.4.1 real 24-hour synthetic-stream soak",
+  "realBilibiliVerified": false,
+  "realBilibiliStatus": "WAITING_FOR_USER_AUTHORIZATION",
+  "startedAt": "2026-11-29T15:23:44.677Z",
+  "updatedAt": "2026-11-29T15:25:23.822Z",
+  "requestedSeconds": 90,
+  "elapsedSeconds": 99,
+  "runRoot": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\tests\\stage-4\\reliability\\runs\\soak-2026-11-29T15-23-44-677Z-2026-11-29T15-23-44-678Z",
+  "samples": 3,
+  "maxBytes": 13992036,
+  "events": [
+    {
+      "at": "2026-11-29T15:23:53.388Z",
+      "type": "soak-started",
+      "durationSeconds": 90,
+      "gatewayPid": 11152
+    },
+    {
+      "at": "2026-11-29T15:24:23.410Z",
+      "type": "sample",
+      "elapsedSeconds": 39,
+      "fileCount": 1,
+      "size": 5051753,
+      "gatewayPid": 11152,
+      "backendPid": 28320
+    },
+    {
+      "at": "2026-11-29T15:24:53.454Z",
+      "type": "sample",
+      "elapsedSeconds": 69,
+      "fileCount": 1,
+      "size": 9520883,
+      "gatewayPid": 11152,
+      "backendPid": 28320
+    },
+    {
+      "at": "2026-11-29T15:25:23.434Z",
+      "type": "sample",
+      "elapsedSeconds": 99,
+      "fileCount": 1,
+      "size": 13992036,
+      "gatewayPid": 11152,
+      "backendPid": 28320
+    },
+    {
+      "at": "2026-11-29T15:25:23.822Z",
+      "type": "soak-finished",
+      "samples": 3,
+      "maxBytes": 13992036,
+      "hash": "2aa5b183573a1245b2bb9a651c2a473ddada1f2e28e2c18be2211f290f2a72d5",
+      "decodeExitCode": 0
+    }
+  ],
+  "failures": [],
+  "validation": {
+    "hash": "2aa5b183573a1245b2bb9a651c2a473ddada1f2e28e2c18be2211f290f2a72d5",
+    "decodeExitCode": 0
+  },
+  "mockRequestCount": 6,
+  "unexpectedRoutes": []
+}

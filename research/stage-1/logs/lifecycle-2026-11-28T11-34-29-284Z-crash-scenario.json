@@ -1,0 +1,59 @@
+{
+  "name": "crash",
+  "status": "FAIL",
+  "pid": 47048,
+  "apiBaseUrl": "http://127.0.0.1:10519",
+  "growth": {
+    "first": [
+      {
+        "file": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\prototypes\\lifecycle\\runs\\2026-11-28T11-34-29-284Z\\crash\\output\\987654321-LifecycleMock\\录制-987654321-20261128-193510-647-Synthetic lifecycle stream.flv",
+        "size": 234744,
+        "mtimeMs": 1795865710699.118
+      }
+    ],
+    "second": [
+      {
+        "file": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\prototypes\\lifecycle\\runs\\2026-11-28T11-34-29-284Z\\crash\\output\\987654321-LifecycleMock\\录制-987654321-20261128-193510-647-Synthetic lifecycle stream.flv",
+        "size": 234744,
+        "mtimeMs": 1795865710699.118
+      }
+    ],
+    "grew": false
+  },
+  "beforeKill": [
+    {
+      "file": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\prototypes\\lifecycle\\runs\\2026-11-28T11-34-29-284Z\\crash\\output\\987654321-LifecycleMock\\录制-987654321-20261128-193510-647-Synthetic lifecycle stream.flv",
+      "size": 234744,
+      "mtimeMs": 1795865710699.118
+    }
+  ],
+  "kill": {
+    "code": 1,
+    "signal": null
+  },
+  "killedAt": "2026-11-28T11:35:11.979Z",
+  "exitedAt": "2026-11-28T11:35:12.029Z",
+  "afterKill": [
+    {
+      "file": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\prototypes\\lifecycle\\runs\\2026-11-28T11-34-29-284Z\\crash\\output\\987654321-LifecycleMock\\录制-987654321-20261128-193510-647-Synthetic lifecycle stream.flv",
+      "size": 234744,
+      "mtimeMs": 1795865710699.118
+    }
+  ],
+  "ffmpeg": {
+    "readable": true,
+    "exitCode": 0,
+    "log": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-34-29-284Z-crash-recorded-ffmpeg-validate",
+    "size": 234744,
+    "sha256": "d22bff842de5aa1bf6a33398d1ada9c01b7561c6cfb01f50fcc8e8e4c1b473e4",
+    "warnings": [
+      "[in#0/flv @ 0000026a75eb7780] Invalid keyframes object, skipping."
+    ]
+  },
+  "coreLog": {
+    "exists": false
+  },
+  "cleanup": {
+    "alreadyExited": true
+  }
+}

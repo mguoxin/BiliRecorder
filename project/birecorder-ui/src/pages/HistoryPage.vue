@@ -6,9 +6,9 @@ import MetricCard from '../components/MetricCard.vue'
 import PageHeader from '../components/PageHeader.vue'
 import StatusBadge from '../components/StatusBadge.vue'
 import { useApp } from '../composables/useApp'
-import type { RecordingStatus } from '../types'
+import type { RecordingDetail, RecordingStatus } from '../types'
 import { compactPath, formatBytes, formatDateTime, formatDuration } from '../utils/format'
-import { isMockMode } from '../api'
+import { api, isMockMode } from '../api'
 
 const emit = defineEmits<{ 'open-library': [] }>()
 const { recordings, reconnectNow, openDirectory, pushToast, refreshing, busyKey } = useApp()
@@ -38,6 +38,37 @@ function statusLabel(value: RecordingStatus): string {
 
 function statusTone(value: RecordingStatus): 'recording' | 'success' | 'warning' | 'danger' {
   return ({ recording: 'recording', completed: 'success', interrupted: 'warning', failed: 'danger' } as const)[value]
+}
+
+const detail = ref<RecordingDetail | null>(null)
+const detailLoading = ref(false)
+const detailError = ref('')
+
+const roleLabels: Record<string, string> = {
+  original_segment: '原始分段', remux_output: '封装输出', repair_output: '修复输出', sidecar: '附属文件', orphan: '孤儿文件',
+}
+const jobStateLabels: Record<string, string> = {
+  Pending: '排队中', Running: '封装中', Verifying: '校验中', Completed: '已完成', Failed: '失败', RetryPending: '等待重试', Interrupted: '已中断', Cancelled: '已取消',
+}
+function jobTone(state: string): 'neutral' | 'success' | 'warning' | 'danger' | 'recording' {
+  if (state === 'Completed') return 'success'
+  if (state === 'Failed') return 'danger'
+  if (state === 'Running' || state === 'Verifying') return 'recording'
+  return state === 'Cancelled' || state === 'Interrupted' ? 'neutral' : 'warning'
+}
+
+async function openDetail(item: (typeof recordings.value)[number]): Promise<void> {
+  detailLoading.value = true
+  detailError.value = ''
+  try {
+    detail.value = await api.getRecordingDetail(item.id)
+  } catch (error) {
+    detail.value = null
+    detailError.value = error instanceof Error ? error.message : '无法读取录制详情。'
+    pushToast('error', '详情读取失败', detailError.value)
+  } finally {
+    detailLoading.value = false
+  }
 }
 
 async function copyPath(path: string): Promise<void> {
@@ -80,7 +111,7 @@ async function copyPath(path: string): Promise<void> {
     <section v-else class="panel table-panel">
       <div class="table-scroll">
         <table class="data-table history-table">
-          <thead><tr><th>直播间</th><th>开始时间</th><th>结束时间</th><th>状态</th><th>时长</th><th>大小</th><th>文件</th></tr></thead>
+          <thead><tr><th>直播间</th><th>开始时间</th><th>结束时间</th><th>状态</th><th>时长</th><th>大小</th><th>文件</th><th class="align-right">详情</th></tr></thead>
           <tbody>
             <tr v-for="item in filtered" :key="item.id">
               <td><div class="table-room"><span class="file-type">{{ item.format.toUpperCase() }}</span><div><strong>{{ item.anchor }}</strong><span>{{ item.roomTitle }}</span></div></div></td>
@@ -89,7 +120,8 @@ async function copyPath(path: string): Promise<void> {
               <td><StatusBadge :tone="statusTone(item.status)" dot>{{ statusLabel(item.status) }}</StatusBadge></td>
               <td class="mono">{{ item.status === 'recording' ? formatDuration(item.durationSeconds) : formatDuration(item.durationSeconds) }}</td>
               <td class="nowrap">{{ item.sizeBytes ? formatBytes(item.sizeBytes) : '—' }}</td>
-              <td><div class="file-cell"><span :title="item.path">{{ compactPath(item.fileName, 28) }}</span><button class="icon-button" type="button" aria-label="复制文件路径" @click="copyPath(item.path)"><AppIcon name="file" :size="15" /></button><button class="icon-button" type="button" aria-label="打开所在目录" :disabled="!!busyKey" @click="openDirectory(item.path)"><AppIcon name="folder" :size="15" /></button></div></td>
+              <td><div class="file-cell"><span :title="item.path">{{ compactPath(item.fileName || '无落盘文件', 28) }}</span><button class="icon-button" type="button" aria-label="复制文件路径" :disabled="!item.path" @click="copyPath(item.path)"><AppIcon name="file" :size="15" /></button><button class="icon-button" type="button" aria-label="打开所在目录" :disabled="!item.path || !!busyKey" @click="openDirectory(item.path)"><AppIcon name="folder" :size="15" /></button></div></td>
+              <td class="align-right"><button class="icon-button" type="button" aria-label="查看录制详情" title="查看关联文件与任务" :disabled="detailLoading" @click="openDetail(item)"><AppIcon name="list" :size="15" /></button></td>
             </tr>
           </tbody>
         </table>
@@ -97,5 +129,39 @@ async function copyPath(path: string): Promise<void> {
       <footer class="table-footer"><span>显示 {{ filtered.length }} / {{ recordings.length }} 条</span><span>已完成时长 {{ formatDuration(totalDuration) }}</span></footer>
     </section>
     <p class="page-note"><AppIcon name="shield" :size="14" />{{ isMockMode ? '中断或失败的文件会保留原始状态，需检查后才能进入后续处理。' : '历史由录制目录扫描生成；官方 API 不提供完整会话时长，未知时长显示 0，状态为推断值。' }}</p>
+
+    <section v-if="detailLoading || detail || detailError" class="panel section-card recording-detail-panel">
+      <header class="section-card__head section-card__head--pad">
+        <div>
+          <h2>录制详情 · {{ detail?.recording.anchor || detail?.recording.roomTitle || '' }}</h2>
+          <p>{{ detail ? `${formatDateTime(detail.recording.startedAt)} · ${detail.artifacts.length} 个关联文件 · ${detail.jobs.length} 个处理任务` : '正在读取关联文件与任务…' }}</p>
+        </div>
+        <button class="icon-button" type="button" aria-label="关闭录制详情" @click="detail = null; detailError = ''"><AppIcon name="close" :size="16" /></button>
+      </header>
+      <div v-if="detailLoading" class="inline-loading"><span class="loading-ring" />正在读取详情…</div>
+      <p v-else-if="detailError" class="page-note">{{ detailError }}</p>
+      <div v-else-if="detail" class="recording-detail-grid">
+        <div>
+          <h3>关联文件</h3>
+          <EmptyState v-if="!detail.artifacts.length" title="暂无关联文件" description="该录制记录尚无已登记的原始分段或处理产物。" icon="file" />
+          <ul v-else class="detail-list">
+            <li v-for="artifact in detail.artifacts" :key="artifact.id">
+              <div><strong>{{ artifact.name }}</strong><span>{{ roleLabels[artifact.role ?? ''] || artifact.role || '媒体文件' }} · {{ artifact.format?.toUpperCase() || '未知格式' }} · {{ formatBytes(artifact.sizeBytes) }}</span></div>
+              <StatusBadge :tone="artifact.integrity?.state === 'verified' ? 'success' : artifact.integrity?.state === 'failed' || artifact.integrity?.state === 'error' ? 'danger' : 'warning'">{{ artifact.integrity?.state === 'verified' ? '已校验' : artifact.integrity?.state === 'failed' || artifact.integrity?.state === 'error' ? '校验异常' : '待校验' }}</StatusBadge>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h3>处理任务</h3>
+          <EmptyState v-if="!detail.jobs.length" title="暂无处理任务" description="该录制记录尚未创建自动封装或媒体修复任务。" icon="auto" />
+          <ul v-else class="detail-list">
+            <li v-for="job in detail.jobs" :key="job.id">
+              <div><strong class="mono">{{ job.id.slice(0, 8) }}</strong><span>{{ job.type === 'repair' ? '媒体修复' : '无损封装' }} · {{ job.outputContainer?.toUpperCase() || '—' }} · {{ job.error ? `${job.error.code}: ${job.error.message}` : formatDateTime(job.updatedAt) }}</span></div>
+              <StatusBadge :tone="jobTone(job.state)">{{ jobStateLabels[job.state] || job.state }}</StatusBadge>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
   </div>
 </template>

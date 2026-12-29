@@ -5,7 +5,9 @@ import type {
   BirecorderApi,
   LogEntry,
   LogQuery,
+  NotificationItem,
   RecordingCommand,
+  RemuxJob,
   Room,
   RoomDraft,
 } from '../types'
@@ -72,8 +74,12 @@ export class GatewayApi implements BirecorderApi {
       }
       if (!response.ok) {
         const message =
-          typeof payload === 'object' && payload !== null && 'message' in payload
-            ? String(payload.message)
+          typeof payload === 'object' && payload !== null
+            ? String(
+                ('error' in payload && typeof payload.error === 'object' && payload.error !== null && 'message' in payload.error
+                  ? payload.error.message
+                  : 'message' in payload ? payload.message : `请求失败（HTTP ${response.status}）`),
+              )
             : `请求失败（HTTP ${response.status}）`
         throw new ApiError(message, 'HTTP', response.status)
       }
@@ -137,6 +143,10 @@ export class GatewayApi implements BirecorderApi {
     return this.request(`/files/${encodeURIComponent(fileId)}/play`, { method: 'POST', body: '{}' })
   }
 
+  verifyFile(fileId: string): Promise<import('../types').IntegrityVerificationResult> {
+    return this.request(`/files/${encodeURIComponent(fileId)}/verify`, { method: 'POST', body: '{}' }, 300_000)
+  }
+
   repairFile(fileId: string): Promise<import('../types').MediaRepairResult> {
     return this.request(`/files/${encodeURIComponent(fileId)}/repair`, { method: 'POST', body: '{}' }, 240_000)
   }
@@ -158,5 +168,88 @@ export class GatewayApi implements BirecorderApi {
 
   clearCredential(): Promise<{ configured: boolean; updatedAt: string; requiresRestart: boolean }> {
     return this.request('/credentials', { method: 'DELETE', body: '{}' })
+  }
+
+  private async v1<T>(path: string, init?: RequestInit, timeoutMs = 20_000): Promise<T> {
+    const payload = await this.request<{ data?: T; error?: { message?: string } }>(`/v1${path}`, init, timeoutMs)
+    if (payload && typeof payload === 'object' && 'error' in payload && payload.error) {
+      throw new ApiError(payload.error.message || '请求失败。', 'HTTP')
+    }
+    return payload.data as T
+  }
+
+  retryJob(jobId: string): Promise<RemuxJob> {
+    return this.v1(`/remux-jobs/${encodeURIComponent(jobId)}/retry`, { method: 'POST', body: '{}' })
+  }
+
+  cancelJob(jobId: string): Promise<RemuxJob> {
+    return this.v1(`/remux-jobs/${encodeURIComponent(jobId)}/cancel`, { method: 'POST', body: '{}' })
+  }
+
+  createRemuxJob(sourceArtifactId: string, container?: 'mp4' | 'mkv'): Promise<RemuxJob> {
+    return this.v1('/remux-jobs', {
+      method: 'POST',
+      body: JSON.stringify({ sourceArtifactId, container: container ?? null, requestId: crypto.randomUUID?.() ?? `${Date.now()}` }),
+    }, 30_000)
+  }
+
+  getJobLog(jobId: string, tail = 200): Promise<{ jobId: string; lines: string[]; truncated: boolean }> {
+    return this.v1(`/remux-jobs/${encodeURIComponent(jobId)}/log?tail=${tail}`)
+  }
+
+  markNotificationRead(id: string): Promise<NotificationItem> {
+    return this.v1(`/notifications/${encodeURIComponent(id)}/read`, { method: 'POST', body: '{}' })
+  }
+
+  markAllNotificationsRead(): Promise<{ ok: boolean; changed: number }> {
+    return this.v1('/notifications/read-all', { method: 'POST', body: '{}' })
+  }
+
+  clearNotifications(): Promise<{ ok: boolean; changed: number }> {
+    return this.v1('/notifications/clear', { method: 'POST', body: '{}' })
+  }
+
+  deleteNotification(id: string): Promise<ActionResult> {
+    return this.v1(`/notifications/${encodeURIComponent(id)}`, { method: 'DELETE' })
+  }
+
+  backupDatabase(): Promise<{ path: string; sizeBytes: number; sha256: string; integrity: string; schemaVersion: number }> {
+    return this.v1('/backup/database', { method: 'POST', body: '{}' }, 120_000)
+  }
+
+  relinkFile(fileId: string, candidatePath: string): Promise<{ artifact: import('../types').RecordingFile; sha256: string }> {
+    return this.v1(`/artifacts/${encodeURIComponent(fileId)}/relink`, { method: 'POST', body: JSON.stringify({ path: candidatePath }) }, 120_000)
+  }
+
+  associateFile(fileId: string, historyId: string): Promise<{ artifact: import('../types').RecordingFile; history: import('../types').Recording }> {
+    return this.v1(`/artifacts/${encodeURIComponent(fileId)}/associate`, { method: 'POST', body: JSON.stringify({ historyId }) }, 30_000)
+  }
+
+  getRecordingDetail(recordingId: string): Promise<import('../types').RecordingDetail> {
+    return this.v1(`/recordings/${encodeURIComponent(recordingId)}`)
+  }
+
+  exportDiagnostics(): Promise<{ path: string; fileName: string; sizeBytes: number; generatedAt: string; scope: string }> {
+    return this.v1('/diagnostics/export', { method: 'POST', body: '{}' }, 60_000)
+  }
+
+  subscribeEvents(onEvent: (event: { type: string; data: Record<string, unknown>; at?: string }) => void): () => void {
+    if (typeof EventSource === 'undefined') return () => {}
+    const source = new EventSource('/api/v1/events', { withCredentials: true })
+    const types = ['rooms.updated', 'recording.updated', 'artifact.updated', 'remux.updated', 'notification.created', 'settings.updated', 'snapshot.invalidated']
+    const listeners = types.map((type) => {
+      const listener = (event: MessageEvent) => {
+        try {
+          const parsed = JSON.parse(String(event.data)) as { type?: string; data?: Record<string, unknown>; at?: string }
+          onEvent({ type: parsed.type || type, data: parsed.data || {}, at: parsed.at })
+        } catch { /* ignore malformed event */ }
+      }
+      source.addEventListener(type, listener as EventListener)
+      return { type, listener }
+    })
+    return () => {
+      for (const item of listeners) source.removeEventListener(item.type, item.listener as EventListener)
+      source.close()
+    }
   }
 }

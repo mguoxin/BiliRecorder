@@ -1,0 +1,62 @@
+{"time":"2026-11-28T11:33:25.069Z","name":"backend-start","pid":42716,"port":4798}
+{"time":"2026-11-28T11:33:25.076Z","name":"gateway-listen","port":4799,"origin":"http://127.0.0.1:4799"}
+{"time":"2026-11-28T11:33:25.697Z","name":"backend-ready","pid":42716,"port":4798}
+{"time":"2026-11-28T11:33:25.701Z","name":"request","method":"GET","path":"/health","origin":null,"hasToken":false,"hasCsrf":false}
+{"time":"2026-11-28T11:33:25.707Z","name":"request","method":"GET","path":"/api/version","origin":null,"hasToken":false,"hasCsrf":false}
+{"time":"2026-11-28T11:33:25.709Z","name":"request","method":"GET","path":"/api/version","origin":null,"hasToken":true,"hasCsrf":false}
+{"time":"2026-11-28T11:33:25.720Z","name":"request","method":"GET","path":"/api/config/global","origin":null,"hasToken":true,"hasCsrf":false}
+{"time":"2026-11-28T11:33:25.752Z","name":"request","method":"OPTIONS","path":"/api/room","origin":"http://evil.invalid","hasToken":true,"hasCsrf":true}
+{"time":"2026-11-28T11:33:25.755Z","name":"request","method":"POST","path":"/api/room","origin":"http://127.0.0.1:4799","hasToken":true,"hasCsrf":false}
+{"time":"2026-11-28T11:33:25.756Z","name":"request","method":"POST","path":"/api/room","origin":"http://127.0.0.1:4799","hasToken":true,"hasCsrf":true}
+{"time":"2026-11-28T11:33:25.791Z","name":"request","method":"GET","path":"/file/","origin":null,"hasToken":true,"hasCsrf":false}
+{"time":"2026-11-28T11:33:25.792Z","name":"request","method":"GET","path":"/api/version","origin":"http://evil.invalid","hasToken":true,"hasCsrf":false}
+{
+  "origin": "http://127.0.0.1:4799",
+  "results": [
+    {
+      "name": "health",
+      "status": 200,
+      "body": "{\"ok\":true}"
+    },
+    {
+      "name": "no-token",
+      "status": 401,
+      "body": "{\"error\":\"unauthorized\"}"
+    },
+    {
+      "name": "with-token",
+      "status": 200,
+      "body": "{\"major\":\"2\",\"minor\":\"20\",\"patch\":\"0\",\"preReleaseTag\":\"\",\"preReleaseTagWithDash\":\"\",\"preReleaseLabel\":\"\",\"preReleaseLabelWithDash\":\"\",\"preReleaseNumber\":\"\",\"weightedPreReleaseNumber\":\"60000\",\"buildMetaData\":\"\",\"buildMetaDataPadded\":\"\",\"fullBuildMetaData\":\"Branch.birecorder-stage-1.Sha.a27640a33bcc35e09c76111c14e1d3627805e483\",\"majorMinorPatch\":\"2.20.0\",\"semVer\":\"2.20.0\",\"legacySemVer\":\"2.20.0\",\"legacySemVerPadded\":\"2.20.0\",\"assemblySemVer\":\"2.20.0.0\",\"assemblySemFileVer\":\"2.20.0.0\",\"fullSemVer\":"
+    },
+    {
+      "name": "redacted-config",
+      "status": 200,
+      "body": "{\"optionalRecordMode\":{\"hasValue\":true,\"value\":0},\"optionalCuttingMode\":{\"hasValue\":false,\"value\":0},\"optionalCuttingNumber\":{\"hasValue\":false,\"value\":0},\"optionalCuttingByTitle\":{\"hasValue\":false,\"value\":false},\"optionalRecordDanmaku\":{\"hasValue\":true,\"value\":false},\"optionalRecordDanmakuRaw\":{\"hasValue\":true,\"value\":false},\"optionalRecordDanmakuSuperChat\":{\"hasValue\":true,\"value\":false},\"optionalRecordDanmakuGift\":{\"hasValue\":true,\"value\":false},\"optionalRecordDanmakuGuard\":{\"hasValue\":true,\"v"
+    },
+    {
+      "name": "evil-preflight",
+      "status": 403,
+      "body": "{\"error\":\"origin rejected\"}"
+    },
+    {
+      "name": "missing-csrf",
+      "status": 403,
+      "body": "{\"error\":\"csrf rejected\"}"
+    },
+    {
+      "name": "with-csrf",
+      "status": 400,
+      "body": "{\"code\":-2,\"message\":\"Roomid must be greater than 0.\"}"
+    },
+    {
+      "name": "file-disabled",
+      "status": 404,
+      "body": "{\"error\":\"file browser disabled in secure prototype\"}"
+    },
+    {
+      "name": "evil-origin",
+      "status": 403,
+      "body": "{\"error\":\"origin rejected\"}"
+    }
+  ]
+}

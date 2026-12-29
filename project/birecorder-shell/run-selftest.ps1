@@ -6,7 +6,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $shellRoot = $PSScriptRoot
 $repoRoot = Split-Path (Split-Path $shellRoot -Parent) -Parent
-$dotnet = Join-Path $repoRoot 'experiments/tools/dotnet/dotnet.exe'
+$dotnet = if ($env:BILIRECORDER_DOTNET) { $env:BILIRECORDER_DOTNET } else { Join-Path $repoRoot 'experiments/tools/dotnet/dotnet.exe' }
 $packageSource = Join-Path $repoRoot 'experiments/.nuget/packages/microsoft.web.webview2/1.0.4370.26'
 $project = Join-Path $shellRoot 'BiliRecorder.Shell.csproj'
 $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
@@ -24,7 +24,7 @@ if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $dotnet build $project --no-restore -c Release
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-$exe = Join-Path $shellRoot 'bin/Release/net8.0-windows/BiliRecorder.Shell.exe'
+$exe = Join-Path $shellRoot 'bin/Release/net10.0-windows/BiliRecorder.Shell.exe'
 & $exe --selftest --runtime-dir $RuntimeDir --selftest-results $ResultsPath --log-dir (Join-Path $repoRoot 'research/stage-3/logs')
 $code = $LASTEXITCODE
 Write-Output "Selftest exit code: $code"

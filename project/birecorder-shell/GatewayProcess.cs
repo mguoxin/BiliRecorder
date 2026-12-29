@@ -89,6 +89,15 @@ internal sealed class GatewayProcess : IDisposable
                 startInfo.ArgumentList.Add(cliArg);
             }
         }
+        if (!string.IsNullOrWhiteSpace(_options.DotnetPath))
+        {
+            var dotnetRoot = Path.GetDirectoryName(_options.DotnetPath);
+            if (!string.IsNullOrWhiteSpace(dotnetRoot))
+            {
+                startInfo.Environment["DOTNET_ROOT"] = dotnetRoot;
+                startInfo.Environment["DOTNET_MULTILEVEL_LOOKUP"] = "0";
+            }
+        }
         startInfo.ArgumentList.Add("--runtime-dir");
         startInfo.ArgumentList.Add(_options.RuntimeDir);
         startInfo.ArgumentList.Add("--log-dir");
@@ -114,30 +123,33 @@ internal sealed class GatewayProcess : IDisposable
     private async Task MonitorAsync()
     {
         if (_stopping || Session is null || IsRunning) return;
-        var now = DateTime.UtcNow;
-        if (now < _nextRestartAt) return;
-        if (_restartAttempts == 0 || now - _restartWindowStarted > TimeSpan.FromMinutes(10))
-        {
-            _restartWindowStarted = now;
-            _restartAttempts = 0;
-        }
-        if (_restartAttempts >= 3)
-        {
-            _log.Warn("gateway-restart-limit", new { gatewayPid = Session.GatewayPid, attempts = _restartAttempts });
-            _monitorTimer.Change(Timeout.Infinite, Timeout.Infinite);
-            return;
-        }
-        _restartAttempts++;
-        var delay = TimeSpan.FromSeconds(Math.Pow(2, _restartAttempts - 1));
-        _nextRestartAt = now + delay;
-        _log.Warn("gateway-unexpected-exit", new { gatewayPid = Session.GatewayPid, attempt = _restartAttempts, retryDelaySeconds = delay.TotalSeconds });
         if (!await _restartLock.WaitAsync(0)) return;
         try
         {
+            if (_stopping || Session is null || IsRunning) return;
+            var now = DateTime.UtcNow;
+            if (now < _nextRestartAt) return;
+            if (_restartAttempts == 0 || now - _restartWindowStarted > TimeSpan.FromMinutes(10))
+            {
+                _restartWindowStarted = now;
+                _restartAttempts = 0;
+            }
+            if (_restartAttempts >= 3)
+            {
+                _log.Warn("gateway-restart-limit", new { gatewayPid = Session.GatewayPid, attempts = _restartAttempts });
+                _monitorTimer.Change(Timeout.Infinite, Timeout.Infinite);
+                return;
+            }
+            _restartAttempts++;
+            var delay = TimeSpan.FromSeconds(Math.Pow(2, _restartAttempts - 1));
+            _nextRestartAt = now + delay;
+            _log.Warn("gateway-unexpected-exit", new { gatewayPid = Session.GatewayPid, attempt = _restartAttempts, retryDelaySeconds = delay.TotalSeconds });
             await Task.Delay(delay);
             if (_stopping) return;
             var previousPid = Session.GatewayPid;
             var session = await LaunchAsync();
+            _restartAttempts = 0;
+            _nextRestartAt = DateTime.MinValue;
             _log.Info("gateway-restart-complete", new { previousGatewayPid = previousPid, gatewayPid = session.GatewayPid, backendPid = session.BackendPid });
             Restarted?.Invoke();
         }

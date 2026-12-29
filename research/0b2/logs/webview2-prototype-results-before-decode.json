@@ -1,0 +1,111 @@
+{
+  "baseUrl": "http://127.0.0.1:2596",
+  "events": [
+    {
+      "timestamp": "2026-11-28T17:17:21.1837291\u002B08:00",
+      "name": "service-start",
+      "data": {
+        "pid": 42100,
+        "baseUrl": "http://127.0.0.1:2596"
+      }
+    },
+    {
+      "timestamp": "2026-11-28T17:17:22.4780347\u002B08:00",
+      "name": "webview-init",
+      "data": {
+        "success": true,
+        "error": null
+      }
+    },
+    {
+      "timestamp": "2026-11-28T17:17:22.4927999\u002B08:00",
+      "name": "navigation",
+      "data": {
+        "uri": "http://127.0.0.1:2596/ui/",
+        "allowed": true,
+        "cancelled": false
+      }
+    },
+    {
+      "timestamp": "2026-11-28T17:17:22.9855342\u002B08:00",
+      "name": "navigation-completed",
+      "data": {
+        "success": true,
+        "status": 200,
+        "error": "Unknown"
+      }
+    },
+    {
+      "timestamp": "2026-11-28T17:17:23.7046767\u002B08:00",
+      "name": "webview-api",
+      "data": {}
+    },
+    {
+      "timestamp": "2026-11-28T17:17:23.7071773\u002B08:00",
+      "name": "webview-static",
+      "data": {}
+    },
+    {
+      "timestamp": "2026-11-28T17:17:23.7185809\u002B08:00",
+      "name": "navigation",
+      "data": {
+        "uri": "https://example.com/",
+        "allowed": false,
+        "cancelled": true
+      }
+    },
+    {
+      "timestamp": "2026-11-28T17:17:24.2235007\u002B08:00",
+      "name": "window-close-hidden",
+      "data": {
+        "serviceAlive": true
+      }
+    },
+    {
+      "timestamp": "2026-11-28T17:17:24.5616295\u002B08:00",
+      "name": "after-window-close",
+      "data": {
+        "serviceAlive": true,
+        "apiStatus": 200
+      }
+    },
+    {
+      "timestamp": "2026-11-28T17:17:24.6610527\u002B08:00",
+      "name": "webview-init",
+      "data": {
+        "success": true,
+        "error": null
+      }
+    },
+    {
+      "timestamp": "2026-11-28T17:17:24.6663987\u002B08:00",
+      "name": "navigation",
+      "data": {
+        "uri": "http://127.0.0.1:2596/ui/",
+        "allowed": true,
+        "cancelled": false
+      }
+    },
+    {
+      "timestamp": "2026-11-28T17:17:24.8809042\u002B08:00",
+      "name": "navigation-completed",
+      "data": {
+        "success": true,
+        "status": 200,
+        "error": "Unknown"
+      }
+    },
+    {
+      "timestamp": "2026-11-28T17:17:25.8707198\u002B08:00",
+      "name": "after-window-reopen",
+      "data": {}
+    },
+    {
+      "timestamp": "2026-11-28T17:17:28.0015038\u002B08:00",
+      "name": "service-stop",
+      "data": {
+        "portClosed": true
+      }
+    }
+  ]
+}

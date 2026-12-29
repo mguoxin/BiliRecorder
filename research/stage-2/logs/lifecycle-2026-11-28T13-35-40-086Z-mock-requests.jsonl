@@ -1,0 +1,12 @@
+{"at":"2026-11-28T13:36:04.210Z","method":"GET","path":"/x/web-interface/nav","query":""}
+{"at":"2026-11-28T13:36:04.263Z","method":"GET","path":"/xlive/web-room/v1/index/getInfoByRoom","query":"?room_id=987654321&web_location=444.8&w_rid=88aae133afe3463caf3579eb27e09ee3&wts=1795872964"}
+{"at":"2026-11-28T13:36:04.471Z","method":"GET","path":"/xlive/web-room/v1/index/getInfoByRoom","query":"?room_id=987654321&web_location=444.8&w_rid=88aae133afe3463caf3579eb27e09ee3&wts=1795872964"}
+{"at":"2026-11-28T13:36:04.481Z","method":"GET","path":"/xlive/web-room/v1/index/getDanmuInfo","query":"?id=987654321&type=0&web_location=444.8&w_rid=7439217986132f502a0cbb8c98717135&wts=1795872964"}
+{"at":"2026-11-28T13:36:04.485Z","method":"GET","path":"/xlive/web-room/v2/index/getRoomPlayInfo","query":"?room_id=987654321&no_playurl=0&mask=1&qn=10000&platform=web&protocol=0,1&format=0,1,2&codec=0,1,2&dolby=5&panorama=1&hdr_type=0,1&web_location=444.8&w_rid=435ea0ccf94dab23c25b9019131674f6&wts=1795872964"}
+{"at":"2026-11-28T13:36:04.514Z","method":"GET","path":"/synthetic.flv","query":""}
+{"at":"2026-11-28T13:36:18.186Z","method":"GET","path":"/x/web-interface/nav","query":""}
+{"at":"2026-11-28T13:36:18.224Z","method":"GET","path":"/xlive/web-room/v1/index/getInfoByRoom","query":"?room_id=987654321&web_location=444.8&w_rid=4f2d52a4f8e6c92c9cd8f04ae730e0d5&wts=1795872978"}
+{"at":"2026-11-28T13:36:18.358Z","method":"GET","path":"/xlive/web-room/v1/index/getInfoByRoom","query":"?room_id=987654321&web_location=444.8&w_rid=4f2d52a4f8e6c92c9cd8f04ae730e0d5&wts=1795872978"}
+{"at":"2026-11-28T13:36:18.365Z","method":"GET","path":"/xlive/web-room/v1/index/getDanmuInfo","query":"?id=987654321&type=0&web_location=444.8&w_rid=eec1b4856c4a38dd0bef63bb891a5514&wts=1795872978"}
+{"at":"2026-11-28T13:36:18.370Z","method":"GET","path":"/xlive/web-room/v2/index/getRoomPlayInfo","query":"?room_id=987654321&no_playurl=0&mask=1&qn=10000&platform=web&protocol=0,1&format=0,1,2&codec=0,1,2&dolby=5&panorama=1&hdr_type=0,1&web_location=444.8&w_rid=fd3f402cfb0a1acfffc6b7ef074bfc2d&wts=1795872978"}
+{"at":"2026-11-28T13:36:18.392Z","method":"GET","path":"/synthetic.flv","query":""}

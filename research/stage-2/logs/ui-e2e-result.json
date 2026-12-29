@@ -1,0 +1,45 @@
+{
+  "status": "FAIL",
+  "scope": "custom-ui-production-build-with-isolated-mock-api",
+  "productionGatewayVerified": false,
+  "startedUtc": "2026-11-28T14:32:22.578Z",
+  "elapsedSeconds": 12.346,
+  "checks": [
+    {
+      "name": "rooms-load",
+      "status": "PASS",
+      "detail": "生产构建在独立 Chrome 中载入 4 个 mock 直播间，未使用真实服务。"
+    },
+    {
+      "name": "system-theme-dark",
+      "status": "PASS",
+      "detail": "首次快照后跟随系统深色主题，背景为深色。"
+    },
+    {
+      "name": "theme-switching",
+      "status": "PASS",
+      "detail": "浅色、深色与跟随系统按钮均改变实际文档主题。"
+    },
+    {
+      "name": "theme-persistence",
+      "status": "PASS",
+      "detail": "显式深色偏好在页面重载后保留，未被首次 mock 快照覆盖。"
+    },
+    {
+      "name": "room-search",
+      "status": "PASS",
+      "detail": "主播搜索将 4 张卡片过滤为 1 张匹配卡片。"
+    },
+    {
+      "name": "room-view-switch",
+      "status": "PASS",
+      "detail": "卡片与表格视图切换保留搜索结果。"
+    },
+    {
+      "name": "e2e-suite",
+      "status": "FAIL",
+      "detail": "Error: Timed out waiting for browser condition: document.querySelector('.form-error')?.textContent.includes('正整数')\n    at CdpClient.waitFor (file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-ui/tests/e2e.mjs:101:11)\n    at async file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-ui/tests/e2e.mjs:242:3"
+    }
+  ],
+  "consoleErrors": []
+}

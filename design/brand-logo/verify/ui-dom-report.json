@@ -1,0 +1,67 @@
+{
+  "overview": {
+    "title": "BiliRecorder · 直播录制",
+    "h1": "总览",
+    "bodyLen": 576,
+    "imgs": [
+      {
+        "src": "%3e%3c/svg%3e",
+        "complete": true,
+        "natural": [
+          1024,
+          1024
+        ],
+        "box": [
+          15,
+          15,
+          30,
+          30
+        ]
+      },
+      {
+        "src": "%3e%3c/svg%3e",
+        "complete": true,
+        "natural": [
+          1024,
+          1024
+        ],
+        "box": [
+          232,
+          12,
+          20,
+          20
+        ]
+      }
+    ]
+  },
+  "clicked": {
+    "ok": true,
+    "tag": "BUTTON",
+    "cls": "nav-item"
+  },
+  "about": {
+    "hasAboutLogoBox": true,
+    "aboutHeading": [
+      "关于",
+      "关于",
+      "BiliRecorder",
+      "运行诊断",
+      "开源许可与修改说明"
+    ],
+    "logoImg": {
+      "complete": true,
+      "natural": [
+        1024,
+        1024
+      ],
+      "box": [
+        257,
+        248,
+        66,
+        66
+      ]
+    },
+    "bodyHasVersion": true
+  },
+  "lightBg": "rgb(244, 245, 247)"
+}

@@ -1,0 +1,28 @@
+[33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vite.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+[36mvite v8.4.0 [32mbuilding client environment for production...[36m[39m
+transforming...
+✓ 5738 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                          0.45 kB │ gzip:   0.31 kB
+dist/assets/funthing-C0OF_2TU.png       19.62 kB
+dist/assets/ToolboxHome-D9gPvjv9.css     0.05 kB │ gzip:   0.07 kB
+dist/assets/FindSameRoom-BX4vS7Vy.css    0.13 kB │ gzip:   0.09 kB
+dist/assets/VideoPlayer-BOKwEU7k.css     0.39 kB │ gzip:   0.22 kB
+dist/assets/index-CLNpOYP6.css           8.35 kB │ gzip:   1.76 kB
+dist/assets/ToolboxHome-CRUCZLB0.js      0.48 kB │ gzip:   0.40 kB
+dist/assets/About-DN9zRpKl.js            4.16 kB │ gzip:   1.33 kB
+dist/assets/FindSameRoom-DzAuGCn3.js    27.74 kB │ gzip:   8.26 kB
+dist/assets/VideoPlayer-g2jY6BYM.js    475.97 kB │ gzip: 115.05 kB
+dist/assets/index-Bo5ujn-V.js          908.17 kB │ gzip: 258.41 kB
+
+[33m[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+[32m✓ built in 4.74s[39m
+
+EXIT_CODE=0

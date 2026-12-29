@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 440" width="1500" height="440" role="img" aria-label="BiliRecorder">
+  <g transform="translate(30 40) scale(0.3515625)"><rect x="202" y="326" width="148" height="348" rx="74" fill="#FB7299"/>
+  <rect x="674" y="326" width="148" height="348" rx="74" fill="#FB7299"/>
+  <defs>
+    <mask id="a-hole" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+      <rect x="0" y="0" width="1024" height="1024" fill="black"/>
+      <rect x="414" y="236" width="196" height="528" rx="98" fill="white"/>
+      <path d="M457.8 436.0 L457.8 564.0 L570.9 500.0 Z" fill="black" stroke="black" stroke-width="20"
+            stroke-linejoin="round" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect x="414" y="236" width="196" height="528" rx="98"
+        fill="#E84A74" mask="url(#a-hole)"/></g>
+  <text x="440" y="226" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="168" font-weight="700" dominant-baseline="middle"><tspan fill="#FFFFFF">Bili</tspan><tspan fill="#FB7299">Recorder</tspan></text>
+</svg>

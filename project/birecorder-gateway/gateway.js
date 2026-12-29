@@ -1,6 +1,12 @@
 import path from 'node:path';
 import { createGateway, gatewayPaths } from './src/gateway.js';
 
+// A broken stdout/stderr pipe (for example, the Shell parent exiting abruptly)
+// must never surface as an uncaught error that stops the gateway or recording host.
+for (const stream of [process.stdout, process.stderr]) {
+  if (stream && typeof stream.on === 'function') stream.on('error', () => {});
+}
+
 const args = process.argv.slice(2);
 if (args.includes('--help') || args.includes('-h')) {
   process.stdout.write(`BiliRecorder secure gateway\n\n` +
@@ -32,8 +38,21 @@ function optionValues(name) {
   return values;
 }
 
+function externalBackendPort() {
+  const index = args.indexOf('--external-backend');
+  if (index < 0) return undefined;
+  const raw = args[index + 1];
+  const port = Number(raw);
+  if (!raw || raw.startsWith('--') || !Number.isInteger(port) || port < 1 || port > 65535) {
+    throw new Error('invalid value for --external-backend (expected loopback port 1-65535)');
+  }
+  return port;
+}
+
 const paths = gatewayPaths();
 let gateway;
+let stop;
+let shutdownRequestedDuringStartup = false;
 try {
   gateway = await createGateway({
     runtimeDir: option('--runtime-dir', paths.runtimeDir),
@@ -42,8 +61,12 @@ try {
     cliDll: option('--cli', paths.cliDll),
     dotnetPath: option('--dotnet', paths.dotnetPath),
     cliArgs: optionValues('--cli-arg'),
+    onHttpShutdown: () => {
+      if (stop) stop('http-shutdown').catch(() => process.exit(1));
+      else shutdownRequestedDuringStartup = true;
+    },
     ...(args.includes('--external-backend') ? {
-      externalBackend: { port: Number(option('--external-backend', '0')) },
+      externalBackend: { port: externalBackendPort() },
     } : {}),
   });
 } catch (error) {
@@ -70,15 +93,28 @@ if (gateway) {
   }
 
   let stopping = false;
-  const stop = async reason => {
+  const exit = code => {
+    // Cleanup (session/control/lock/backend/logger) has completed before this is
+    // called. Exit explicitly so pooled loopback keep-alive handles cannot delay
+    // process termination for ~15s after a clean shutdown request.
+    process.exit(code);
+  };
+  stop = async (reason, code = 0) => {
     if (stopping) return;
     stopping = true;
-    await gateway.close(reason);
+    try { await gateway.close(reason); } catch { code = 1; }
+    exit(code);
   };
-  process.once('SIGINT', () => stop('SIGINT'));
-  process.once('SIGTERM', () => stop('SIGTERM'));
+  if (shutdownRequestedDuringStartup) {
+    // The session file can become visible before createGateway finishes ACL
+    // hardening and returns. Honor an authenticated shutdown that arrived in
+    // that window instead of dropping it.
+    stop('http-shutdown').catch(() => exit(1));
+  }
+  process.once('SIGINT', () => { stop('SIGINT').catch(() => exit(1)); });
+  process.once('SIGTERM', () => { stop('SIGTERM').catch(() => exit(1)); });
   process.on('message', message => {
-    if (message?.type === 'shutdown') stop('parent-ipc');
+    if (message?.type === 'shutdown') stop('parent-ipc').catch(() => exit(1));
   });
   process.on('disconnect', () => {
     // The GUI is allowed to crash without stopping the recorder.
@@ -86,7 +122,7 @@ if (gateway) {
   });
   process.on('uncaughtException', error => {
     gateway.logger.log('uncaught-exception', { name: error?.name || 'Error' });
-    stop('uncaught-exception').finally(() => { process.exitCode = 1; });
+    stop('uncaught-exception', 1).catch(() => exit(1));
   });
   process.on('unhandledRejection', error => {
     gateway.logger.log('unhandled-rejection', { name: error?.name || 'Error' });

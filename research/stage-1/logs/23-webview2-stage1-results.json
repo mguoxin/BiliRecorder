@@ -1,0 +1,141 @@
+{
+  "events": [
+    {
+      "time": "2026-11-28T19:44:28.7952860\u002B08:00",
+      "name": "gateway-start",
+      "data": {
+        "pid": 6740,
+        "script": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\prototypes\\security-gateway\\secure-gateway.mjs"
+      }
+    },
+    {
+      "time": "2026-11-28T19:44:29.0984554\u002B08:00",
+      "name": "session",
+      "data": {
+        "origin": "http://127.0.0.1:3413",
+        "gatewayPid": 6740,
+        "backendPid": 23000
+      }
+    },
+    {
+      "time": "2026-11-28T19:44:29.7062340\u002B08:00",
+      "name": "webview-init",
+      "data": {
+        "success": true,
+        "error": null
+      }
+    },
+    {
+      "time": "2026-11-28T19:44:29.7151336\u002B08:00",
+      "name": "navigation",
+      "data": {
+        "uri": "http://127.0.0.1:3413/ui/",
+        "allowed": true,
+        "cancelled": false
+      }
+    },
+    {
+      "time": "2026-11-28T19:44:29.8056176\u002B08:00",
+      "name": "navigation-completed",
+      "data": {
+        "success": true,
+        "status": 200
+      }
+    },
+    {
+      "time": "2026-11-28T19:44:30.9259672\u002B08:00",
+      "name": "location",
+      "data": "LOC-http://127.0.0.1:3413/ui/"
+    },
+    {
+      "time": "2026-11-28T19:44:31.1392293\u002B08:00",
+      "name": "api",
+      "data": "API-{\u0022major\u0022:\u00222\u0022,\u0022minor\u0022:\u002220\u0022,\u0022patch\u0022:\u00220\u0022,\u0022preReleaseTag\u0022:\u0022\u0022,\u0022preReleaseTagWithDash\u0022:\u0022\u0022,\u0022preReleaseLabel\u0022:\u0022\u0022,\u0022preReleaseLabelWithDash\u0022:\u0022\u0022,\u0022preReleaseNumber\u0022:\u0022\u0022,\u0022weightedPreReleaseNumbe"
+    },
+    {
+      "time": "2026-11-28T19:44:31.3420062\u002B08:00",
+      "name": "static",
+      "data": "STATIC-200"
+    },
+    {
+      "time": "2026-11-28T19:44:31.3484694\u002B08:00",
+      "name": "navigation",
+      "data": {
+        "uri": "https://example.com/",
+        "allowed": false,
+        "cancelled": true
+      }
+    },
+    {
+      "time": "2026-11-28T19:44:31.7557665\u002B08:00",
+      "name": "window-hidden",
+      "data": {
+        "gatewayAlive": true
+      }
+    },
+    {
+      "time": "2026-11-28T19:44:32.0410394\u002B08:00",
+      "name": "after-close",
+      "data": {
+        "gatewayAlive": true,
+        "status": 200
+      }
+    },
+    {
+      "time": "2026-11-28T19:44:32.1273241\u002B08:00",
+      "name": "webview-init",
+      "data": {
+        "success": true,
+        "error": null
+      }
+    },
+    {
+      "time": "2026-11-28T19:44:32.1339563\u002B08:00",
+      "name": "navigation",
+      "data": {
+        "uri": "http://127.0.0.1:3413/ui/",
+        "allowed": true,
+        "cancelled": false
+      }
+    },
+    {
+      "time": "2026-11-28T19:44:32.1989875\u002B08:00",
+      "name": "navigation-completed",
+      "data": {
+        "success": true,
+        "status": 200
+      }
+    },
+    {
+      "time": "2026-11-28T19:44:33.5390473\u002B08:00",
+      "name": "after-reopen",
+      "data": "RECONNECT-{\u0022major\u0022:\u00222\u0022,\u0022minor\u0022:\u002220\u0022,\u0022patch\u0022:\u00220\u0022,\u0022preReleaseTag\u0022:\u0022\u0022,\u0022preReleaseTagWithDash\u0022:\u0022\u0022,\u0022preReleaseLabel\u0022:\u0022\u0022,\u0022preReleaseLabelWithDash\u0022:\u0022\u0022,\u0022preReleaseNumber\u0022:\u0022\u0022,\u0022weightedPreReleaseNumbe"
+    },
+    {
+      "time": "2026-11-28T19:44:33.5405691\u002B08:00",
+      "name": "dpi",
+      "data": {
+        "current": 96,
+        "autoScaleDimensions": "{Width=0, Height=0}",
+        "autoScale": "Inherit"
+      }
+    },
+    {
+      "time": "2026-11-28T19:44:33.5676137\u002B08:00",
+      "name": "memory",
+      "data": {
+        "guiMiB": 84.08,
+        "gatewayMiB": 68.41,
+        "backendMiB": 81.08,
+        "webview2AllMiB": 1135.48
+      }
+    },
+    {
+      "time": "2026-11-28T19:44:38.6602119\u002B08:00",
+      "name": "elapsed",
+      "data": {
+        "milliseconds": 9908
+      }
+    }
+  ]
+}

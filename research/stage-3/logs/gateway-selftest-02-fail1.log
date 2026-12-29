@@ -1,0 +1,48 @@
+
+> birecorder-secure-gateway@0.1.0 test
+> node test/selftest.js
+
+PASS loopback random port and minimal session schema
+PASS session and lock Windows ACL verified independently
+PASS control file ACL protects desktop credentials outside session schema
+PASS unauthorized API and missing Origin rejected
+PASS same-origin Fetch Metadata accepts browser GET without Origin header
+PASS exact Origin and Host validation
+PASS one-time bootstrap is atomic and sets HttpOnly Strict WS cookie
+PASS authenticated renewal extends WS cookie without reusing bootstrap
+PASS precise preflight without wildcard CORS
+FAIL CSRF required for state-changing requests: Expected values to be strictly equal:
++ actual - expected
+
++ '[redacted]'
+- null
+
+PASS custom UI snapshot adapter maps official-shaped mock API without fabricating files
+PASS custom UI room create and recording commands reach backend
+PASS custom UI settings persist locally and dangerous file operations stay disabled
+PASS REST and GraphQL JSON recursively redacted
+PASS invalid JSON and compressed upstream responses fail closed
+FAIL security headers and CSP nonce on static HTML: Expected values to be strictly equal:
+
+404 !== 200
+
+PASS file APIs disabled before proxying
+PASS encoded and literal static traversal rejected
+PASS static junction and symlink escape rejected
+PASS WebSocket rejects missing cookie, evil Origin and wrong protocol
+FAIL WebSocket cookie handshake, protocol and frame redaction: websocket handshake HTTP 403
+FAIL WebSocket outbound business fields are not corrupted by response redaction: websocket handshake HTTP 403
+PASS request body limit returns 413
+PASS duplicate live instance rejected without disturbing original
+PASS graceful close removes owned session and lock
+PASS concurrency cap returns 503
+PASS simple rate limit returns 429 with Retry-After
+PASS stale PID lock and session recovered
+PASS official CLI duplicate startup rejected
+PASS official CLI GraphQL HTTP and WebSocket handshake
+PASS official CLI custom UI snapshot adapter returns real empty-room state
+PASS gateway crash triggers backend cleanup and stale restart
+PASS BackendHost crash Job Object kills official CLI
+PASS logs and sessions contain no in-memory credentials
+
+FAIL: 30/34 passed; report=C:\Users\kglpl\Desktop\BiliRecorder\research\stage-3\logs\gateway-selftest.json

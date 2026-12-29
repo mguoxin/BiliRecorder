@@ -1,0 +1,14 @@
+[
+  {
+    "source": "design/brand-logo/final-03a/lockups/lockup-light.png",
+    "destination": "project/birecorder-brand/assets/kit/png/lockup-light.png",
+    "sha256": "061DB102C52142EC0B6F600500E7C4EFE710647265EE09A319A0FCB44B8023DF",
+    "bytes": 19051
+  },
+  {
+    "source": "design/brand-logo/final-03a/lockups/lockup-dark.png",
+    "destination": "project/birecorder-brand/assets/kit/png/lockup-dark.png",
+    "sha256": "8D8148BAD290ED19A7E4A858DD9E04A2A83B1A848FB67E638AE20BF2D5F8662C",
+    "bytes": 18085
+  }
+]

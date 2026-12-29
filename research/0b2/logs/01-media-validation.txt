@@ -1,0 +1,68 @@
+=== source hash before ===
+d1283f4289a247c92707ce3736ab6a9b7cbc47cca3866e0bf246624df500f08d *C:/Users/kglpl/Desktop/BiliRecorder/experiments/0b-v2.20.0/test/data/flv/TestData/Flv/sample.flv
+=== full ffmpeg identify miniffmpeg output 1 ===
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'C:/Users/kglpl/Desktop/BiliRecorder/experiments/0b-media/sample-remux-0b.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf62.1.101
+  Duration: 00:00:10.37, start: 0.000000, bitrate: 119 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 426x240 [SAR 1:1 DAR 71:40], 103 kb/s, 30 fps, 30 tbr, 16k tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 2 kb/s (default)
+    Metadata:
+      handler_name    : SoundHandler
+At least one output file must be specified
+identify1_exit=1
+=== full ffmpeg decode miniffmpeg output 1 ===
+decode1_exit=0
+=== full ffmpeg identify miniffmpeg faststart output ===
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'C:/Users/kglpl/Desktop/BiliRecorder/experiments/0b-media/sample-remux-faststart-0b.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf62.1.101
+  Duration: 00:00:10.37, start: 0.000000, bitrate: 119 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 426x240 [SAR 1:1 DAR 71:40], 103 kb/s, 30 fps, 30 tbr, 16k tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 2 kb/s (default)
+    Metadata:
+      handler_name    : SoundHandler
+At least one output file must be specified
+identify2_exit=1
+=== full ffmpeg decode miniffmpeg faststart output ===
+decode2_exit=0
+=== full ffmpeg remux source ===
+full_remux_exit=0
+=== full ffmpeg identify full remux ===
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'C:/Users/kglpl/Desktop/BiliRecorder/experiments/0b2/media/sample-remux-fullffmpeg-0b2.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf63.1.102
+  Duration: 00:00:10.37, start: 0.000000, bitrate: 116 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 426x240 [SAR 1:1 DAR 71:40], 103 kb/s, 30 fps, 30 tbr, 16k tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 2 kb/s (default)
+    Metadata:
+      handler_name    : SoundHandler
+At least one output file must be specified
+identify_full_exit=1
+=== full ffmpeg decode full remux ===
+decode_full_exit=0
+=== miniffmpeg identify full ffmpeg output ===
+[in#0 @ 01e9b9b0] Error opening input: Invalid data found when processing input
+Error opening input file C:/Users/kglpl/Desktop/BiliRecorder/experiments/0b2/media/sample-remux-fullffmpeg-0b2.mp4.
+Error opening input files: Invalid data found when processing input
+mini_identify_full_exit=183
+=== hashes after ===
+d1283f4289a247c92707ce3736ab6a9b7cbc47cca3866e0bf246624df500f08d *C:/Users/kglpl/Desktop/BiliRecorder/experiments/0b-v2.20.0/test/data/flv/TestData/Flv/sample.flv
+bc1ce0f6e168f955f6c0e76deec3866668f18946ef61b212b3a4583a9b7b04f8 *C:/Users/kglpl/Desktop/BiliRecorder/experiments/0b-media/sample-remux-0b.mp4
+f366344f50d2a2480b39148dcc358e0867e71238108c3b58f1420209b8ab8db8 *C:/Users/kglpl/Desktop/BiliRecorder/experiments/0b-media/sample-remux-faststart-0b.mp4
+f8d5eacfbb494136a8d0f4ce04bf4258a3225036cae021d463c1718753fad0ee *C:/Users/kglpl/Desktop/BiliRecorder/experiments/0b2/media/sample-remux-fullffmpeg-0b2.mp4

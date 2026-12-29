@@ -1,0 +1,10 @@
+Input #0, lavfi, from 'testsrc2=size=320x180:rate=15':
+  Duration: N/A, start: 0.000000, bitrate: N/A
+  Stream #0:0: Video: wrapped_avframe, yuv420p, 320x180 [SAR 1:1 DAR 16:9], 15 fps, 15 tbr, 15 tbn
+Input #1, lavfi, from 'sine=frequency=1000:sample_rate=44100':
+  Duration: N/A, start: 0.000000, bitrate: 705 kb/s
+  Stream #1:0: Audio: pcm_s16le, 44100 Hz, mono, s16, 705 kb/s
+[vost#0:0 @ 000001c91e78bd00] Unknown encoder 'libx264'
+[vost#0:0 @ 000001c91e78bd00] Error selecting an encoder
+Error opening output file C:\Users\kglpl\Desktop\BiliRecorder\project\prototypes\lifecycle\runs\2026-11-28T11-33-33-981Z\synthetic-30s.flv.
+Error opening output files: Encoder not found

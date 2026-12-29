@@ -1,0 +1,8 @@
+mode=dry-run eligible=26 deleted=0 freed=138.5 MB
+skip project/BililiveRecorder-lifecycle/BililiveRecorder.Cli/bin: referenced-by-docs-or-scripts
+skip project/birecorder-gateway/BackendHost/bin: referenced-by-docs-or-scripts
+skip project/birecorder-gateway/BackendHost/obj: referenced-by-docs-or-scripts
+skip project/birecorder-shell/test-fixtures/MockGateway/bin: referenced-by-docs-or-scripts
+skip project/birecorder-shell/test-fixtures/MockGateway/obj: referenced-by-docs-or-scripts
+skip project/birecorder-ui/dist: referenced-by-docs-or-scripts
+report written: docs\storage-reports\storage-report-2026-12-28.md

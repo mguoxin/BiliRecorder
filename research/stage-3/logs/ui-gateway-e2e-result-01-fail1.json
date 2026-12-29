@@ -1,0 +1,20 @@
+{
+  "status": "FAIL",
+  "scope": "custom-ui-gateway-mode-with-synthetic-official-api-contract",
+  "realBilibiliVerified": false,
+  "startedAt": "2026-11-29T04:02:32.664Z",
+  "finishedAt": "2026-11-29T04:02:39.155Z",
+  "checks": [
+    {
+      "name": "gateway-mode-load",
+      "status": "PASS",
+      "detail": "非 mock UI 经同源代理连接合成官方契约 API。"
+    },
+    {
+      "name": "gateway-ui-suite",
+      "status": "FAIL",
+      "detail": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n2 !== 1\n\n    at file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-ui/tests/gateway-ui-e2e.mjs:188:10"
+    }
+  ],
+  "consoleErrors": []
+}

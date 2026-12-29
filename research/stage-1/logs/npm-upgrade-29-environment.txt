@@ -1,0 +1,14 @@
+Experiment: BiliRecorder stage 1 controlled npm upgrade
+Started: 2026-11-28 (local system date)
+Workspace: C:/Users/kglpl/Desktop/BiliRecorder
+Formal source: project/BililiveRecorder/webui/source
+Formal WebUI commit: 08fd0be31c7d4a496f9202199ff3b4a9e05e8d56
+Formal source status before/after: clean (no status entries)
+Prototype: project/prototypes/npm-upgrade
+Node: v24.22.3
+npm: 11.19.1
+Platform: win32 x64
+Registry: https://registry.npmjs.org/
+npm cache override: project/prototypes/npm-upgrade/.npm-cache
+Global installs: none
+npm audit fix: not run

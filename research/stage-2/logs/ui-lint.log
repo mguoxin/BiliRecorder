@@ -1,0 +1,49 @@
+
+> birecorder-ui-prototype@0.1.0 lint
+> eslint .
+
+
+C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-ui\src\App.vue
+  13:12  error  Parsing error: Unexpected token {
+
+C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-ui\src\components\AppIcon.vue
+  2:40  error  Parsing error: Unexpected token ;
+
+C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-ui\src\components\ConfirmDialog.vue
+  7:2  error  Parsing error: Unexpected token title
+
+C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-ui\src\components\EmptyState.vue
+  4:27  error  Parsing error: Unexpected token ;
+
+C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-ui\src\components\MetricCard.vue
+  6:2  error  Parsing error: Unexpected token value
+
+C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-ui\src\components\PageHeader.vue
+  2:27  error  Parsing error: Unexpected token ;
+
+C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-ui\src\components\RoomFormDialog.vue
+  3:12  error  Parsing error: Unexpected token {
+
+C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-ui\src\components\StatusBadge.vue
+  3:6  error  Parsing error: Unexpected token ?
+
+C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-ui\src\components\ToastStack.vue
+  2:12  error  Parsing error: Unexpected token {
+
+C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-ui\src\pages\HistoryPage.vue
+  9:12  error  Parsing error: Unexpected token {
+
+C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-ui\src\pages\LibraryPage.vue
+  10:12  error  Parsing error: Unexpected token {
+
+C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-ui\src\pages\LogsPage.vue
+  8:12  error  Parsing error: Unexpected token {
+
+C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-ui\src\pages\RoomsPage.vue
+  11:12  error  Parsing error: Unexpected token {
+
+C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-ui\src\pages\SettingsPage.vue
+  8:12  error  Parsing error: Unexpected token {
+
+✖ 14 problems (14 errors, 0 warnings)
+

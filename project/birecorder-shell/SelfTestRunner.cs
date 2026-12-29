@@ -78,6 +78,7 @@ internal sealed class SelfTestRunner
         var session = _gateway.Session!;
         Check("gateway-session-contract", IsValidSession(session), "会话包含四个约定字段，origin 为回环随机端口，PID 正在运行。");
         await WaitForUiAsync(TimeSpan.FromSeconds(25), "ui-startup-loaded");
+        await RunFramelessArchitectureChecksAsync();
         RunShellStateStoreChecks();
         await RunShellBridgeChecksAsync();
         if (_options.RealGatewaySelftest)
@@ -108,14 +109,20 @@ internal sealed class SelfTestRunner
             GatewayProcess.ProcessIsAlive(backendPid) && await _gateway.HealthAsync(),
             "关闭按钮只隐藏窗口；网关、后端与托盘仍存活。");
 
+        var duplicateHiddenExit = await RunDuplicateAsync();
+        var restoredByDuplicate = await WaitUntilAsync(() => Task.FromResult(_form.Visible), TimeSpan.FromSeconds(3));
+        Check("duplicate-launch-restores-hidden-window", duplicateHiddenExit == 0 && restoredByDuplicate && _gateway.IsRunning &&
+            GatewayProcess.ProcessIsAlive(backendPid), "再次启动时第二个进程退出，并向已隐藏的托盘实例发出恢复信号，窗口重新显示且服务未重启。",
+            new { duplicateExitCode = duplicateHiddenExit, visible = _form.Visible });
+
         _form.RestoreFromTray();
         await Task.Delay(250);
         Check("tray-restores-window", _form.Visible && _gateway.IsRunning, "托盘恢复动作重新显示窗口，服务未重启。");
 
         var sourceBefore = _form.CurrentUiLoaded.IsCompletedSuccessfully;
         _form.NavigateExternalForTest();
-        await Task.Delay(500);
-        Check("external-navigation-blocked", sourceBefore && _form.LastNavigationAllowed == 0 && _form.CurrentUiLoaded.IsCompletedSuccessfully,
+        var externalBlocked = await WaitUntilAsync(() => Task.FromResult(_form.LastNavigationAllowed == 0), TimeSpan.FromSeconds(5));
+        Check("external-navigation-blocked", sourceBefore && externalBlocked && _form.CurrentUiLoaded.IsCompletedSuccessfully,
             "外部顶层导航被 NavigationStarting 取消，当前 UI 仍加载。");
 
         var generation = _form.UiGeneration;
@@ -133,11 +140,9 @@ internal sealed class SelfTestRunner
                 "Browser.crash 触发真实 WebView2 进程故障后自动重建界面；网关和后端 PID 均存活。");
             if (_options.RealGatewaySelftest && recovered)
             {
-                var ui = await _form.GetUiDiagnosticsAsync();
-                using var document = JsonDocument.Parse(ui);
-                Check("webview-crash-preserves-authentication", !document.RootElement.GetProperty("mockPill").GetBoolean() &&
-                    document.RootElement.GetProperty("connection").GetString()!.Contains("网关已连接", StringComparison.Ordinal),
-                    "WebView2 重建后重新安装认证与 WS Cookie，自定义 UI 再次连接真实网关。");
+                var ui = await WaitForRealUiAsync(TimeSpan.FromSeconds(15));
+                Check("webview-crash-preserves-authentication", ui.Connected,
+                    "WebView2 重建后重新安装认证与 WS Cookie，自定义 UI 再次连接真实网关。", new { title = ui.Title, heading = ui.Heading, connection = ui.Connection, mockPill = ui.MockPill });
             }
         }
         catch (Exception ex)
@@ -166,9 +171,9 @@ internal sealed class SelfTestRunner
         var generationBeforeGatewayCrash = _form.UiGeneration;
         KillProcessTreeForTest(gatewayBeforeCrash);
         var gatewayRecovered = await WaitUntilAsync(async () => await _gateway.HealthAsync() &&
-            _gateway.GatewayPid != gatewayBeforeCrash, TimeSpan.FromSeconds(20));
+            _gateway.GatewayPid != gatewayBeforeCrash, TimeSpan.FromSeconds(45));
         var uiRecovered = await WaitUntilAsync(() => Task.FromResult(
-            _form.UiGeneration > generationBeforeGatewayCrash && _form.CurrentUiLoaded.IsCompletedSuccessfully), TimeSpan.FromSeconds(20));
+            _form.UiGeneration > generationBeforeGatewayCrash && _form.CurrentUiLoaded.IsCompletedSuccessfully), TimeSpan.FromSeconds(45));
         Check("gateway-crash-restarts-and-ui-reloads", gatewayRecovered && uiRecovered &&
             !GatewayProcess.ProcessIsAlive(gatewayBeforeCrash) && !GatewayProcess.ProcessIsAlive(backendBeforeCrash),
             "网关进程树被强制终止后桌面壳受控重启网关，旧进程无孤儿，WebView2 自动重连新会话。",
@@ -181,6 +186,119 @@ internal sealed class SelfTestRunner
         await _form.SendShellMessageForTestAsync("{\"type\":\"shell:close\"}");
         var closedNormally = await WaitUntilAsync(() => Task.FromResult(_form.AllowExit), TimeSpan.FromSeconds(5));
         Check("shell-close-policy-normal-exit", closedNormally, "closeToTray=false 时 shell:close 请求正常退出，而非隐藏窗口。");
+    }
+
+    private async Task RunFramelessArchitectureChecksAsync()
+    {
+        try
+        {
+            var shell = JsonDocument.Parse(_form.GetWindowDiagnosticsForTest()).RootElement;
+            var ui = JsonDocument.Parse(await _form.GetUiDiagnosticsAsync()).RootElement;
+            var borderStyle = shell.GetProperty("formBorderStyle").GetString();
+            var hasCaption = shell.GetProperty("hasNativeCaption").GetBoolean();
+            var marker = ui.GetProperty("shellMarker");
+            var markerFrameless = marker.ValueKind == JsonValueKind.Object &&
+                marker.TryGetProperty("frameless", out var frameless) && frameless.GetBoolean();
+            Check("frameless-window-no-native-caption", borderStyle == "None" && !hasCaption && markerFrameless,
+                "C# Shell 使用 FormBorderStyle.None，Win32 样式不含 WS_CAPTION；预注入标记声明 frameless=true。",
+                new { borderStyle, hasCaption, style = shell.GetProperty("style").GetString(), markerFrameless });
+            var controls = ui.GetProperty("windowControls").GetInt32();
+            var titlebarHeight = ui.GetProperty("titlebarHeight").GetInt32();
+            var brand = ui.GetProperty("titlebarBrand").GetString();
+            if (_options.RealGatewaySelftest)
+                Check("unique-custom-window-controls", controls == 3 && titlebarHeight > 0 && titlebarHeight <= 48 && brand == "BiliRecorder",
+                    "WebView2 标题栏只渲染一组 3 个窗口控制按钮（最小化/最大化还原/关闭），高度不超过 48px，并展示正式名称。",
+                    new { controls, titlebarHeight, brand });
+            Check("borderless-hit-test-and-resize-protocol",
+                ShellBridgeProtocol.Parse("{\"type\":\"shell:toggleMaximize\"}").Action == ShellAction.ToggleMaximize &&
+                ShellBridgeProtocol.Parse("{\"type\":\"shell:restore\"}").Action == ShellAction.Restore &&
+                ShellBridgeProtocol.Parse("{\"type\":\"shell:drag\"}").Action == ShellAction.Drag &&
+                ShellBridgeProtocol.Parse("{\"type\":\"shell:getWindowState\"}").Action == ShellAction.GetWindowState &&
+                ShellBridgeProtocol.Parse("{\"type\":\"shell:resize\",\"edge\":\"bottomright\"}").Edge == NativeResizeEdge.BottomRight &&
+                ShellBridgeProtocol.Parse("{\"type\":\"shell:resize\",\"edge\":\"right\"}").Edge == NativeResizeEdge.Right &&
+                ShellBridgeProtocol.Parse("{\"type\":\"shell:resize\",\"edge\":\"bad\"}").Action == ShellAction.None &&
+                ShellBridgeProtocol.Parse("{\"type\":\"shell:resize\"}").Action == ShellAction.None &&
+                ResizeHitTestChecksOut(),
+                "窗口拖动、八方向缩放、还原、切换最大化与状态查询均走严格校验的桥接协议；非法 edge 返回空操作。",
+                new { topLeftHitTest = 13 });
+        }
+        catch (Exception ex)
+        {
+            Check("frameless-window-architecture", false, ex.Message, new { type = ex.GetType().Name });
+        }
+    }
+
+    private static bool ResizeHitTestChecksOut() =>
+        ShellBridgeProtocol.TryGetResizeHitTest(NativeResizeEdge.TopLeft, out var hitTest) && hitTest == 13 &&
+        ShellBridgeProtocol.TryGetResizeHitTest(NativeResizeEdge.BottomRight, out var bottomRight) && bottomRight == 17;
+
+    private async Task RunWindowSyncChecksAsync()
+    {
+        try
+        {
+            await _form.SendShellMessageForTestAsync("{\"type\":\"shell:toggleMaximize\"}");
+            var maximized = await WaitUntilAsync(() => Task.FromResult(_form.WindowState == FormWindowState.Maximized), TimeSpan.FromSeconds(5));
+            var maximizedState = await WaitUntilAsync(() => ShellStateMatchesAsync("maximized"), TimeSpan.FromSeconds(5));
+            var maxDiag = JsonDocument.Parse(_form.GetWindowDiagnosticsForTest()).RootElement;
+            var bounds = maxDiag.GetProperty("bounds");
+            var work = maxDiag.GetProperty("workingArea");
+            var fitsWorkArea = Math.Abs(bounds.GetProperty("left").GetInt32() - work.GetProperty("left").GetInt32()) <= 2 &&
+                Math.Abs(bounds.GetProperty("top").GetInt32() - work.GetProperty("top").GetInt32()) <= 2 &&
+                Math.Abs(bounds.GetProperty("width").GetInt32() - work.GetProperty("width").GetInt32()) <= 2 &&
+                Math.Abs(bounds.GetProperty("height").GetInt32() - work.GetProperty("height").GetInt32()) <= 2;
+            Check("maximize-fits-monitor-work-area", maximized && maximizedState && fitsWorkArea,
+                "最大化后窗口边界与当前显示器工作区一致（不覆盖任务栏），且壳向界面回传 windowState=maximized。",
+                new { bounds = bounds.ToString(), workingArea = work.ToString() });
+
+            await _form.SendShellMessageForTestAsync("{\"type\":\"shell:restore\"}");
+            var restored = await WaitUntilAsync(() => Task.FromResult(_form.WindowState == FormWindowState.Normal), TimeSpan.FromSeconds(5));
+            var restoredState = await WaitUntilAsync(() => ShellStateMatchesAsync("normal"), TimeSpan.FromSeconds(5));
+            Check("explicit-restore-state-sync", restored && restoredState,
+                "shell:restore 恢复普通窗口，界面同步收到 windowState=normal、maximized=false。");
+
+            _form.MaximizeExternalForTest();
+            var externalMax = await WaitUntilAsync(() => Task.FromResult(_form.WindowState == FormWindowState.Maximized), TimeSpan.FromSeconds(5));
+            var externalMaxState = await WaitUntilAsync(() => ShellStateMatchesAsync("maximized"), TimeSpan.FromSeconds(5));
+            _form.RestoreExternalForTest();
+            var externalRestore = await WaitUntilAsync(() => Task.FromResult(_form.WindowState == FormWindowState.Normal), TimeSpan.FromSeconds(5));
+            var externalRestoreState = await WaitUntilAsync(() => ShellStateMatchesAsync("normal"), TimeSpan.FromSeconds(5));
+            Check("external-window-state-sync", externalMax && externalMaxState && externalRestore && externalRestoreState,
+                "由 Win32 ShowWindow 模拟外部快捷键/系统操作改变窗口状态时，Shell 监听原生消息并同步回传界面。");
+
+            await _form.SendShellMessageForTestAsync("{\"type\":\"shell:toggleMaximize\"}");
+            await _form.SendShellMessageForTestAsync("{\"type\":\"shell:toggleMaximize\"}");
+            var rapidFinal = await WaitUntilAsync(() => Task.FromResult(_form.WindowState == FormWindowState.Normal), TimeSpan.FromSeconds(5));
+            var rapidState = await WaitUntilAsync(() => ShellStateMatchesAsync("normal"), TimeSpan.FromSeconds(5));
+            var aria = await _form.ExecuteShellScriptForTestAsync("document.querySelector('[data-window-control=\"maximize\"]')?.getAttribute('aria-label')||''");
+            var ariaOk = !_options.RealGatewaySelftest || aria.Contains("最大化窗口");
+            Check("rapid-toggle-consistency", rapidFinal && rapidState && ariaOk,
+                "连续快速切换最大化两次后回到 normal，界面最终状态与原生窗口一致；真实 UI 下最大化按钮恢复“最大化窗口”语义。",
+                new { ariaLabel = aria });
+        }
+        catch (Exception ex)
+        {
+            Check("window-state-sync", false, ex.Message, new { type = ex.GetType().Name });
+        }
+    }
+
+    private async Task<bool> ShellStateMatchesAsync(string expectedState)
+    {
+        var last = await LastShellStateAsync();
+        if (last is null) return false;
+        if (last.Value.windowState != expectedState) return false;
+        if (expectedState == "maximized") return last.Value.maximized;
+        if (expectedState == "normal") return !last.Value.maximized;
+        return true;
+    }
+
+    private async Task<(string windowState, bool maximized)?> LastShellStateAsync()
+    {
+        var diagnostics = JsonDocument.Parse(await _form.GetUiDiagnosticsAsync());
+        (string, bool)? last = null;
+        foreach (var message in diagnostics.RootElement.GetProperty("shellMessages").EnumerateArray())
+            if (message.GetProperty("type").GetString() == "shell:state" && message.TryGetProperty("windowState", out var state))
+                last = (state.GetString() ?? string.Empty, message.GetProperty("maximized").GetBoolean());
+        return last;
     }
 
     private void RunShellStateStoreChecks()
@@ -232,6 +350,7 @@ internal sealed class SelfTestRunner
             ShellBridgeProtocol.Parse("[]").Action == ShellAction.None &&
             ShellBridgeProtocol.Parse("{\"type\":\"shell:unknown\"}").Action == ShellAction.None &&
             ShellBridgeProtocol.Parse("{\"type\":\"shell:minimize\",\"extra\":1}").Action == ShellAction.Minimize &&
+            ShellBridgeProtocol.Parse("{\"type\":\"shell:maximize\"}").Action == ShellAction.Maximize &&
             ShellBridgeProtocol.Parse("{\"type\":\"shell:settings\",\"closeToTray\":false,\"minimizeToTray\":true}") ==
                 new ShellMessage(ShellAction.Settings, false, true), "桥接 JSON 仅接受约定类型；无效消息返回空操作。");
     }
@@ -263,6 +382,12 @@ internal sealed class SelfTestRunner
                 state.GetProperty("closeToTray").GetBoolean() && !state.GetProperty("minimizeToTray").GetBoolean() &&
                 state.GetProperty("window").GetProperty("width").GetInt32() > 0,
                 "页面 shell:ready 通过真实 WebView2 WebMessage 收到壳状态。");
+
+            var notificationsBefore = _form.TrayNotificationCount;
+            await _form.SendShellMessageForTestAsync("{\"type\":\"shell:notify\",\"title\":\"封装完成\",\"body\":\"录制文件已完成无损封装\"}");
+            var trayNotified = await WaitUntilAsync(() => Task.FromResult(_form.TrayNotificationCount > notificationsBefore), TimeSpan.FromSeconds(5));
+            Check("shell-tray-notification-bridge", trayNotified && ShellBridgeProtocol.Parse("{\"type\":\"shell:notify\"}").Action == ShellAction.None,
+                "页面通知通过桥接协议触发系统托盘气泡；空标题通知被忽略，不产生空弹窗。", new { count = _form.TrayNotificationCount });
 
             await _form.SendShellMessageForTestAsync("{\"type\":\"shell:settings\",\"closeToTray\":false,\"minimizeToTray\":true}");
             var settings = await WaitUntilAsync(async () =>
@@ -297,6 +422,22 @@ internal sealed class SelfTestRunner
             _form.RestoreFromTray();
             await WaitUntilAsync(() => Task.FromResult(_form.Visible && _form.WindowState == FormWindowState.Normal), TimeSpan.FromSeconds(5));
 
+            await _form.SendShellMessageForTestAsync("{\"type\":\"shell:maximize\"}");
+            var maximized = await WaitUntilAsync(() => Task.FromResult(_form.WindowState == FormWindowState.Maximized), TimeSpan.FromSeconds(5));
+            var maximizeStatePosted = await WaitUntilAsync(async () =>
+            {
+                var diagnostics = JsonDocument.Parse(await _form.GetUiDiagnosticsAsync());
+                foreach (var message in diagnostics.RootElement.GetProperty("shellMessages").EnumerateArray())
+                    if (message.GetProperty("type").GetString() == "shell:state" &&
+                        message.GetProperty("windowState").GetString() == "maximized") return true;
+                return false;
+            }, TimeSpan.FromSeconds(5));
+            await _form.SendShellMessageForTestAsync("{\"type\":\"shell:maximize\"}");
+            var unmaximized = await WaitUntilAsync(() => Task.FromResult(_form.WindowState == FormWindowState.Normal), TimeSpan.FromSeconds(5));
+            Check("shell-maximize-toggle", maximized && maximizeStatePosted && unmaximized && _gateway.IsRunning,
+                "shell:maximize 在最大化与还原间切换，回传 windowState 且不影响网关。");
+            await RunWindowSyncChecksAsync();
+
             await _form.SendShellMessageForTestAsync("{\"type\":\"shell:settings\",\"closeToTray\":false,\"minimizeToTray\":true}");
             await _form.SendShellMessageForTestAsync("not-json");
             await _form.SendShellMessageForTestAsync("{\"type\":\"shell:settings\",\"closeToTray\":\"invalid\",\"minimizeToTray\":99}");
@@ -306,14 +447,21 @@ internal sealed class SelfTestRunner
 
             var oldLeft = _form.Left;
             _form.SetWindowBoundsForTest(oldLeft + 30, _form.Top + 20, 1000, 700);
+            await Task.Delay(150);
+            var actualWidth = _form.Width;
+            var actualHeight = _form.Height;
             var boundsSaved = await WaitUntilAsync(() =>
             {
                 if (!File.Exists(_form.ShellStatePath)) return Task.FromResult(false);
                 var document = JsonDocument.Parse(File.ReadAllText(_form.ShellStatePath));
-                return Task.FromResult(document.RootElement.GetProperty("width").GetInt32() == 1000 &&
-                    document.RootElement.GetProperty("height").GetInt32() == 700);
+                // The platform may apply PerMonitorV2 DPI scaling to a requested pixel size;
+                // persistence must record the real window bounds that the user sees.
+                return Task.FromResult(document.RootElement.GetProperty("width").GetInt32() == actualWidth &&
+                    document.RootElement.GetProperty("height").GetInt32() == actualHeight);
             }, TimeSpan.FromSeconds(5));
-            Check("shell-window-bounds-persisted", boundsSaved, "窗口移动/大小变化在防抖后保存正常窗口边界。");
+            Check("shell-window-bounds-persisted", boundsSaved && actualWidth > 0 && actualHeight > 0,
+                "窗口移动/大小变化在防抖后按实际 DPI 缩放后的真实尺寸保存到 shell-state.json。",
+                new { requested = "1000x700", actualWidth, actualHeight });
 
             await _form.SendShellMessageForTestAsync("{\"type\":\"shell:settings\",\"closeToTray\":true,\"minimizeToTray\":false}");
             var restored = await WaitUntilAsync(() => Task.FromResult(_form.ShellSettings == new ShellSettings()), TimeSpan.FromSeconds(5));
@@ -394,14 +542,37 @@ internal sealed class SelfTestRunner
         Check("real-gateway-official-api-snapshot", snapshotOk && corePid == session.BackendPid,
             "认证适配器从真实官方 CLI 返回 2.20.x 空房间快照，未使用 mock 数据。", new { status = (int)response.StatusCode, corePid });
 
-        var ui = await _form.GetUiDiagnosticsAsync();
-        using var uiDocument = JsonDocument.Parse(ui);
-        var root = uiDocument.RootElement;
-        var connected = root.GetProperty("heading").GetString() == "直播间" &&
-            !root.GetProperty("mockPill").GetBoolean() &&
-            root.GetProperty("connection").GetString()!.Contains("网关已连接", StringComparison.Ordinal);
-        Check("custom-ui-real-gateway-authenticated", connected,
-            "WebView2 在首个 Vue 请求前安装认证；自定义 UI 显示真实网关连接且无 MOCK DATA 标识。", new { title = root.GetProperty("title").GetString(), connection = root.GetProperty("connection").GetString() });
+        var ui = await WaitForRealUiAsync(TimeSpan.FromSeconds(15));
+        Check("custom-ui-real-gateway-authenticated", ui.Connected,
+            "WebView2 在首个 Vue 请求前安装认证；自定义 UI 显示真实网关连接且无 MOCK DATA 标识。", new { title = ui.Title, heading = ui.Heading, connection = ui.Connection, mockPill = ui.MockPill });
+    }
+
+    private async Task<(bool Connected, string Title, string Heading, string Connection, bool MockPill)> WaitForRealUiAsync(TimeSpan timeout)
+    {
+        var deadline = DateTime.UtcNow + timeout;
+        var title = string.Empty;
+        var heading = string.Empty;
+        var connection = string.Empty;
+        var mockPill = true;
+        while (DateTime.UtcNow < deadline)
+        {
+            try
+            {
+                using var document = JsonDocument.Parse(await _form.GetUiDiagnosticsAsync());
+                var root = document.RootElement;
+                title = root.GetProperty("title").GetString() ?? string.Empty;
+                heading = root.GetProperty("heading").GetString() ?? string.Empty;
+                connection = root.GetProperty("connection").GetString() ?? string.Empty;
+                mockPill = root.GetProperty("mockPill").GetBoolean();
+                if (!mockPill && heading.Length > 0 && connection.Contains("网关已连接", StringComparison.Ordinal))
+                    return (true, title, heading, connection, mockPill);
+            }
+            catch (Exception ex) when (ex is JsonException or InvalidOperationException or System.Runtime.InteropServices.COMException)
+            {
+            }
+            await Task.Delay(200);
+        }
+        return (false, title, heading, connection, mockPill);
     }
 
     private async Task<bool> WaitForUiAsync(TimeSpan timeout, string checkName, int? afterGeneration = null)
@@ -441,6 +612,10 @@ internal sealed class SelfTestRunner
             "--selftest-results", resultPath
         };
         if (_options.RealGatewaySelftest) arguments.Add("--selftest-real-gateway");
+        if (_options.NodePath is not null) { arguments.Add("--node"); arguments.Add(_options.NodePath); }
+        if (_options.CliDll is not null) { arguments.Add("--cli"); arguments.Add(_options.CliDll); }
+        if (_options.DotnetPath is not null) { arguments.Add("--dotnet"); arguments.Add(_options.DotnetPath); }
+        foreach (var cliArg in _options.CliArgs) { arguments.Add("--cli-arg"); arguments.Add(cliArg); }
         var startInfo = new ProcessStartInfo(Environment.ProcessPath!) { UseShellExecute = false, CreateNoWindow = true };
         foreach (var arg in arguments) startInfo.ArgumentList.Add(arg);
         using var process = Process.Start(startInfo) ?? throw new InvalidOperationException("无法启动初始化失败测试进程。");

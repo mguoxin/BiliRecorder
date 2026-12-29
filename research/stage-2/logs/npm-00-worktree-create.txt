@@ -1,0 +1,15 @@
+Preparing worktree (new branch 'stage-2/npm-upgrade')
+HEAD is now at a27640a feat(core): support SEND_GIFT_V2 gift messages
+Preparing worktree (new branch 'stage-2/npm-upgrade')
+HEAD is now at 08fd0be 2.19.0
+## stage-2
+ M ../../.gitignore
+ M ../prototypes/lifecycle/run-lifecycle.js
+?? ../../research/stage-1/independent-review/
+?? ../../research/stage-2/
+## stage-2
+ M ../../../../.gitignore
+ M ../../../prototypes/lifecycle/run-lifecycle.js
+?? ../../../birecorder-ui/
+?? ../../../../research/stage-1/independent-review/
+?? ../../../../research/stage-2/

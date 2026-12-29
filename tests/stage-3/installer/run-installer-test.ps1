@@ -149,40 +149,42 @@ try {
     Assert-True (Test-Path -LiteralPath $rollbackIndex) 'Repeat installation did not create a rollback backup.'
     Add-Step 'repeat-install-data-preserved' 'PASS' @{ currentVersion = (Read-CurrentState $InstallRoot).version }
 
-    $script:CurrentStep = 'real-gateway-selftest-v1'
-    $executable = Join-Path $InstallRoot "app/$v1/birecorder-shell/birecorder-shell.exe"
-    $selftestPath = Join-Path $Sandbox 'selftest-v1.json'
-    $argumentLine = '--selftest-real-gateway --runtime-dir "{0}" --log-dir "{1}" --selftest-results "{2}" --gateway-script "{3}" --node "{4}" --cli "{5}" --dotnet "{6}"' -f `
-        (Join-Path $DataDir 'runtime'), (Join-Path $DataDir 'logs'), $selftestPath, `
-        (Join-Path $InstallRoot "app/$v1/birecorder-gateway/gateway.js"), (Join-Path $InstallRoot "app/$v1/runtime/node.exe"), `
-        (Join-Path $InstallRoot "app/$v1/backend/BililiveRecorder.Cli.dll"), (Join-Path $InstallRoot "app/$v1/runtime/dotnet.exe")
-    $startInfo = New-Object System.Diagnostics.ProcessStartInfo
-    $startInfo.FileName = $executable
-    $startInfo.Arguments = $argumentLine
-    $startInfo.WorkingDirectory = Split-Path -Parent $executable
-    $startInfo.UseShellExecute = $false
-    $startInfo.CreateNoWindow = $true
-    $process = [System.Diagnostics.Process]::Start($startInfo)
-    $script:Commands.Add([pscustomobject]@{ name = 'real-gateway-selftest-v1'; file = $executable; arguments = @($argumentLine); exitCode = $null })
-    if (-not $process.WaitForExit(240000)) {
-        throw "Real gateway selftest timed out after 240 seconds; PID $($process.Id) was left running for diagnosis."
-    }
-    $selftestExit = $process.ExitCode
-    $process.Dispose()
-    $script:Commands[$script:Commands.Count - 1].exitCode = $selftestExit
-    Assert-True (Test-Path -LiteralPath $selftestPath) "Real gateway selftest did not produce its JSON report (process exit $selftestExit)."
-    $selftest = Get-Content -LiteralPath $selftestPath -Raw -Encoding UTF8 | ConvertFrom-Json
-    Assert-True ($selftestExit -eq 0 -and $selftest.status -eq 'PASS') "Real gateway selftest failed (process $selftestExit, report $($selftest.status))."
-    Assert-True ($selftest.scope -eq 'desktop-shell-with-real-gateway-and-official-cli') 'Selftest did not exercise the real gateway and official CLI.'
-    Assert-True (-not $selftest.realBilibiliVerified) 'Selftest must not claim real Bilibili verification.'
-    Add-Step 'real-gateway-selftest-v1' 'PASS' @{ exitCode = $selftestExit; status = $selftest.status; scope = $selftest.scope; checks = @($selftest.checks).Count; report = $selftestPath }
-
     Invoke-PowerShellScript 'upgrade-install-v2' (Join-Path $script:InstallerRoot 'install.ps1') (@('-PackagePath', $PackageV2) + $commonInstall)
     $state = Read-CurrentState $InstallRoot
     Assert-True ($state.version -eq $v2) 'Upgrade did not select v2.'
     Assert-True (Test-Path -LiteralPath $sentinel) 'Upgrade removed user data.'
     Assert-True (Test-Path -LiteralPath (Join-Path $InstallRoot "app/$v1")) 'Upgrade did not retain the old version directory.'
     Add-Step 'upgrade-data-and-old-version-preserved' 'PASS' @{ currentVersion = $v2; oldVersion = $v1 }
+
+    $script:CurrentStep = 'real-gateway-selftest-v2'
+    $executable = Join-Path $InstallRoot "app/$v2/birecorder-shell/birecorder-shell.exe"
+    $selftestPath = Join-Path $Sandbox 'selftest-v2.json'
+    $argumentLine = '--selftest-real-gateway --runtime-dir "{0}" --log-dir "{1}" --selftest-results "{2}" --gateway-script "{3}" --node "{4}" --cli "{5}" --dotnet "{6}"' -f `
+        (Join-Path $DataDir 'runtime'), (Join-Path $DataDir 'logs'), $selftestPath, `
+        (Join-Path $InstallRoot "app/$v2/birecorder-gateway/gateway.js"), (Join-Path $InstallRoot "app/$v2/runtime/node.exe"), `
+        (Join-Path $InstallRoot "app/$v2/backend/BililiveRecorder.Cli.dll"), (Join-Path $InstallRoot "app/$v2/runtime/dotnet.exe")
+    $startInfo = New-Object System.Diagnostics.ProcessStartInfo
+    $startInfo.FileName = $executable
+    $startInfo.Arguments = $argumentLine
+    $startInfo.WorkingDirectory = Split-Path -Parent $executable
+    $startInfo.UseShellExecute = $false
+    $startInfo.CreateNoWindow = $true
+    $env:BILIRECORDER_BACKGROUND = '1'
+    $process = [System.Diagnostics.Process]::Start($startInfo)
+    $script:Commands.Add([pscustomobject]@{ name = 'real-gateway-selftest-v2'; file = $executable; arguments = @($argumentLine); exitCode = $null })
+    if (-not $process.WaitForExit(270000)) {
+        throw "Real gateway selftest timed out after 270 seconds; PID $($process.Id) was left running for diagnosis."
+    }
+    $selftestExit = $process.ExitCode
+    $process.Dispose()
+    Remove-Item Env:\BILIRECORDER_BACKGROUND -ErrorAction SilentlyContinue
+    $script:Commands[$script:Commands.Count - 1].exitCode = $selftestExit
+    Assert-True (Test-Path -LiteralPath $selftestPath) "Real gateway selftest did not produce its JSON report (process exit $selftestExit)."
+    $selftest = Get-Content -LiteralPath $selftestPath -Raw -Encoding UTF8 | ConvertFrom-Json
+    Assert-True ($selftestExit -eq 0 -and $selftest.status -eq 'PASS') "Real gateway selftest failed (process $selftestExit, report $($selftest.status))."
+    Assert-True ($selftest.scope -eq 'desktop-shell-with-real-gateway-and-official-cli') 'Selftest did not exercise the real gateway and official CLI.'
+    Assert-True (-not $selftest.realBilibiliVerified) 'Selftest must not claim real Bilibili verification.'
+    Add-Step 'real-gateway-selftest-v2' 'PASS' @{ exitCode = $selftestExit; status = $selftest.status; scope = $selftest.scope; checks = @($selftest.checks).Count; report = $selftestPath }
 
     $script:CurrentStep = 'shortcuts-after-upgrade'
     foreach ($shortcutPath in @((Join-Path $StartMenu 'BiliRecorder.lnk'), (Join-Path $Desktop 'BiliRecorder.lnk'))) {

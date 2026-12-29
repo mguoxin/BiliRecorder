@@ -36,6 +36,19 @@ const paths: Record<string, string[]> = {
   pause: ['M8 5v14M16 5v14'],
   clock: ['M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z', 'M12 7v5l3 2'],
   minimize: ['M5 12h14'],
+  maximize: ['M5 5h14v14H5z'],
+  restore: ['M8 8h11v11H8z', 'M5 16V5h11'],
+  more: ['M5 12h.01M12 12h.01M19 12h.01'],
+  image: ['M4 5h16v14H4z', 'M8 11a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z', 'M4 16l5-4 4 3 3-2 4 3'],
+  offline: ['M3 3l18 18', 'M8.5 8.5A6.5 6.5 0 0 0 6 13c0 7 3 7 3 7h7', 'M12 3a6 6 0 0 1 6 6'],
+  dashboard: ['M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z'],
+  activity: ['M3 12h4l2-7 4 14 2-7h6'],
+  auto: ['M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z', 'M19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9L19 16Z'],
+  automation: ['M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z', 'M8 10l2.5 2L8 14M13 14h3'],
+  stats: ['M4 20V10M10 20V4M16 20v-7M22 20H2'],
+  bell: ['M6 9a6 6 0 0 1 12 0c0 7 3 7 3 7H3s3 0 3-7', 'M10 20a2 2 0 0 0 4 0'],
+  backup: ['M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z', 'M12 7v6M9 10l3-3 3 3', 'M8 17h8'],
+  collapse: ['M4 4h16v16H4z', 'M9 4v16M15 10l-2 2 2 2'],
 }
 const size = props.size ?? 18
 </script>

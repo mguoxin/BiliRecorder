@@ -16,6 +16,8 @@ const settings = {
   defaultQuality: '原画', segmentMinutes: 60, autoReconnect: true, maxRetries: 4,
   retryDelaySeconds: 3, storagePath: 'D:\\BiliRecorder\\recordings', retainOriginals: true,
   confirmDestructive: true, logLevel: 'info',
+  autoRemux: true, remuxConcurrency: 1, remuxStabilityMs: 5000, remuxMaxAttempts: 3,
+  remuxRetryBaseDelayMs: 2000, notificationsEnabled: true,
 };
 let rooms = [];
 let credentialConfigured = false;
@@ -189,7 +191,7 @@ try {
   await cdp.send('Runtime.enable');
   await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1360, height: 900, deviceScaleFactor: 1, mobile: false });
   await cdp.send('Page.navigate', { url: `${origin}/#/rooms` });
-  await cdp.waitFor("document.querySelector('.connection-pill')?.textContent.includes('网关已连接')");
+  await cdp.waitFor("document.querySelector('.sidebar__status')?.textContent.includes('网关已连接')");
   assert.equal(await cdp.evaluate("!!document.querySelector('.mock-pill')"), false);
   checks.push({ name: 'gateway-mode-load', status: 'PASS', detail: '非 mock UI 经同源代理连接合成官方契约 API。' });
 
@@ -202,17 +204,25 @@ try {
   assert.match(await cdp.evaluate("document.querySelector('.room-card').textContent"), /测试主播/);
   checks.push({ name: 'room-id-only-create', status: 'PASS', detail: '真实网关模式新增表单只需房间号，返回官方形态房间卡片。' });
 
-  for (const [label, heading] of [['录制历史', '录制历史'], ['录制库', '录制库'], ['运行日志', '运行日志'], ['设置', '设置']]) {
-    await cdp.evaluate(`[...document.querySelectorAll('.nav-item')].find(b=>b.textContent.trim().startsWith(${JSON.stringify(label)})).click()`);
+  for (const [label, heading] of [['录制管理', '录制管理'], ['自动封装', '自动封装'], ['媒体管理', '媒体管理'], ['数据统计', '数据统计'], ['运行日志', '运行日志'], ['关于', '关于'], ['设置', '设置']]) {
+    if (label === '关于') await cdp.evaluate("document.querySelector('.sidebar__about').click()");
+    else await cdp.evaluate(`[...document.querySelectorAll('.nav-item')].find(b=>b.textContent.trim().startsWith(${JSON.stringify(label)})).click()`);
     await cdp.waitFor(`document.querySelector('h1')?.textContent === ${JSON.stringify(heading)}`);
   }
-  checks.push({ name: 'gateway-pages', status: 'PASS', detail: '历史、文件库、日志和设置页均消费合成网关快照。' });
+  checks.push({ name: 'gateway-pages', status: 'PASS', detail: '8 个统一信息架构页面均消费合成网关快照。' });
 
   await cdp.evaluate(`(()=>{const select=[...document.querySelectorAll('select')].find(s=>[...s.options].some(o=>o.text==='超清'));if(!select)throw new Error('quality select missing');select.value='超清';select.dispatchEvent(new Event('change',{bubbles:true}));})()`);
   await cdp.evaluate("[...document.querySelectorAll('button')].find(b=>b.textContent.includes('保存设置')).click()");
   await cdp.waitFor("document.body.textContent.includes('设置已保存')");
   assert.equal(settings.defaultQuality, '超清');
   checks.push({ name: 'settings-save', status: 'PASS', detail: '设置页通过 GatewayApi 保存默认清晰度。' });
+
+  await cdp.evaluate(`(()=>{const field=[...document.querySelectorAll('.field')].find(f=>f.textContent.includes('最大尝试次数'));if(!field)throw new Error('automation field missing');const input=field.querySelector('input');Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(input,'5');input.dispatchEvent(new Event('input',{bubbles:true}));})()`);
+  await cdp.evaluate("[...document.querySelectorAll('button')].find(b=>b.textContent.includes('保存设置')).click()");
+  const automationDeadline = Date.now() + 5000;
+  while (Date.now() < automationDeadline && settings.remuxMaxAttempts !== 5) await new Promise(resolve => setTimeout(resolve, 100));
+  assert.equal(settings.remuxMaxAttempts, 5);
+  checks.push({ name: 'settings-automation-save', status: 'PASS', detail: '设置页“自动封装与通知”分区可保存 remuxMaxAttempts 并回写网关。' });
 
   await cdp.evaluate(`(()=>{const input=document.querySelector('input[type=password]');if(!input)throw new Error('credential input missing');Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(input,'SESSDATA=TEST-ONLY; bili_jct=TEST-ONLY');input.dispatchEvent(new Event('input',{bubbles:true}));})()`);
   await cdp.evaluate("[...document.querySelectorAll('button')].find(b=>b.textContent.includes('加密保存')).click()");

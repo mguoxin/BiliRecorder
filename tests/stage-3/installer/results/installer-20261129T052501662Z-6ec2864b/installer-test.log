@@ -1,0 +1,83 @@
+﻿**********************
+Windows PowerShell 脚本开始
+开始时间: 20261129132501
+用户名: REDMIBOOKPRO202\kglpl
+RunAs 用户: REDMIBOOKPRO202\kglpl
+配置名称: 
+计算机: REDMIBOOKPRO202 (Microsoft Windows NT 10.0.26300.0)
+主机应用程序: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command [Console]::OutputEncoding=[Text.UTF8Encoding]::new(); & "C:\Users\kglpl\Desktop\BiliRecorder\tests\stage-3\installer\run-installer-test.ps1" -PackageV1 "C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-installer\dist\BiliRecorder-0.3.0-win-x64.zip" -PackageV2 "C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-installer\dist\BiliRecorder-0.3.1-win-x64.zip"
+进程 ID: 44552
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Installer test run: installer-20261129T052501662Z-6ec2864b
+Sandbox: C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-installer\.runtime\installer-20261129T052501662Z-6ec2864b
+[PASS] package-preflight
+[PASS] running-process-rejected-without-kill
+C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-installer\install.ps1 : INSTALL FAILED: BiliRecorder process(es)
+ are running under C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-installer\.runtime\installer-20261129T0525016
+62Z-6ec2864b\Install Root: PID=40868 process-blocker.exe. Exit them normally; the installer will not kill processes.
+at Assert-BirecorderNotRunning, C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-installer\common.ps1: line 182
+at <ScriptBlock>, C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-installer\install.ps1: line 20
+At C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-installer\install.ps1:93 char:5
++     Write-Error ("INSTALL FAILED: " + $_.Exception.Message + "`n" + $ ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [Write-Error], WriteErrorException
+    + FullyQualifiedErrorId : Microsoft.PowerShell.Commands.WriteErrorException,install.ps1
+[PASS] initial-install-v1
+{
+    "status":  "PASS",
+    "operation":  "install",
+    "version":  "0.3.0",
+    "installRoot":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T052501662Z-6ec2864b\\Install Root",
+    "dataDir":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T052501662Z-6ec2864b\\Data Root",
+    "executable":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T052501662Z-6ec2864b\\Install Root\\app\\0.3.0\\birecorder-shell\\birecorder-shell.exe",
+    "registered":  false,
+    "shortcutsCreated":  true,
+    "previousBackup":  null,
+    "webView2":  {
+                     "status":  "PRESENT",
+                     "detectedBy":  [
+                                        "machine32:158.0.4370.45"
+                                    ],
+                     "message":  "WebView2 Runtime detected (read-only check)."
+                 }
+}
+[PASS] create-user-data-sentinel
+[PASS] repeat-install-v1
+{
+    "status":  "PASS",
+    "operation":  "install",
+    "version":  "0.3.0",
+    "installRoot":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T052501662Z-6ec2864b\\Install Root",
+    "dataDir":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T052501662Z-6ec2864b\\Data Root",
+    "executable":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T052501662Z-6ec2864b\\Install Root\\app\\0.3.0\\birecorder-shell\\birecorder-shell.exe",
+    "registered":  false,
+    "shortcutsCreated":  true,
+    "previousBackup":  {
+                           "version":  "0.3.0",
+                           "path":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\.runtime\\installer-20261129T052501662Z-6ec2864b\\Install Root\\backups\\app\\20261129T052634935Z-0.3.0-c263cd09",
+                           "createdUtc":  "2026-11-29T05:26:45.4755702Z"
+                       },
+    "webView2":  {
+                     "status":  "PRESENT",
+                     "detectedBy":  [
+                                        "machine32:158.0.4370.45"
+                                    ],
+                     "message":  "WebView2 Runtime detected (read-only check)."
+                 }
+}
+[PASS] repeat-install-data-preserved
+PS>TerminatingError():“Real gateway selftest did not produce its JSON report.”
+[FAIL] real-gateway-selftest-v1
+Report: C:\Users\kglpl\Desktop\BiliRecorder\tests\stage-3\installer\results\installer-20261129T052501662Z-6ec2864b\installer-results.json
+**********************
+Windows PowerShell 脚本结束
+结束时间: 20261129132649
+**********************

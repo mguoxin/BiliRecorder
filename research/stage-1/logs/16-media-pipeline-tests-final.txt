@@ -1,0 +1,103 @@
+=== success ===
+{
+  "source": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\BililiveRecorder\\test\\data\\flv\\TestData\\Flv\\sample.flv",
+  "outputDir": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\runtime\\media3",
+  "finalPath": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\runtime\\media3\\sample-safe.mp4",
+  "tempPath": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\runtime\\media3\\.sample-safe.4328.tmp.mp4",
+  "tool": "C:/Users/kglpl/Desktop/DouyinLiveRecorder-Desktop/tools/ffmpeg/bin/ffmpeg.exe",
+  "toolVersion": "ffmpeg version n9.0.2-61-gd59078794d-20261121 Copyright (c) 2000-2026 the FFmpeg developers",
+  "parameters": [
+    "-n",
+    "-hide_banner",
+    "-loglevel",
+    "error",
+    "-i",
+    "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\BililiveRecorder\\test\\data\\flv\\TestData\\Flv\\sample.flv",
+    "-c",
+    "copy",
+    "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\runtime\\media3\\.sample-safe.4328.tmp.mp4"
+  ],
+  "sourceHashBefore": "d1283f4289a247c92707ce3736ab6a9b7cbc47cca3866e0bf246624df500f08d",
+  "sourceHashAfter": "d1283f4289a247c92707ce3736ab6a9b7cbc47cca3866e0bf246624df500f08d",
+  "finalHash": "f8d5eacfbb494136a8d0f4ce04bf4258a3225036cae021d463c1718753fad0ee",
+  "steps": [
+    {
+      "name": "remux",
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "name": "probe",
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\runtime\\media3\\.sample-safe.4328.tmp.mp4':\r\n  Metadata:\r\n    major_brand     : isom\r\n    minor_version   : 512\r\n    compatible_brands: isomiso2avc1mp41\r\n    encoder         : Lavf63.1.102\r\n  Duration: 00:00:10.37, start: 0.000000, bitrate: 116 kb/s\r\n  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 426x240 [SAR 1:1 DAR 71:40], 103 kb/s, 30 fps, 30 tbr, 16k tbn (default)\r\n    Metadata:\r\n      handler_name    : VideoHandler\r\n  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 2 kb/s (default)\r\n    Metadata:\r\n      handler_name    : SoundHandler\r\nAt least one output file must be specified\r\n"
+    },
+    {
+      "name": "decode",
+      "exitCode": 0,
+      "stderr": ""
+    }
+  ],
+  "success": true
+}
+success_exit=0
+=== invalid input ===
+{
+  "source": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\runtime\\media3\\invalid.bin",
+  "outputDir": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\runtime\\media3",
+  "finalPath": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\runtime\\media3\\invalid-safe.mp4",
+  "tempPath": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\runtime\\media3\\.invalid-safe.27420.tmp.mp4",
+  "tool": "C:/Users/kglpl/Desktop/DouyinLiveRecorder-Desktop/tools/ffmpeg/bin/ffmpeg.exe",
+  "toolVersion": "ffmpeg version n9.0.2-61-gd59078794d-20261121 Copyright (c) 2000-2026 the FFmpeg developers",
+  "parameters": [
+    "-n",
+    "-hide_banner",
+    "-loglevel",
+    "error",
+    "-i",
+    "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\runtime\\media3\\invalid.bin",
+    "-c",
+    "copy",
+    "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\runtime\\media3\\.invalid-safe.27420.tmp.mp4"
+  ],
+  "sourceHashBefore": "5996fa9bcdc6f9e74ca54ba568845b30f482b8ccb54bb4f324b3083aca81ec82",
+  "sourceHashAfter": "5996fa9bcdc6f9e74ca54ba568845b30f482b8ccb54bb4f324b3083aca81ec82",
+  "finalHash": null,
+  "steps": [
+    {
+      "name": "remux",
+      "exitCode": 3199971767,
+      "stderr": "[in#0 @ 0000020fbabf5b00] Error opening input: Invalid data found when processing input\r\nError opening input file C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\runtime\\media3\\invalid.bin.\r\nError opening input files: Invalid data found when processing input\r\n"
+    }
+  ],
+  "success": false,
+  "error": "Error: ffmpeg remux exit 3199971767\n    at file:///C:/Users/kglpl/Desktop/BiliRecorder/project/prototypes/media-pipeline/secure-remux.mjs:60:31\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)"
+}
+invalid_exit=1
+=== overwrite refusal ===
+{
+  "source": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\BililiveRecorder\\test\\data\\flv\\TestData\\Flv\\sample.flv",
+  "outputDir": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\runtime\\media3",
+  "finalPath": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\runtime\\media3\\sample-safe.mp4",
+  "tempPath": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\runtime\\media3\\.sample-safe.40456.tmp.mp4",
+  "tool": "C:/Users/kglpl/Desktop/DouyinLiveRecorder-Desktop/tools/ffmpeg/bin/ffmpeg.exe",
+  "toolVersion": "ffmpeg version n9.0.2-61-gd59078794d-20261121 Copyright (c) 2000-2026 the FFmpeg developers",
+  "parameters": [
+    "-n",
+    "-hide_banner",
+    "-loglevel",
+    "error",
+    "-i",
+    "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\BililiveRecorder\\test\\data\\flv\\TestData\\Flv\\sample.flv",
+    "-c",
+    "copy",
+    "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\runtime\\media3\\.sample-safe.40456.tmp.mp4"
+  ],
+  "sourceHashBefore": "d1283f4289a247c92707ce3736ab6a9b7cbc47cca3866e0bf246624df500f08d",
+  "sourceHashAfter": "d1283f4289a247c92707ce3736ab6a9b7cbc47cca3866e0bf246624df500f08d",
+  "finalHash": null,
+  "steps": [],
+  "success": false,
+  "error": "Error: final output already exists: C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\runtime\\media3\\sample-safe.mp4\n    at file:///C:/Users/kglpl/Desktop/BiliRecorder/project/prototypes/media-pipeline/secure-remux.mjs:55:39\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)"
+}
+overwrite_exit=1

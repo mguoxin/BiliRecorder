@@ -1,0 +1,118 @@
+启动 CLI：C:\Users\kglpl\Desktop\BiliRecorder\experiments\tools\dotnet\dotnet.exe C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder\BililiveRecorder.Cli\bin\Debug\net8.0\BililiveRecorder.Cli.dll portable C:\Users\kglpl\Desktop\BiliRecorder\project\prototypes\pyside\.runtime\selftest-20261128-193124-33192\recordings --http-bind http://127.0.0.1:14357 --danmaku None --enable-file-browser false
+[CLI 29144] [19:31:25 INF (Microsoft.Hosting.Lifetime)] [] Now listening on: http://127.0.0.1:14357
+[CLI 29144] [19:31:25 INF (Microsoft.Hosting.Lifetime)] [] Application started. Press Ctrl+C to shut down.
+[CLI 29144] [19:31:25 INF (Microsoft.Hosting.Lifetime)] [] Hosting environment: Production
+[CLI 29144] [19:31:25 INF (Microsoft.Hosting.Lifetime)] [] Content root path: C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder\BililiveRecorder.Cli\bin\Debug\net8.0\
+[CLI 29144] [19:31:25 INF ()] [] Web host started.
+=== BiliRecorder PySide6 方案 C self-test ===
+{"python": "3.12.16", "pyside6": "6.12.0", "qt": "6.12.0", "pyside6_installation": {"path": "C:\\Users\\kglpl\\Desktop\\DouyinLiveRecorder-Desktop\\.venv\\Lib\\site-packages\\PySide6", "files": 2516, "bytes": 219002370, "mib": 208.86, "method": "os.walk followlinks=False; regular non-symlink files; st_size", "errors": []}}
+[CLI 29144] [19:31:25 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:14357/api/version - null null
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetVersion", controller = "Version"}. Executing controller action with signature BililiveRecorder.Web.Models.RecorderVersion GetVersion() on controller BililiveRecorder.Web.Api.VersionController (BililiveRecorder.Web).
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor)] [] Executing ObjectResult, writing value of type 'BililiveRecorder.Web.Models.RecorderVersion'.
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web) in 45.0665ms
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:14357/api/version - 200 1043 application/json; charset=utf-8 82.8394ms
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:14357/api/room - null null
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.Api.RoomController.GetRooms (BililiveRecorder.Web)'
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetRooms", controller = "Room"}. Executing controller action with signature BililiveRecorder.Web.Models.Rest.RoomDto[] GetRooms() on controller BililiveRecorder.Web.Api.RoomController (BililiveRecorder.Web).
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor)] [] Executing ObjectResult, writing value of type 'BililiveRecorder.Web.Models.Rest.RoomDto[]'.
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.Api.RoomController.GetRooms (BililiveRecorder.Web) in 18.2581ms
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.Api.RoomController.GetRooms (BililiveRecorder.Web)'
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:14357/api/room - 200 2 application/json; charset=utf-8 22.1951ms
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:14357/api/version - null null
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetVersion", controller = "Version"}. Executing controller action with signature BililiveRecorder.Web.Models.RecorderVersion GetVersion() on controller BililiveRecorder.Web.Api.VersionController (BililiveRecorder.Web).
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor)] [] Executing ObjectResult, writing value of type 'BililiveRecorder.Web.Models.RecorderVersion'.
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web) in 0.712ms
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:14357/api/version - 200 1043 application/json; charset=utf-8 2.3079ms
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:14357/api/room - null null
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.Api.RoomController.GetRooms (BililiveRecorder.Web)'
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetRooms", controller = "Room"}. Executing controller action with signature BililiveRecorder.Web.Models.Rest.RoomDto[] GetRooms() on controller BililiveRecorder.Web.Api.RoomController (BililiveRecorder.Web).
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor)] [] Executing ObjectResult, writing value of type 'BililiveRecorder.Web.Models.Rest.RoomDto[]'.
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.Api.RoomController.GetRooms (BililiveRecorder.Web) in 0.91ms
+API 就绪：版本 2.20.0，房间数 0，耗时 1.516s
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.Api.RoomController.GetRooms (BililiveRecorder.Web)'
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:14357/api/room - 200 2 application/json; charset=utf-8 2.3418ms
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:14357/api/version - null null
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetVersion", controller = "Version"}. Executing controller action with signature BililiveRecorder.Web.Models.RecorderVersion GetVersion() on controller BililiveRecorder.Web.Api.VersionController (BililiveRecorder.Web).
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor)] [] Executing ObjectResult, writing value of type 'BililiveRecorder.Web.Models.RecorderVersion'.
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web) in 0.4634ms
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:14357/api/version - 200 1043 application/json; charset=utf-8 1.467ms
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:14357/api/room - null null
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.Api.RoomController.GetRooms (BililiveRecorder.Web)'
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetRooms", controller = "Room"}. Executing controller action with signature BililiveRecorder.Web.Models.Rest.RoomDto[] GetRooms() on controller BililiveRecorder.Web.Api.RoomController (BililiveRecorder.Web).
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor)] [] Executing ObjectResult, writing value of type 'BililiveRecorder.Web.Models.Rest.RoomDto[]'.
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.Api.RoomController.GetRooms (BililiveRecorder.Web) in 0.727ms
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.Api.RoomController.GetRooms (BililiveRecorder.Web)'
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:14357/api/room - 200 2 application/json; charset=utf-8 2.0513ms
+[PASS] cli_process_started: {'pid': 29144, 'port': 14357}
+[PASS] api_version: {'semVer': '2.20.0', 'majorMinorPatch': '2.20.0', 'sha': 'a27640a33bcc35e09c76111c14e1d3627805e483'}
+[PASS] api_room_empty_list: {'room_count': 0}
+[PASS] buttons_disabled_without_room: {'start': False, 'stop': False, 'split': False}
+[PASS] window_visible: {'visible': True}
+[PASS] window_close_hides: {'visible': False, 'close_count': 1}
+[PASS] close_keeps_cli_alive: {'pid': 29144, 'alive': True}
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:14357/api/room - null null
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.Api.RoomController.GetRooms (BililiveRecorder.Web)'
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetRooms", controller = "Room"}. Executing controller action with signature BililiveRecorder.Web.Models.Rest.RoomDto[] GetRooms() on controller BililiveRecorder.Web.Api.RoomController (BililiveRecorder.Web).
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor)] [] Executing ObjectResult, writing value of type 'BililiveRecorder.Web.Models.Rest.RoomDto[]'.
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.Api.RoomController.GetRooms (BililiveRecorder.Web) in 0.3666ms
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.Api.RoomController.GetRooms (BililiveRecorder.Web)'
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:14357/api/room - 200 2 application/json; charset=utf-8 1.0877ms
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:14357/api/version - null null
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetVersion", controller = "Version"}. Executing controller action with signature BililiveRecorder.Web.Models.RecorderVersion GetVersion() on controller BililiveRecorder.Web.Api.VersionController (BililiveRecorder.Web).
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor)] [] Executing ObjectResult, writing value of type 'BililiveRecorder.Web.Models.RecorderVersion'.
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web) in 0.367ms
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:14357/api/version - 200 1043 application/json; charset=utf-8 1.0549ms
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:14357/api/room - null null
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.Api.RoomController.GetRooms (BililiveRecorder.Web)'
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetRooms", controller = "Room"}. Executing controller action with signature BililiveRecorder.Web.Models.Rest.RoomDto[] GetRooms() on controller BililiveRecorder.Web.Api.RoomController (BililiveRecorder.Web).
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor)] [] Executing ObjectResult, writing value of type 'BililiveRecorder.Web.Models.Rest.RoomDto[]'.
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.Api.RoomController.GetRooms (BililiveRecorder.Web) in 0.3625ms
+[PASS] api_alive_after_close: {'port': 14357, 'rooms_after_close': []}
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.Api.RoomController.GetRooms (BililiveRecorder.Web)'
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:14357/api/room - 200 2 application/json; charset=utf-8 0.9646ms
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:14357/api/version - null null
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetVersion", controller = "Version"}. Executing controller action with signature BililiveRecorder.Web.Models.RecorderVersion GetVersion() on controller BililiveRecorder.Web.Api.VersionController (BililiveRecorder.Web).
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor)] [] Executing ObjectResult, writing value of type 'BililiveRecorder.Web.Models.RecorderVersion'.
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web) in 0.5102ms
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:14357/api/version - 200 1043 application/json; charset=utf-8 9.7602ms
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:14357/api/room - null null
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.Api.RoomController.GetRooms (BililiveRecorder.Web)'
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetRooms", controller = "Room"}. Executing controller action with signature BililiveRecorder.Web.Models.Rest.RoomDto[] GetRooms() on controller BililiveRecorder.Web.Api.RoomController (BililiveRecorder.Web).
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor)] [] Executing ObjectResult, writing value of type 'BililiveRecorder.Web.Models.Rest.RoomDto[]'.
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.Api.RoomController.GetRooms (BililiveRecorder.Web) in 0.5916ms
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.Api.RoomController.GetRooms (BililiveRecorder.Web)'
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:14357/api/room - 200 2 application/json; charset=utf-8 1.9155ms
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:14357/api/version - null null
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetVersion", controller = "Version"}. Executing controller action with signature BililiveRecorder.Web.Models.RecorderVersion GetVersion() on controller BililiveRecorder.Web.Api.VersionController (BililiveRecorder.Web).
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor)] [] Executing ObjectResult, writing value of type 'BililiveRecorder.Web.Models.RecorderVersion'.
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web) in 0.4894ms
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.Api.VersionController.GetVersion (BililiveRecorder.Web)'
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:14357/api/version - 200 1043 application/json; charset=utf-8 1.3494ms
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request starting HTTP/1.1 GET http://127.0.0.1:14357/api/room - null null
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executing endpoint 'BililiveRecorder.Web.Api.RoomController.GetRooms (BililiveRecorder.Web)'
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Route matched with {action = "GetRooms", controller = "Room"}. Executing controller action with signature BililiveRecorder.Web.Models.Rest.RoomDto[] GetRooms() on controller BililiveRecorder.Web.Api.RoomController (BililiveRecorder.Web).
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor)] [] Executing ObjectResult, writing value of type 'BililiveRecorder.Web.Models.Rest.RoomDto[]'.
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker)] [] Executed action BililiveRecorder.Web.Api.RoomController.GetRooms (BililiveRecorder.Web) in 0.4879ms
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Routing.EndpointMiddleware)] [] Executed endpoint 'BililiveRecorder.Web.Api.RoomController.GetRooms (BililiveRecorder.Web)'
+[CLI 29144] [19:31:26 INF (Microsoft.AspNetCore.Hosting.Diagnostics)] [] Request finished HTTP/1.1 GET http://127.0.0.1:14357/api/room - 200 2 application/json; charset=utf-8 1.5768ms
+[PASS] window_reopen_restores_api: {'visible': True, 'connection': '已连接', 'reopen_count': 1}
+Qt aboutToQuit：停止 CLI
+[CLI 29144] [19:31:26 INF ()] [] Ctrl+C pressed. Exiting
+[CLI 29144] [19:31:26 INF (Microsoft.Hosting.Lifetime)] [] Application is shutting down...
+[CLI 29144] [19:31:26 INF ()] [] Shutdown in progress.
+[PASS] exit_reason_recorded: {'reason': 'self_test_exit'}
+[PASS] exit_stops_cli: {'reason': 'self_test_exit', 'cli_stopped': True, 'cli_return_code': 0, 'shutdown_method': 'ctrl_break', 'shutdown_seconds': 3.047, 'port_closed_after_exit': True, 'port': 14357}
+[PASS] exit_port_closed: {'port': 14357, 'closed': True}
+JSON_METRICS=research\stage-1\logs\pyside6-selftest-final.json
+OVERALL=PASS

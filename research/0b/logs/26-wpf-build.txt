@@ -1,0 +1,7 @@
+适用于 .NET MSBuild 版本 17.8.3+195e7f5a3
+MSBUILD : error MSB1008: 只能指定一个项目。
+    完整命令行:“C:\Users\kglpl\Desktop\BiliRecorder\experiments\tools\dotnet\sdk\8.0.100\MSBuild.dll -maxcpucount -verbosity:m C:/Users/kglpl/Desktop/BiliRecorder/experiments/0b-v2.20.0/BililiveRecorder.WPF/BililiveRecorder.WPF.csproj t:Build p:Configuration=Debug p:RuntimeIdentifiers= p:SelfContained=false p:UseAppHost=false v:minimal”
+  响应文件追加的开关: 
+开关:t:Build
+
+若要显示开关的语法，请键入“MSBuild -help”

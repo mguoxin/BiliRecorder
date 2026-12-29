@@ -1,0 +1,294 @@
+{
+    "schemaVersion":  1,
+    "suite":  "BiliRecorder installer migration and diagnostics",
+    "status":  "PASS",
+    "startedContext":  {
+                           "runId":  "installer-docs-20261129T082823989Z-abe3fb40",
+                           "powershell":  "5.1.26100.9818",
+                           "os":  "Microsoft Windows NT 10.0.26300.0"
+                       },
+    "sandbox":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\tests\\stage-3\\installer\\.runtime\\installer-docs-20261129T082823989Z-abe3fb40",
+    "evidenceDirectory":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\tests\\stage-3\\installer\\results\\installer-docs-20261129T082823989Z-abe3fb40",
+    "realBilibiliAccessed":  false,
+    "realCredentialsUsed":  false,
+    "steps":  [
+                  {
+                      "name":  "powershell-5.1",
+                      "status":  "PASS",
+                      "exitCode":  0,
+                      "data":  {
+                                   "version":  "5.1.26100.9818",
+                                   "os":  "Microsoft Windows NT 10.0.26300.0"
+                               }
+                  },
+                  {
+                      "name":  "migration-dry-run",
+                      "status":  "PASS",
+                      "exitCode":  0,
+                      "data":  {
+                                   "output":  "{\n    \"status\":  \"DRY_RUN\",\n    \"operation\":  \"migrate-data\",\n    \"dryRun\":  true,\n    \"dataDir\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\tests\\\\stage-3\\\\installer\\\\.runtime\\\\installer-docs-20261129T082823989Z-abe3fb40\\\\Migration Data\",\n    \"fromVersion\":  0,\n    \"toVersion\":  1,\n    \"packageVersion\":  \"1.0.0\",\n    \"changed\":  false,\n    \"backup\":  null,\n    \"plannedSteps\":  [\n                         \"Validate current.json and data-manifest.json without changing configuration values.\",\n                         \"Create and verify a complete data backup outside DataDir.\",\n                         \"Create data-manifest.json at schema version 1 and append logs/data-migration.log.\"\n                     ],\n    \"manifest\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\tests\\\\stage-3\\\\installer\\\\.runtime\\\\installer-docs-20261129T082823989Z-abe3fb40\\\\Migration Data\\\\data-manifest.json\",\n    \"completedUtc\":  \"2026-11-29T08:28:24.7413255Z\"\n}",
+                                   "expectedExitCode":  0,
+                                   "actualExitCode":  0
+                               }
+                  },
+                  {
+                      "name":  "migration-apply",
+                      "status":  "PASS",
+                      "exitCode":  0,
+                      "data":  {
+                                   "output":  "{\n    \"status\":  \"MIGRATED\",\n    \"operation\":  \"migrate-data\",\n    \"dryRun\":  false,\n    \"dataDir\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\tests\\\\stage-3\\\\installer\\\\.runtime\\\\installer-docs-20261129T082823989Z-abe3fb40\\\\Migration Data\",\n    \"fromVersion\":  0,\n    \"toVersion\":  1,\n    \"packageVersion\":  \"1.0.0\",\n    \"changed\":  true,\n    \"backup\":  {\n                   \"path\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\tests\\\\stage-3\\\\installer\\\\.runtime\\\\installer-docs-20261129T082823989Z-abe3fb40\\\\Migration Install\\\\backups\\\\data-migration\\\\BiliRecorder-pre-migration-20261129T082825538Z-55478c0f.zip\",\n                   \"sha256\":  \"5c963946e15d9b5b4c2c2f4da3916e60018d7de6f7a8f5f6d696c9f43c5feefa\",\n                   \"fileCount\":  4\n               },\n    \"manifest\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\tests\\\\stage-3\\\\installer\\\\.runtime\\\\installer-docs-20261129T082823989Z-abe3fb40\\\\Migration Data\\\\data-manifest.json\",\n    \"log\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\tests\\\\stage-3\\\\installer\\\\.runtime\\\\installer-docs-20261129T082823989Z-abe3fb40\\\\Migration Data\\\\logs\\\\data-migration.log\",\n    \"completedUtc\":  \"2026-11-29T08:28:25.6450412Z\"\n}",
+                                   "expectedExitCode":  0,
+                                   "actualExitCode":  0
+                               }
+                  },
+                  {
+                      "name":  "migration-backup-restore",
+                      "status":  "PASS",
+                      "exitCode":  0,
+                      "data":  {
+                                   "output":  "{\n    \"status\":  \"PASS\",\n    \"destination\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\tests\\\\stage-3\\\\installer\\\\.runtime\\\\installer-docs-20261129T082823989Z-abe3fb40\\\\Migration Restored Data\",\n    \"restoredFiles\":  4\n}",
+                                   "expectedExitCode":  0,
+                                   "actualExitCode":  0
+                               }
+                  },
+                  {
+                      "name":  "migration-refuses-newer-schema",
+                      "status":  "PASS",
+                      "exitCode":  3,
+                      "data":  {
+                                   "output":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\migrate-data.ps1 : DATA MIGRATION FAILED: DATA-VERSION\n: data schema 99 is newer than supported schema 1; refusing silent downgrade.\n    + CategoryInfo          : NotSpecified: (:) [Write-Error], WriteErrorException\n    + FullyQualifiedErrorId : Microsoft.PowerShell.Commands.WriteErrorException,migrate-data.ps1\n ",
+                                   "expectedExitCode":  3,
+                                   "actualExitCode":  3
+                               }
+                  },
+                  {
+                      "name":  "diagnostics-create",
+                      "status":  "PASS",
+                      "exitCode":  0,
+                      "data":  {
+                                   "output":  "{\n    \"status\":  \"PASS\",\n    \"operation\":  \"diagnostics\",\n    \"archivePath\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\tests\\\\stage-3\\\\installer\\\\.runtime\\\\installer-docs-20261129T082823989Z-abe3fb40\\\\Diagnostics Output\\\\BiliRecorder-diagnostics-20261129T082828242Z-603b07c3.zip\",\n    \"sha256\":  \"f570aff659075fdf43ffb46bb07d885d9de0e41027f7ba6c6cbd840de92bc1c3\",\n    \"sha256Path\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\tests\\\\stage-3\\\\installer\\\\.runtime\\\\installer-docs-20261129T082823989Z-abe3fb40\\\\Diagnostics Output\\\\BiliRecorder-diagnostics-20261129T082828242Z-603b07c3.zip.sha256\",\n    \"version\":  \"1.0.0\",\n    \"dataDir\":  \"C:\\\\Users\\\\\\u003cUSER\\u003e\\\\Desktop\\\\BiliRecorder\\\\tests\\\\stage-3\\\\installer\\\\.runtime\\\\installer-docs-20261129T082823989Z-abe3fb40\\\\Migration Data\",\n    \"logFiles\":  2,\n    \"configFiles\":  1,\n    \"generatedUtc\":  \"2026-11-29T08:28:27.4511353Z\"\n}",
+                                   "expectedExitCode":  0,
+                                   "actualExitCode":  0
+                               }
+                  },
+                  {
+                      "name":  "fixture-install-v1",
+                      "status":  "PASS",
+                      "exitCode":  0,
+                      "data":  {
+                                   "output":  "{\n    \"status\":  \"PASS\",\n    \"operation\":  \"install\",\n    \"version\":  \"1.0.0\",\n    \"installRoot\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\tests\\\\stage-3\\\\installer\\\\.runtime\\\\installer-docs-20261129T082823989Z-abe3fb40\\\\Lifecycle Install\",\n    \"dataDir\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\tests\\\\stage-3\\\\installer\\\\.runtime\\\\installer-docs-20261129T082823989Z-abe3fb40\\\\Lifecycle Data\",\n    \"executable\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\tests\\\\stage-3\\\\installer\\\\.runtime\\\\installer-docs-20261129T082823989Z-abe3fb40\\\\Lifecycle Install\\\\app\\\\1.0.0\\\\birecorder-shell\\\\birecorder-shell.exe\",\n    \"registered\":  false,\n    \"shortcutsCreated\":  false,\n    \"previousBackup\":  null,\n    \"webView2\":  {\n                     \"status\":  \"PRESENT\",\n                     \"detectedBy\":  [\n                                        \"machine32:158.0.4370.45\"\n                                    ],\n                     \"message\":  \"WebView2 Runtime detected (read-only check).\"\n                 },\n    \"migration\":  null,\n    \"diagnosticsTool\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\tests\\\\stage-3\\\\installer\\\\.runtime\\\\installer-docs-20261129T082823989Z-abe3fb40\\\\Lifecycle Install\\\\diagnostics\\\\diagnostics.ps1\"\n}",
+                                   "expectedExitCode":  0,
+                                   "actualExitCode":  0
+                               }
+                  },
+                  {
+                      "name":  "fixture-upgrade-v2-with-migration",
+                      "status":  "PASS",
+                      "exitCode":  0,
+                      "data":  {
+                                   "output":  "{\n    \"status\":  \"PASS\",\n    \"operation\":  \"install\",\n    \"version\":  \"1.1.0\",\n    \"installRoot\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\tests\\\\stage-3\\\\installer\\\\.runtime\\\\installer-docs-20261129T082823989Z-abe3fb40\\\\Lifecycle Install\",\n    \"dataDir\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\tests\\\\stage-3\\\\installer\\\\.runtime\\\\installer-docs-20261129T082823989Z-abe3fb40\\\\Lifecycle Data\",\n    \"executable\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\tests\\\\stage-3\\\\installer\\\\.runtime\\\\installer-docs-20261129T082823989Z-abe3fb40\\\\Lifecycle Install\\\\app\\\\1.1.0\\\\birecorder-shell\\\\birecorder-shell.exe\",\n    \"registered\":  false,\n    \"shortcutsCreated\":  false,\n    \"previousBackup\":  {\n                           \"version\":  \"1.0.0\",\n                           \"path\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\tests\\\\stage-3\\\\installer\\\\.runtime\\\\installer-docs-20261129T082823989Z-abe3fb40\\\\Lifecycle Install\\\\backups\\\\app\\\\20261129T082832823Z-1.0.0-c46e1eb6\",\n                           \"createdUtc\":  \"2026-11-29T08:28:33.0334716Z\"\n                       },\n    \"webView2\":  {\n                     \"status\":  \"PRESENT\",\n                     \"detectedBy\":  [\n                                        \"machine32:158.0.4370.45\"\n                                    ],\n                     \"message\":  \"WebView2 Runtime detected (read-only check).\"\n                 },\n    \"migration\":  {\n                      \"status\":  \"MIGRATED\",\n                      \"operation\":  \"migrate-data\",\n                      \"dryRun\":  false,\n                      \"dataDir\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\tests\\\\stage-3\\\\installer\\\\.runtime\\\\installer-docs-20261129T082823989Z-abe3fb40\\\\Lifecycle Data\",\n                      \"fromVersion\":  0,\n                      \"toVersion\":  1,\n                      \"packageVersion\":  \"1.0.0\",\n                      \"changed\":  true,\n                      \"backup\":  {\n                                     \"path\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\tests\\\\stage-3\\\\installer\\\\.runtime\\\\installer-docs-20261129T082823989Z-abe3fb40\\\\Lifecycle Install\\\\backups\\\\data-migration\\\\BiliRecorder-pre-migration-20261129T082832686Z-9660e541.zip\",\n                                     \"sha256\":  \"43bc7a817b7da11052725101a5c2b2d55b5f3c05ee5f0ebc5217db1ab8cc3a85\",\n                                     \"fileCount\":  1\n                                 },\n                      \"manifest\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\tests\\\\stage-3\\\\installer\\\\.runtime\\\\installer-docs-20261129T082823989Z-abe3fb40\\\\Lifecycle Data\\\\data-manifest.json\",\n                      \"log\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\tests\\\\stage-3\\\\installer\\\\.runtime\\\\installer-docs-20261129T082823989Z-abe3fb40\\\\Lifecycle Data\\\\logs\\\\data-migration.log\",\n                      \"completedUtc\":  \"2026-11-29T08:28:32.7868878Z\"\n                  },\n    \"diagnosticsTool\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\tests\\\\stage-3\\\\installer\\\\.runtime\\\\installer-docs-20261129T082823989Z-abe3fb40\\\\Lifecycle Install\\\\diagnostics\\\\diagnostics.ps1\"\n}",
+                                   "expectedExitCode":  0,
+                                   "actualExitCode":  0
+                               }
+                  },
+                  {
+                      "name":  "fixture-uninstall-preserves-diagnostics",
+                      "status":  "PASS",
+                      "exitCode":  0,
+                      "data":  {
+                                   "output":  "{\n    \"status\":  \"PASS\",\n    \"operation\":  \"uninstall\",\n    \"installRoot\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\tests\\\\stage-3\\\\installer\\\\.runtime\\\\installer-docs-20261129T082823989Z-abe3fb40\\\\Lifecycle Install\",\n    \"version\":  \"1.1.0\",\n    \"dataPreserved\":  true,\n    \"dataRemoved\":  false,\n    \"dataBackup\":  null,\n    \"backupsPreserved\":  true,\n    \"diagnosticsTool\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\tests\\\\stage-3\\\\installer\\\\.runtime\\\\installer-docs-20261129T082823989Z-abe3fb40\\\\Lifecycle Install\\\\diagnostics\\\\diagnostics.ps1\",\n    \"diagnosticsPreserved\":  true\n}",
+                                   "expectedExitCode":  0,
+                                   "actualExitCode":  0
+                               }
+                  },
+                  {
+                      "name":  "retained-diagnostics-after-uninstall",
+                      "status":  "PASS",
+                      "exitCode":  0,
+                      "data":  {
+                                   "output":  "{\n    \"status\":  \"PASS\",\n    \"operation\":  \"diagnostics\",\n    \"archivePath\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\tests\\\\stage-3\\\\installer\\\\.runtime\\\\installer-docs-20261129T082823989Z-abe3fb40\\\\Retained Diagnostics\\\\BiliRecorder-diagnostics-20261129T082835516Z-4b9ff46f.zip\",\n    \"sha256\":  \"30eeaf6ea97deb2d2fbfb71902e6b9d9e77581fc4c0054e8c6bc395c3ccde8d2\",\n    \"sha256Path\":  \"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\tests\\\\stage-3\\\\installer\\\\.runtime\\\\installer-docs-20261129T082823989Z-abe3fb40\\\\Retained Diagnostics\\\\BiliRecorder-diagnostics-20261129T082835516Z-4b9ff46f.zip.sha256\",\n    \"version\":  \"1.1.0\",\n    \"dataDir\":  \"C:\\\\Users\\\\\\u003cUSER\\u003e\\\\Desktop\\\\BiliRecorder\\\\tests\\\\stage-3\\\\installer\\\\.runtime\\\\installer-docs-20261129T082823989Z-abe3fb40\\\\Lifecycle Data\",\n    \"logFiles\":  1,\n    \"configFiles\":  0,\n    \"generatedUtc\":  \"2026-11-29T08:28:34.8554797Z\"\n}",
+                                   "expectedExitCode":  0,
+                                   "actualExitCode":  0
+                               }
+                  },
+                  {
+                      "name":  "overall",
+                      "status":  "PASS",
+                      "exitCode":  0,
+                      "data":  {
+                                   "realBilibiliAccessed":  false,
+                                   "sandbox":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\tests\\stage-3\\installer\\.runtime\\installer-docs-20261129T082823989Z-abe3fb40",
+                                   "realCredentialsUsed":  false
+                               }
+                  }
+              ],
+    "commands":  [
+                     {
+                         "name":  "migration-dry-run",
+                         "file":  "powershell.exe",
+                         "arguments":  [
+                                           "-NoProfile",
+                                           "-NonInteractive",
+                                           "-ExecutionPolicy",
+                                           "Bypass",
+                                           "-File",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\migrate-data.ps1",
+                                           "-InstallRoot",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\tests\\stage-3\\installer\\.runtime\\installer-docs-20261129T082823989Z-abe3fb40\\Migration Install",
+                                           "-DataDir",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\tests\\stage-3\\installer\\.runtime\\installer-docs-20261129T082823989Z-abe3fb40\\Migration Data",
+                                           "-DryRun"
+                                       ],
+                         "exitCode":  0
+                     },
+                     {
+                         "name":  "migration-apply",
+                         "file":  "powershell.exe",
+                         "arguments":  [
+                                           "-NoProfile",
+                                           "-NonInteractive",
+                                           "-ExecutionPolicy",
+                                           "Bypass",
+                                           "-File",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\migrate-data.ps1",
+                                           "-InstallRoot",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\tests\\stage-3\\installer\\.runtime\\installer-docs-20261129T082823989Z-abe3fb40\\Migration Install",
+                                           "-DataDir",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\tests\\stage-3\\installer\\.runtime\\installer-docs-20261129T082823989Z-abe3fb40\\Migration Data"
+                                       ],
+                         "exitCode":  0
+                     },
+                     {
+                         "name":  "migration-backup-restore",
+                         "file":  "powershell.exe",
+                         "arguments":  [
+                                           "-NoProfile",
+                                           "-NonInteractive",
+                                           "-ExecutionPolicy",
+                                           "Bypass",
+                                           "-File",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\restore-data.ps1",
+                                           "-ArchivePath",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\tests\\stage-3\\installer\\.runtime\\installer-docs-20261129T082823989Z-abe3fb40\\Migration Install\\backups\\data-migration\\BiliRecorder-pre-migration-20261129T082825538Z-55478c0f.zip",
+                                           "-DestinationDir",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\tests\\stage-3\\installer\\.runtime\\installer-docs-20261129T082823989Z-abe3fb40\\Migration Restored Data",
+                                           "-RequireEmpty"
+                                       ],
+                         "exitCode":  0
+                     },
+                     {
+                         "name":  "migration-refuses-newer-schema",
+                         "file":  "powershell.exe",
+                         "arguments":  [
+                                           "-NoProfile",
+                                           "-NonInteractive",
+                                           "-ExecutionPolicy",
+                                           "Bypass",
+                                           "-File",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\migrate-data.ps1",
+                                           "-InstallRoot",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\tests\\stage-3\\installer\\.runtime\\installer-docs-20261129T082823989Z-abe3fb40\\Migration Install",
+                                           "-DataDir",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\tests\\stage-3\\installer\\.runtime\\installer-docs-20261129T082823989Z-abe3fb40\\Migration Data"
+                                       ],
+                         "exitCode":  3
+                     },
+                     {
+                         "name":  "diagnostics-create",
+                         "file":  "powershell.exe",
+                         "arguments":  [
+                                           "-NoProfile",
+                                           "-NonInteractive",
+                                           "-ExecutionPolicy",
+                                           "Bypass",
+                                           "-File",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\diagnostics.ps1",
+                                           "-InstallRoot",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\tests\\stage-3\\installer\\.runtime\\installer-docs-20261129T082823989Z-abe3fb40\\Migration Install",
+                                           "-DataDir",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\tests\\stage-3\\installer\\.runtime\\installer-docs-20261129T082823989Z-abe3fb40\\Migration Data",
+                                           "-OutputDirectory",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\tests\\stage-3\\installer\\.runtime\\installer-docs-20261129T082823989Z-abe3fb40\\Diagnostics Output"
+                                       ],
+                         "exitCode":  0
+                     },
+                     {
+                         "name":  "fixture-install-v1",
+                         "file":  "powershell.exe",
+                         "arguments":  [
+                                           "-NoProfile",
+                                           "-NonInteractive",
+                                           "-ExecutionPolicy",
+                                           "Bypass",
+                                           "-File",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\install.ps1",
+                                           "-PackagePath",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\tests\\stage-3\\installer\\.runtime\\installer-docs-20261129T082823989Z-abe3fb40\\package-v1",
+                                           "-InstallRoot",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\tests\\stage-3\\installer\\.runtime\\installer-docs-20261129T082823989Z-abe3fb40\\Lifecycle Install",
+                                           "-DataDir",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\tests\\stage-3\\installer\\.runtime\\installer-docs-20261129T082823989Z-abe3fb40\\Lifecycle Data",
+                                           "-NoRegister",
+                                           "-NoShortcuts"
+                                       ],
+                         "exitCode":  0
+                     },
+                     {
+                         "name":  "fixture-upgrade-v2-with-migration",
+                         "file":  "powershell.exe",
+                         "arguments":  [
+                                           "-NoProfile",
+                                           "-NonInteractive",
+                                           "-ExecutionPolicy",
+                                           "Bypass",
+                                           "-File",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\install.ps1",
+                                           "-PackagePath",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\tests\\stage-3\\installer\\.runtime\\installer-docs-20261129T082823989Z-abe3fb40\\package-v2",
+                                           "-InstallRoot",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\tests\\stage-3\\installer\\.runtime\\installer-docs-20261129T082823989Z-abe3fb40\\Lifecycle Install",
+                                           "-DataDir",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\tests\\stage-3\\installer\\.runtime\\installer-docs-20261129T082823989Z-abe3fb40\\Lifecycle Data",
+                                           "-NoRegister",
+                                           "-NoShortcuts"
+                                       ],
+                         "exitCode":  0
+                     },
+                     {
+                         "name":  "fixture-uninstall-preserves-diagnostics",
+                         "file":  "powershell.exe",
+                         "arguments":  [
+                                           "-NoProfile",
+                                           "-NonInteractive",
+                                           "-ExecutionPolicy",
+                                           "Bypass",
+                                           "-File",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-installer\\uninstall.ps1",
+                                           "-InstallRoot",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\tests\\stage-3\\installer\\.runtime\\installer-docs-20261129T082823989Z-abe3fb40\\Lifecycle Install",
+                                           "-DataDir",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\tests\\stage-3\\installer\\.runtime\\installer-docs-20261129T082823989Z-abe3fb40\\Lifecycle Data",
+                                           "-NoRegister",
+                                           "-NoShortcuts"
+                                       ],
+                         "exitCode":  0
+                     },
+                     {
+                         "name":  "retained-diagnostics-after-uninstall",
+                         "file":  "powershell.exe",
+                         "arguments":  [
+                                           "-NoProfile",
+                                           "-NonInteractive",
+                                           "-ExecutionPolicy",
+                                           "Bypass",
+                                           "-File",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\tests\\stage-3\\installer\\.runtime\\installer-docs-20261129T082823989Z-abe3fb40\\Lifecycle Install\\diagnostics\\diagnostics.ps1",
+                                           "-OutputDirectory",
+                                           "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\tests\\stage-3\\installer\\.runtime\\installer-docs-20261129T082823989Z-abe3fb40\\Retained Diagnostics"
+                                       ],
+                         "exitCode":  0
+                     }
+                 ],
+    "log":  "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-3\\logs\\installer-docs-tests-20261129T082824000Z.log",
+    "completedUtc":  "2026-11-29T08:28:35.6503774Z"
+}

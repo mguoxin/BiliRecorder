@@ -1,0 +1,73 @@
+PASS loopback random port and minimal session schema
+PASS session and lock Windows ACL verified independently
+PASS unauthorized API and missing Origin rejected
+PASS exact Origin and Host validation
+PASS one-time bootstrap sets HttpOnly Strict WS cookie
+PASS precise preflight without wildcard CORS
+FAIL CSRF required for state-changing requests: Expected values to be strictly equal:
++ actual - expected
+
++ '[redacted]'
+- null
+
+PASS REST and GraphQL JSON recursively redacted
+PASS security headers and CSP nonce on static HTML
+PASS file APIs disabled before proxying
+PASS encoded and literal static traversal rejected
+FAIL static junction and symlink escape rejected: Expected values to be strictly equal:
+
+404 !== 403
+
+FAIL WebSocket rejects missing cookie, evil Origin and wrong protocol: The input did not match the regular expression /403/. Input:
+
+'TypeError [ERR_HTTP_INVALID_HEADER_VALUE]: Invalid value "undefined" for header "cookie"'
+
+FAIL WebSocket cookie handshake, protocol and frame redaction: websocket handshake HTTP 502
+PASS request body limit returns 413
+PASS duplicate live instance rejected without disturbing original
+PASS graceful close removes owned session and lock
+PASS concurrency cap returns 503
+FAIL simple rate limit returns 429 with Retry-After: Expected values to be strictly equal:
+
+200 !== 429
+
+PASS stale PID lock and session recovered
+FAIL official CLI duplicate startup rejected: gateway child exited before ready (code 1, signal null): file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-gateway/src/backend.js:50
+    const onExit = (code, signal) => finish(new Error(`BackendHost exited before child readiness (code ${code}, signal ${signal})`));
+                                            ^
+
+Error: BackendHost exited before child readiness (code 4, signal null)
+    at ChildProcess.onExit (file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-gateway/src/backend.js:50:45)
+    at ChildProcess.wrapper (node:events:639:12)
+    at ChildProcess.emit (node:events:514:28)
+    at ChildProcess._handle.onexit (node:internal/child_process:324:12)
+
+Node.js v24.22.3
+
+FAIL official CLI GraphQL HTTP and WebSocket handshake: gateway child exited before ready (code 1, signal null): file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-gateway/src/backend.js:50
+    const onExit = (code, signal) => finish(new Error(`BackendHost exited before child readiness (code ${code}, signal ${signal})`));
+                                            ^
+
+Error: BackendHost exited before child readiness (code 4, signal null)
+    at ChildProcess.onExit (file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-gateway/src/backend.js:50:45)
+    at ChildProcess.wrapper (node:events:639:12)
+    at ChildProcess.emit (node:events:514:28)
+    at ChildProcess._handle.onexit (node:internal/child_process:324:12)
+
+Node.js v24.22.3
+
+FAIL gateway crash triggers backend cleanup and stale restart: gateway child exited before ready (code 1, signal null): file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-gateway/src/backend.js:50
+    const onExit = (code, signal) => finish(new Error(`BackendHost exited before child readiness (code ${code}, signal ${signal})`));
+                                            ^
+
+Error: BackendHost exited before child readiness (code 4, signal null)
+    at ChildProcess.onExit (file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-gateway/src/backend.js:50:45)
+    at ChildProcess.wrapper (node:events:639:12)
+    at ChildProcess.emit (node:events:514:28)
+    at ChildProcess._handle.onexit (node:internal/child_process:324:12)
+
+Node.js v24.22.3
+
+PASS logs and sessions contain no in-memory credentials
+
+FAIL: 16/24 passed; report=C:\Users\kglpl\Desktop\BiliRecorder\research\stage-2\logs\gateway-selftest.json

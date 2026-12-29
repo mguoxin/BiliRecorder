@@ -1,0 +1,28 @@
+{
+  "servicePid": 35760,
+  "base": "http://127.0.0.1:17654",
+  "steps": [
+    {
+      "name": "service-ready",
+      "status": "PASS",
+      "pid": 35760
+    },
+    {
+      "name": "api-smoke",
+      "status": "FAIL",
+      "exitCode": 1
+    },
+    {
+      "name": "independent-client-killed",
+      "status": "PASS",
+      "serviceAlive": true,
+      "apiStatus": 200
+    },
+    {
+      "name": "second-client-killed",
+      "status": "PASS",
+      "serviceAlive": true,
+      "apiStatus": 200
+    }
+  ]
+}

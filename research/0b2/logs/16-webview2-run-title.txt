@@ -1,0 +1,15 @@
+2026-11-28T17:21:07.6917804+08:00 service-start {"pid":42580,"baseUrl":"http://127.0.0.1:8427"}
+2026-11-28T17:21:08.8803054+08:00 webview-init {"success":true,"error":null}
+2026-11-28T17:21:08.8905188+08:00 navigation {"uri":"http://127.0.0.1:8427/ui/","allowed":true,"cancelled":false}
+2026-11-28T17:21:09.2456902+08:00 navigation-completed {"success":true,"status":200,"error":"Unknown"}
+2026-11-28T17:21:10.1032476+08:00 webview-location "LOC-http://127.0.0.1:8427/ui/recorder/local"
+2026-11-28T17:21:10.3190166+08:00 webview-api "API-{\u0022major\u0022:\u00222\u0022,\u0022minor\u0022:\u002220\u0022,\u0022patch\u0022:\u00220\u0022,\u0022preReleaseTag\u0022:\u0022\u0022,\u0022preReleaseTagWithDash\u0022:\u0022\u0022,\u0022preReleaseLabel\u0022:\u0022\u0022,\u0022preReleaseLabelWithDash\u0022:\u0022\u0022,\u0022preReleaseNumber\u0022:\u0022\u0022,\u0022weightedPreReleaseNumbe"
+2026-11-28T17:21:10.5212572+08:00 webview-static "STATIC-200"
+2026-11-28T17:21:10.5292034+08:00 navigation {"uri":"https://example.com/","allowed":false,"cancelled":true}
+2026-11-28T17:21:11.0405506+08:00 window-close-hidden {"serviceAlive":true}
+2026-11-28T17:21:11.3798770+08:00 after-window-close {"serviceAlive":true,"apiStatus":200}
+2026-11-28T17:21:11.5076439+08:00 webview-init {"success":true,"error":null}
+2026-11-28T17:21:11.5175531+08:00 navigation {"uri":"http://127.0.0.1:8427/ui/","allowed":true,"cancelled":false}
+2026-11-28T17:21:11.7393934+08:00 navigation-completed {"success":true,"status":200,"error":"Unknown"}
+2026-11-28T17:21:12.9139677+08:00 after-window-reopen "RECONNECT-{\u0022major\u0022:\u00222\u0022,\u0022minor\u0022:\u002220\u0022,\u0022patch\u0022:\u00220\u0022,\u0022preReleaseTag\u0022:\u0022\u0022,\u0022preReleaseTagWithDash\u0022:\u0022\u0022,\u0022preReleaseLabel\u0022:\u0022\u0022,\u0022preReleaseLabelWithDash\u0022:\u0022\u0022,\u0022preReleaseNumber\u0022:\u0022\u0022,\u0022weightedPreReleaseNumbe"
+2026-11-28T17:21:15.0468221+08:00 service-stop {"portClosed":true}

@@ -1,0 +1,79 @@
+{
+  "generatedUtc": "2026-11-30T16:26:03.250Z",
+  "package": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\final-delivery\\BiliRecorder-0.5.1-win-x64.zip",
+  "packageBytes": 224827851,
+  "packageSha256": "355c4ef4a8fc07f4fa13579cffc5e24b988cb137d2093f4c4ffcceed4c004804",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "archive-readable",
+      "status": "PASS",
+      "entries": 1474
+    },
+    {
+      "name": "archive-paths-safe",
+      "status": "PASS",
+      "unsafe": []
+    },
+    {
+      "name": "no-debug-runtime-or-media-files",
+      "status": "PASS",
+      "forbidden": []
+    },
+    {
+      "name": "required-package-files",
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "name": "required-license-components",
+      "status": "PASS",
+      "missingLicenses": []
+    },
+    {
+      "name": "manifest-present",
+      "status": "PASS"
+    },
+    {
+      "name": "internal-sha256-present",
+      "status": "PASS"
+    },
+    {
+      "name": "manifest-product-version",
+      "status": "PASS",
+      "product": "BiliRecorder",
+      "version": "0.5.1"
+    },
+    {
+      "name": "internal-sha256-algorithm",
+      "status": "PASS",
+      "algorithm": "SHA256"
+    },
+    {
+      "name": "internal-sha256-all-files",
+      "status": "PASS",
+      "checked": 1472,
+      "mismatches": []
+    },
+    {
+      "name": "no-credential-patterns",
+      "status": "PASS",
+      "findings": []
+    },
+    {
+      "name": "no-local-user-paths",
+      "status": "PASS",
+      "scannedTextFiles": 569,
+      "findings": []
+    }
+  ],
+  "failures": [],
+  "warnings": [],
+  "summary": {
+    "archiveEntries": 1474,
+    "extractedFiles": 1474,
+    "scannedTextFiles": 569,
+    "forbiddenCount": 0,
+    "findingCount": 0
+  }
+}

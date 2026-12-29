@@ -1,0 +1,18 @@
+
+> birecorder-ui-prototype@0.1.0 test:e2e
+> node tests/e2e.mjs
+
+[PASS] rooms-load: 生产构建在独立 Chrome 中载入 4 个 mock 直播间，未使用真实服务。
+[PASS] system-theme-dark: 首次快照后跟随系统深色主题，背景为深色。
+[PASS] theme-switching: 浅色、深色与跟随系统按钮均改变实际文档主题。
+[PASS] theme-persistence: 显式深色偏好在页面重载后保留，未被首次 mock 快照覆盖。
+[PASS] room-search: 主播搜索将 4 张卡片过滤为 1 张匹配卡片。
+[PASS] room-view-switch: 卡片与表格视图切换保留搜索结果。
+[PASS] room-form-validation: 空房间号被客户端拒绝，未产生新增记录。
+[PASS] room-create-mock: 合法房间通过 mock API 添加，卡片计数从 4 增至 5。
+[PASS] page-navigation: 五个主页面均可通过侧栏导航并显示对应一级标题。
+[PASS] settings-theme-preview: 设置页主题预览立即生效，并保存深色设置页截图。
+[PASS] mobile-layout: 390px 视口下抽屉导航可打开/关闭，页面无横向溢出。
+[PASS] button-accessible-names: 当前页面所有图标按钮均具有可访问名称。
+[PASS] runtime-console: 浏览器运行期间未捕获异常或 console.error。
+Evidence: C:/Users/kglpl/Desktop/BiliRecorder/research/stage-3/logs/ui-e2e-result-final.json

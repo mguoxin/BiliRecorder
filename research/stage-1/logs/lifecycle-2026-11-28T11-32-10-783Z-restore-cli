@@ -1,0 +1,60 @@
+
+欢迎使用 .NET 8.0!
+---------------------
+SDK 版本: 8.0.100
+
+----------------
+已安装 ASP.NET Core HTTPS 开发证书。
+若要信任该证书，请运行 "dotnet dev-certs https --trust"
+了解 HTTPS: https://aka.ms/dotnet-https
+
+----------------
+编写第一个应用: https://aka.ms/dotnet-hello-world
+了解新增功能: https://aka.ms/dotnet-whats-new
+浏览文档: https://aka.ms/dotnet-docs
+报告问题并在 GitHub 上查找来源: https://github.com/dotnet/core
+使用 "dotnet --help" 查看可用命令或访问: https://aka.ms/dotnet-cli
+--------------------------------------------------------------------------------------
+  正在确定要还原的项目…
+C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Cli\BililiveRecorder.Cli.csproj : error NU1101: 找不到包 runtime.unix.Microsoft.Win32.Primitives。源 C:\Users\kglpl\Desktop\BiliRecorder\experiments\.nuget\packages 中不存在具有此 ID 的包
+C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Cli\BililiveRecorder.Cli.csproj : error NU1101: 找不到包 runtime.any.System.Collections。源 C:\Users\kglpl\Desktop\BiliRecorder\experiments\.nuget\packages 中不存在具有此 ID 的包
+C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Cli\BililiveRecorder.Cli.csproj : error NU1101: 找不到包 runtime.unix.System.Diagnostics.Debug。源 C:\Users\kglpl\Desktop\BiliRecorder\experiments\.nuget\packages 中不存在具有此 ID 的包
+C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Cli\BililiveRecorder.Cli.csproj : error NU1101: 找不到包 runtime.any.System.Globalization。源 C:\Users\kglpl\Desktop\BiliRecorder\experiments\.nuget\packages 中不存在具有此 ID 的包
+C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Cli\BililiveRecorder.Cli.csproj : error NU1101: 找不到包 runtime.any.System.IO。源 C:\Users\kglpl\Desktop\BiliRecorder\experiments\.nuget\packages 中不存在具有此 ID 的包
+C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Cli\BililiveRecorder.Cli.csproj : error NU1101: 找不到包 runtime.unix.System.IO.FileSystem。源 C:\Users\kglpl\Desktop\BiliRecorder\experiments\.nuget\packages 中不存在具有此 ID 的包
+C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Cli\BililiveRecorder.Cli.csproj : error NU1101: 找不到包 runtime.any.System.Resources.ResourceManager。源 C:\Users\kglpl\Desktop\BiliRecorder\experiments\.nuget\packages 中不存在具有此 ID 的包
+C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Cli\BililiveRecorder.Cli.csproj : error NU1101: 找不到包 runtime.any.System.Runtime。源 C:\Users\kglpl\Desktop\BiliRecorder\experiments\.nuget\packages 中不存在具有此 ID 的包
+C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Cli\BililiveRecorder.Cli.csproj : error NU1101: 找不到包 runtime.unix.System.Runtime.Extensions。源 C:\Users\kglpl\Desktop\BiliRecorder\experiments\.nuget\packages 中不存在具有此 ID 的包
+C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Cli\BililiveRecorder.Cli.csproj : error NU1101: 找不到包 runtime.any.System.Runtime.Handles。源 C:\Users\kglpl\Desktop\BiliRecorder\experiments\.nuget\packages 中不存在具有此 ID 的包
+C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Cli\BililiveRecorder.Cli.csproj : error NU1101: 找不到包 runtime.any.System.Runtime.InteropServices。源 C:\Users\kglpl\Desktop\BiliRecorder\experiments\.nuget\packages 中不存在具有此 ID 的包
+C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Cli\BililiveRecorder.Cli.csproj : error NU1101: 找不到包 runtime.any.System.Text.Encoding。源 C:\Users\kglpl\Desktop\BiliRecorder\experiments\.nuget\packages 中不存在具有此 ID 的包
+C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Cli\BililiveRecorder.Cli.csproj : error NU1101: 找不到包 runtime.any.System.Text.Encoding.Extensions。源 C:\Users\kglpl\Desktop\BiliRecorder\experiments\.nuget\packages 中不存在具有此 ID 的包
+C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Cli\BililiveRecorder.Cli.csproj : error NU1101: 找不到包 runtime.any.System.Threading.Tasks。源 C:\Users\kglpl\Desktop\BiliRecorder\experiments\.nuget\packages 中不存在具有此 ID 的包
+C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Cli\BililiveRecorder.Cli.csproj : error NU1101: 找不到包 runtime.any.System.Reflection。源 C:\Users\kglpl\Desktop\BiliRecorder\experiments\.nuget\packages 中不存在具有此 ID 的包
+C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Cli\BililiveRecorder.Cli.csproj : error NU1101: 找不到包 runtime.any.System.Reflection.Primitives。源 C:\Users\kglpl\Desktop\BiliRecorder\experiments\.nuget\packages 中不存在具有此 ID 的包
+C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Cli\BililiveRecorder.Cli.csproj : error NU1101: 找不到包 runtime.win.Microsoft.Win32.Primitives。源 C:\Users\kglpl\Desktop\BiliRecorder\experiments\.nuget\packages 中不存在具有此 ID 的包
+C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Cli\BililiveRecorder.Cli.csproj : error NU1101: 找不到包 runtime.win.System.Diagnostics.Debug。源 C:\Users\kglpl\Desktop\BiliRecorder\experiments\.nuget\packages 中不存在具有此 ID 的包
+C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Cli\BililiveRecorder.Cli.csproj : error NU1101: 找不到包 runtime.win.System.IO.FileSystem。源 C:\Users\kglpl\Desktop\BiliRecorder\experiments\.nuget\packages 中不存在具有此 ID 的包
+C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Cli\BililiveRecorder.Cli.csproj : error NU1101: 找不到包 runtime.win.System.Runtime.Extensions。源 C:\Users\kglpl\Desktop\BiliRecorder\experiments\.nuget\packages 中不存在具有此 ID 的包
+C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Cli\BililiveRecorder.Cli.csproj : error NU1101: 找不到包 Microsoft.NETCore.App.Runtime.win-x64。源 C:\Users\kglpl\Desktop\BiliRecorder\experiments\.nuget\packages 中不存在具有此 ID 的包
+C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Cli\BililiveRecorder.Cli.csproj : error NU1101: 找不到包 Microsoft.NETCore.App.Runtime.osx-x64。源 C:\Users\kglpl\Desktop\BiliRecorder\experiments\.nuget\packages 中不存在具有此 ID 的包
+C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Cli\BililiveRecorder.Cli.csproj : error NU1101: 找不到包 Microsoft.NETCore.App.Runtime.osx-arm64。源 C:\Users\kglpl\Desktop\BiliRecorder\experiments\.nuget\packages 中不存在具有此 ID 的包
+C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Cli\BililiveRecorder.Cli.csproj : error NU1101: 找不到包 Microsoft.NETCore.App.Runtime.linux-arm64。源 C:\Users\kglpl\Desktop\BiliRecorder\experiments\.nuget\packages 中不存在具有此 ID 的包
+C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Cli\BililiveRecorder.Cli.csproj : error NU1101: 找不到包 Microsoft.NETCore.App.Runtime.linux-musl-arm64。源 C:\Users\kglpl\Desktop\BiliRecorder\experiments\.nuget\packages 中不存在具有此 ID 的包
+C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Cli\BililiveRecorder.Cli.csproj : error NU1101: 找不到包 Microsoft.NETCore.App.Runtime.linux-arm。源 C:\Users\kglpl\Desktop\BiliRecorder\experiments\.nuget\packages 中不存在具有此 ID 的包
+C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Cli\BililiveRecorder.Cli.csproj : error NU1101: 找不到包 Microsoft.NETCore.App.Runtime.linux-x64。源 C:\Users\kglpl\Desktop\BiliRecorder\experiments\.nuget\packages 中不存在具有此 ID 的包
+C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Cli\BililiveRecorder.Cli.csproj : error NU1101: 找不到包 Microsoft.NETCore.App.Runtime.linux-musl-x64。源 C:\Users\kglpl\Desktop\BiliRecorder\experiments\.nuget\packages 中不存在具有此 ID 的包
+C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Cli\BililiveRecorder.Cli.csproj : error NU1101: 找不到包 Microsoft.WindowsDesktop.App.Runtime.win-x64。源 C:\Users\kglpl\Desktop\BiliRecorder\experiments\.nuget\packages 中不存在具有此 ID 的包
+C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Cli\BililiveRecorder.Cli.csproj : error NU1101: 找不到包 Microsoft.AspNetCore.App.Runtime.win-x64。源 C:\Users\kglpl\Desktop\BiliRecorder\experiments\.nuget\packages 中不存在具有此 ID 的包
+C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Cli\BililiveRecorder.Cli.csproj : error NU1101: 找不到包 Microsoft.AspNetCore.App.Runtime.osx-x64。源 C:\Users\kglpl\Desktop\BiliRecorder\experiments\.nuget\packages 中不存在具有此 ID 的包
+C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Cli\BililiveRecorder.Cli.csproj : error NU1101: 找不到包 Microsoft.AspNetCore.App.Runtime.osx-arm64。源 C:\Users\kglpl\Desktop\BiliRecorder\experiments\.nuget\packages 中不存在具有此 ID 的包
+C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Cli\BililiveRecorder.Cli.csproj : error NU1101: 找不到包 Microsoft.AspNetCore.App.Runtime.linux-arm64。源 C:\Users\kglpl\Desktop\BiliRecorder\experiments\.nuget\packages 中不存在具有此 ID 的包
+C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Cli\BililiveRecorder.Cli.csproj : error NU1101: 找不到包 Microsoft.AspNetCore.App.Runtime.linux-arm。源 C:\Users\kglpl\Desktop\BiliRecorder\experiments\.nuget\packages 中不存在具有此 ID 的包
+C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Cli\BililiveRecorder.Cli.csproj : error NU1101: 找不到包 Microsoft.AspNetCore.App.Runtime.linux-x64。源 C:\Users\kglpl\Desktop\BiliRecorder\experiments\.nuget\packages 中不存在具有此 ID 的包
+C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Cli\BililiveRecorder.Cli.csproj : error NU1101: 找不到包 Microsoft.AspNetCore.App.Runtime.linux-musl-x64。源 C:\Users\kglpl\Desktop\BiliRecorder\experiments\.nuget\packages 中不存在具有此 ID 的包
+C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Cli\BililiveRecorder.Cli.csproj : error NU1101: 找不到包 Microsoft.NETCore.App.Host.linux-x64。源 C:\Users\kglpl\Desktop\BiliRecorder\experiments\.nuget\packages 中不存在具有此 ID 的包
+  已还原 C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.ToolBox\BililiveRecorder.ToolBox.csproj (用时 320 ms)。
+  已还原 C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Flv\BililiveRecorder.Flv.csproj (用时 320 ms)。
+  已还原 C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Web\BililiveRecorder.Web.csproj (用时 401 ms)。
+  已还原 C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\BililiveRecorder.Core.csproj (用时 801 ms)。
+  未能还原 C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Cli\BililiveRecorder.Cli.csproj (用时 849 ms)。

@@ -1,0 +1,116 @@
+{
+  "baseUrl": "http://127.0.0.1:8427",
+  "events": [
+    {
+      "timestamp": "2026-11-28T17:21:07.6917804\u002B08:00",
+      "name": "service-start",
+      "data": {
+        "pid": 42580,
+        "baseUrl": "http://127.0.0.1:8427"
+      }
+    },
+    {
+      "timestamp": "2026-11-28T17:21:08.8803054\u002B08:00",
+      "name": "webview-init",
+      "data": {
+        "success": true,
+        "error": null
+      }
+    },
+    {
+      "timestamp": "2026-11-28T17:21:08.8905188\u002B08:00",
+      "name": "navigation",
+      "data": {
+        "uri": "http://127.0.0.1:8427/ui/",
+        "allowed": true,
+        "cancelled": false
+      }
+    },
+    {
+      "timestamp": "2026-11-28T17:21:09.2456902\u002B08:00",
+      "name": "navigation-completed",
+      "data": {
+        "success": true,
+        "status": 200,
+        "error": "Unknown"
+      }
+    },
+    {
+      "timestamp": "2026-11-28T17:21:10.1032476\u002B08:00",
+      "name": "webview-location",
+      "data": "LOC-http://127.0.0.1:8427/ui/recorder/local"
+    },
+    {
+      "timestamp": "2026-11-28T17:21:10.3190166\u002B08:00",
+      "name": "webview-api",
+      "data": "API-{\u0022major\u0022:\u00222\u0022,\u0022minor\u0022:\u002220\u0022,\u0022patch\u0022:\u00220\u0022,\u0022preReleaseTag\u0022:\u0022\u0022,\u0022preReleaseTagWithDash\u0022:\u0022\u0022,\u0022preReleaseLabel\u0022:\u0022\u0022,\u0022preReleaseLabelWithDash\u0022:\u0022\u0022,\u0022preReleaseNumber\u0022:\u0022\u0022,\u0022weightedPreReleaseNumbe"
+    },
+    {
+      "timestamp": "2026-11-28T17:21:10.5212572\u002B08:00",
+      "name": "webview-static",
+      "data": "STATIC-200"
+    },
+    {
+      "timestamp": "2026-11-28T17:21:10.5292034\u002B08:00",
+      "name": "navigation",
+      "data": {
+        "uri": "https://example.com/",
+        "allowed": false,
+        "cancelled": true
+      }
+    },
+    {
+      "timestamp": "2026-11-28T17:21:11.0405506\u002B08:00",
+      "name": "window-close-hidden",
+      "data": {
+        "serviceAlive": true
+      }
+    },
+    {
+      "timestamp": "2026-11-28T17:21:11.3798770\u002B08:00",
+      "name": "after-window-close",
+      "data": {
+        "serviceAlive": true,
+        "apiStatus": 200
+      }
+    },
+    {
+      "timestamp": "2026-11-28T17:21:11.5076439\u002B08:00",
+      "name": "webview-init",
+      "data": {
+        "success": true,
+        "error": null
+      }
+    },
+    {
+      "timestamp": "2026-11-28T17:21:11.5175531\u002B08:00",
+      "name": "navigation",
+      "data": {
+        "uri": "http://127.0.0.1:8427/ui/",
+        "allowed": true,
+        "cancelled": false
+      }
+    },
+    {
+      "timestamp": "2026-11-28T17:21:11.7393934\u002B08:00",
+      "name": "navigation-completed",
+      "data": {
+        "success": true,
+        "status": 200,
+        "error": "Unknown"
+      }
+    },
+    {
+      "timestamp": "2026-11-28T17:21:12.9139677\u002B08:00",
+      "name": "after-window-reopen",
+      "data": "RECONNECT-{\u0022major\u0022:\u00222\u0022,\u0022minor\u0022:\u002220\u0022,\u0022patch\u0022:\u00220\u0022,\u0022preReleaseTag\u0022:\u0022\u0022,\u0022preReleaseTagWithDash\u0022:\u0022\u0022,\u0022preReleaseLabel\u0022:\u0022\u0022,\u0022preReleaseLabelWithDash\u0022:\u0022\u0022,\u0022preReleaseNumber\u0022:\u0022\u0022,\u0022weightedPreReleaseNumbe"
+    },
+    {
+      "timestamp": "2026-11-28T17:21:15.0468221\u002B08:00",
+      "name": "service-stop",
+      "data": {
+        "portClosed": true
+      }
+    }
+  ]
+}

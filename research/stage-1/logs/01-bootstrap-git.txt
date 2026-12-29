@@ -1,0 +1,22 @@
+=== submodule update from local references ===
+Cloning into 'C:/Users/kglpl/Desktop/BiliRecorder/project/BililiveRecorder/webui/source'...
+fatal: reference repository 'C:/Users/kglpl/Desktop/BiliRecorder/experiments/0b-v2.20.0/webui/source' is shallow
+fatal: clone of 'https://github.com/BililiveRecorder/BililiveRecorder-WebUI.git' into submodule path 'C:/Users/kglpl/Desktop/BiliRecorder/project/BililiveRecorder/webui/source' failed
+Failed to clone 'webui/source'. Retry scheduled
+Cloning into 'C:/Users/kglpl/Desktop/BiliRecorder/project/BililiveRecorder/webui/source'...
+fatal: reference repository 'C:/Users/kglpl/Desktop/BiliRecorder/experiments/0b-v2.20.0/webui/source' is shallow
+fatal: clone of 'https://github.com/BililiveRecorder/BililiveRecorder-WebUI.git' into submodule path 'C:/Users/kglpl/Desktop/BiliRecorder/project/BililiveRecorder/webui/source' failed
+Failed to clone 'webui/source' a second time, aborting
+=== status ===
+ 28aa6c68ae6abf3242e42db703ef1676ecbb22fd test/data (heads/main)
+-08fd0be31c7d4a496f9202199ff3b4a9e05e8d56 webui/source
+=== submodule status ===
+ 28aa6c68ae6abf3242e42db703ef1676ecbb22fd test/data (heads/main)
+ 08fd0be31c7d4a496f9202199ff3b4a9e05e8d56 webui/source (08fd0be)
+=== formal baseline ===
+a27640a33bcc35e09c76111c14e1d3627805e483
+birecorder/stage-1
+stage0b-source	C:/Users/kglpl/Desktop/BiliRecorder/experiments/0b-v2.20.0 (fetch)
+stage0b-source	C:/Users/kglpl/Desktop/BiliRecorder/experiments/0b-v2.20.0 (push)
+upstream	https://github.com/BililiveRecorder/BililiveRecorder.git (fetch)
+upstream	https://github.com/BililiveRecorder/BililiveRecorder.git (push)

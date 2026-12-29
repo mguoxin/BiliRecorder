@@ -1,0 +1,26 @@
+Input #0, lavfi, from 'testsrc2=size=320x180:rate=15':
+  Duration: N/A, start: 0.000000, bitrate: N/A
+  Stream #0:0: Video: wrapped_avframe, yuv420p, 320x180 [SAR 1:1 DAR 16:9], 15 fps, 15 tbr, 15 tbn
+Input #1, lavfi, from 'sine=frequency=1000:sample_rate=44100':
+  Duration: N/A, start: 0.000000, bitrate: 705 kb/s
+  Stream #1:0: Audio: pcm_s16le, 44100 Hz, mono, s16, 705 kb/s
+Stream mapping:
+  Stream #0:0 -> #0:0 (wrapped_avframe (native) -> h264 (libopenh264))
+  Stream #1:0 -> #0:1 (pcm_s16le (native) -> aac (native))
+Press [q] to stop, [?] for help
+[libopenh264 @ 00000164ad3dd640] [OpenH264] this = 0x00000164ad611660, Warning:layerId(0) doesn't support profile(578), change to UNSPECIFIC profile
+[libopenh264 @ 00000164ad3dd640] [OpenH264] this = 0x00000164ad611660, Warning:bEnableFrameSkip = 0,bitrate can't be controlled for RC_QUALITY_MODE,RC_BITRATE_MODE and RC_TIMESTAMP_MODE without enabling skip frame.
+Output #0, flv, to 'C:\Users\kglpl\Desktop\BiliRecorder\project\prototypes\lifecycle\runs\2026-11-28T11-38-31-270Z\synthetic-30s.flv':
+  Metadata:
+    encoder         : Lavf63.1.102
+  Stream #0:0: Video: h264 ([7][0][0][0] / 0x0007), yuv420p(tv, progressive), 320x180 [SAR 1:1 DAR 16:9], q=2-31, 400 kb/s, 15 fps, 1k tbn
+    Metadata:
+      encoder         : Lavc63.1.102 libopenh264
+    Side data:
+      CPB properties: bitrate max/min/avg: 400000/0/400000 buffer size: 0 vbv_delay: N/A
+  Stream #0:1: Audio: aac (LC) ([10][0][0][0] / 0x000A), 44100 Hz, mono, fltp, 64 kb/s
+    Metadata:
+      encoder         : Lavc63.1.102 aac
+[out#0/flv @ 00000164ad392a80] video:1458KiB audio:237KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 1.809154%
+frame=  450 fps=0.0 q=-0.0 Lsize=    1725KiB time=00:00:30.00 bitrate= 471.1kbits/s speed= 146x elapsed=0:00:00.20    
+[aac @ 00000164ad3e3700] Qavg: 193.783

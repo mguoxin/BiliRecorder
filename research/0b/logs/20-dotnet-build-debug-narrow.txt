@@ -1,0 +1,15 @@
+适用于 .NET MSBuild 版本 17.8.3+195e7f5a3
+  正在确定要还原的项目…
+  已还原 C:\Users\kglpl\Desktop\BiliRecorder\experiments\0b-v2.20.0\BililiveRecorder.Cli\BililiveRecorder.Cli.csproj (用时 1.63 sec)。
+  4 个项目(共 5 个)是最新的，无法还原。
+  BililiveRecorder.Flv -> C:\Users\kglpl\Desktop\BiliRecorder\experiments\0b-v2.20.0\BililiveRecorder.Flv\bin\Debug\netstandard2.0\BililiveRecorder.Flv.dll
+  BililiveRecorder.Core -> C:\Users\kglpl\Desktop\BiliRecorder\experiments\0b-v2.20.0\BililiveRecorder.Core\bin\Debug\net8.0\BililiveRecorder.Core.dll
+  BililiveRecorder.ToolBox -> C:\Users\kglpl\Desktop\BiliRecorder\experiments\0b-v2.20.0\BililiveRecorder.ToolBox\bin\Debug\netstandard2.0\BililiveRecorder.ToolBox.dll
+  BililiveRecorder.Web -> C:\Users\kglpl\Desktop\BiliRecorder\experiments\0b-v2.20.0\BililiveRecorder.Web\bin\Debug\net8.0\BililiveRecorder.Web.dll
+  BililiveRecorder.Cli -> C:\Users\kglpl\Desktop\BiliRecorder\experiments\0b-v2.20.0\BililiveRecorder.Cli\bin\Debug\net8.0\BililiveRecorder.Cli.dll
+
+已成功生成。
+    0 个警告
+    0 个错误
+
+已用时间 00:00:16.63

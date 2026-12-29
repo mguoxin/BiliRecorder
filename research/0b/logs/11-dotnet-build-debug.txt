@@ -1,0 +1,139 @@
+
+欢迎使用 .NET 8.0!
+---------------------
+SDK 版本: 8.0.100
+
+----------------
+编写第一个应用: https://aka.ms/dotnet-hello-world
+了解新增功能: https://aka.ms/dotnet-whats-new
+浏览文档: https://aka.ms/dotnet-docs
+报告问题并在 GitHub 上查找来源: https://github.com/dotnet/core
+使用 "dotnet --help" 查看可用命令或访问: https://aka.ms/dotnet-cli
+--------------------------------------------------------------------------------------
+适用于 .NET MSBuild 版本 17.8.3+195e7f5a3
+  正在确定要还原的项目…
+  未能从“https://api.nuget.org/v3-flatcontainer/nuglify/1.20.7/nuglify.1.20.7.nupkg”下载包“NUglify.1.20.7”。
+  由于在 60000 毫秒内未接收到数据，“https://api.nuget.org/v3-flatcontainer/nuglify/1.20.7/nuglify.1.20.7.nupkg”的下载超时。
+    Exception of type 'System.TimeoutException' was thrown.
+  未能从“https://api.nuget.org/v3-flatcontainer/system.runtime.extensions/4.3.0/system.runtime.extensions.4.3.0.nupkg”下载包“System.Runtime.Extensions.4.3.0”。
+  An error occurred while sending the request.
+    Unable to write data to the transport connection: 你的主机中的软件中止了一个已建立的连接。.
+    你的主机中的软件中止了一个已建立的连接。
+  对源“https://api.nuget.org/v3-flatcontainer/microsoft.aspnetcore.mvc.newtonsoftjson/index.json”重试“FindPackagesByIdAsync”。
+  对“GET https://api.nuget.org/v3-flatcontainer/microsoft.aspnetcore.mvc.newtonsoftjson/index.json”的 HTTP 请求在 100000 毫秒后超时。
+  未能从“https://api.nuget.org/v3-flatcontainer/system.commandline/2.0.0-beta4.22272.1/system.commandline.2.0.0-beta4.22272.1.nupkg”下载包“System.CommandLine.2.0.0-beta4.22272.1”。
+  对“GET https://api.nuget.org/v3-flatcontainer/system.commandline/2.0.0-beta4.22272.1/system.commandline.2.0.0-beta4.22272.1.nupkg”的 HTTP 请求在 100000 毫秒后超时。
+  未能从“https://api.nuget.org/v3-flatcontainer/polly/7.2.3/polly.7.2.3.nupkg”下载包“Polly.7.2.3”。
+  对“GET https://api.nuget.org/v3-flatcontainer/polly/7.2.3/polly.7.2.3.nupkg”的 HTTP 请求在 100000 毫秒后超时。
+  未能从“https://api.nuget.org/v3-flatcontainer/serilog.enrichers.thread/3.1.0/serilog.enrichers.thread.3.1.0.nupkg”下载包“Serilog.Enrichers.Thread.3.1.0”。
+  对“GET https://api.nuget.org/v3-flatcontainer/serilog.enrichers.thread/3.1.0/serilog.enrichers.thread.3.1.0.nupkg”的 HTTP 请求在 100000 毫秒后超时。
+  未能从“https://api.nuget.org/v3-flatcontainer/system.text.json/5.0.2/system.text.json.5.0.2.nupkg”下载包“System.Text.Json.5.0.2”。
+  由于在 60000 毫秒内未接收到数据，“https://api.nuget.org/v3-flatcontainer/system.text.json/5.0.2/system.text.json.5.0.2.nupkg”的下载超时。
+    Exception of type 'System.TimeoutException' was thrown.
+  未能从“https://api.nuget.org/v3-flatcontainer/swashbuckle.aspnetcore.swaggerui/6.5.0/swashbuckle.aspnetcore.swaggerui.6.5.0.nupkg”下载包“Swashbuckle.AspNetCore.SwaggerUI.6.5.0”。
+  由于在 60000 毫秒内未接收到数据，“https://api.nuget.org/v3-flatcontainer/swashbuckle.aspnetcore.swaggerui/6.5.0/swashbuckle.aspnetcore.swaggerui.6.5.0.nupkg”的下载超时。
+    Exception of type 'System.TimeoutException' was thrown.
+  未能从“https://api.nuget.org/v3-flatcontainer/system.runtime.numerics/4.3.0/system.runtime.numerics.4.3.0.nupkg”下载包“System.Runtime.Numerics.4.3.0”。
+  由于在 60000 毫秒内未接收到数据，“https://api.nuget.org/v3-flatcontainer/system.runtime.numerics/4.3.0/system.runtime.numerics.4.3.0.nupkg”的下载超时。
+    Exception of type 'System.TimeoutException' was thrown.
+  未能从“https://api.nuget.org/v3-flatcontainer/system.io/4.3.0/system.io.4.3.0.nupkg”下载包“System.IO.4.3.0”。
+  由于在 60000 毫秒内未接收到数据，“https://api.nuget.org/v3-flatcontainer/system.io/4.3.0/system.io.4.3.0.nupkg”的下载超时。
+    Exception of type 'System.TimeoutException' was thrown.
+  未能从“https://api.nuget.org/v3-flatcontainer/spectre.console/0.47.0/spectre.console.0.47.0.nupkg”下载包“Spectre.Console.0.47.0”。
+  由于在 60000 毫秒内未接收到数据，“https://api.nuget.org/v3-flatcontainer/spectre.console/0.47.0/spectre.console.0.47.0.nupkg”的下载超时。
+    Exception of type 'System.TimeoutException' was thrown.
+  未能从“https://api.nuget.org/v3-flatcontainer/newtonsoft.json/12.0.3/newtonsoft.json.12.0.3.nupkg”下载包“Newtonsoft.Json.12.0.3”。
+  由于在 60000 毫秒内未接收到数据，“https://api.nuget.org/v3-flatcontainer/newtonsoft.json/12.0.3/newtonsoft.json.12.0.3.nupkg”的下载超时。
+    Exception of type 'System.TimeoutException' was thrown.
+  未能从“https://api.nuget.org/v3-flatcontainer/gitversion.msbuild/5.10.1/gitversion.msbuild.5.10.1.nupkg”下载包“GitVersion.MsBuild.5.10.1”。
+  Received an unexpected EOF or 0 bytes from the transport stream.
+  未能从“https://api.nuget.org/v3-flatcontainer/swashbuckle.aspnetcore.swaggerui/6.5.0/swashbuckle.aspnetcore.swaggerui.6.5.0.nupkg”下载包“Swashbuckle.AspNetCore.SwaggerUI.6.5.0”。
+  Received an unexpected EOF or 0 bytes from the transport stream.
+  未能从“https://api.nuget.org/v3-flatcontainer/system.runtime/4.3.0/system.runtime.4.3.0.nupkg”下载包“System.Runtime.4.3.0”。
+  Received an unexpected EOF or 0 bytes from the transport stream.
+  未能从“https://api.nuget.org/v3-flatcontainer/system.text.encoding.codepages/6.0.0/system.text.encoding.codepages.6.0.0.nupkg”下载包“System.Text.Encoding.CodePages.6.0.0”。
+  Received an unexpected EOF or 0 bytes from the transport stream.
+  未能从“https://api.nuget.org/v3-flatcontainer/microsoft.netframework.referenceassemblies.net472/1.0.3/microsoft.netframework.referenceassemblies.net472.1.0.3.nupkg”下载包“Microsoft.NETFramework.ReferenceAssemblies.net472.1.0.3”。
+  Received an unexpected EOF or 0 bytes from the transport stream.
+  已还原 C:\Users\kglpl\Desktop\BiliRecorder\experiments\0b-v2.20.0\BililiveRecorder.Flv\BililiveRecorder.Flv.csproj (用时 8.51 min)。
+  已还原 C:\Users\kglpl\Desktop\BiliRecorder\experiments\0b-v2.20.0\BililiveRecorder.ToolBox\BililiveRecorder.ToolBox.csproj (用时 8.51 min)。
+  已还原 C:\Users\kglpl\Desktop\BiliRecorder\experiments\0b-v2.20.0\BililiveRecorder.Web\BililiveRecorder.Web.csproj (用时 8.52 min)。
+  已还原 C:\Users\kglpl\Desktop\BiliRecorder\experiments\0b-v2.20.0\BililiveRecorder.Core\BililiveRecorder.Core.csproj (用时 8.53 min)。
+  未能从“https://api.nuget.org/v3-flatcontainer/microsoft.aspnetcore.app.runtime.osx-arm64/8.0.0/microsoft.aspnetcore.app.runtime.osx-arm64.8.0.0.nupkg”下载包“Microsoft.AspNetCore.App.Runtime.osx-arm64.8.0.0”。
+  Received an unexpected EOF or 0 bytes from the transport stream.
+  未能从“https://api.nuget.org/v3-flatcontainer/microsoft.aspnetcore.app.runtime.win-x64/8.0.0/microsoft.aspnetcore.app.runtime.win-x64.8.0.0.nupkg”下载包“Microsoft.AspNetCore.App.Runtime.win-x64.8.0.0”。
+  Received an unexpected EOF or 0 bytes from the transport stream.
+  未能从“https://api.nuget.org/v3-flatcontainer/microsoft.netcore.app.host.linux-x64/8.0.0/microsoft.netcore.app.host.linux-x64.8.0.0.nupkg”下载包“Microsoft.NETCore.App.Host.linux-x64.8.0.0”。
+  Received an unexpected EOF or 0 bytes from the transport stream.
+  未能从“https://api.nuget.org/v3-flatcontainer/microsoft.netcore.app.host.linux-musl-x64/8.0.0/microsoft.netcore.app.host.linux-musl-x64.8.0.0.nupkg”下载包“Microsoft.NETCore.App.Host.linux-musl-x64.8.0.0”。
+  Received an unexpected EOF or 0 bytes from the transport stream.
+  未能从“https://api.nuget.org/v3-flatcontainer/microsoft.netcore.app.host.linux-musl-x64/8.0.0/microsoft.netcore.app.host.linux-musl-x64.8.0.0.nupkg”下载包“Microsoft.NETCore.App.Host.linux-musl-x64.8.0.0”。
+  An error occurred while sending the request.
+    Unable to write data to the transport connection: 你的主机中的软件中止了一个已建立的连接。.
+    你的主机中的软件中止了一个已建立的连接。
+  未能从“https://api.nuget.org/v3-flatcontainer/microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.0/microsoft.aspnetcore.app.runtime.linux-musl-x64.8.0.0.nupkg”下载包“Microsoft.AspNetCore.App.Runtime.linux-musl-x64.8.0.0”。
+  Received an unexpected EOF or 0 bytes from the transport stream.
+  未能从“https://api.nuget.org/v3-flatcontainer/microsoft.netcore.app.host.linux-arm64/8.0.0/microsoft.netcore.app.host.linux-arm64.8.0.0.nupkg”下载包“Microsoft.NETCore.App.Host.linux-arm64.8.0.0”。
+  Received an unexpected EOF or 0 bytes from the transport stream.
+  未能从“https://api.nuget.org/v3-flatcontainer/microsoft.windowsdesktop.app.runtime.win-x64/8.0.0/microsoft.windowsdesktop.app.runtime.win-x64.8.0.0.nupkg”下载包“Microsoft.WindowsDesktop.App.Runtime.win-x64.8.0.0”。
+  Received an unexpected EOF or 0 bytes from the transport stream.
+  未能从“https://api.nuget.org/v3-flatcontainer/microsoft.netcore.app.host.linux-arm64/8.0.0/microsoft.netcore.app.host.linux-arm64.8.0.0.nupkg”下载包“Microsoft.NETCore.App.Host.linux-arm64.8.0.0”。
+  An error occurred while sending the request.
+    Unable to write data to the transport connection: 你的主机中的软件中止了一个已建立的连接。.
+    你的主机中的软件中止了一个已建立的连接。
+  未能从“https://api.nuget.org/v3-flatcontainer/microsoft.aspnetcore.app.runtime.linux-arm/8.0.0/microsoft.aspnetcore.app.runtime.linux-arm.8.0.0.nupkg”下载包“Microsoft.AspNetCore.App.Runtime.linux-arm.8.0.0”。
+  Received an unexpected EOF or 0 bytes from the transport stream.
+  未能从“https://api.nuget.org/v3-flatcontainer/microsoft.aspnetcore.app.runtime.osx-x64/8.0.0/microsoft.aspnetcore.app.runtime.osx-x64.8.0.0.nupkg”下载包“Microsoft.AspNetCore.App.Runtime.osx-x64.8.0.0”。
+  Received an unexpected EOF or 0 bytes from the transport stream.
+  未能从“https://api.nuget.org/v3-flatcontainer/microsoft.aspnetcore.app.runtime.linux-x64/8.0.0/microsoft.aspnetcore.app.runtime.linux-x64.8.0.0.nupkg”下载包“Microsoft.AspNetCore.App.Runtime.linux-x64.8.0.0”。
+  Received an unexpected EOF or 0 bytes from the transport stream.
+  未能从“https://api.nuget.org/v3-flatcontainer/microsoft.aspnetcore.app.runtime.linux-arm64/8.0.0/microsoft.aspnetcore.app.runtime.linux-arm64.8.0.0.nupkg”下载包“Microsoft.AspNetCore.App.Runtime.linux-arm64.8.0.0”。
+  Received an unexpected EOF or 0 bytes from the transport stream.
+  未能从“https://api.nuget.org/v3-flatcontainer/microsoft.aspnetcore.app.runtime.win-x64/8.0.0/microsoft.aspnetcore.app.runtime.win-x64.8.0.0.nupkg”下载包“Microsoft.AspNetCore.App.Runtime.win-x64.8.0.0”。
+  Received an unexpected EOF or 0 bytes from the transport stream.
+  未能从“https://api.nuget.org/v3-flatcontainer/microsoft.netcore.app.host.linux-x64/8.0.0/microsoft.netcore.app.host.linux-x64.8.0.0.nupkg”下载包“Microsoft.NETCore.App.Host.linux-x64.8.0.0”。
+  Received an unexpected EOF or 0 bytes from the transport stream.
+  未能从“https://api.nuget.org/v3-flatcontainer/microsoft.aspnetcore.app.runtime.osx-arm64/8.0.0/microsoft.aspnetcore.app.runtime.osx-arm64.8.0.0.nupkg”下载包“Microsoft.AspNetCore.App.Runtime.osx-arm64.8.0.0”。
+  Received an unexpected EOF or 0 bytes from the transport stream.
+  未能从“https://api.nuget.org/v3-flatcontainer/microsoft.netcore.app.host.linux-arm64/8.0.0/microsoft.netcore.app.host.linux-arm64.8.0.0.nupkg”下载包“Microsoft.NETCore.App.Host.linux-arm64.8.0.0”。
+  Received an unexpected EOF or 0 bytes from the transport stream.
+  未能从“https://api.nuget.org/v3-flatcontainer/microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.0/microsoft.aspnetcore.app.runtime.linux-musl-x64.8.0.0.nupkg”下载包“Microsoft.AspNetCore.App.Runtime.linux-musl-x64.8.0.0”。
+  Received an unexpected EOF or 0 bytes from the transport stream.
+  未能从“https://api.nuget.org/v3-flatcontainer/microsoft.windowsdesktop.app.runtime.win-x64/8.0.0/microsoft.windowsdesktop.app.runtime.win-x64.8.0.0.nupkg”下载包“Microsoft.WindowsDesktop.App.Runtime.win-x64.8.0.0”。
+  Received an unexpected EOF or 0 bytes from the transport stream.
+  未能从“https://api.nuget.org/v3-flatcontainer/microsoft.netcore.app.runtime.win-x64/8.0.0/microsoft.netcore.app.runtime.win-x64.8.0.0.nupkg”下载包“Microsoft.NETCore.App.Runtime.win-x64.8.0.0”。
+  Received an unexpected EOF or 0 bytes from the transport stream.
+  未能从“https://api.nuget.org/v3-flatcontainer/microsoft.aspnetcore.app.runtime.osx-x64/8.0.0/microsoft.aspnetcore.app.runtime.osx-x64.8.0.0.nupkg”下载包“Microsoft.AspNetCore.App.Runtime.osx-x64.8.0.0”。
+  Received an unexpected EOF or 0 bytes from the transport stream.
+  未能从“https://api.nuget.org/v3-flatcontainer/microsoft.netcore.app.runtime.win-x64/8.0.0/microsoft.netcore.app.runtime.win-x64.8.0.0.nupkg”下载包“Microsoft.NETCore.App.Runtime.win-x64.8.0.0”。
+  An error occurred while sending the request.
+    Unable to write data to the transport connection: 你的主机中的软件中止了一个已建立的连接。.
+    你的主机中的软件中止了一个已建立的连接。
+  未能从“https://api.nuget.org/v3-flatcontainer/microsoft.netcore.app.runtime.linux-x64/8.0.0/microsoft.netcore.app.runtime.linux-x64.8.0.0.nupkg”下载包“Microsoft.NETCore.App.Runtime.linux-x64.8.0.0”。
+  Received an unexpected EOF or 0 bytes from the transport stream.
+  未能从“https://api.nuget.org/v3-flatcontainer/microsoft.netcore.app.runtime.linux-arm/8.0.0/microsoft.netcore.app.runtime.linux-arm.8.0.0.nupkg”下载包“Microsoft.NETCore.App.Runtime.linux-arm.8.0.0”。
+  Received an unexpected EOF or 0 bytes from the transport stream.
+  未能从“https://api.nuget.org/v3-flatcontainer/microsoft.aspnetcore.app.runtime.win-x64/8.0.0/microsoft.aspnetcore.app.runtime.win-x64.8.0.0.nupkg”下载包“Microsoft.AspNetCore.App.Runtime.win-x64.8.0.0”。
+  Received an unexpected EOF or 0 bytes from the transport stream.
+  未能从“https://api.nuget.org/v3-flatcontainer/microsoft.aspnetcore.app.runtime.linux-arm/8.0.0/microsoft.aspnetcore.app.runtime.linux-arm.8.0.0.nupkg”下载包“Microsoft.AspNetCore.App.Runtime.linux-arm.8.0.0”。
+  Received an unexpected EOF or 0 bytes from the transport stream.
+  未能从“https://api.nuget.org/v3-flatcontainer/microsoft.netcore.app.host.linux-x64/8.0.0/microsoft.netcore.app.host.linux-x64.8.0.0.nupkg”下载包“Microsoft.NETCore.App.Host.linux-x64.8.0.0”。
+  Received an unexpected EOF or 0 bytes from the transport stream.
+  未能从“https://api.nuget.org/v3-flatcontainer/microsoft.netcore.app.runtime.osx-x64/8.0.0/microsoft.netcore.app.runtime.osx-x64.8.0.0.nupkg”下载包“Microsoft.NETCore.App.Runtime.osx-x64.8.0.0”。
+  Received an unexpected EOF or 0 bytes from the transport stream.
+  未能从“https://api.nuget.org/v3-flatcontainer/microsoft.aspnetcore.app.runtime.linux-arm64/8.0.0/microsoft.aspnetcore.app.runtime.linux-arm64.8.0.0.nupkg”下载包“Microsoft.AspNetCore.App.Runtime.linux-arm64.8.0.0”。
+  Received an unexpected EOF or 0 bytes from the transport stream.
+  未能从“https://api.nuget.org/v3-flatcontainer/microsoft.aspnetcore.app.runtime.linux-x64/8.0.0/microsoft.aspnetcore.app.runtime.linux-x64.8.0.0.nupkg”下载包“Microsoft.AspNetCore.App.Runtime.linux-x64.8.0.0”。
+  Received an unexpected EOF or 0 bytes from the transport stream.
+  未能从“https://api.nuget.org/v3-flatcontainer/microsoft.netcore.app.runtime.osx-arm64/8.0.0/microsoft.netcore.app.runtime.osx-arm64.8.0.0.nupkg”下载包“Microsoft.NETCore.App.Runtime.osx-arm64.8.0.0”。
+  Received an unexpected EOF or 0 bytes from the transport stream.
+  未能从“https://api.nuget.org/v3-flatcontainer/microsoft.netcore.app.runtime.linux-musl-x64/8.0.0/microsoft.netcore.app.runtime.linux-musl-x64.8.0.0.nupkg”下载包“Microsoft.NETCore.App.Runtime.linux-musl-x64.8.0.0”。
+  Received an unexpected EOF or 0 bytes from the transport stream.
+  未能从“https://api.nuget.org/v3-flatcontainer/microsoft.windowsdesktop.app.runtime.win-x64/8.0.0/microsoft.windowsdesktop.app.runtime.win-x64.8.0.0.nupkg”下载包“Microsoft.WindowsDesktop.App.Runtime.win-x64.8.0.0”。
+  Received an unexpected EOF or 0 bytes from the transport stream.
+  未能从“https://api.nuget.org/v3-flatcontainer/microsoft.aspnetcore.app.runtime.osx-x64/8.0.0/microsoft.aspnetcore.app.runtime.osx-x64.8.0.0.nupkg”下载包“Microsoft.AspNetCore.App.Runtime.osx-x64.8.0.0”。
+  Received an unexpected EOF or 0 bytes from the transport stream.
+  未能从“https://api.nuget.org/v3-flatcontainer/microsoft.aspnetcore.app.runtime.osx-arm64/8.0.0/microsoft.aspnetcore.app.runtime.osx-arm64.8.0.0.nupkg”下载包“Microsoft.AspNetCore.App.Runtime.osx-arm64.8.0.0”。
+  Received an unexpected EOF or 0 bytes from the transport stream.
+  未能从“https://api.nuget.org/v3-flatcontainer/microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.0/microsoft.aspnetcore.app.runtime.linux-musl-x64.8.0.0.nupkg”下载包“Microsoft.AspNetCore.App.Runtime.linux-musl-x64.8.0.0”。
+  Received an unexpected EOF or 0 bytes from the transport stream.

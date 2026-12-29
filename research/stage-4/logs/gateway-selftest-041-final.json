@@ -1,0 +1,375 @@
+{
+  "task": "BiliRecorder stage 2 task 3 secure gateway selftest",
+  "startedAt": "2026-11-29T15:02:06.795Z",
+  "finishedAt": "2026-11-29T15:04:07.139Z",
+  "environment": {
+    "node": "v24.22.3",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "overall": "PASS",
+  "passed": 36,
+  "failed": 0,
+  "total": 36,
+  "limits": {
+    "bodyBytes": 1048576,
+    "concurrentRequests": 32,
+    "webSockets": 8,
+    "rate": "120/10000ms",
+    "mockBodyBytes": 256,
+    "mockConcurrentRequests": 1,
+    "mockRate": "3/60000ms"
+  },
+  "notes": [
+    "Mock tests verify gateway policy; official CLI tests use portable mode with no room IDs and no real account, Cookie, or live-service calls.",
+    "ACL verification reads back the Windows DACL and requires protected inheritance plus exactly one current-user FullControl allow rule."
+  ],
+  "results": [
+    {
+      "name": "loopback random port and minimal session schema",
+      "status": "PASS",
+      "detail": {
+        "host": "127.0.0.1",
+        "randomPort": true,
+        "sessionFieldCount": 4,
+        "acl": "windows-acl"
+      }
+    },
+    {
+      "name": "session and lock Windows ACL verified independently",
+      "status": "PASS",
+      "detail": {
+        "platform": "windows-acl",
+        "currentUserOnly": true
+      }
+    },
+    {
+      "name": "control file ACL protects desktop credentials outside session schema",
+      "status": "PASS",
+      "detail": {
+        "version": 1,
+        "acl": "windows-acl",
+        "sessionSecretFree": true
+      }
+    },
+    {
+      "name": "credential API stores DPAPI ciphertext and never returns the cookie",
+      "status": "PASS",
+      "detail": {
+        "dpapiCiphertext": true,
+        "acl": "windows-acl",
+        "cookieReturned": false,
+        "cleared": true
+      }
+    },
+    {
+      "name": "unauthorized API and missing Origin rejected",
+      "status": "PASS",
+      "detail": {
+        "statuses": [
+          401,
+          401,
+          401
+        ]
+      }
+    },
+    {
+      "name": "same-origin Fetch Metadata accepts browser GET without Origin header",
+      "status": "PASS",
+      "detail": {
+        "sameOriginStatus": 200,
+        "crossSiteStatus": 401,
+        "missingMetadataStatus": 401
+      }
+    },
+    {
+      "name": "exact Origin and Host validation",
+      "status": "PASS",
+      "detail": {
+        "statuses": [
+          403,
+          403,
+          421
+        ]
+      }
+    },
+    {
+      "name": "one-time bootstrap is atomic and sets HttpOnly Strict WS cookie",
+      "status": "PASS",
+      "detail": {
+        "issued": true,
+        "concurrentStatuses": [
+          200,
+          403
+        ],
+        "cookie": "HttpOnly; SameSite=Strict"
+      }
+    },
+    {
+      "name": "authenticated renewal extends WS cookie without reusing bootstrap",
+      "status": "PASS",
+      "detail": {
+        "renewed": true,
+        "bootstrapReused": false
+      }
+    },
+    {
+      "name": "precise preflight without wildcard CORS",
+      "status": "PASS",
+      "detail": {
+        "evilStatus": 403,
+        "goodStatus": 204
+      }
+    },
+    {
+      "name": "CSRF required for state-changing requests",
+      "status": "PASS",
+      "detail": {
+        "statuses": [
+          403,
+          403,
+          200
+        ],
+        "credentialsStrippedUpstream": true
+      }
+    },
+    {
+      "name": "custom UI snapshot adapter maps official-shaped mock API without fabricating files",
+      "status": "PASS",
+      "detail": {
+        "rooms": 0,
+        "historyExplicitlyEmpty": true,
+        "logsRedacted": true
+      }
+    },
+    {
+      "name": "custom UI room create and recording commands reach backend",
+      "status": "PASS",
+      "detail": {
+        "created": true,
+        "recordingStarted": true,
+        "unsupportedMonitorToggleRejected": true,
+        "fileIndexed": true
+      }
+    },
+    {
+      "name": "custom UI settings persist locally and file operations stay confined",
+      "status": "PASS",
+      "detail": {
+        "settingsPersisted": true,
+        "unknownFileStatus": 404,
+        "outsideDirectoryStatus": 403
+      }
+    },
+    {
+      "name": "REST and GraphQL JSON recursively redacted",
+      "status": "PASS",
+      "detail": {
+        "restStatus": 200,
+        "graphqlStatus": 200,
+        "recursivelyRedacted": true
+      }
+    },
+    {
+      "name": "invalid JSON and compressed upstream responses fail closed",
+      "status": "PASS",
+      "detail": {
+        "invalidJsonStatus": 502,
+        "compressedStatus": 502
+      }
+    },
+    {
+      "name": "security headers and CSP nonce on static HTML",
+      "status": "PASS",
+      "detail": {
+        "csp": true,
+        "nonceBound": true,
+        "htmlContainsCredentials": false
+      }
+    },
+    {
+      "name": "file APIs disabled before proxying",
+      "status": "PASS",
+      "detail": {
+        "statuses": [
+          404,
+          404,
+          404,
+          404,
+          404,
+          404
+        ]
+      }
+    },
+    {
+      "name": "encoded and literal static traversal rejected",
+      "status": "PASS",
+      "detail": {
+        "statuses": [
+          404,
+          404,
+          404,
+          404,
+          404,
+          404
+        ]
+      }
+    },
+    {
+      "name": "static junction and symlink escape rejected",
+      "status": "PASS",
+      "detail": {
+        "junctionStatus": 403,
+        "symlinkStatus": "not-created"
+      }
+    },
+    {
+      "name": "WebSocket rejects missing cookie, evil Origin and wrong protocol",
+      "status": "PASS",
+      "detail": {
+        "rejected": 3
+      }
+    },
+    {
+      "name": "WebSocket cookie handshake, protocol and frame redaction",
+      "status": "PASS",
+      "detail": {
+        "handshake": 101,
+        "protocol": "graphql-transport-ws",
+        "ack": true,
+        "frameRedacted": true
+      }
+    },
+    {
+      "name": "WebSocket outbound business fields are not corrupted by response redaction",
+      "status": "PASS",
+      "detail": {
+        "outboundPreserved": true,
+        "responseRedacted": true
+      }
+    },
+    {
+      "name": "request body limit returns 413",
+      "status": "PASS",
+      "detail": {
+        "status": 413,
+        "limitBytes": 256,
+        "invalidJsonStatus": 400
+      }
+    },
+    {
+      "name": "duplicate live instance rejected without disturbing original",
+      "status": "PASS",
+      "detail": {
+        "duplicateRejected": true,
+        "originalHealthy": true
+      }
+    },
+    {
+      "name": "graceful close removes owned session and lock",
+      "status": "PASS",
+      "detail": {
+        "sessionRemoved": true,
+        "controlRemoved": true,
+        "lockRemoved": true
+      }
+    },
+    {
+      "name": "concurrency cap returns 503",
+      "status": "PASS",
+      "detail": {
+        "statuses": [
+          200,
+          503
+        ]
+      }
+    },
+    {
+      "name": "simple rate limit returns 429 with Retry-After",
+      "status": "PASS",
+      "detail": {
+        "status": 429,
+        "retryAfter": "60"
+      }
+    },
+    {
+      "name": "stale PID lock and session recovered",
+      "status": "PASS",
+      "detail": {
+        "recovered": true,
+        "healthStatus": 200
+      }
+    },
+    {
+      "name": "official CLI duplicate startup rejected",
+      "status": "PASS",
+      "detail": {
+        "duplicateExitCode": 1,
+        "readyOriginRecorded": true
+      }
+    },
+    {
+      "name": "official CLI GraphQL HTTP and WebSocket handshake",
+      "status": "PASS",
+      "detail": {
+        "graphqlStatus": 200,
+        "wsProtocol": "graphql-ws",
+        "ctrlBreak": true,
+        "backendExitCode": 0,
+        "sessionRemoved": true
+      }
+    },
+    {
+      "name": "official CLI custom UI snapshot adapter returns real empty-room state",
+      "status": "PASS",
+      "detail": {
+        "realBackend": true,
+        "rooms": 0,
+        "appVersion": "0.4.1",
+        "coreVersion": "2.20.1",
+        "controlFilePresent": true
+      }
+    },
+    {
+      "name": "official CLI consumes DPAPI cookie without persisting or logging it",
+      "status": "PASS",
+      "detail": {
+        "restartLoadedCredential": true,
+        "portableConfigSaveDisabled": true,
+        "cookiePersisted": false,
+        "credentialCleared": true
+      }
+    },
+    {
+      "name": "gateway crash triggers backend cleanup and stale restart",
+      "status": "PASS",
+      "detail": {
+        "gatewayExitCode": 99,
+        "backendCleaned": true,
+        "hostCleaned": true,
+        "gatewayExitDetected": true,
+        "childExitRecorded": true,
+        "staleRestart": true
+      }
+    },
+    {
+      "name": "BackendHost crash restarts Core without closing the gateway",
+      "status": "PASS",
+      "detail": {
+        "hostKilled": true,
+        "backendKilledByJobObject": true,
+        "gatewaySurvived": true,
+        "backendRestarted": true,
+        "sessionPidUpdated": true
+      }
+    },
+    {
+      "name": "logs and sessions contain no in-memory credentials",
+      "status": "PASS",
+      "detail": {
+        "scannedFiles": 42,
+        "secretsChecked": 37
+      }
+    }
+  ]
+}

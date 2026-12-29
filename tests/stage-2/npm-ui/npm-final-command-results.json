@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-11-28T15:13:54.966Z",
+  "status": "PASS",
+  "webuiRoot": "C:/Users/kglpl/Desktop/BiliRecorder/project/BililiveRecorder-npm-worktree/webui/source",
+  "baseline": {
+    "worktreeBranch": "stage-2/npm-upgrade",
+    "worktreeHead": "a27640a33bcc35e09c76111c14e1d3627805e483",
+    "webuiBranch": "stage-2/npm-upgrade",
+    "webuiParent": "08fd0be31c7d4a496f9202199ff3b4a9e05e8d56"
+  },
+  "commit": {
+    "sha": "4617d5b1a36467912ffda74a1522a60c0cead418",
+    "parent": "08fd0be31c7d4a496f9202199ff3b4a9e05e8d56",
+    "author": "BiliRecorder Agent <agent@local.invalid>",
+    "committer": "BiliRecorder Agent <agent@local.invalid>",
+    "subject": "fix: upgrade WebUI dependencies and resolve lint failures",
+    "metadataLog": "C:/Users/kglpl/Desktop/BiliRecorder/research/stage-2/logs/npm-final-commit.txt",
+    "rollback": "From the WebUI submodule, run git revert 4617d5b1a36467912ffda74a1522a60c0cead418 to create a rollback commit. For read-only inspection of the exact baseline, use git switch --detach 08fd0be31c7d4a496f9202199ff3b4a9e05e8d56. The root gitlink remains uncommitted for the main agent."
+  },
+  "environment": {
+    "node": "v24.22.3",
+    "npm": "11.19.1",
+    "chrome": "Google Chrome 158.0.8127.37",
+    "vite": "8.4.0",
+    "vue": "3.5.46",
+    "typescript": "6.0.3",
+    "eslint": "10.16.0",
+    "vue-tsc": "3.3.11",
+    "packageLockSha256": "9f9a32e333a6026bd0c0f2db627c225ccd039238ad81b8a2c32cc87fae54798a",
+    "environmentJson": "C:/Users/kglpl/Desktop/BiliRecorder/tests/stage-2/npm-ui/npm-final-environment.json",
+    "dependencyTreeJson": "C:/Users/kglpl/Desktop/BiliRecorder/tests/stage-2/npm-ui/npm-final-dependencies.json"
+  },
+  "finalCommands": [
+    {
+      "command": "npm run lint -- --no-color",
+      "exitCode": 0,
+      "rawOutput": "C:/Users/kglpl/Desktop/BiliRecorder/research/stage-2/logs/npm-final-lint-after.log"
+    },
+    {
+      "command": "./node_modules/.bin/vue-tsc --noEmit",
+      "exitCode": 0,
+      "rawOutput": "C:/Users/kglpl/Desktop/BiliRecorder/research/stage-2/logs/npm-final-vue-tsc.log"
+    },
+    {
+      "command": "npm run build -- --outDir C:/Users/kglpl/Desktop/BiliRecorder/tests/stage-2/npm-ui/dist-regular --emptyOutDir",
+      "exitCode": 0,
+      "rawOutput": "C:/Users/kglpl/Desktop/BiliRecorder/research/stage-2/logs/npm-final-build.log"
+    },
+    {
+      "command": "BASE_URL=./ VITE_EMBEDDED_BUILD=true npm run build -- --outDir C:/Users/kglpl/Desktop/BiliRecorder/tests/stage-2/npm-ui/dist-embedded --emptyOutDir",
+      "exitCode": 0,
+      "rawOutput": "C:/Users/kglpl/Desktop/BiliRecorder/research/stage-2/logs/npm-final-build-embedded.log"
+    },
+    {
+      "command": "npm audit --json",
+      "exitCode": 0,
+      "rawOutput": "C:/Users/kglpl/Desktop/BiliRecorder/research/stage-2/logs/npm-final-audit.json",
+      "stderr": "C:/Users/kglpl/Desktop/BiliRecorder/research/stage-2/logs/npm-final-audit-stderr.log",
+      "exitCodeFile": "C:/Users/kglpl/Desktop/BiliRecorder/research/stage-2/logs/npm-final-audit-exit-code.txt",
+      "vulnerabilities": { "info": 0, "low": 0, "moderate": 0, "high": 0, "critical": 0, "total": 0 }
+    },
+    {
+      "command": "npm install --package-lock-only --ignore-scripts --dry-run --offline",
+      "exitCode": 0,
+      "rawOutput": "C:/Users/kglpl/Desktop/BiliRecorder/research/stage-2/logs/npm-final-lock-consistency.log",
+      "packageLockSha256After": "9f9a32e333a6026bd0c0f2db627c225ccd039238ad81b8a2c32cc87fae54798a"
+    },
+    {
+      "command": "npm ls --depth=0 --json",
+      "exitCode": 0,
+      "rawOutput": "C:/Users/kglpl/Desktop/BiliRecorder/tests/stage-2/npm-ui/npm-final-dependencies.json",
+      "exitCodeFile": "C:/Users/kglpl/Desktop/BiliRecorder/tests/stage-2/npm-ui/npm-final-dependencies-exit-code.txt"
+    },
+    {
+      "command": "node tests/stage-2/npm-ui/npm-final-ui-regression.mjs",
+      "exitCode": 0,
+      "rawOutput": "C:/Users/kglpl/Desktop/BiliRecorder/research/stage-2/logs/npm-final-ui-regression.log",
+      "resultJson": "C:/Users/kglpl/Desktop/BiliRecorder/tests/stage-2/npm-ui/npm-final-ui-regression.json",
+      "startedAt": "2026-11-28T15:12:50.864Z",
+      "finishedAt": "2026-11-28T15:13:04.185Z"
+    },
+    {
+      "command": "git -c user.name=BiliRecorder Agent -c user.email=agent@local.invalid commit",
+      "exitCode": 0,
+      "verificationOutput": "C:/Users/kglpl/Desktop/BiliRecorder/research/stage-2/logs/npm-final-commit.txt"
+    }
+  ],
+  "retainedFailures": [
+    {
+      "stage": "original upgraded lint",
+      "exitCode": 1,
+      "result": "26 errors and 2 warnings",
+      "rawOutput": "C:/Users/kglpl/Desktop/BiliRecorder/research/stage-2/logs/npm-final-lint-original.log"
+    },
+    {
+      "stage": "first independent typecheck after adding explicit defineOptions imports",
+      "exitCode": 2,
+      "result": "TS2440 compiler-macro import conflicts; fixed by using the compiler macro without importing it",
+      "rawOutput": "C:/Users/kglpl/Desktop/BiliRecorder/research/stage-2/logs/npm-final-vue-tsc-initial.log"
+    },
+    {
+      "stage": "browser harness syntax check",
+      "exitCode": 1,
+      "result": "Duplicate harness variable; no browser test ran",
+      "rawOutput": "C:/Users/kglpl/Desktop/BiliRecorder/research/stage-2/logs/npm-final-ui-regression-initial.log"
+    },
+    {
+      "stage": "browser harness attempt 1",
+      "exitCode": 1,
+      "result": "Readiness timeout without diagnostics",
+      "rawOutput": "C:/Users/kglpl/Desktop/BiliRecorder/research/stage-2/logs/npm-final-ui-regression-attempt-1.log",
+      "resultJson": "C:/Users/kglpl/Desktop/BiliRecorder/tests/stage-2/npm-ui/npm-final-ui-regression-attempt-1.json"
+    },
+    {
+      "stage": "browser harness attempt 2",
+      "exitCode": 1,
+      "result": "Static server returned EISDIR because the harness did not await stat(); fixed in the harness",
+      "rawOutput": "C:/Users/kglpl/Desktop/BiliRecorder/research/stage-2/logs/npm-final-ui-regression-attempt-2.log",
+      "resultJson": "C:/Users/kglpl/Desktop/BiliRecorder/tests/stage-2/npm-ui/npm-final-ui-regression-attempt-2.json",
+      "screenshot": "C:/Users/kglpl/Desktop/BiliRecorder/tests/stage-2/npm-ui/npm-final-ui-failure.png"
+    },
+    {
+      "stage": "browser harness attempt 3",
+      "exitCode": 0,
+      "result": "Invalidated by review: About used a nonexistent nested route and body-wide text matching; corrected to /about with main-content matching before the final run",
+      "rawOutput": "C:/Users/kglpl/Desktop/BiliRecorder/research/stage-2/logs/npm-final-ui-regression-attempt-3.log",
+      "resultJson": "C:/Users/kglpl/Desktop/BiliRecorder/tests/stage-2/npm-ui/npm-final-ui-regression-attempt-3.json"
+    }
+  ],
+  "modifiedFiles": [
+    "eslint.config.mjs",
+    "package.json",
+    "package-lock.json",
+    "src/components/LogLine.tsx",
+    "src/components/NetworkInterfaceInput.vue",
+    "src/components/RoomCard.vue",
+    "src/components/ServerOption.vue",
+    "src/components/SideMenu.vue",
+    "src/components/TopBar.vue",
+    "src/env.d.ts",
+    "src/router.ts",
+    "src/utils/RecorderController.ts",
+    "src/utils/version.ts",
+    "src/views/About.vue",
+    "src/views/Blank.vue",
+    "src/views/Home.vue",
+    "src/views/recorder/Dashboard.vue",
+    "src/views/recorder/FileBrowser.vue",
+    "src/views/recorder/RoomList.vue",
+    "src/views/toolbox/FindSameRoom.vue"
+  ],
+  "lintFixReasons": [
+    { "issues": 8, "reason": "Removed unused JSX/onMounted imports, unused catch bindings, and an unused change-event parameter without changing behavior." },
+    { "issues": 5, "reason": "Replaced assignment expressions used as statements with explicit if branches in Basic-auth and router logic." },
+    { "issues": 4, "reason": "Added multi-word component names through defineOptions while preserving filenames and routes." },
+    { "issues": 1, "reason": "Scoped the RoomCard switch-case lexical declaration with braces." },
+    { "issues": 1, "reason": "Removed an unnecessary SideMenu ts-ignore after confirming the assignment typechecks." },
+    { "issues": 1, "reason": "Narrowed the theme callback from Function to () => void." },
+    { "issues": 5, "reason": "Removed stale env.d.ts lint disables, the removed ban-types rule reference, and empty-object generics by using DefineComponent defaults." },
+    { "issues": 1, "reason": "Removed unreachable code after return in FileBrowser." },
+    { "issues": 1, "reason": "Documented the intentional empty catch for invalid stored room ordering." },
+    { "issues": 1, "reason": "Removed the unnecessary question-mark escape inside a regex character class." }
+  ],
+  "browserRegression": {
+    "status": "PASS",
+    "regular": { "pageStates": 8, "paths": ["/", "/recorder/{id}", "/recorder/{id}/rooms", "/recorder/{id}/files", "/recorder/{id}/settings", "/recorder/{id}/logs", "/toolbox", "/about"], "addServerFlow": true, "aboutViaMainNav": true },
+    "embedded": { "pageStates": 10, "paths": ["/recorder/local", "/recorder/local/rooms", "/recorder/local/files", "/recorder/local/settings", "/recorder/local/logs", "/about", "/recorder/local/rooms via main navigation", "390px dashboard", "390px rooms", "390px settings"], "roomsViaMainNav": true },
+    "consoleErrors": 0,
+    "uncaughtExceptions": 0,
+    "failedNetworkRequests": 0,
+    "failedHttpResponses": 0,
+    "horizontalOverflowPages": 0,
+    "syntheticApiRequests": 26,
+    "screenshots": "C:/Users/kglpl/Desktop/BiliRecorder/tests/stage-2/npm-ui/npm-final-ui-*.png"
+  },
+  "limitations": [
+    "Browser API and GitHub release responses were synthetic and intercepted locally; no real account, cookie, Bilibili live room, or external service was used.",
+    "The official router has no standalone History route; file browsing and logs were tested as the recorded-history surfaces.",
+    "The embedded build used BASE_URL=./ and VITE_EMBEDDED_BUILD=true, but upstream index.html still contains <base href=\"/\">. Browser service used a virtual-host root; file:// loading and the actual WebView2 host were not tested.",
+    "Both builds retain non-fatal Vite warnings about future native config loading and chunks larger than 500 kB.",
+    "No real recording, .NET Core/WPF integration, production release, or distribution validation was performed in this npm-only assignment.",
+    "The root worktree gitlink was deliberately left uncommitted for main-agent review."
+  ]
+}

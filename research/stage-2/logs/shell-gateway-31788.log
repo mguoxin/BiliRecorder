@@ -1,0 +1,7 @@
+2026-11-28T21:49:37.3964951+08:00 {"time":"2026-11-28T13:49:37.3874471+00:00","name":"mock-gateway-ready","gatewayPid":44492,"data":{"origin":"http://127.0.0.1:7943","backendPid":9808,"shutdownPipe":"birecorder-shell-test-44492-8fb3b82d11da432ea4cdbdbbf3f748b4","sessionPath":"C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-shell\\.runtime\\selftest-04\\gateway-session.json"}}
+2026-11-28T21:49:37.4572107+08:00 [mock-backend] {"name":"mock-backend-ready","backendPid":9808}
+2026-11-28T21:49:38.3967942+08:00 {"time":"2026-11-28T13:49:38.3939524+00:00","name":"http-request","gatewayPid":44492,"data":{"path":"/ui/"}}
+2026-11-28T21:49:38.4552218+08:00 {"time":"2026-11-28T13:49:38.4527319+00:00","name":"http-request","gatewayPid":44492,"data":{"path":"/favicon.ico"}}
+2026-11-28T21:49:39.0787934+08:00 {"time":"2026-11-28T13:49:39.0779009+00:00","name":"http-request","gatewayPid":44492,"data":{"path":"/health"}}
+2026-11-28T21:49:39.0987268+08:00 {"time":"2026-11-28T13:49:39.0973896+00:00","name":"http-request","gatewayPid":44492,"data":{"path":"/health"}}
+2026-11-28T21:49:39.9028885+08:00 {"time":"2026-11-28T13:49:39.9016819+00:00","name":"http-request","gatewayPid":44492,"data":{"path":"/ui/__shell_missing__"}}

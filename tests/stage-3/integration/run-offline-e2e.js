@@ -221,7 +221,7 @@ async function stopProcess(entry, tree = false) {
 try {
   await fs.mkdir(runRoot, { recursive: true });
   await fs.mkdir(logDir, { recursive: true });
-  const ffmpeg = process.env.BIRECORDER_FFMPEG || path.join(repoRoot, 'project/birecorder-installer/.staging/BiliRecorder-0.3.5/runtime/ffmpeg/ffmpeg.exe');
+  const ffmpeg = process.env.BIRECORDER_FFMPEG || path.join(repoRoot, 'project/birecorder-installer/.staging/BiliRecorder-0.5.1-final-release/runtime/ffmpeg/ffmpeg.exe');
   const sourceFlv = path.join(runRoot, 'source.flv');
   runSync(ffmpeg, ['-hide_banner', '-loglevel', 'error', '-y', '-f', 'lavfi', '-i', 'testsrc2=size=320x180:rate=15', '-f', 'lavfi', '-i', 'sine=frequency=1000:sample_rate=44100', '-t', '180', '-c:v', 'libopenh264', '-b:v', '400k', '-pix_fmt', 'yuv420p', '-g', '30', '-c:a', 'aac', '-b:a', '64k', '-f', 'flv', sourceFlv]);
   mock = await startMockBilibili({ flvFile: sourceFlv, roomId });

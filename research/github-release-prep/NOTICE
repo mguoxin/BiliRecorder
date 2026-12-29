@@ -1,0 +1,57 @@
+BiliRecorder third-party notices
+================================
+
+Product: BiliRecorder
+License: GPL-3.0
+Status: Draft for public release preparation; unresolved items must be completed before binary distribution.
+
+Upstream project
+----------------
+BililiveRecorder
+https://github.com/BililiveRecorder/BililiveRecorder
+Baseline tag: v2.20.0
+Baseline commit: a27640a33bcc35e09c76111c14e1d3627805e483
+Copyright: Copyright © 2018-2026 Genteure
+License: GNU General Public License version 3 (GPL-3.0)
+
+BiliRecorder modifications
+---------------------------
+BiliRecorder is a modified distribution and is not an official BililiveRecorder release.
+
+Known upstream modifications in the 0.4.2 candidate:
+- Keep runtime cookies out of configuration and logs.
+- Add disk-full write failure cleanup coverage.
+
+BiliRecorder-added components include the desktop shell, gateway, media tools,
+custom UI, installer scripts, tests, and documentation. These components are
+distributed under GPL-3.0 as part of the combined distribution unless a specific
+file states otherwise.
+
+Bundled third-party components
+------------------------------
+- .NET runtime and .NET third-party notices: included in the candidate package.
+- Node.js v24.22.3: full license text must be included before public distribution.
+- FFmpeg n9.0.2-61-gd59078794d-20261121: build-specific license text and any
+  required source/relinking information must be included before public distribution.
+- Microsoft Edge WebView2 Runtime/SDK: applicable Microsoft license and notice
+  texts must be included before public distribution.
+- NuGet packages: a complete per-package license inventory must be generated.
+- npm packages: a complete frontend dependency notice inventory must be generated.
+
+Corresponding Source
+--------------------
+Every binary release must provide machine-readable Corresponding Source under
+GPL-3.0, including the BiliRecorder source, the exact upstream source and patches,
+submodule contents at the pinned commits, build scripts, lock files, and scripts
+required to build, install, run, and modify the distributed version.
+
+The 0.4.2 candidate package does not yet contain a complete Corresponding Source
+bundle or a compliant written offer. Do not distribute that candidate publicly
+until this is resolved.
+
+No warranty
+-----------
+THIS SOFTWARE IS PROVIDED "AS IS" WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. SEE THE GPL-3.0 LICENSE
+FOR THE COMPLETE TERMS.

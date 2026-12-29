@@ -1,0 +1,88 @@
+/* BiliRecorder 03-A brand color tokens.
+   Logo identity: #FB7299 / #E84A74; neutral frame colors sampled from 03-A geometry.
+   Interactive action color is deepened for accessible white button text. */
+:root {
+  --brand-pink: #FB7299;
+  --brand-rose: #E84A74;
+  --brand-action: #D23A66;
+  --brand-pressed: #A82A4F;
+  --brand-ink: #262A33;
+  --brand-blue-gray: #C9CFDB;
+  --brand-track: #E1E6F0;
+  --brand-white: #FFFFFF;
+}
+
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #14161A;
+  --bg-alt: #101216;
+  --sidebar: #17191E;
+  --surface: #1E2128;
+  --surface-alt: #262A33;
+  --elevated: #2A2E38;
+  --input: #17191F;
+  --border: #303540;
+  --border-strong: #414857;
+  --text: #F2F4F8;
+  --text-secondary: #B6BDCA;
+  --text-muted: #8B94A6;
+  --accent: #D23A66;
+  --accent-hover: #E04A75;
+  --accent-pressed: #B82E55;
+  --accent-fg: #FF9DBB;
+  --accent-soft: #3A2230;
+  --selection: #432436;
+  --hover: #262A33;
+  --success: #46C17B;
+  --success-soft: #173326;
+  --warning: #E0A83A;
+  --warning-soft: #352A12;
+  --danger: #F06A63;
+  --danger-soft: #3A1D1C;
+  --info: #AAB7CF;
+  --info-soft: #263044;
+  --overlay: rgba(5, 7, 10, 0.62);
+  --chart-1: #FB7299;
+  --chart-2: #46C17B;
+  --chart-3: #E0A83A;
+  --chart-4: #AAB7CF;
+  --chart-5: #F06A63;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #F6F7FA;
+  --bg-alt: #EEF1F5;
+  --sidebar: #F1F3F7;
+  --surface: #FFFFFF;
+  --surface-alt: #F4F6F9;
+  --elevated: #FFFFFF;
+  --input: #FFFFFF;
+  --border: #E2E6EF;
+  --border-strong: #CDD3DF;
+  --text: #262A33;
+  --text-secondary: #555D6D;
+  --text-muted: #7A8294;
+  --accent: #D23A66;
+  --accent-hover: #C12F5C;
+  --accent-pressed: #A82A4F;
+  --accent-fg: #C9365E;
+  --accent-soft: #FCE7EF;
+  --selection: #FAD9E5;
+  --hover: #F0F2F6;
+  --success: #1F9D55;
+  --success-soft: #E4F5EC;
+  --warning: #B07412;
+  --warning-soft: #FBF0DA;
+  --danger: #D5433C;
+  --danger-soft: #FBEAE9;
+  --info: #5B6B86;
+  --info-soft: #EAF0F7;
+  --overlay: rgba(18, 24, 34, 0.36);
+  --chart-1: #E84A74;
+  --chart-2: #1F9D55;
+  --chart-3: #B07412;
+  --chart-4: #7C8DB5;
+  --chart-5: #D5433C;
+}

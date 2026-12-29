@@ -40,27 +40,59 @@ export function inspectFile(filePath) {
 
 export function atomicWriteJson(filePath, value) {
   const writingPath = `${filePath}.writing-${process.pid}-${crypto.randomBytes(4).toString('hex')}`;
-  const fd = fs.openSync(writingPath, 'wx', 0o600);
+  let renamed = false;
   try {
-    fs.writeFileSync(fd, `${JSON.stringify(value, null, 2)}\n`, 'utf8');
-    fs.fsyncSync(fd);
-  } finally {
-    fs.closeSync(fd);
-  }
-  // Windows may briefly deny replacement while another process scans the old manifest.
-  // Keep the previous valid JSON until an atomic rename succeeds; never truncate it in place.
-  let lastError;
-  for (let attempt = 0; attempt < 20; attempt += 1) {
+    const fd = fs.openSync(writingPath, 'wx', 0o600);
     try {
-      fs.renameSync(writingPath, filePath);
-      return;
-    } catch (error) {
-      lastError = error;
-      if (!['EPERM', 'EACCES', 'EBUSY'].includes(error.code) || attempt === 19) throw error;
-      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 25);
+      fs.writeFileSync(fd, `${JSON.stringify(value, null, 2)}\n`, 'utf8');
+      fs.fsyncSync(fd);
+    } finally {
+      fs.closeSync(fd);
+    }
+    // Windows may briefly deny replacement while another process scans the old manifest.
+    // Keep the previous valid JSON until an atomic rename succeeds; never truncate it in place.
+    let lastError;
+    for (let attempt = 0; attempt < 20; attempt += 1) {
+      try {
+        fs.renameSync(writingPath, filePath);
+        renamed = true;
+        return;
+      } catch (error) {
+        lastError = error;
+        if (!['EPERM', 'EACCES', 'EBUSY'].includes(error.code) || attempt === 19) throw error;
+        Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 25);
+      }
+    }
+    throw lastError;
+  } finally {
+    if (!renamed) {
+      try {
+        fs.unlinkSync(writingPath);
+      } catch (error) {
+        if (error.code !== 'ENOENT') {
+          // Preserve the original write/rename failure; the orphaned temp name is
+          // diagnosable via its .writing-<pid>-<random> suffix.
+        }
+      }
     }
   }
-  throw lastError;
+}
+
+// Readers of atomically replaced JSON files can transiently observe ENOENT/EPERM/EACCES/EBUSY
+// on Windows while rename replaces the destination directory entry. Retry only those
+// filesystem-visibility errors; JSON syntax errors and other failures surface immediately.
+export function readJsonWithRetry(filePath, { attempts = 12, delayMs = 10 } = {}) {
+  for (let attempt = 0; attempt < attempts; attempt += 1) {
+    try {
+      return JSON.parse(fs.readFileSync(filePath, 'utf8'));
+    } catch (error) {
+      if (!['ENOENT', 'EPERM', 'EACCES', 'EBUSY'].includes(error.code) || attempt === attempts - 1) {
+        throw error;
+      }
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, delayMs);
+    }
+  }
+  throw new Error(`unreachable read retry state for ${filePath}`);
 }
 
 function boundedText(current, chunk, limit, state) {

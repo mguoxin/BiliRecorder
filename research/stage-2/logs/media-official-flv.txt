@@ -1,0 +1,9 @@
+{
+  "status": "succeeded",
+  "exitCode": 0,
+  "manifestPath": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-media\\runtime\\official-flv\\remux-2026-11-28T13-51-32-553Z-29708-607f9a0a1108.manifest.json",
+  "operationId": "remux-2026-11-28T13-51-32-553Z-29708-607f9a0a1108",
+  "outputPath": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-media\\runtime\\official-flv\\sample-remux.mp4",
+  "outputHash": "6f51c5a4ad0747eab22dfbabe463200140d094c0a1ba871dc4f139cdf1ad5e3a",
+  "error": null
+}

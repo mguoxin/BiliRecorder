@@ -1,0 +1,5 @@
+src/views/About.vue(65,10): error TS2440: Import declaration conflicts with local declaration of 'defineOptions'.
+src/views/Home.vue(79,10): error TS2440: Import declaration conflicts with local declaration of 'defineOptions'.
+src/views/recorder/Dashboard.vue(2,10): error TS2440: Import declaration conflicts with local declaration of 'defineOptions'.
+
+EXIT_CODE=2

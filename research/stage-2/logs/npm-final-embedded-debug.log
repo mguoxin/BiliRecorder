@@ -1,0 +1,1721 @@
+[33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vite.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+2026-11-28T15:00:13.626Z vite:config config file loaded in 597.18ms
+2026-11-28T15:00:13.740Z vite:env loading env files: [
+  'C:/Users/kglpl/Desktop/BiliRecorder/project/BililiveRecorder-npm-worktree/webui/source/.env',
+  'C:/Users/kglpl/Desktop/BiliRecorder/project/BililiveRecorder-npm-worktree/webui/source/.env.local',
+  'C:/Users/kglpl/Desktop/BiliRecorder/project/BililiveRecorder-npm-worktree/webui/source/.env.production',
+  'C:/Users/kglpl/Desktop/BiliRecorder/project/BililiveRecorder-npm-worktree/webui/source/.env.production.local'
+]
+2026-11-28T15:00:13.741Z vite:env env files loaded in 1.98ms
+2026-11-28T15:00:13.742Z vite:env using resolved env: { VITE_EMBEDDED_BUILD: 'true' }
+2026-11-28T15:00:13.762Z vite:config using resolved config: {
+  base: './',
+  plugins: [
+    'vite:optimized-deps',
+    'vite:watch-package-data',
+    'vite:pre-alias',
+    'alias',
+    'vite:modulepreload-polyfill',
+    'vite:bundled-dev-client-imports',
+    'vite:resolve-builtin:get-environment',
+    'vite:resolve-builtin',
+    'vite:html-inline-proxy',
+    'vite:css',
+    'builtin:oxc-runtime',
+    'vite:oxc',
+    'builtin:vite-json',
+    'vite:wasm-helper',
+    'vite:worker',
+    'vite:asset',
+    'vite:vue',
+    'vite:vue-jsx',
+    'vite:define',
+    'vite:css-post',
+    'vite:build-html',
+    'vite:worker-import-meta-url',
+    'vite:asset-import-meta-url',
+    'vite:prepare-out-dir',
+    'vite:rollup-options-plugins',
+    'vite:dynamic-import-vars',
+    'vite:import-glob',
+    'vite:build-import-analysis-chunk-hash',
+    'vite:build-import-analysis',
+    'native:import-analysis-build',
+    'vite:terser',
+    'vite:license',
+    'native:manifest',
+    'vite:ssr-manifest',
+    'native:reporter',
+    'builtin:vite-load-fallback',
+    'vite:client-inject',
+    'vite:css-analysis',
+    'vite:import-analysis'
+  ],
+  server: {
+    port: 5173,
+    strictPort: false,
+    host: undefined,
+    allowedHosts: [],
+    https: undefined,
+    open: false,
+    proxy: {
+      '/api': { target: 'http://127.0.0.1:8000', changeOrigin: true },
+      '/swagger': { target: 'http://127.0.0.1:8000', changeOrigin: true },
+      '/file': { target: 'http://127.0.0.1:8000', changeOrigin: true },
+      '^/unroot/.*': {
+        target: 'http://127.0.0.1:8000',
+        changeOrigin: true,
+        rewrite: [Function: rewrite]
+      }
+    },
+    cors: {
+      origin: /^https?:\/\/(?:(?:[^:]+\.)?localhost|127\.0\.0\.1|\[::1\])(?::\d+)?$/
+    },
+    headers: {},
+    warmup: { clientFiles: [], ssrFiles: [] },
+    middlewareMode: false,
+    fs: {
+      strict: true,
+      deny: [
+        '.env',
+        '.env.*',
+        '*.{crt,pem,key,p12,pfx,cer,der}',
+        '.npmrc',
+        '.yarnrc.yml',
+        '**/.git/**'
+      ],
+      allow: [
+        'C:/Users/kglpl/Desktop/BiliRecorder/project/BililiveRecorder-npm-worktree/webui/source'
+      ]
+    },
+    preTransformRequests: true,
+    perEnvironmentStartEndDuringDev: false,
+    perEnvironmentWatchChangeDuringDev: false,
+    forwardConsole: { enabled: false, unhandledErrors: false, logLevels: [] },
+    sourcemapIgnoreList: [Function: isInNodeModules],
+    ws: {},
+    hmr: {
+      protocol: [Getter/Setter],
+      host: [Getter/Setter],
+      port: [Getter/Setter],
+      clientPort: [Getter/Setter],
+      path: [Getter/Setter],
+      timeout: [Getter/Setter],
+      server: [Getter/Setter]
+    }
+  },
+  build: {
+    target: [ 'chrome111', 'edge111', 'firefox114', 'safari16.4', 'ios16.4' ],
+    polyfillModulePreload: true,
+    modulePreload: { polyfill: true },
+    outDir: 'C:\\Users\\kglpl\\Desktop\\BiliRecorder\\tests\\stage-2\\npm-ui\\dist-embedded-debug',
+    assetsDir: 'assets',
+    assetsInlineLimit: 4096,
+    sourcemap: false,
+    terserOptions: {},
+    chunkImportMap: false,
+    rolldownOptions: { platform: 'browser' },
+    commonjsOptions: { include: [ /node_modules/ ], extensions: [ '.js', '.cjs' ] },
+    dynamicImportVarsOptions: { exclude: [ /node_modules/ ] },
+    write: true,
+    emptyOutDir: true,
+    copyPublicDir: true,
+    license: false,
+    manifest: false,
+    lib: false,
+    ssrManifest: false,
+    ssrEmitAssets: false,
+    reportCompressedSize: true,
+    chunkSizeWarningLimit: 500,
+    watch: null,
+    cssCodeSplit: true,
+    minify: 'terser',
+    rollupOptions: { platform: 'browser' },
+    ssr: false,
+    emitAssets: true,
+    createEnvironment: [Function: createEnvironment],
+    cssTarget: [ 'chrome111', 'edge111', 'firefox114', 'safari16.4', 'ios16.4' ],
+    cssMinify: true
+  },
+  define: {
+    __VERSION__: '"08fd0be3"',
+    __VUE_OPTIONS_API__: true,
+    __VUE_PROD_DEVTOOLS__: false,
+    __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: false
+  },
+  resolve: {
+    externalConditions: [ 'node', 'module-sync' ],
+    extensions: [
+      '.mjs',  '.js',
+      '.mts',  '.ts',
+      '.jsx',  '.tsx',
+      '.json'
+    ],
+    dedupe: [ 'vue' ],
+    noExternal: [],
+    external: [],
+    preserveSymlinks: false,
+    tsconfigPaths: false,
+    alias: [
+      {
+        find: '@',
+        replacement: 'C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\BililiveRecorder-npm-worktree\\webui\\source\\src'
+      },
+      {
+        find: /^\/?@vite\/env/,
+        replacement: '/@fs/C:/Users/kglpl/Desktop/BiliRecorder/project/BililiveRecorder-npm-worktree/webui/source/node_modules/vite/dist/client/env.mjs'
+      },
+      {
+        find: /^\/?@vite\/client/,
+        replacement: '/@fs/C:/Users/kglpl/Desktop/BiliRecorder/project/BililiveRecorder-npm-worktree/webui/source/node_modules/vite/dist/client/client.mjs'
+      }
+    ],
+    mainFields: [ 'browser', 'module', 'jsnext:main', 'jsnext' ],
+    conditions: [ 'module', 'browser', 'development|production' ],
+    builtins: []
+  },
+  worker: {
+    format: 'iife',
+    plugins: '() => plugins',
+    rollupOptions: {},
+    rolldownOptions: {}
+  },
+  optimizeDeps: {
+    include: [],
+    exclude: [],
+    needsInterop: [],
+    rolldownOptions: {
+      transform: { jsx: 'preserve' },
+      resolve: { symlinks: true },
+      output: { topLevelVar: true }
+    },
+    extensions: [],
+    disabled: undefined,
+    holdUntilCrawlEnd: true,
+    force: false,
+    ignoreOutdatedRequests: false,
+    noDiscovery: false,
+    esbuildOptions: { preserveSymlinks: false }
+  },
+  ssr: {
+    target: 'node',
+    optimizeDeps: {
+      esbuildOptions: { preserveSymlinks: false },
+      include: [],
+      exclude: [],
+      needsInterop: [],
+      rolldownOptions: { resolve: { symlinks: true }, output: { topLevelVar: true } },
+      extensions: [],
+      holdUntilCrawlEnd: true,
+      force: false,
+      ignoreOutdatedRequests: false,
+      noDiscovery: true
+    },
+    external: [],
+    noExternal: [],
+    resolve: {
+      conditions: [ 'module', 'node', 'development|production' ],
+      externalConditions: [ 'node', 'module-sync' ]
+    }
+  },
+  oxc: { include: /\.ts$/, jsx: { development: false } },
+  environments: {
+    client: {
+      input: undefined,
+      define: {
+        __VERSION__: '"08fd0be3"',
+        __VUE_OPTIONS_API__: true,
+        __VUE_PROD_DEVTOOLS__: false,
+        __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: false
+      },
+      resolve: {
+        externalConditions: [ 'node', 'module-sync' ],
+        extensions: [
+          '.mjs',  '.js',
+          '.mts',  '.ts',
+          '.jsx',  '.tsx',
+          '.json'
+        ],
+        dedupe: [ 'vue' ],
+        noExternal: [],
+        external: [],
+        preserveSymlinks: false,
+        tsconfigPaths: false,
+        alias: [
+          {
+            find: '@',
+            replacement: 'C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\BililiveRecorder-npm-worktree\\webui\\source\\src'
+          },
+          {
+            find: /^\/?@vite\/env/,
+            replacement: '/@fs/C:/Users/kglpl/Desktop/BiliRecorder/project/BililiveRecorder-npm-worktree/webui/source/node_modules/vite/dist/client/env.mjs'
+          },
+          {
+            find: /^\/?@vite\/client/,
+            replacement: '/@fs/C:/Users/kglpl/Desktop/BiliRecorder/project/BililiveRecorder-npm-worktree/webui/source/node_modules/vite/dist/client/client.mjs'
+          }
+        ],
+        mainFields: [ 'browser', 'module', 'jsnext:main', 'jsnext' ],
+        conditions: [ 'module', 'browser', 'development|production' ],
+        builtins: []
+      },
+      keepProcessEnv: false,
+      consumer: 'client',
+      optimizeDeps: {
+        include: [],
+        exclude: [],
+        needsInterop: [],
+        rolldownOptions: {
+          transform: { jsx: 'preserve' },
+          resolve: { symlinks: true },
+          output: { topLevelVar: true }
+        },
+        extensions: [],
+        disabled: undefined,
+        holdUntilCrawlEnd: true,
+        force: false,
+        ignoreOutdatedRequests: false,
+        noDiscovery: false,
+        esbuildOptions: { preserveSymlinks: false }
+      },
+      dev: {
+        warmup: [],
+        sourcemap: { js: true, css: false },
+        sourcemapIgnoreList: [Function: isInNodeModules],
+        preTransformRequests: true,
+        createEnvironment: [Function: defaultCreateClientDevEnvironment],
+        recoverable: true,
+        moduleRunnerTransform: false
+      },
+      build: {
+        target: [
+          'chrome111',
+          'edge111',
+          'firefox114',
+          'safari16.4',
+          'ios16.4'
+        ],
+        polyfillModulePreload: true,
+        modulePreload: { polyfill: true },
+        outDir: 'C:\\Users\\kglpl\\Desktop\\BiliRecorder\\tests\\stage-2\\npm-ui\\dist-embedded-debug',
+        assetsDir: 'assets',
+        assetsInlineLimit: 4096,
+        sourcemap: false,
+        terserOptions: {},
+        chunkImportMap: false,
+        rolldownOptions: { platform: 'browser' },
+        commonjsOptions: { include: [ /node_modules/ ], extensions: [ '.js', '.cjs' ] },
+        dynamicImportVarsOptions: { exclude: [ /node_modules/ ] },
+        write: true,
+        emptyOutDir: true,
+        copyPublicDir: true,
+        license: false,
+        manifest: false,
+        lib: false,
+        ssrManifest: false,
+        ssrEmitAssets: false,
+        reportCompressedSize: true,
+        chunkSizeWarningLimit: 500,
+        watch: null,
+        cssCodeSplit: true,
+        minify: 'terser',
+        rollupOptions: [Getter/Setter],
+        ssr: false,
+        emitAssets: true,
+        createEnvironment: [Function: createEnvironment],
+        cssTarget: [
+          'chrome111',
+          'edge111',
+          'firefox114',
+          'safari16.4',
+          'ios16.4'
+        ],
+        cssMinify: true
+      },
+      isBundled: true,
+      plugins: [
+        {
+          name: 'vite:watch-package-data',
+          buildStart: [Function: buildStart],
+          buildEnd: [Function: buildEnd],
+          watchChange: [Function: watchChange]
+        },
+        BuiltinPlugin {
+          name: 'builtin:vite-alias',
+          _options: {
+            entries: [
+              {
+                find: '@',
+                replacement: 'C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\BililiveRecorder-npm-worktree\\webui\\source\\src'
+              },
+              {
+                find: /^\/?@vite\/env/,
+                replacement: '/@fs/C:/Users/kglpl/Desktop/BiliRecorder/project/BililiveRecorder-npm-worktree/webui/source/node_modules/vite/dist/client/env.mjs'
+              },
+              {
+                find: /^\/?@vite\/client/,
+                replacement: '/@fs/C:/Users/kglpl/Desktop/BiliRecorder/project/BililiveRecorder-npm-worktree/webui/source/node_modules/vite/dist/client/client.mjs'
+              }
+            ]
+          },
+          enforce: undefined
+        },
+        BuiltinPlugin {
+          name: 'builtin:vite-module-preload-polyfill',
+          _options: { isServer: false },
+          enforce: undefined
+        },
+        {
+          name: 'vite:resolve-builtin:get-environment',
+          buildStart: [Function: buildStart],
+          perEnvironmentStartEndDuringDev: true
+        },
+        BuiltinPlugin {
+          name: 'builtin:vite-resolve',
+          _options: {
+            tsconfig: undefined,
+            resolveOptions: {
+              isBuild: true,
+              isBundled: true,
+              isProduction: true,
+              asSrc: true,
+              preferRelative: false,
+              isRequire: undefined,
+              root: 'C:/Users/kglpl/Desktop/BiliRecorder/project/BililiveRecorder-npm-worktree/webui/source',
+              scan: false,
+              mainFields: [ 'browser', 'module', 'jsnext:main', 'jsnext', 'main' ],
+              conditions: [ 'module', 'browser', 'development|production' ],
+              externalConditions: [ 'node', 'module-sync' ],
+              extensions: [
+                '.mjs',  '.js',
+                '.mts',  '.ts',
+                '.jsx',  '.tsx',
+                '.json'
+              ],
+              tryIndex: true,
+              tryPrefix: undefined,
+              preserveSymlinks: false,
+              tsconfigPaths: false
+            },
+            environmentConsumer: 'client',
+            environmentName: 'client',
+            convertExternalRequire: false,
+            builtins: [],
+            external: [],
+            noExternal: [],
+            dedupe: [ 'vue' ],
+            disableCache: false,
+            legacyInconsistentCjsInterop: undefined,
+            finalizeBareSpecifier: undefined,
+            finalizeOtherSpecifiers: undefined,
+            resolveSubpathImports: [Function: resolveSubpathImports],
+            yarnPnp: false
+          },
+          enforce: undefined,
+          getOrder: [Function: bound invokeBuiltinHook] AsyncFunction,
+          load: [Function: bound invokeBuiltinHook] AsyncFunction,
+          resolveId: [Function: bound invokeBuiltinHook] AsyncFunction,
+          transform: [Function: bound invokeBuiltinHook] AsyncFunction,
+          watchChange: [Function: bound invokeBuiltinHook] AsyncFunction,
+          perEnvironmentWatchChangeDuringDev: true
+        },
+        {
+          name: 'vite:html-inline-proxy',
+          resolveId: {
+            filter: { id: /[?&]html-proxy\b/ },
+            handler: [Function: handler]
+          },
+          load: {
+            filter: { id: /[?&]html-proxy\b/ },
+            handler: [Function: handler]
+          }
+        },
+        {
+          name: 'vite:css',
+          buildStart: [Function: buildStart],
+          buildEnd: [AsyncFunction: buildEnd],
+          load: {
+            filter: {
+              id: /\.(css|less|sass|scss|styl|stylus|pcss|postcss|sss)(?:$|\?)/
+            },
+            handler: [Function: handler]
+          },
+          transform: {
+            filter: {
+              id: {
+                include: /\.(css|less|sass|scss|styl|stylus|pcss|postcss|sss)(?:$|\?)/,
+                exclude: [
+                  /[?&]commonjs-proxy/,
+                  /[?&](?:worker|sharedworker|raw|url)\b/
+                ]
+              }
+            },
+            handler: [AsyncFunction: handler]
+          }
+        },
+        BuiltinPlugin {
+          name: 'builtin:vite-transform',
+          _options: {
+            root: 'C:/Users/kglpl/Desktop/BiliRecorder/project/BililiveRecorder-npm-worktree/webui/source',
+            tsconfig: undefined,
+            include: [ /\.ts$/ ],
+            exclude: [ /\.js$/ ],
+            jsxRefreshInclude: undefined,
+            jsxRefreshExclude: undefined,
+            isServerConsumer: false,
+            jsxInject: undefined,
+            transformOptions: { jsx: { development: false }, sourcemap: true },
+            yarnPnp: false
+          },
+          enforce: undefined
+        },
+        BuiltinPlugin {
+          name: 'builtin:vite-json',
+          _options: { namedExports: true, stringify: 'auto', minify: true },
+          enforce: undefined,
+          getOrder: [Function: bound invokeBuiltinHook] AsyncFunction,
+          load: [Function: bound invokeBuiltinHook] AsyncFunction,
+          resolveId: [Function: bound invokeBuiltinHook] AsyncFunction,
+          transform: [Function: bound invokeBuiltinHook] AsyncFunction,
+          watchChange: [Function: bound invokeBuiltinHook] AsyncFunction
+        },
+        {
+          name: 'vite:wasm-helper',
+          resolveId: {
+            filter: { id: /^ vite\/wasm-helper\.js$/ },
+            handler: [Function: handler]
+          },
+          transform: {
+            filter: {
+              code: /\bimport\s+source\s+\S+\s+from\b|\bimport\s*\.\s*source\b/
+            },
+            handler: [AsyncFunction: handler]
+          },
+          load: {
+            filter: {
+              id: [
+                /^ vite\/wasm-helper\.js$/,
+                /(?<![?#].*)\.wasm\?init/,
+                /(?<![?#].*)\.wasm\?source/,
+                /(?<![?#].*)\.wasm$/,
+                /[?&]vite-wasm-instance(?:&|$)/
+              ]
+            },
+            handler: [AsyncFunction: handler]
+          }
+        },
+        {
+          name: 'vite:worker',
+          buildStart: [Function: buildStart],
+          load: {
+            filter: { id: /(?:\?|&)(worker|sharedworker)(?:&|$)/ },
+            handler: [AsyncFunction: handler]
+          },
+          transform: {
+            filter: { id: /(?:\?|&)worker_file&type=(\w+)(?:&|$)/ },
+            handler: [Function: handler]
+          },
+          generateBundle: [Function: generateBundle],
+          watchChange: [Function: watchChange]
+        },
+        {
+          name: 'vite:asset',
+          perEnvironmentStartEndDuringDev: true,
+          buildStart: [Function: buildStart],
+          resolveId: {
+            filter: {
+              id: [
+                /(\?|&)url(?:&|$)/,
+                /\.(?:apng|bmp|png|jpe?g|jfif|pjpeg|pjp|gif|svg|ico|webp|avif|cur|jxl|mp4|webm|ogg|mp3|wav|flac|aac|opus|mov|m4a|vtt|woff2?|eot|ttf|otf|webmanifest|pdf|txt)(\?.*)?$/i
+              ]
+            },
+            handler: [Function: handler]
+          },
+          load: {
+            filter: {
+              id: {
+                include: [
+                  /(\?|&)raw(?:&|$)/,
+                  /(\?|&)url(?:&|$)/,
+                  /\.(?:apng|bmp|png|jpe?g|jfif|pjpeg|pjp|gif|svg|ico|webp|avif|cur|jxl|mp4|webm|ogg|mp3|wav|flac|aac|opus|mov|m4a|vtt|woff2?|eot|ttf|otf|webmanifest|pdf|txt)(\?.*)?$/i
+                ],
+                exclude: /^\0/
+              }
+            },
+            handler: [AsyncFunction: handler]
+          },
+          resolveFileUrl: [Function: resolveFileUrl],
+          renderChunk: [Function: renderChunk],
+          generateBundle: [Function: generateBundle],
+          watchChange: [Function: watchChange]
+        },
+        {
+          name: 'vite:vue',
+          api: {
+            options: [Getter/Setter],
+            include: [Getter/Setter],
+            exclude: [Getter/Setter],
+            version: '6.0.8'
+          },
+          handleHotUpdate: [Function: handleHotUpdate],
+          config: [Function: config],
+          configResolved: [Function: configResolved],
+          options: [Function: options],
+          shouldTransformCachedModule: [Function: shouldTransformCachedModule],
+          configureServer: [Function: configureServer],
+          buildStart: [Function: buildStart],
+          resolveId: {
+            filter: { id: [ /^ plugin\-vue:export\-helper$/, /[?&]vue\b/ ] },
+            handler: [Function: handler]
+          },
+          load: {
+            filter: { id: [ /^ plugin\-vue:export\-helper$/, /[?&]vue\b/ ] },
+            handler: [Function: handler]
+          },
+          transform: { handler: [Function: handler] }
+        },
+        {
+          name: 'vite:vue-jsx',
+          config: [Function: config],
+          configResolved: [Function: configResolved],
+          resolveId: {
+            filter: { id: /^\/__vue\-jsx\-ssr\-register\-helper$/ },
+            handler: [Function: handler]
+          },
+          load: {
+            filter: { id: /^\/__vue\-jsx\-ssr\-register\-helper$/ },
+            handler: [Function: handler]
+          },
+          transform: {
+            order: undefined,
+            filter: {
+              id: { include: /\.[jt]sx(?:\?.*)?$/, exclude: undefined }
+            },
+            handler: [AsyncFunction: handler]
+          }
+        },
+        { name: 'vite:define', options: [Function: options] },
+        {
+          name: 'vite:css-post',
+          renderStart: [Function: renderStart],
+          transform: {
+            filter: {
+              id: {
+                include: /\.(css|less|sass|scss|styl|stylus|pcss|postcss|sss)(?:$|\?)/,
+                exclude: [
+                  /[?&]commonjs-proxy/,
+                  /[?&](?:worker|sharedworker|raw|url)\b/
+                ]
+              }
+            },
+            handler: [AsyncFunction: handler]
+          },
+          renderChunk: [AsyncFunction: renderChunk],
+          augmentChunkHash: [Function: augmentChunkHash],
+          generateBundle: [AsyncFunction: generateBundle]
+        },
+        {
+          name: 'vite:build-html',
+          applyToEnvironment: [Function: applyToEnvironment],
+          transform: {
+            filter: { id: /\.html$/ },
+            handler: [AsyncFunction: handler]
+          },
+          generateBundle: [AsyncFunction: generateBundle]
+        },
+        {
+          name: 'vite:worker-import-meta-url',
+          applyToEnvironment: [Function: applyToEnvironment],
+          transform: {
+            filter: {
+              code: /\bnew\s+(?:Worker|SharedWorker)\s*\(\s*(new\s+URL\s*\(\s*('[^']+'|"[^"]+"|`[^`]+`)\s*,\s*import\.meta\.url\s*(?:,\s*)?\))/dg
+            },
+            handler: [AsyncFunction: handler]
+          }
+        },
+        {
+          name: 'vite:asset-import-meta-url',
+          applyToEnvironment: [Function: applyToEnvironment],
+          transform: {
+            filter: {
+              id: {
+                exclude: [
+                  /^ vite\/preload-helper\.js$/,
+                  /^C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\BililiveRecorder-npm-worktree\\webui\\source\\node_modules\\vite\\dist\\client\\client\.mjs$/
+                ]
+              },
+              code: /\bnew\s+URL\s*\(\s*('[^']+'|"[^"]+"|`[^`]+`)\s*,\s*import\.meta\.url\s*(?:,\s*)?\)/dg
+            },
+            handler: [AsyncFunction: handler]
+          }
+        },
+        {
+          name: 'vite:prepare-out-dir',
+          watchChange: [Function: watchChange],
+          renderStart: { order: 'pre', handler: [Function: handler] }
+        },
+        BuiltinPlugin {
+          name: 'builtin:vite-dynamic-import-vars',
+          _options: {
+            include: undefined,
+            exclude: [ /node_modules/ ],
+            resolver: [Function: resolver],
+            sourcemap: false
+          },
+          enforce: undefined
+        },
+        BuiltinPlugin {
+          name: 'builtin:vite-import-glob',
+          _options: {
+            root: 'C:/Users/kglpl/Desktop/BiliRecorder/project/BililiveRecorder-npm-worktree/webui/source',
+            sourcemap: false,
+            restoreQueryExtension: false
+          },
+          enforce: undefined
+        },
+        {
+          name: 'vite:build-import-analysis',
+          renderChunk: {
+            filter: { code: '__VITE_IS_MODERN__' },
+            handler: [Function: handler]
+          },
+          generateBundle: [AsyncFunction: generateBundle]
+        },
+        BuiltinPlugin {
+          name: 'builtin:vite-build-import-analysis',
+          _options: {
+            preloadCode: "const scriptRel = 'modulepreload';const assetsURL = function(dep, importerUrl) { return new URL(dep, importerUrl).href };const seen = {};const failedCssLinks = {};const isCssPreloadUrl = function isCssPreloadUrl(url) {\n" +
+              '\treturn url.pathname.endsWith(".css");\n' +
+              '};const preloadOnce = function preloadOnce(seen, href, preload) {\n' +
+              '\tif (href in seen) return seen[href];\n' +
+              '\tconst promise = preload();\n' +
+              '\tif (!promise) {\n' +
+              '\t\tseen[href] = void 0;\n' +
+              '\t\treturn;\n' +
+              '\t}\n' +
+              '\tconst preloadPromise = promise.then(() => {\n' +
+              '\t\tseen[href] = void 0;\n' +
+              '\t}, (err) => {\n' +
+              '\t\tdelete seen[href];\n' +
+              '\t\tthrow err;\n' +
+              '\t});\n' +
+              '\tseen[href] = preloadPromise;\n' +
+              '\treturn preloadPromise;\n' +
+              '};export const __vitePreload = function preload(baseModule, deps, importerUrl) {\n' +
+              '\tlet promise = Promise.resolve();\n' +
+              '\tif (__VITE_IS_MODERN__ && deps && deps.length > 0) {\n' +
+              '\t\tlet preloadedHrefs;\n' +
+              '\t\tconst cspNonceMeta = document.querySelector("meta[property=csp-nonce]");\n' +
+              '\t\tconst cspNonce = cspNonceMeta?.nonce || cspNonceMeta?.getAttribute("nonce");\n' +
+              '\t\tfunction allSettled(promises) {\n' +
+              '\t\t\treturn Promise.all(promises.map((p) => Promise.resolve(p).then((value) => ({\n' +
+              '\t\t\t\tstatus: "fulfilled",\n' +
+              '\t\t\t\tvalue\n' +
+              '\t\t\t}), (reason) => ({\n' +
+              '\t\t\t\tstatus: "rejected",\n' +
+              '\t\t\t\treason\n' +
+              '\t\t\t}))));\n' +
+              '\t\t}\n' +
+              '\t\tfunction importMetaResolve(specifier) {\n' +
+              '\t\t\tif (import.meta.resolve) return new URL(import.meta.resolve(specifier));\n' +
+              '\t\t\treturn new URL(\n' +
+              '\t\t\t\tspecifier,\n' +
+              '\t\t\t\t/** #__KEEP__ */\n' +
+              '\t\t\t\timport.meta.url\n' +
+              '\t\t\t);\n' +
+              '\t\t}\n' +
+              '\t\tpromise = allSettled(deps.map((depString) => {\n' +
+              '\t\t\tdepString = assetsURL(depString, importerUrl);\n' +
+              '\t\t\tconst dep = importMetaResolve(depString);\n' +
+              '\t\t\tconst isCss = isCssPreloadUrl(dep);\n' +
+              '\t\t\treturn preloadOnce(seen, dep.href, () => {\n' +
+              '\t\t\t\tif (preloadedHrefs === void 0) {\n' +
+              '\t\t\t\t\tpreloadedHrefs = {\n' +
+              '\t\t\t\t\t\tall: /* @__PURE__ */ new Set(),\n' +
+              '\t\t\t\t\t\tstyles: /* @__PURE__ */ new Set()\n' +
+              '\t\t\t\t\t};\n' +
+              '\t\t\t\t\tconst links = document.getElementsByTagName("link");\n' +
+              '\t\t\t\t\tfor (let i = links.length - 1; i >= 0; i--) {\n' +
+              '\t\t\t\t\t\tconst link = links[i];\n' +
+              '\t\t\t\t\t\tpreloadedHrefs.all.add(link.href);\n' +
+              '\t\t\t\t\t\tif (link.rel === "stylesheet") preloadedHrefs.styles.add(link.href);\n' +
+              '\t\t\t\t\t}\n' +
+              '\t\t\t\t}\n' +
+              '\t\t\t\tconst preloadedHrefSet = isCss ? preloadedHrefs.styles : preloadedHrefs.all;\n' +
+              '\t\t\t\tconst failedCssLink = isCss ? failedCssLinks[dep.href] : void 0;\n' +
+              '\t\t\t\tif (!failedCssLink && preloadedHrefSet.has(dep.href)) return;\n' +
+              '\t\t\t\tconst link = document.createElement("link");\n' +
+              '\t\t\t\tlink.rel = isCss ? "stylesheet" : scriptRel;\n' +
+              '\t\t\t\tif (!isCss) link.as = "script";\n' +
+              '\t\t\t\tlink.crossOrigin = "";\n' +
+              '\t\t\t\tlink.href = dep.href;\n' +
+              '\t\t\t\tif (cspNonce) link.setAttribute("nonce", cspNonce);\n' +
+              '\t\t\t\tif (failedCssLink) delete failedCssLinks[dep.href];\n' +
+              '\t\t\t\tif (failedCssLink?.isConnected) failedCssLink.replaceWith(link);\n' +
+              '\t\t\t\telse document.head.appendChild(link);\n' +
+              '\t\t\t\tif (isCss) return new Promise((res, rej) => {\n' +
+              '\t\t\t\t\tconst handleSettle = (e) => {\n' +
+              '\t\t\t\t\t\tlink.removeEventListener("load", handleSettle);\n' +
+              '\t\t\t\t\t\tlink.removeEventListener("error", handleSettle);\n' +
+              '\t\t\t\t\t\tif (e.type === "error") {\n' +
+              '\t\t\t\t\t\t\tfailedCssLinks[dep.href] = link;\n' +
+              '\t\t\t\t\t\t\trej(/* @__PURE__ */ new Error(`Unable to preload CSS for ${dep}`));\n' +
+              '\t\t\t\t\t\t} else res(e);\n' +
+              '\t\t\t\t\t};\n' +
+              '\t\t\t\t\tlink.addEventListener("load", handleSettle);\n' +
+              '\t\t\t\t\tlink.addEventListener("error", handleSettle);\n' +
+              '\t\t\t\t});\n' +
+              '\t\t\t});\n' +
+              '\t\t}).filter((p) => p !== void 0));\n' +
+              '\t}\n' +
+              '\tfunction handlePreloadError(err) {\n' +
+              '\t\tconst e = new Event("vite:preloadError", { cancelable: true });\n' +
+              '\t\te.payload = err;\n' +
+              '\t\twindow.dispatchEvent(e);\n' +
+              '\t\tif (!e.defaultPrevented) throw err;\n' +
+              '\t}\n' +
+              '\treturn promise.then((res) => {\n' +
+              '\t\tfor (const item of res || []) {\n' +
+              '\t\t\tif (item.status !== "rejected") continue;\n' +
+              '\t\t\thandlePreloadError(item.reason);\n' +
+              '\t\t}\n' +
+              '\t\treturn baseModule().catch(handlePreloadError);\n' +
+              '\t});\n' +
+              '}',
+            insertPreload: true,
+            optimizeModulePreloadRelativePaths: false,
+            renderBuiltUrl: false,
+            isRelativeBase: true
+          },
+          enforce: undefined
+        },
+        {
+          name: 'vite:terser',
+          applyToEnvironment: [Function: applyToEnvironment],
+          renderChunk: [AsyncFunction: renderChunk],
+          closeBundle: [Function: closeBundle]
+        },
+        {
+          name: 'native:manifest-envs',
+          buildStart: [Function: buildStart]
+        },
+        BuiltinPlugin {
+          name: 'builtin:vite-manifest',
+          _options: {
+            root: 'C:/Users/kglpl/Desktop/BiliRecorder/project/BililiveRecorder-npm-worktree/webui/source',
+            outPath: '.vite/manifest.json',
+            isOutputOptionsForLegacyChunks: undefined,
+            cssEntries: [Function: cssEntries]
+          },
+          enforce: undefined
+        },
+        {
+          name: 'native:manifest-compatible',
+          generateBundle: [Function: generateBundle]
+        },
+        BuiltinPlugin {
+          name: 'builtin:vite-reporter',
+          _options: {
+            root: 'C:/Users/kglpl/Desktop/BiliRecorder/project/BililiveRecorder-npm-worktree/webui/source',
+            isTty: false,
+            isLib: false,
+            assetsDir: 'assets\\',
+            chunkLimit: 500,
+            logInfo: [Function (anonymous)],
+            reportCompressedSize: true,
+            warnLargeChunks: true
+          },
+          enforce: undefined
+        },
+        BuiltinPlugin {
+          name: 'builtin:vite-load-fallback',
+          _options: undefined,
+          enforce: undefined
+        }
+      ],
+      optimizeDepsPluginNames: [],
+      safeModulePaths: SafeModulePaths(0) [Set] {}
+    },
+    ssr: {
+      input: undefined,
+      define: {
+        __VERSION__: '"08fd0be3"',
+        __VUE_OPTIONS_API__: true,
+        __VUE_PROD_DEVTOOLS__: false,
+        __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: false
+      },
+      resolve: {
+        externalConditions: [ 'node', 'module-sync' ],
+        extensions: [
+          '.mjs',  '.js',
+          '.mts',  '.ts',
+          '.jsx',  '.tsx',
+          '.json'
+        ],
+        dedupe: [ 'vue' ],
+        noExternal: [],
+        external: [],
+        preserveSymlinks: false,
+        tsconfigPaths: false,
+        alias: [
+          {
+            find: '@',
+            replacement: 'C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\BililiveRecorder-npm-worktree\\webui\\source\\src'
+          },
+          {
+            find: /^\/?@vite\/env/,
+            replacement: '/@fs/C:/Users/kglpl/Desktop/BiliRecorder/project/BililiveRecorder-npm-worktree/webui/source/node_modules/vite/dist/client/env.mjs'
+          },
+          {
+            find: /^\/?@vite\/client/,
+            replacement: '/@fs/C:/Users/kglpl/Desktop/BiliRecorder/project/BililiveRecorder-npm-worktree/webui/source/node_modules/vite/dist/client/client.mjs'
+          }
+        ],
+        mainFields: [ 'module', 'jsnext:main', 'jsnext' ],
+        conditions: [ 'module', 'node', 'development|production' ],
+        builtins: [
+          '_http_agent',         '_http_client',        '_http_common',
+          '_http_incoming',      '_http_outgoing',      '_http_server',
+          '_stream_duplex',      '_stream_passthrough', '_stream_readable',
+          '_stream_transform',   '_stream_wrap',        '_stream_writable',
+          '_tls_common',         '_tls_wrap',           'assert',
+          'assert/strict',       'async_hooks',         'buffer',
+          'child_process',       'cluster',             'console',
+          'constants',           'crypto',              'dgram',
+          'diagnostics_channel', 'dns',                 'dns/promises',
+          'domain',              'events',              'fs',
+          'fs/promises',         'http',                'http2',
+          'https',               'inspector',           'inspector/promises',
+          'module',              'net',                 'os',
+          'path',                'path/posix',          'path/win32',
+          'perf_hooks',          'process',             'punycode',
+          'querystring',         'readline',            'readline/promises',
+          'repl',                'stream',              'stream/consumers',
+          'stream/promises',     'stream/web',          'string_decoder',
+          'sys',                 'timers',              'timers/promises',
+          'tls',                 'trace_events',        'tty',
+          'url',                 'util',                'util/types',
+          'v8',                  'vm',                  'wasi',
+          'worker_threads',      'zlib',                /^node:/,
+          /^bun:/
+        ]
+      },
+      keepProcessEnv: true,
+      consumer: 'server',
+      optimizeDeps: {
+        include: [],
+        exclude: [],
+        needsInterop: [],
+        rolldownOptions: { resolve: { symlinks: true }, output: { topLevelVar: true } },
+        extensions: [],
+        disabled: undefined,
+        holdUntilCrawlEnd: true,
+        force: false,
+        ignoreOutdatedRequests: false,
+        noDiscovery: true,
+        esbuildOptions: { preserveSymlinks: false }
+      },
+      dev: {
+        warmup: [],
+        sourcemap: { js: true, css: false },
+        sourcemapIgnoreList: [Function: isInNodeModules],
+        preTransformRequests: false,
+        createEnvironment: [Function: defaultCreateDevEnvironment],
+        recoverable: false,
+        moduleRunnerTransform: true
+      },
+      build: {
+        target: [
+          'chrome111',
+          'edge111',
+          'firefox114',
+          'safari16.4',
+          'ios16.4'
+        ],
+        polyfillModulePreload: true,
+        modulePreload: { polyfill: true },
+        outDir: 'C:\\Users\\kglpl\\Desktop\\BiliRecorder\\tests\\stage-2\\npm-ui\\dist-embedded-debug',
+        assetsDir: 'assets',
+        assetsInlineLimit: 4096,
+        sourcemap: false,
+        terserOptions: {},
+        chunkImportMap: false,
+        rolldownOptions: { platform: 'node' },
+        commonjsOptions: { include: [ /node_modules/ ], extensions: [ '.js', '.cjs' ] },
+        dynamicImportVarsOptions: { exclude: [ /node_modules/ ] },
+        write: true,
+        emptyOutDir: true,
+        copyPublicDir: true,
+        license: false,
+        manifest: false,
+        lib: false,
+        ssrManifest: false,
+        ssrEmitAssets: false,
+        reportCompressedSize: true,
+        chunkSizeWarningLimit: 500,
+        watch: null,
+        cssCodeSplit: true,
+        minify: 'terser',
+        rollupOptions: [Getter/Setter],
+        ssr: true,
+        emitAssets: true,
+        createEnvironment: [Function: createEnvironment],
+        cssTarget: [
+          'chrome111',
+          'edge111',
+          'firefox114',
+          'safari16.4',
+          'ios16.4'
+        ],
+        cssMinify: 'lightningcss'
+      },
+      isBundled: true,
+      plugins: [
+        {
+          name: 'vite:watch-package-data',
+          buildStart: [Function: buildStart],
+          buildEnd: [Function: buildEnd],
+          watchChange: [Function: watchChange]
+        },
+        BuiltinPlugin {
+          name: 'builtin:vite-alias',
+          _options: {
+            entries: [
+              {
+                find: '@',
+                replacement: 'C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\BililiveRecorder-npm-worktree\\webui\\source\\src'
+              },
+              {
+                find: /^\/?@vite\/env/,
+                replacement: '/@fs/C:/Users/kglpl/Desktop/BiliRecorder/project/BililiveRecorder-npm-worktree/webui/source/node_modules/vite/dist/client/env.mjs'
+              },
+              {
+                find: /^\/?@vite\/client/,
+                replacement: '/@fs/C:/Users/kglpl/Desktop/BiliRecorder/project/BililiveRecorder-npm-worktree/webui/source/node_modules/vite/dist/client/client.mjs'
+              }
+            ]
+          },
+          enforce: undefined
+        },
+        BuiltinPlugin {
+          name: 'builtin:vite-module-preload-polyfill',
+          _options: { isServer: true },
+          enforce: undefined
+        },
+        {
+          name: 'vite:resolve-builtin:get-environment',
+          buildStart: [Function: buildStart],
+          perEnvironmentStartEndDuringDev: true
+        },
+        BuiltinPlugin {
+          name: 'builtin:vite-resolve',
+          _options: {
+            tsconfig: undefined,
+            resolveOptions: {
+              isBuild: true,
+              isBundled: true,
+              isProduction: true,
+              asSrc: true,
+              preferRelative: false,
+              isRequire: undefined,
+              root: 'C:/Users/kglpl/Desktop/BiliRecorder/project/BililiveRecorder-npm-worktree/webui/source',
+              scan: false,
+              mainFields: [ 'module', 'jsnext:main', 'jsnext', 'main' ],
+              conditions: [ 'module', 'node', 'development|production' ],
+              externalConditions: [ 'node', 'module-sync' ],
+              extensions: [
+                '.mjs',  '.js',
+                '.mts',  '.ts',
+                '.jsx',  '.tsx',
+                '.json'
+              ],
+              tryIndex: true,
+              tryPrefix: undefined,
+              preserveSymlinks: false,
+              tsconfigPaths: false
+            },
+            environmentConsumer: 'server',
+            environmentName: 'ssr',
+            convertExternalRequire: false,
+            builtins: [
+              '_http_agent',
+              '_http_client',
+              '_http_common',
+              '_http_incoming',
+              '_http_outgoing',
+              '_http_server',
+              '_stream_duplex',
+              '_stream_passthrough',
+              '_stream_readable',
+              '_stream_transform',
+              '_stream_wrap',
+              '_stream_writable',
+              '_tls_common',
+              '_tls_wrap',
+              'assert',
+              'assert/strict',
+              'async_hooks',
+              'buffer',
+              'child_process',
+              'cluster',
+              'console',
+              'constants',
+              'crypto',
+              'dgram',
+              'diagnostics_channel',
+              'dns',
+              'dns/promises',
+              'domain',
+              'events',
+              'fs',
+              'fs/promises',
+              'http',
+              'http2',
+              'https',
+              'inspector',
+              'inspector/promises',
+              'module',
+              'net',
+              'os',
+              'path',
+              'path/posix',
+              'path/win32',
+              'perf_hooks',
+              'process',
+              'punycode',
+              'querystring',
+              'readline',
+              'readline/promises',
+              'repl',
+              'stream',
+              'stream/consumers',
+              'stream/promises',
+              'stream/web',
+              'string_decoder',
+              'sys',
+              'timers',
+              'timers/promises',
+              'tls',
+              'trace_events',
+              'tty',
+              'url',
+              'util',
+              'util/types',
+              'v8',
+              'vm',
+              'wasi',
+              'worker_threads',
+              'zlib',
+              /^node:/,
+              /^bun:/
+            ],
+            external: [],
+            noExternal: [],
+            dedupe: [ 'vue' ],
+            disableCache: false,
+            legacyInconsistentCjsInterop: undefined,
+            finalizeBareSpecifier: undefined,
+            finalizeOtherSpecifiers: undefined,
+            resolveSubpathImports: [Function: resolveSubpathImports],
+            yarnPnp: false
+          },
+          enforce: undefined,
+          getOrder: [Function: bound invokeBuiltinHook] AsyncFunction,
+          load: [Function: bound invokeBuiltinHook] AsyncFunction,
+          resolveId: [Function: bound invokeBuiltinHook] AsyncFunction,
+          transform: [Function: bound invokeBuiltinHook] AsyncFunction,
+          watchChange: [Function: bound invokeBuiltinHook] AsyncFunction,
+          perEnvironmentWatchChangeDuringDev: true
+        },
+        {
+          name: 'vite:html-inline-proxy',
+          resolveId: {
+            filter: { id: /[?&]html-proxy\b/ },
+            handler: [Function: handler]
+          },
+          load: {
+            filter: { id: /[?&]html-proxy\b/ },
+            handler: [Function: handler]
+          }
+        },
+        {
+          name: 'vite:css',
+          buildStart: [Function: buildStart],
+          buildEnd: [AsyncFunction: buildEnd],
+          load: {
+            filter: {
+              id: /\.(css|less|sass|scss|styl|stylus|pcss|postcss|sss)(?:$|\?)/
+            },
+            handler: [Function: handler]
+          },
+          transform: {
+            filter: {
+              id: {
+                include: /\.(css|less|sass|scss|styl|stylus|pcss|postcss|sss)(?:$|\?)/,
+                exclude: [
+                  /[?&]commonjs-proxy/,
+                  /[?&](?:worker|sharedworker|raw|url)\b/
+                ]
+              }
+            },
+            handler: [AsyncFunction: handler]
+          }
+        },
+        BuiltinPlugin {
+          name: 'builtin:vite-transform',
+          _options: {
+            root: 'C:/Users/kglpl/Desktop/BiliRecorder/project/BililiveRecorder-npm-worktree/webui/source',
+            tsconfig: undefined,
+            include: [ /\.ts$/ ],
+            exclude: [ /\.js$/ ],
+            jsxRefreshInclude: undefined,
+            jsxRefreshExclude: undefined,
+            isServerConsumer: true,
+            jsxInject: undefined,
+            transformOptions: { jsx: { development: false }, sourcemap: true },
+            yarnPnp: false
+          },
+          enforce: undefined
+        },
+        BuiltinPlugin {
+          name: 'builtin:vite-json',
+          _options: { namedExports: true, stringify: 'auto', minify: true },
+          enforce: undefined,
+          getOrder: [Function: bound invokeBuiltinHook] AsyncFunction,
+          load: [Function: bound invokeBuiltinHook] AsyncFunction,
+          resolveId: [Function: bound invokeBuiltinHook] AsyncFunction,
+          transform: [Function: bound invokeBuiltinHook] AsyncFunction,
+          watchChange: [Function: bound invokeBuiltinHook] AsyncFunction
+        },
+        {
+          name: 'vite:wasm-helper',
+          resolveId: {
+            filter: { id: /^ vite\/wasm-helper\.js$/ },
+            handler: [Function: handler]
+          },
+          transform: {
+            filter: {
+              code: /\bimport\s+source\s+\S+\s+from\b|\bimport\s*\.\s*source\b/
+            },
+            handler: [AsyncFunction: handler]
+          },
+          load: {
+            filter: {
+              id: [
+                /^ vite\/wasm-helper\.js$/,
+                /(?<![?#].*)\.wasm\?init/,
+                /(?<![?#].*)\.wasm\?source/,
+                /(?<![?#].*)\.wasm$/,
+                /[?&]vite-wasm-instance(?:&|$)/
+              ]
+            },
+            handler: [AsyncFunction: handler]
+          }
+        },
+        {
+          name: 'vite:worker',
+          buildStart: [Function: buildStart],
+          load: {
+            filter: { id: /(?:\?|&)(worker|sharedworker)(?:&|$)/ },
+            handler: [AsyncFunction: handler]
+          },
+          transform: {
+            filter: { id: /(?:\?|&)worker_file&type=(\w+)(?:&|$)/ },
+            handler: [Function: handler]
+          },
+          generateBundle: [Function: generateBundle],
+          watchChange: [Function: watchChange]
+        },
+        {
+          name: 'vite:asset',
+          perEnvironmentStartEndDuringDev: true,
+          buildStart: [Function: buildStart],
+          resolveId: {
+            filter: {
+              id: [
+                /(\?|&)url(?:&|$)/,
+                /\.(?:apng|bmp|png|jpe?g|jfif|pjpeg|pjp|gif|svg|ico|webp|avif|cur|jxl|mp4|webm|ogg|mp3|wav|flac|aac|opus|mov|m4a|vtt|woff2?|eot|ttf|otf|webmanifest|pdf|txt)(\?.*)?$/i
+              ]
+            },
+            handler: [Function: handler]
+          },
+          load: {
+            filter: {
+              id: {
+                include: [
+                  /(\?|&)raw(?:&|$)/,
+                  /(\?|&)url(?:&|$)/,
+                  /\.(?:apng|bmp|png|jpe?g|jfif|pjpeg|pjp|gif|svg|ico|webp|avif|cur|jxl|mp4|webm|ogg|mp3|wav|flac|aac|opus|mov|m4a|vtt|woff2?|eot|ttf|otf|webmanifest|pdf|txt)(\?.*)?$/i
+                ],
+                exclude: /^\0/
+              }
+            },
+            handler: [AsyncFunction: handler]
+          },
+          resolveFileUrl: [Function: resolveFileUrl],
+          renderChunk: [Function: renderChunk],
+          generateBundle: [Function: generateBundle],
+          watchChange: [Function: watchChange]
+        },
+        {
+          name: 'vite:vue',
+          api: {
+            options: [Getter/Setter],
+            include: [Getter/Setter],
+            exclude: [Getter/Setter],
+            version: '6.0.8'
+          },
+          handleHotUpdate: [Function: handleHotUpdate],
+          config: [Function: config],
+          configResolved: [Function: configResolved],
+          options: [Function: options],
+          shouldTransformCachedModule: [Function: shouldTransformCachedModule],
+          configureServer: [Function: configureServer],
+          buildStart: [Function: buildStart],
+          resolveId: {
+            filter: { id: [ /^ plugin\-vue:export\-helper$/, /[?&]vue\b/ ] },
+            handler: [Function: handler]
+          },
+          load: {
+            filter: { id: [ /^ plugin\-vue:export\-helper$/, /[?&]vue\b/ ] },
+            handler: [Function: handler]
+          },
+          transform: { handler: [Function: handler] }
+        },
+        {
+          name: 'vite:vue-jsx',
+          config: [Function: config],
+          configResolved: [Function: configResolved],
+          resolveId: {
+            filter: { id: /^\/__vue\-jsx\-ssr\-register\-helper$/ },
+            handler: [Function: handler]
+          },
+          load: {
+            filter: { id: /^\/__vue\-jsx\-ssr\-register\-helper$/ },
+            handler: [Function: handler]
+          },
+          transform: {
+            order: undefined,
+            filter: {
+              id: { include: /\.[jt]sx(?:\?.*)?$/, exclude: undefined }
+            },
+            handler: [AsyncFunction: handler]
+          }
+        },
+        { name: 'vite:define', options: [Function: options] },
+        {
+          name: 'vite:css-post',
+          renderStart: [Function: renderStart],
+          transform: {
+            filter: {
+              id: {
+                include: /\.(css|less|sass|scss|styl|stylus|pcss|postcss|sss)(?:$|\?)/,
+                exclude: [
+                  /[?&]commonjs-proxy/,
+                  /[?&](?:worker|sharedworker|raw|url)\b/
+                ]
+              }
+            },
+            handler: [AsyncFunction: handler]
+          },
+          renderChunk: [AsyncFunction: renderChunk],
+          augmentChunkHash: [Function: augmentChunkHash],
+          generateBundle: [AsyncFunction: generateBundle]
+        },
+        {
+          name: 'vite:build-html',
+          applyToEnvironment: [Function: applyToEnvironment],
+          transform: {
+            filter: { id: /\.html$/ },
+            handler: [AsyncFunction: handler]
+          },
+          generateBundle: [AsyncFunction: generateBundle]
+        },
+        {
+          name: 'vite:prepare-out-dir',
+          watchChange: [Function: watchChange],
+          renderStart: { order: 'pre', handler: [Function: handler] }
+        },
+        BuiltinPlugin {
+          name: 'builtin:vite-dynamic-import-vars',
+          _options: {
+            include: undefined,
+            exclude: [ /node_modules/ ],
+            resolver: [Function: resolver],
+            sourcemap: false
+          },
+          enforce: undefined
+        },
+        BuiltinPlugin {
+          name: 'builtin:vite-import-glob',
+          _options: {
+            root: 'C:/Users/kglpl/Desktop/BiliRecorder/project/BililiveRecorder-npm-worktree/webui/source',
+            sourcemap: false,
+            restoreQueryExtension: false
+          },
+          enforce: undefined
+        },
+        {
+          name: 'vite:build-import-analysis',
+          renderChunk: {
+            filter: { code: '__VITE_IS_MODERN__' },
+            handler: [Function: handler]
+          },
+          generateBundle: [AsyncFunction: generateBundle]
+        },
+        BuiltinPlugin {
+          name: 'builtin:vite-build-import-analysis',
+          _options: {
+            preloadCode: "const scriptRel = 'modulepreload';const assetsURL = function(dep, importerUrl) { return new URL(dep, importerUrl).href };const seen = {};const failedCssLinks = {};const isCssPreloadUrl = function isCssPreloadUrl(url) {\n" +
+              '\treturn url.pathname.endsWith(".css");\n' +
+              '};const preloadOnce = function preloadOnce(seen, href, preload) {\n' +
+              '\tif (href in seen) return seen[href];\n' +
+              '\tconst promise = preload();\n' +
+              '\tif (!promise) {\n' +
+              '\t\tseen[href] = void 0;\n' +
+              '\t\treturn;\n' +
+              '\t}\n' +
+              '\tconst preloadPromise = promise.then(() => {\n' +
+              '\t\tseen[href] = void 0;\n' +
+              '\t}, (err) => {\n' +
+              '\t\tdelete seen[href];\n' +
+              '\t\tthrow err;\n' +
+              '\t});\n' +
+              '\tseen[href] = preloadPromise;\n' +
+              '\treturn preloadPromise;\n' +
+              '};export const __vitePreload = function preload(baseModule, deps, importerUrl) {\n' +
+              '\tlet promise = Promise.resolve();\n' +
+              '\tif (__VITE_IS_MODERN__ && deps && deps.length > 0) {\n' +
+              '\t\tlet preloadedHrefs;\n' +
+              '\t\tconst cspNonceMeta = document.querySelector("meta[property=csp-nonce]");\n' +
+              '\t\tconst cspNonce = cspNonceMeta?.nonce || cspNonceMeta?.getAttribute("nonce");\n' +
+              '\t\tfunction allSettled(promises) {\n' +
+              '\t\t\treturn Promise.all(promises.map((p) => Promise.resolve(p).then((value) => ({\n' +
+              '\t\t\t\tstatus: "fulfilled",\n' +
+              '\t\t\t\tvalue\n' +
+              '\t\t\t}), (reason) => ({\n' +
+              '\t\t\t\tstatus: "rejected",\n' +
+              '\t\t\t\treason\n' +
+              '\t\t\t}))));\n' +
+              '\t\t}\n' +
+              '\t\tfunction importMetaResolve(specifier) {\n' +
+              '\t\t\tif (import.meta.resolve) return new URL(import.meta.resolve(specifier));\n' +
+              '\t\t\treturn new URL(\n' +
+              '\t\t\t\tspecifier,\n' +
+              '\t\t\t\t/** #__KEEP__ */\n' +
+              '\t\t\t\timport.meta.url\n' +
+              '\t\t\t);\n' +
+              '\t\t}\n' +
+              '\t\tpromise = allSettled(deps.map((depString) => {\n' +
+              '\t\t\tdepString = assetsURL(depString, importerUrl);\n' +
+              '\t\t\tconst dep = importMetaResolve(depString);\n' +
+              '\t\t\tconst isCss = isCssPreloadUrl(dep);\n' +
+              '\t\t\treturn preloadOnce(seen, dep.href, () => {\n' +
+              '\t\t\t\tif (preloadedHrefs === void 0) {\n' +
+              '\t\t\t\t\tpreloadedHrefs = {\n' +
+              '\t\t\t\t\t\tall: /* @__PURE__ */ new Set(),\n' +
+              '\t\t\t\t\t\tstyles: /* @__PURE__ */ new Set()\n' +
+              '\t\t\t\t\t};\n' +
+              '\t\t\t\t\tconst links = document.getElementsByTagName("link");\n' +
+              '\t\t\t\t\tfor (let i = links.length - 1; i >= 0; i--) {\n' +
+              '\t\t\t\t\t\tconst link = links[i];\n' +
+              '\t\t\t\t\t\tpreloadedHrefs.all.add(link.href);\n' +
+              '\t\t\t\t\t\tif (link.rel === "stylesheet") preloadedHrefs.styles.add(link.href);\n' +
+              '\t\t\t\t\t}\n' +
+              '\t\t\t\t}\n' +
+              '\t\t\t\tconst preloadedHrefSet = isCss ? preloadedHrefs.styles : preloadedHrefs.all;\n' +
+              '\t\t\t\tconst failedCssLink = isCss ? failedCssLinks[dep.href] : void 0;\n' +
+              '\t\t\t\tif (!failedCssLink && preloadedHrefSet.has(dep.href)) return;\n' +
+              '\t\t\t\tconst link = document.createElement("link");\n' +
+              '\t\t\t\tlink.rel = isCss ? "stylesheet" : scriptRel;\n' +
+              '\t\t\t\tif (!isCss) link.as = "script";\n' +
+              '\t\t\t\tlink.crossOrigin = "";\n' +
+              '\t\t\t\tlink.href = dep.href;\n' +
+              '\t\t\t\tif (cspNonce) link.setAttribute("nonce", cspNonce);\n' +
+              '\t\t\t\tif (failedCssLink) delete failedCssLinks[dep.href];\n' +
+              '\t\t\t\tif (failedCssLink?.isConnected) failedCssLink.replaceWith(link);\n' +
+              '\t\t\t\telse document.head.appendChild(link);\n' +
+              '\t\t\t\tif (isCss) return new Promise((res, rej) => {\n' +
+              '\t\t\t\t\tconst handleSettle = (e) => {\n' +
+              '\t\t\t\t\t\tlink.removeEventListener("load", handleSettle);\n' +
+              '\t\t\t\t\t\tlink.removeEventListener("error", handleSettle);\n' +
+              '\t\t\t\t\t\tif (e.type === "error") {\n' +
+              '\t\t\t\t\t\t\tfailedCssLinks[dep.href] = link;\n' +
+              '\t\t\t\t\t\t\trej(/* @__PURE__ */ new Error(`Unable to preload CSS for ${dep}`));\n' +
+              '\t\t\t\t\t\t} else res(e);\n' +
+              '\t\t\t\t\t};\n' +
+              '\t\t\t\t\tlink.addEventListener("load", handleSettle);\n' +
+              '\t\t\t\t\tlink.addEventListener("error", handleSettle);\n' +
+              '\t\t\t\t});\n' +
+              '\t\t\t});\n' +
+              '\t\t}).filter((p) => p !== void 0));\n' +
+              '\t}\n' +
+              '\tfunction handlePreloadError(err) {\n' +
+              '\t\tconst e = new Event("vite:preloadError", { cancelable: true });\n' +
+              '\t\te.payload = err;\n' +
+              '\t\twindow.dispatchEvent(e);\n' +
+              '\t\tif (!e.defaultPrevented) throw err;\n' +
+              '\t}\n' +
+              '\treturn promise.then((res) => {\n' +
+              '\t\tfor (const item of res || []) {\n' +
+              '\t\t\tif (item.status !== "rejected") continue;\n' +
+              '\t\t\thandlePreloadError(item.reason);\n' +
+              '\t\t}\n' +
+              '\t\treturn baseModule().catch(handlePreloadError);\n' +
+              '\t});\n' +
+              '}',
+            insertPreload: false,
+            optimizeModulePreloadRelativePaths: false,
+            renderBuiltUrl: false,
+            isRelativeBase: true
+          },
+          enforce: undefined
+        },
+        {
+          name: 'vite:terser',
+          applyToEnvironment: [Function: applyToEnvironment],
+          renderChunk: [AsyncFunction: renderChunk],
+          closeBundle: [Function: closeBundle]
+        },
+        {
+          name: 'native:manifest-envs',
+          buildStart: [Function: buildStart]
+        },
+        BuiltinPlugin {
+          name: 'builtin:vite-manifest',
+          _options: {
+            root: 'C:/Users/kglpl/Desktop/BiliRecorder/project/BililiveRecorder-npm-worktree/webui/source',
+            outPath: '.vite/manifest.json',
+            isOutputOptionsForLegacyChunks: undefined,
+            cssEntries: [Function: cssEntries]
+          },
+          enforce: undefined
+        },
+        {
+          name: 'native:manifest-compatible',
+          generateBundle: [Function: generateBundle]
+        },
+        BuiltinPlugin {
+          name: 'builtin:vite-reporter',
+          _options: {
+            root: 'C:/Users/kglpl/Desktop/BiliRecorder/project/BililiveRecorder-npm-worktree/webui/source',
+            isTty: false,
+            isLib: false,
+            assetsDir: 'assets\\',
+            chunkLimit: 500,
+            logInfo: [Function (anonymous)],
+            reportCompressedSize: true,
+            warnLargeChunks: false
+          },
+          enforce: undefined
+        },
+        BuiltinPlugin {
+          name: 'builtin:vite-load-fallback',
+          _options: undefined,
+          enforce: undefined
+        }
+      ],
+      optimizeDepsPluginNames: [],
+      safeModulePaths: SafeModulePaths(0) [Set] {}
+    }
+  },
+  configFile: 'C:/Users/kglpl/Desktop/BiliRecorder/project/BililiveRecorder-npm-worktree/webui/source/vite.config.ts',
+  configFileDependencies: [
+    'C:/Users/kglpl/Desktop/BiliRecorder/project/BililiveRecorder-npm-worktree/webui/source/vite.config.ts'
+  ],
+  inlineConfig: {
+    root: undefined,
+    base: undefined,
+    mode: undefined,
+    configFile: undefined,
+    configLoader: undefined,
+    logLevel: undefined,
+    clearScreen: undefined,
+    build: {
+      outDir: 'C:\\Users\\kglpl\\Desktop\\BiliRecorder\\tests\\stage-2\\npm-ui\\dist-embedded-debug',
+      emptyOutDir: true,
+      rolldownOptions: undefined,
+      rollupOptions: [Getter/Setter]
+    },
+    worker: { rolldownOptions: undefined, rollupOptions: [Getter/Setter] },
+    optimizeDeps: {}
+  },
+  root: 'C:/Users/kglpl/Desktop/BiliRecorder/project/BililiveRecorder-npm-worktree/webui/source',
+  tsconfig: undefined,
+  decodedBase: './',
+  rawBase: './',
+  publicDir: 'C:/Users/kglpl/Desktop/BiliRecorder/project/BililiveRecorder-npm-worktree/webui/source/public',
+  cacheDir: 'C:/Users/kglpl/Desktop/BiliRecorder/project/BililiveRecorder-npm-worktree/webui/source/node_modules/.vite',
+  command: 'build',
+  mode: 'production',
+  isWorker: false,
+  mainConfig: null,
+  bundleChain: [],
+  isProduction: true,
+  css: {
+    transformer: 'postcss',
+    preprocessorMaxWorkers: true,
+    devSourcemap: false
+  },
+  json: { namedExports: true, stringify: 'auto' },
+  esbuild: { jsxDev: false, charset: 'utf8', legalComments: 'none' },
+  builder: undefined,
+  preview: {
+    port: 4173,
+    strictPort: false,
+    host: undefined,
+    allowedHosts: [],
+    https: undefined,
+    open: false,
+    proxy: {
+      '/api': { target: 'http://127.0.0.1:8000', changeOrigin: true },
+      '/swagger': { target: 'http://127.0.0.1:8000', changeOrigin: true },
+      '/file': { target: 'http://127.0.0.1:8000', changeOrigin: true },
+      '^/unroot/.*': {
+        target: 'http://127.0.0.1:8000',
+        changeOrigin: true,
+        rewrite: [Function: rewrite]
+      }
+    },
+    cors: {
+      origin: /^https?:\/\/(?:(?:[^:]+\.)?localhost|127\.0\.0\.1|\[::1\])(?::\d+)?$/
+    },
+    headers: {}
+  },
+  envDir: 'C:/Users/kglpl/Desktop/BiliRecorder/project/BililiveRecorder-npm-worktree/webui/source',
+  env: {
+    VITE_EMBEDDED_BUILD: 'true',
+    BASE_URL: './',
+    MODE: 'production',
+    DEV: false,
+    PROD: true
+  },
+  assetsInclude: [Function: assetsInclude],
+  rawAssetsInclude: [],
+  logger: {
+    hasWarned: false,
+    info: [Function: info],
+    warn: [Function (anonymous)],
+    warnOnce: [Function: warnOnce],
+    error: [Function: error],
+    clearScreen: [Function: clearScreen],
+    hasErrorLogged: [Function: hasErrorLogged]
+  },
+  packageCache: Map(1) {
+    'fnpd_C:/Users/kglpl/Desktop/BiliRecorder/project/BililiveRecorder-npm-worktree/webui/source' => {
+      dir: 'C:/Users/kglpl/Desktop/BiliRecorder/project/BililiveRecorder-npm-worktree/webui/source',
+      data: {
+        name: 'bililive-recorder-webui',
+        private: true,
+        version: '2.19.0',
+        scripts: {
+          dev: 'vite',
+          build: 'vue-tsc --noEmit && vite build',
+          lint: 'eslint .',
+          preview: 'vite preview'
+        },
+        devDependencies: {
+          '@eslint/js': '^10.0.1',
+          '@types/node': '^24.13.3',
+          '@types/semver': '^7.8.0',
+          '@vicons/fa': '^0.13.0',
+          '@vicons/ionicons5': '^0.13.0',
+          '@vitejs/plugin-vue': '^6.0.8',
+          '@vitejs/plugin-vue-jsx': '^5.1.6',
+          '@vue/server-renderer': '3.5.46',
+          artplayer: '^5.4.0',
+          'artplayer-plugin-danmuku': '^5.3.0',
+          'brace-expansion': '5.1.0',
+          eslint: '10.16.0',
+          'eslint-plugin-vue': '^10.10.0',
+          globals: '^17.11.0',
+          'lodash-es': '^4.18.1',
+          minimatch: '11.0.9',
+          'mpegts.js': '^1.2.2',
+          'naive-ui': '^2.45.2',
+          'postcss-selector-parser': '7.2.1',
+          'rollup-plugin-visualizer': '^7.1.1',
+          sass: '^1.103.1',
+          semver: '^7',
+          'source-map-js': '1.2.4',
+          terser: '^5.50.0',
+          typescript: '^6',
+          'typescript-eslint': '8.74.0',
+          vfonts: '^0.0.3',
+          vite: '8.4.0',
+          vue: '3.5.46',
+          'vue-router': '^5.2.0',
+          'vue-tsc': '^3.3.11'
+        }
+      },
+      hasSideEffects: [Function: hasSideEffects],
+      setResolvedCache: [Function: setResolvedCache],
+      getResolvedCache: [Function: getResolvedCache]
+    },
+    set: [Function (anonymous)]
+  },
+  appType: 'spa',
+  experimental: {
+    importGlobRestoreExtension: false,
+    renderBuiltUrl: undefined,
+    hmrPartialAccept: false,
+    bundledDev: false
+  },
+  future: undefined,
+  input: undefined,
+  dev: {
+    warmup: [],
+    sourcemap: { js: true, css: false },
+    sourcemapIgnoreList: [Function: isInNodeModules],
+    preTransformRequests: false,
+    createEnvironment: [Function: defaultCreateDevEnvironment],
+    recoverable: false,
+    moduleRunnerTransform: false
+  },
+  devtools: false,
+  webSocketToken: 'SR3XVKLzL14o',
+  getSortedPlugins: [Function: getSortedPlugins],
+  getSortedPluginHooks: [Function: getSortedPluginHooks],
+  createResolver: [Function: createResolver],
+  fsDenyGlob: [Function: arrayMatcher],
+  safeModulePaths: SafeModulePaths(0) [Set] {},
+  Symbol(vite:resolved-config): true
+}
+[36mvite v8.4.0 [32mbuilding client environment for production...[36m[39m
+transforming...
+✓ 5739 modules transformed.
+rendering chunks...
+computing gzip size...
+../../../../tests/stage-2/npm-ui/dist-embedded-debug/index.html                          0.45 kB │ gzip:   0.30 kB
+../../../../tests/stage-2/npm-ui/dist-embedded-debug/assets/funthing-C0OF_2TU.png       19.62 kB
+../../../../tests/stage-2/npm-ui/dist-embedded-debug/assets/ToolboxHome-D9gPvjv9.css     0.05 kB │ gzip:   0.07 kB
+../../../../tests/stage-2/npm-ui/dist-embedded-debug/assets/FindSameRoom-DbkPeSUI.css    0.13 kB │ gzip:   0.09 kB
+../../../../tests/stage-2/npm-ui/dist-embedded-debug/assets/VideoPlayer-BOKwEU7k.css     0.39 kB │ gzip:   0.22 kB
+../../../../tests/stage-2/npm-ui/dist-embedded-debug/assets/index-CYENgnFJ.css           8.35 kB │ gzip:   1.77 kB
+../../../../tests/stage-2/npm-ui/dist-embedded-debug/assets/ToolboxHome-CLAra6YX.js      0.49 kB │ gzip:   0.40 kB
+../../../../tests/stage-2/npm-ui/dist-embedded-debug/assets/About-BDWS9xn_.js            4.18 kB │ gzip:   1.34 kB
+../../../../tests/stage-2/npm-ui/dist-embedded-debug/assets/FindSameRoom-C4IOxS5Y.js    27.71 kB │ gzip:   8.26 kB
+../../../../tests/stage-2/npm-ui/dist-embedded-debug/assets/VideoPlayer-xKDof4CZ.js    475.97 kB │ gzip: 115.05 kB
+../../../../tests/stage-2/npm-ui/dist-embedded-debug/assets/index-Cxn2InVG.js          907.43 kB │ gzip: 258.18 kB
+
+[33m[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+[32m✓ built in 5.00s[39m
+[33m[PLUGIN_TIMINGS] JavaScript callbacks ran for 4.5s of the 5.0s build (89%).
+
+  total  %build  calls  avg  max  callback
+      -       -     16    -    -  plugin vite:css · transform
+      -       -      5    -    -  plugin vite:terser · renderChunk
+
+A "-" means calls of that hook overlapped, so their times include other work.
+To see how much CPU time that hook uses, run the build with `node --cpu-prof`.
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+[39m
+
+EXIT_CODE=0

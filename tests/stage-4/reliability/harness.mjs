@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 export const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 export const stageRoot = path.join(repoRoot, 'tests/stage-4/reliability');
 export const logRoot = path.join(repoRoot, 'research/stage-4/logs');
-export const ffmpeg = process.env.BIRECORDER_FFMPEG || path.join(repoRoot, 'project/birecorder-installer/.staging/BiliRecorder-0.4.0/runtime/ffmpeg/ffmpeg.exe');
+export const ffmpeg = process.env.BIRECORDER_FFMPEG || path.join(repoRoot, 'project/birecorder-installer/.staging/BiliRecorder-0.5.1-final-release/runtime/ffmpeg/ffmpeg.exe');
 export const shellExe = process.env.BIRECORDER_SHELL_EXE || path.join(repoRoot, 'project/birecorder-shell/bin/Release/net8.0-windows/BiliRecorder.Shell.exe');
 export const gatewayScript = process.env.BIRECORDER_GATEWAY_SCRIPT || path.join(repoRoot, 'project/birecorder-gateway/gateway.js');
 export const nodeExe = process.execPath;
@@ -47,7 +47,7 @@ export async function startProcess(name, file, args, options = {}) {
   const err = await fs.open(stderrPath, 'w');
   const child = spawn(file, args, {
     cwd: options.cwd || repoRoot,
-    env: { ...process.env, ...(options.env || {}) },
+    env: { ...process.env, BILIRECORDER_BACKGROUND: '1', ...(options.env || {}) },
     stdio: ['ignore', out, err],
     windowsHide: true,
   });

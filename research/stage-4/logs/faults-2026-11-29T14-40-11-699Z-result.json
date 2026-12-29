@@ -1,0 +1,55 @@
+{
+  "status": "FAIL",
+  "scope": "0.4.1 isolated recording fault injection",
+  "realBilibiliVerified": false,
+  "realBilibiliStatus": "WAITING_FOR_USER_AUTHORIZATION",
+  "startedAt": "2026-11-29T14:40:11.699Z",
+  "finishedAt": "2026-11-29T14:42:33.028Z",
+  "checks": [
+    {
+      "name": "core-kill-recovery-and-duplicate-start",
+      "status": "PASS",
+      "detail": "Core killed; gateway restarted it, recording resumed, duplicate shell was rejected",
+      "data": {
+        "previousBackendPid": 39124,
+        "backendPid": 33720
+      }
+    },
+    {
+      "name": "gateway-crash-recovery",
+      "status": "PASS",
+      "detail": "Gateway killed; shell restarted it, old backend cleaned up, recording resumed",
+      "data": {
+        "previousGatewayPid": 47596,
+        "gatewayPid": 18296,
+        "previousBackendPid": 20596,
+        "backendPid": 44460
+      }
+    },
+    {
+      "name": "shell-crash-recovery",
+      "status": "PASS",
+      "detail": "Shell killed; gateway/Core survived and restarted shell adopted the same session",
+      "data": {
+        "gatewayPid": 46740,
+        "backendPid": 24428
+      }
+    },
+    {
+      "name": "chinese-long-path-and-junction",
+      "status": "PASS",
+      "detail": "Recorded under 279-character Chinese path; junction target excluded; media decoded",
+      "data": {
+        "pathLength": 279,
+        "rejectedLinks": 1,
+        "hash": "9d7affc2c6581fc7064896d404f9b46c09e7b3691dd42ec3c2d08a72e0deaa83",
+        "decodeExitCode": 0
+      }
+    },
+    {
+      "name": "fault-suite",
+      "status": "FAIL",
+      "detail": "Error: Timeout waiting for gateway session under write denial: ENOENT: no such file or directory, open 'C:\\Users\\kglpl\\Desktop\\BiliRecorder\\tests\\stage-4\\reliability\\runs\\acl-write-failure-recovery-2026-11-29T14-42-01-501Z\\data\\runtime\\gateway-session.json'\n    at waitFor (file:///C:/Users/kglpl/Desktop/BiliRecorder/tests/stage-4/reliability/harness.mjs:69:9)\n    at async file:///C:/Users/kglpl/Desktop/BiliRecorder/tests/stage-4/reliability/run-faults.mjs:167:7\n    at async scenario (file:///C:/Users/kglpl/Desktop/BiliRecorder/tests/stage-4/reliability/run-faults.mjs:56:5)\n    at async file:///C:/Users/kglpl/Desktop/BiliRecorder/tests/stage-4/reliability/run-faults.mjs:159:3"
+    }
+  ]
+}

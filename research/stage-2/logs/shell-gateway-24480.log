@@ -1,0 +1,6 @@
+2026-11-28T22:00:22.8050858+08:00 {"time":"2026-11-28T14:00:22.7906181+00:00","name":"mock-gateway-ready","gatewayPid":17640,"data":{"origin":"http://127.0.0.1:9117","backendPid":24632,"shutdownPipe":"birecorder-shell-test-17640-b4eb6f135d7b472785f5467d23959876","sessionPath":"C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-shell\\.runtime\\selftest-20261128-220009-20052\\init-failure\\gateway-session.json"}}
+2026-11-28T22:00:22.8561772+08:00 [mock-backend] {"name":"mock-backend-ready","backendPid":24632}
+2026-11-28T22:00:23.8742078+08:00 {"time":"2026-11-28T14:00:23.8712011+00:00","name":"http-request","gatewayPid":17640,"data":{"path":"/health"}}
+2026-11-28T22:00:23.9410584+08:00 {"time":"2026-11-28T14:00:23.9396407+00:00","name":"mock-gateway-shutdown-received","gatewayPid":17640,"data":{"requestId":"d8dbbbdc53494282b96fc9837f52687d"}}
+2026-11-28T22:00:23.9468042+08:00 [mock-backend] {"name":"mock-backend-graceful-stop","backendPid":24632,"command":"shutdown"}
+2026-11-28T22:00:23.9568838+08:00 {"time":"2026-11-28T14:00:23.9549736+00:00","name":"mock-gateway-stopped","gatewayPid":17640,"data":{"backendExitCode":0}}

@@ -1,0 +1,22 @@
+AUDIT_RUNTIME_DIR=C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-media\runtime\media-test-6lOD8k
+▶ BiliRecorder 阶段 2 任务 5：媒体文件保护
+  ✔ 成功：只读源、Remux、容器/轨道/完整解码、哈希与原子发布 (835.6496ms)
+  ✔ 非法输入：损坏媒体被拒绝，源哈希不变并保留失败清单 (422.6372ms)
+  ✔ 禁覆盖：已有目标逐字节保留，默认拒绝且不调用 FFmpeg (184.5426ms)
+  ✔ 并发竞争：同目标仅一个持有锁，另一个明确 LOCK_BUSY (2369.5229ms)
+  ✔ 强制终止：保留临时产物/运行清单/源；重启回收陈旧锁且不删除残留 (1872.0247ms)
+  ✔ 磁盘不足模拟：SIMULATED_ENOSPC 安全停止，不启动 Remux、不生成目标 (290.0248ms)
+  ✔ 无音频 allow：视频轨保留且完整解码后成功 (715.3342ms)
+  ✔ 无音频 require：默认策略拒绝；reject：拒绝带音频输入 (798.0989ms)
+  ✔ 验证失败：临时产物被截断时不发布，保留源/临时文件/失败清单 (3821.6343ms)
+  ✔ 提交前竞态：验证期间出现目标也拒绝覆盖，保留临时产物 (3361.9359ms)
+  ✔ 路径保护：源与目标同路径被拒绝 (172.8699ms)
+✔ BiliRecorder 阶段 2 任务 5：媒体文件保护 (14848.8972ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15256.3122

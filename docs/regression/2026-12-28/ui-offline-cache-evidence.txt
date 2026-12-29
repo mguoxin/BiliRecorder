@@ -1,0 +1,48 @@
+# UI 离线缓存与构建证据
+generatedAt=2026-12-28T02:03:50.327Z
+node=v22.23.2
+lockfileVersion=3
+packageCount=222
+packageVersionChangesVsHEAD=0
+lockSha256=36bf96274eb283fd954cf78b921aeb248296536ade6696daf23b1057ac1777b6
+yoctoQueueVersion=0.1.0
+yoctoQueueResolved=https://cdn.npmmirror.com/packages/yocto-queue/0.1.0/yocto-queue-0.1.0.tgz
+yoctoQueueIntegrity=sha512-rVksvsnNCdJ/ohGc6xgPwyN8eheCxsiLM8mxuE/t/mOVqJewPuO1miLpTHQiRgTKCLexL4MeAFVagts7HmNZ2Q==
+yoctoQueueDependencySource=p-limit@3.1.0 requires yocto-queue ^0.1.0
+npmCacheBytes=302540794
+npmCacheFiles=1407
+
+## npm ci --offline --cache .npm-cache
+npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+
+added 172 packages, and audited 173 packages in 27s
+
+45 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+## npm run typecheck
+> birecorder-ui-prototype@0.5.1 typecheck
+> vue-tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json
+
+## Vite gateway build (temp outDir)
+[36mvite v7.3.8 [32mbuilding client environment for gateway...[36m[39m
+transforming...
+[32m✓[39m 47 modules transformed.
+rendering chunks...
+computing gzip size...
+[2m../../../../AppData/Local/Temp/birecorder-ui-gateway-verify/[22m[32mindex.html                 [39m[1m[2m  0.64 kB[22m[1m[22m[2m │ gzip:  0.40 kB[22m
+[2m../../../../AppData/Local/Temp/birecorder-ui-gateway-verify/[22m[35massets/index-DI4_s-DH.css  [39m[1m[2m 40.48 kB[22m[1m[22m[2m │ gzip:  8.02 kB[22m
+[2m../../../../AppData/Local/Temp/birecorder-ui-gateway-verify/[22m[36massets/index-CddQR99F.js   [39m[1m[2m154.86 kB[22m[1m[22m[2m │ gzip: 55.63 kB[22m
+[32m✓ built in 2.10s[39m
+
+## Fresh build vs preserved dist-gateway
+{
+  "distGatewayFiles": 7,
+  "freshBuildFiles": 7,
+  "extraInDistGateway": [],
+  "extraInFresh": [],
+  "hashDiff": [],
+  "identical": true
+}

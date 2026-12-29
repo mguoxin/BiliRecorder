@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: directory opening accepts the recording root and resolves canonical paths
+ok 1 - directory opening accepts the recording root and resolves canonical paths
+  ---
+  duration_ms: 29.4997
+  type: 'test'
+  ...
+# Subtest: directory opening rejects outside, traversal and missing paths without invoking native code
+ok 2 - directory opening rejects outside, traversal and missing paths without invoking native code
+  ---
+  duration_ms: 23.5061
+  type: 'test'
+  ...
+# Subtest: completed indexed media can be sent to the Recycle Bin by opaque id
+ok 3 - completed indexed media can be sent to the Recycle Bin by opaque id
+  ---
+  duration_ms: 38.1418
+  type: 'test'
+  ...
+# Subtest: recycle rejects recording, incomplete, sidecar, unknown and changed files
+ok 4 - recycle rejects recording, incomplete, sidecar, unknown and changed files
+  ---
+  duration_ms: 71.0213
+  type: 'test'
+  ...
+# Subtest: completed indexed media can be played through the confined native host
+ok 5 - completed indexed media can be played through the confined native host
+  ---
+  duration_ms: 35.0281
+  type: 'test'
+  ...
+# Subtest: native file-operation failures return stable non-sensitive API errors
+ok 6 - native file-operation failures return stable non-sensitive API errors
+  ---
+  duration_ms: 35.5732
+  type: 'test'
+  ...
+# Subtest: corrupt rooms.json is quarantined and startup continues
+ok 7 - corrupt rooms.json is quarantined and startup continues
+  ---
+  duration_ms: 66.0859
+  type: 'test'
+  ...
+# Subtest: room restore skips invalid entries and duplicates
+ok 8 - room restore skips invalid entries and duplicates
+  ---
+  duration_ms: 53.7515
+  type: 'test'
+  ...
+# Subtest: duplicate room creation returns a clear conflict
+ok 9 - duplicate room creation returns a clear conflict
+  ---
+  duration_ms: 34.4374
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 590.0045

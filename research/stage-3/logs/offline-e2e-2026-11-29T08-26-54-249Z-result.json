@@ -1,0 +1,76 @@
+{
+  "status": "PASS",
+  "scope": "offline-end-to-end-shell-gateway-official-cli-synthetic-stream",
+  "realBilibiliVerified": false,
+  "realBilibiliStatus": "WAITING_FOR_USER_AUTHORIZATION",
+  "startedAt": "2026-11-29T08:26:54.250Z",
+  "finishedAt": "2026-11-29T08:27:19.593Z",
+  "runRoot": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\tests\\integration-runs\\offline-e2e-2026-11-29T08-26-54-249Z",
+  "checks": [
+    {
+      "name": "mock-loopback-ready",
+      "status": "PASS",
+      "detail": "mock Bilibili API and FLV stream at http://127.0.0.1:10647"
+    },
+    {
+      "name": "real-gateway-session",
+      "status": "PASS",
+      "detail": "gateway 8688, backend 34088, origin http://127.0.0.1:10655"
+    },
+    {
+      "name": "official-room-auto-recording",
+      "status": "PASS",
+      "detail": "official CLI created the synthetic room and entered recording state"
+    },
+    {
+      "name": "media-file-growth",
+      "status": "PASS",
+      "detail": "234759 -> 469738 bytes through real gateway/backend"
+    },
+    {
+      "name": "ui-real-backend",
+      "status": "PASS",
+      "detail": "custom Vue UI displayed the official room and recording state without MOCK DATA"
+    },
+    {
+      "name": "shell-crash-recording-survives",
+      "status": "PASS",
+      "detail": "shell process killed; file grew 702954 -> 819672"
+    },
+    {
+      "name": "shell-restart-adopts-session",
+      "status": "PASS",
+      "detail": "restarted shell adopted the live gateway and UI reconnected without restarting Core"
+    },
+    {
+      "name": "network-interrupt-recovery",
+      "status": "PASS",
+      "detail": "file grew 1174959 -> 1409046 after mock stream resume"
+    },
+    {
+      "name": "manual-stop",
+      "status": "PASS",
+      "detail": "authenticated UI API stopped recording and refreshed official room state"
+    },
+    {
+      "name": "manual-restart",
+      "status": "PASS",
+      "detail": "recording restarted and file grew 0 -> 234759"
+    },
+    {
+      "name": "final-media-validation",
+      "status": "PASS",
+      "detail": "234759 bytes; SHA-256 5b5a6d72a4d37f169be3b181d938aa9197fad532c1333ce6db5ec662fa83e355; FFmpeg decode exit 0"
+    },
+    {
+      "name": "loopback-only-routes",
+      "status": "PASS",
+      "detail": "11 mock requests; 0 unexpected routes; no real Bilibili endpoint used"
+    },
+    {
+      "name": "graceful-service-shutdown",
+      "status": "PASS",
+      "detail": "authenticated pipe stopped BackendHost, official CLI, and gateway"
+    }
+  ]
+}

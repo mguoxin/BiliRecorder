@@ -1,0 +1,9 @@
+适用于 .NET MSBuild 版本 17.8.3+195e7f5a3
+  MockGateway -> C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-shell\test-fixtures\MockGateway\bin\Release\net8.0\MockGateway.dll
+  BiliRecorder.Shell -> C:\Users\kglpl\Desktop\BiliRecorder\project\birecorder-shell\bin\Release\net8.0-windows\BiliRecorder.Shell.dll
+
+已成功生成。
+    0 个警告
+    0 个错误
+
+已用时间 00:00:01.57

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024"
+ viewBox="0 0 1024 1024" role="img" aria-label="BiliRecorder">
+  <title>BiliRecorder mark</title>
+  
+  <g fill="none" stroke="#111827" stroke-width="58" stroke-linecap="round"><path d="M400 322 L356 206"/><path d="M624 322 L668 206"/></g>
+  <path fill="#111827" fill-rule="evenodd" d="M262 300 H762 A112 112 0 0 1 874 412 V690 A112 112 0 0 1 762 802 H262 A112 112 0 0 1 150 690 V412 A112 112 0 0 1 262 300 Z M300 380 H724 A64 64 0 0 1 788 444 V636 A64 64 0 0 1 724 700 H300 A64 64 0 0 1 236 636 V444 A64 64 0 0 1 300 380 Z"/>
+  <polygon points="472.0,478.0 472.0,602.0 596.0,540.0" fill="#111827" stroke="#111827" stroke-width="22" stroke-linejoin="round"/>
+  <circle cx="824" cy="300" r="70" fill="none" stroke="#111827" stroke-width="24"/><circle cx="824" cy="300" r="28" fill="#111827"/>
+</svg>

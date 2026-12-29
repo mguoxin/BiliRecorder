@@ -1,0 +1,20 @@
+2026-11-28T21:35:39.2343974+08:00 {"time":"2026-11-28T13:35:39.229Z","name":"mock-gateway-ready","gatewayPid":22796,"origin":"http://127.0.0.1:10138","backendPid":31496,"shutdownPipe":"birecorder-shell-test-22796-9865f843b155","sessionPath":"C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\birecorder-shell\\.runtime\\selftest-01\\gateway-session.json"}
+2026-11-28T21:35:39.2385508+08:00       const error = new UVExceptionWithHostPort(rval, 'listen', address, port);
+2026-11-28T21:35:39.2392612+08:00                     ^
+2026-11-28T21:35:39.2399162+08:00 
+2026-11-28T21:35:39.2404388+08:00 Error: listen EACCES: permission denied birecorder-shell-test-22796-9865f843b155
+2026-11-28T21:35:39.2412152+08:00     at Server.setupListenHandle [as _listen2] (node:net:2368:21)
+2026-11-28T21:35:39.2418310+08:00     at listenInCluster (node:net:2499:12)
+2026-11-28T21:35:39.2424469+08:00     at Server.listen (node:net:2641:5)
+2026-11-28T21:35:39.2431762+08:00     at file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-shell/test-fixtures/mock-gateway.mjs:101:75
+2026-11-28T21:35:39.2439346+08:00     at new Promise (<anonymous>)
+2026-11-28T21:35:39.2448627+08:00     at file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-shell/test-fixtures/mock-gateway.mjs:101:7
+2026-11-28T21:35:39.2456682+08:00     at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+2026-11-28T21:35:39.2460637+08:00   code: 'EACCES',
+2026-11-28T21:35:39.2464100+08:00   errno: -4092,
+2026-11-28T21:35:39.2468881+08:00   syscall: 'listen',
+2026-11-28T21:35:39.2474752+08:00   address: 'birecorder-shell-test-22796-9865f843b155',
+2026-11-28T21:35:39.2479175+08:00   port: -1
+2026-11-28T21:35:39.2483976+08:00 }
+2026-11-28T21:35:39.2489575+08:00 
+2026-11-28T21:35:39.2498136+08:00 Node.js v24.22.3

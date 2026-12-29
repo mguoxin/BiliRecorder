@@ -1,0 +1,7 @@
+started=2026-11-28T11:34:51.331Z
+command={"file":"C:\\Users\\kglpl\\Desktop\\BiliRecorder\\experiments\\tools\\dotnet\\dotnet.exe","args":["C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\prototypes\\lifecycle\\bin\\Release\\net8.0\\CtrlSignal.dll","3156"]}
+exit=4
+stdout=
+stderr=AttachConsole(3156) failed: 0
+
+error=

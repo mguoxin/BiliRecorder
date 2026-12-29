@@ -1,0 +1,19 @@
+✔ media repair creates a new validated file and preserves the source (1276.8744ms)
+✔ media repair failure preserves a corrupt source and publishes no target (538.1709ms)
+✔ directory opening accepts the recording root and resolves canonical paths (20.3817ms)
+✔ directory opening rejects outside, traversal and missing paths without invoking native code (12.5427ms)
+✔ completed indexed media can be sent to the Recycle Bin by opaque id (27.8225ms)
+✔ recycle rejects recording, incomplete, sidecar, unknown and changed files (51.9119ms)
+✔ completed indexed media can be played through the confined native host (19.2438ms)
+✔ native file-operation failures return stable non-sensitive API errors (15.5997ms)
+✔ corrupt rooms.json is quarantined and startup continues (72.8886ms)
+✔ room restore skips invalid entries and duplicates (49.3789ms)
+✔ duplicate room creation returns a clear conflict (24.8813ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2043.477

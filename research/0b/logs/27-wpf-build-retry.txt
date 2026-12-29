@@ -1,0 +1,2 @@
+适用于 .NET MSBuild 版本 17.8.3+195e7f5a3
+C:\Users\kglpl\Desktop\BiliRecorder\experiments\tools\dotnet\sdk\8.0.100\Microsoft.Common.CurrentVersion.targets(1241,5): error MSB3644: 找不到 .NETFramework,Version=v4.7.2 的引用程序集。要解决此问题，请为此框架版本安装开发人员工具包(SDK/目标包)或者重新定向应用程序。可在 https://aka.ms/msbuild/developerpacks 处下载 .NET Framework 开发人员工具包 [C:\Users\kglpl\Desktop\BiliRecorder\experiments\0b-v2.20.0\BililiveRecorder.WPF\BililiveRecorder.WPF.csproj]

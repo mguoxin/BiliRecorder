@@ -1,0 +1,17 @@
+
+> birecorder-ui-prototype@0.1.0 build:gateway
+> npm run typecheck && vite build --mode gateway --outDir dist-gateway
+
+
+> birecorder-ui-prototype@0.1.0 typecheck
+> vue-tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json
+
+[36mvite v7.1.5 [32mbuilding for gateway...[36m[39m
+transforming...
+[32m✓[39m 46 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mdist-gateway/[22m[32mindex.html                 [39m[1m[2m  0.61 kB[22m[1m[22m[2m │ gzip:  0.40 kB[22m
+[2mdist-gateway/[22m[35massets/index-DxNiamlq.css  [39m[1m[2m 40.04 kB[22m[1m[22m[2m │ gzip:  7.87 kB[22m
+[2mdist-gateway/[22m[36massets/index-Clulc30Z.js   [39m[1m[2m139.46 kB[22m[1m[22m[2m │ gzip: 50.33 kB[22m
+[32m✓ built in 2.07s[39m

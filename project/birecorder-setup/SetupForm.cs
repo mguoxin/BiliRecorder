@@ -28,7 +28,7 @@ internal sealed class SetupForm : Form
     public SetupForm(string[] args)
     {
         _args = args;
-        Text = "BiliRecorder 0.5.1 安装程序";
+        Text = "BiliRecorder 0.8.3 安装程序";
         StartPosition = FormStartPosition.CenterScreen;
         ClientSize = new Size(860, 610);
         MinimumSize = new Size(760, 560);
@@ -66,7 +66,7 @@ internal sealed class SetupForm : Form
         };
         var title = new Label
         {
-            Text = "BiliRecorder 0.5.1",
+            Text = "BiliRecorder 0.8.3",
             Left = 96,
             Top = 18,
             Width = 500,
@@ -242,7 +242,7 @@ internal sealed class SetupForm : Form
             Top = 214,
             Width = 730,
             Height = 90,
-            Text = "BiliRecorder 0.5.1 已安装。\r\n你可以从桌面或开始菜单快捷方式重新打开软件。",
+            Text = "BiliRecorder 0.8.3 已安装。\r\n你可以从桌面或开始菜单快捷方式重新打开软件。",
             ForeColor = Color.FromArgb(190, 211, 232)
         };
         _launchAfterInstall.Left = 38;
@@ -333,7 +333,7 @@ internal sealed class SetupForm : Form
                 _args.Any(arg => arg.Equals("/noregister", StringComparison.OrdinalIgnoreCase)));
             if (exitCode != 0) throw new InvalidOperationException($"安装脚本返回退出码 {exitCode}。请查看上方日志。");
             _installed = true;
-            AppendLog("BiliRecorder 0.5.1 安装完成。");
+            AppendLog("BiliRecorder 0.8.3 安装完成。");
             ShowPage(3);
         }
         catch (Exception ex)

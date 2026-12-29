@@ -1,8 +1,9 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { normalizeHistoryStatus } from './status.js';
 
-const MEDIA_EXTENSIONS = new Set(['.flv', '.mp4', '.ts', '.m4v']);
+const MEDIA_EXTENSIONS = new Set(['.flv', '.mp4', '.mkv', '.ts', '.m4v']);
 const INDEXED_EXTENSIONS = new Set([...MEDIA_EXTENSIONS, '.xml', '.json', '.jpg', '.jpeg', '.png']);
 
 function safeIso(value) {
@@ -79,7 +80,6 @@ export class FileIndex {
             sizeBytes: stat.size,
             modifiedAt: safeIso(stat.mtime),
             status,
-            checksumVerified: false,
             format,
             roomTitle,
             statusInferred: true,
@@ -95,13 +95,15 @@ export class FileIndex {
               endedAt: status === 'recording' ? undefined : safeIso(stat.mtime),
               durationSeconds: 0,
               sizeBytes: stat.size,
-              status,
+              status: normalizeHistoryStatus(status),
               format,
               segmentNumber: segment ? Number(segment[1]) : 1,
               fileName: entry.name,
               path: real,
               favorite: false,
               source: 'filesystem-scan',
+              legacyStatus: status,
+              legacyInferred: true,
               durationKnown: false,
             });
           }

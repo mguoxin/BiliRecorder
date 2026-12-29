@@ -1,0 +1,6 @@
+
+> bililive-recorder-webui@2.19.0 lint
+> eslint . --no-color
+
+
+EXIT_CODE=0

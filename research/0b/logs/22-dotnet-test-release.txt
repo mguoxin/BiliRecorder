@@ -1,0 +1,6 @@
+MSBUILD : error MSB1001: 未知开关。
+    完整命令行:“C:\Users\kglpl\Desktop\BiliRecorder\experiments\tools\dotnet\sdk\8.0.100\MSBuild.dll -maxcpucount -verbosity:m -restore -target:VSTest -nodereuse:false -nologo -property:Configuration=Release C:/Users/kglpl/Desktop/BiliRecorder/experiments/0b-v2.20.0/BililiveRecorder.sln -p:RuntimeIdentifiers= -p:SelfContained=false -p:UseAppHost=false --ignore-failed-sources -property:VSTestArtifactsProcessingMode=collect -property:VSTestSessionCorrelationId=45264_7d401b1b-69cc-4674-831c-16e652f34dbd”
+  响应文件追加的开关: 
+开关:--ignore-failed-sources
+
+若要显示开关的语法，请键入“MSBuild -help”

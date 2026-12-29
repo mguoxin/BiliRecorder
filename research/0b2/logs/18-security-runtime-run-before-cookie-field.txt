@@ -1,0 +1,289 @@
+{
+  "base": "http://127.0.0.1:14877",
+  "servicePid": 45680,
+  "configHasCookieProperty": false,
+  "configCookieLength": 0,
+  "results": [
+    {
+      "name": "unauthenticated-version",
+      "status": 200,
+      "allowOrigin": null,
+      "allowCredentials": null,
+      "body": {
+        "major": "2",
+        "minor": "20",
+        "patch": "0",
+        "preReleaseTag": "",
+        "preReleaseTagWithDash": "",
+        "preReleaseLabel": "",
+        "preReleaseLabelWithDash": "",
+        "preReleaseNumber": "",
+        "weightedPreReleaseNumber": "60000",
+        "buildMetaData": "",
+        "buildMetaDataPadded": "",
+        "fullBuildMetaData": "Branch.experiment-0b-v2.20.0.Sha.a27640a33bcc35e09c76111c14e1d3627805e483",
+        "majorMinorPatch": "2.20.0",
+        "semVer": "2.20.0",
+        "legacySemVer": "2.20.0",
+        "legacySemVerPadded": "2.20.0",
+        "assemblySemVer": "2.20.0.0",
+        "assemblySemFileVer": "2.20.0.0",
+        "fullSemVer": "2.20.0",
+        "informationalVersion": "2.20.0+Branch.experiment-0b-v2.20.0.Sha.a27640a33bcc35e09c76111c14e1d3627805e483",
+        "branchName": "experiment/0b-v2.20.0",
+        "escapedBranchName": "experiment-0b-v2-20-0",
+        "sha": "a27640a33bcc35e09c76111c14e1d3627805e483",
+        "shortSha": "a27640a",
+        "nuGetVersionV2": "2.20.0",
+        "nuGetVersion": "2.20.0",
+        "nuGetPreReleaseTagV2": "",
+        "nuGetPreReleaseTag": "",
+        "versionSourceSha": "a27640a33bcc35e09c76111c14e1d3627805e483",
+        "commitsSinceVersionSource": "0",
+        "commitsSinceVersionSourcePadded": "0000",
+        "uncommittedChanges": "0",
+        "commitDate": "2026-09-14"
+      }
+    },
+    {
+      "name": "unauthenticated-global-config",
+      "status": 200,
+      "allowOrigin": null,
+      "allowCredentials": null,
+      "body": {
+        "optionalRecordMode": {
+          "hasValue": true,
+          "value": 0
+        },
+        "optionalCuttingMode": {
+          "hasValue": false,
+          "value": 0
+        },
+        "optionalCuttingNumber": {
+          "hasValue": false,
+          "value": 0
+        },
+        "optionalCuttingByTitle": {
+          "hasValue": false,
+          "value": false
+        },
+        "optionalRecordDanmaku": {
+          "hasValue": true,
+          "value": false
+        },
+        "optionalRecordDanmakuRaw": {
+          "hasValue": true,
+          "value": false
+        },
+        "optionalRecordDanmakuSuperChat": {
+          "hasValue": true,
+          "value": false
+        },
+        "optionalRecordDanmakuGift": {
+          "hasValue": true,
+          "value": false
+        },
+        "optionalRecordDanmakuGuard": {
+          "hasValue": true,
+          "value": false
+        },
+        "optionalSaveStreamCover": {
+          "hasValue": false,
+          "value": false
+        },
+        "optionalRecordingQuality": {
+          "hasValue": false,
+          "value": null
+        },
+        "optionalFileNameRecordTemplate": {
+          "hasValue": false,
+          "value": null
+        },
+        "optionalFlvProcessorSplitOnScriptTag": {
+          "hasValue": false,
+          "value": false
+        },
+        "optionalFlvProcessorDisableSplitOnH264AnnexB": {
+          "hasValue": false,
+          "value": false
+        },
+        "optionalFlvWriteMetadata": {
+          "hasValue": false,
+          "value": false
+        },
+        "optionalTitleFilterPatterns": {
+          "hasValue": false,
+          "value": null
+        },
+        "optionalWebHookUrls": {
+          "hasValue": false,
+          "value": null
+        },
+        "optionalWebHookUrlsV2": {
+          "hasValue": false,
+          "value": null
+        },
+        "optionalWpfShowTitleAndArea": {
+          "hasValue": false,
+          "value": false
+        },
+        "optionalWpfNotifyStreamStart": {
+          "hasValue": false,
+          "value": false
+        },
+        "optionalCookie": {
+          "hasValue": false,
+          "value": null
+        },
+        "optionalLiveApiHost": {
+          "hasValue": false,
+          "value": null
+        },
+        "optionalTimingCheckInterval": {
+          "hasValue": false,
+          "value": 0
+        },
+        "optionalTimingApiTimeout": {
+          "hasValue": false,
+          "value": 0
+        },
+        "optionalTimingStreamRetry": {
+          "hasValue": false,
+          "value": 0
+        },
+        "optionalTimingStreamRetryNoQn": {
+          "hasValue": false,
+          "value": 0
+        },
+        "optionalTimingStreamConnect": {
+          "hasValue": false,
+          "value": 0
+        },
+        "optionalTimingDanmakuRetry": {
+          "hasValue": false,
+          "value": 0
+        },
+        "optionalTimingWatchdogTimeout": {
+          "hasValue": false,
+          "value": 0
+        },
+        "optionalRecordDanmakuFlushInterval": {
+          "hasValue": false,
+          "value": 0
+        },
+        "optionalDanmakuTransport": {
+          "hasValue": false,
+          "value": 0
+        },
+        "optionalDanmakuAuthenticateWithStreamerUid": {
+          "hasValue": false,
+          "value": false
+        },
+        "optionalNetworkTransportUseSystemProxy": {
+          "hasValue": false,
+          "value": false
+        },
+        "optionalNetworkTransportAllowedAddressFamily": {
+          "hasValue": false,
+          "value": 0
+        },
+        "optionalNetworkTransportBindAddress": {
+          "hasValue": false,
+          "value": null
+        },
+        "optionalUserScript": {
+          "hasValue": false,
+          "value": null
+        }
+      }
+    },
+    {
+      "name": "unauthenticated-logs",
+      "status": 200,
+      "allowOrigin": null,
+      "allowCredentials": null,
+      "body": {
+        "continuous": false,
+        "cursor": 3,
+        "logs": [
+          {
+            "@t": "2026-11-28T09:22:55.0751219Z",
+            "@mt": "Recorder created with {RoomCount} rooms",
+            "@l": "Debug",
+            "RoomCount": 0,
+            "ProcessId": 45680,
+            "ThreadId": 1
+          },
+          {
+            "@t": "2026-11-28T09:22:55.0808874Z",
+            "@mt": "Skipping write config because DisableConfigSave is true.",
+            "@l": "Debug",
+            "SourceContext": "BililiveRecorder.Core.Config.ConfigParser",
+            "ProcessId": 45680,
+            "ThreadId": 1
+          },
+          {
+            "@t": "2026-11-28T09:22:55.1902779Z",
+            "@mt": "Web host started.",
+            "ProcessId": 45680,
+            "ThreadId": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "file-browser",
+      "status": 200,
+      "allowOrigin": null,
+      "allowCredentials": null,
+      "body": "<!DOCTYPE html><meta charset=UTF-8><meta http-equiv=X-UA-Compatible content=\"IE=edge\"><meta name=viewport content=\"width=device-width, initial-scale=1.0\"><title>/file/ - mikufans录播姬文件浏览器</title><style>html,body{font-family:-apple-system,\"Helvetica Neue\",Helvetica,Arial,\"PingFang SC\",\"Microsoft YaHei\",SimHei,sans-serif}#index{border-collapse:separate;border-spacing:0;margin:0 0 20px}#index th{vertical-align:bottom;padding:10px 5px 5px 5px;font-weight:400;color:#a0a0a0;text-align:center}#index td{padding:3px 10px}#index th,#index td{border-right:1px #ddd solid;border-bottom:1px #ddd solid;border-left:1px transparent solid;border-top:1px transparent solid;box-sizing:border-box}#index th:last-child,#index td:last-child{border-right:1px transparent solid}#index td.length,td.modified{text-align:right}td.size{text-align:right}a{color:#1ba1e2;text-decoration:none}a:hover{color:#13709e;text-decoration:underline}@media(prefers-color-scheme:dark){html{background-color:#292a2d;color:#eee}#index th,#index td{border-right:1px #666 solid;border-bottom:1px #666 solid}}</style><section id=main><table id=index><thead><tr><th><th>名字<th>大小<th>修改时间<tbody><tr class=directory><td><td class=name><a href=../>../</a><td><td></tr><script data-path=/file/>(function(){function i(n){return[\"flv\",\"mkv\",\"mp4\",\"webm\",\"ogv\"].some(t=>n.endsWith(`.${t}`))}const n=(document.currentScript.dataset.path.match(/\\//g)||[]).length,t=new Array(n-1).fill(\"../\").join(\"\")+\"player/#\";document.querySelectorAll(\"#index tbody tr\").forEach(n=>{const r=n.querySelectorAll(\"td\"),u=r[1].children[0];if(i(u.href)){const n=document.createElement(\"a\");n.textContent=\"播放\";n.href=t+new URL(u.href).pathname;r[0].appendChild(n)}if(r[2].dataset.size){const t=1024,i=t*1024,f=i*1024;let n=Number(r[2].dataset.size);(!Number.isFinite(n)||n<0)&&(n=0);const u=(n,t)=>`${n.toFixed(2)} ${t}`;r[2].textContent=n>=f?u(n/f,\"GB\"):n>=i?u(n/i,\"MB\"):n>=t?u(n/t,\"KB\"):`${n} B`}if(r[3].dataset.time){const t=r[3].dataset.time,n=new Date(t.replace(/-/g,\"/\"));if(isNaN(n))r[3].textContent=t;else{const t=n=>String(n).padStart(2,\"0\"),i=n.getFullYear(),u=t(n.getMonth()+1),f=t(n.getDate()),e=t(n.getHours()),o=t(n.getMinutes()),s=t(n.getSeconds());r[3].textContent=`${i}-${u}-${f} ${e}:${o}:${s}`}r[3].title=t}})})()</script></table></section>"
+    },
+    {
+      "name": "cors-preflight",
+      "status": 204,
+      "allowOrigin": "http://evil.invalid",
+      "allowCredentials": "true",
+      "body": ""
+    },
+    {
+      "name": "cross-origin-json-post",
+      "status": 400,
+      "allowOrigin": "http://evil.invalid",
+      "allowCredentials": "true",
+      "body": {
+        "code": -2,
+        "message": "Roomid must be greater than 0."
+      }
+    },
+    {
+      "name": "simple-cross-origin-post",
+      "status": 404,
+      "allowOrigin": "http://evil.invalid",
+      "allowCredentials": "true",
+      "body": {
+        "code": -4,
+        "message": "Room not found"
+      }
+    },
+    {
+      "name": "custom-host",
+      "status": 412,
+      "body": "Access Denied.\nOpen access from the internet detected. Please enable basic authentication by setting the environment variables \"BREC_HTTP_BASIC_USER\" and \"BREC_HTTP_BASIC_PASS\", or disable this warning by setting the environment variable \"BREC_HTTP_OPEN_ACCESS\".\n检测到非局域网无密码访问。请设置使用环境变量 \"BREC_HTTP_BAS"
+    },
+    {
+      "name": "forwarded-for",
+      "status": 412,
+      "body": "Access Denied.\nOpen access from the internet detected. Please enable basic authentication by setting the environment variables \"BREC_HTTP_BASIC_USER\" and \"BREC_HTTP_BASIC_PASS\", or disable this warning by setting the environment variable \"BREC_HTTP_OPEN_ACCESS\".\n检测到非局域网无密码访问。请设置使用环境变量 \"BREC_HTTP_BAS"
+    },
+    {
+      "name": "encoded-traversal-1",
+      "status": 404,
+      "body": "<title>录播姬 404</title>\r\n<h1 style=\"color: red;\">HTTP 404</h1>\r\n"
+    },
+    {
+      "name": "encoded-traversal-2",
+      "status": 404,
+      "body": "<title>录播姬 404</title>\r\n<h1 style=\"color: red;\">HTTP 404</h1>\r\n"
+    }
+  ]
+}

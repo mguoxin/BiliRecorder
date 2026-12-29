@@ -46,3 +46,15 @@ research/stage-9/release-audit/
 tests/**/runs/
 tests/**/results/
 tests/integration-runs/
+
+# Post-takeover cleanup baseline (2026-12-27): local evidence kept on disk,
+# regenerable extracts and raw logs excluded from the source baseline.
+research/stage-2/logs/
+research/stage-3/logs/
+research/stage-4/logs/
+research/stage-5/logs/
+research/stage-6/logs/
+research/stage-10/ffmpeg/
+research/stage-10/npm/
+research/stage-10/final-audit/source-extracted/
+final-delivery/FFmpeg-*.tar.gz

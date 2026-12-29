@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">BiliRecorder</title>
+  <desc id="desc">Deep navy app tile with an electric blue recording screen, cyan play signal and broadcast arcs.</desc>
+  <defs>
+    <linearGradient id="tile" x1="24" y1="18" x2="232" y2="240" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0B2B4D"/>
+      <stop offset="1" stop-color="#04101F"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="50" y1="66" x2="204" y2="192" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#259BFF"/>
+      <stop offset="1" stop-color="#0967D2"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="54" fill="url(#tile)" stroke="#1D5C91" stroke-width="4"/>
+  <rect x="42" y="62" width="148" height="112" rx="20" fill="url(#screen)"/>
+  <rect x="57" y="77" width="118" height="82" rx="12" fill="#061A30" fill-opacity="0.9"/>
+  <path d="M108 99 160 128 108 157Z" fill="#22D3EE"/>
+  <circle cx="198" cy="58" r="11" fill="#FF5C6C"/>
+  <path d="M171 48a35 35 0 0 1 0 40M184 35a54 54 0 0 1 0 66" fill="none" stroke="#22D3EE" stroke-width="9" stroke-linecap="round"/>
+  <path d="M82 198h68" stroke="#6FC2FF" stroke-width="10" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,36 @@
+[19:43:26 DBG ()] [] Recorder created with 1 rooms
+[19:43:26 DBG (BililiveRecorder.Core.Config.ConfigParser)] [] Skipping write config because DisableConfigSave is true.
+[19:43:26 INF ()] [] Web host started.
+[19:43:28 DBG (BililiveRecorder.Core.Room)] [987654321] 拉取房间信息成功: {"Room": {"Uid": 123456789, "RoomId": 987654321, "ShortId": 987654321, "LiveStatus": 1, "AreaId": 1, "ParentAreaId": 0, "AreaName": "Synthetic", "ParentAreaName": "Test", "Title": "Synthetic lifecycle stream", "$type": "InnerRoomInfo"}, "User": {"BaseInfo": {"Name": "LifecycleMock", "$type": "UserBaseInfo"}, "$type": "UserInfo"}, "$type": "RoomInfo"}
+[19:43:28 DBG (BililiveRecorder.Core.Recording.RecordTaskFactory)] [987654321] Create record task with mode Standard for room 987654321, override: null
+[19:43:28 DBG (BililiveRecorder.Core.Room)] [987654321] 拉取房间信息成功: {"Room": {"Uid": 123456789, "RoomId": 987654321, "ShortId": 987654321, "LiveStatus": 1, "AreaId": 1, "ParentAreaId": 0, "AreaName": "Synthetic", "ParentAreaName": "Test", "Title": "Synthetic lifecycle stream", "$type": "InnerRoomInfo"}, "User": {"BaseInfo": {"Name": "LifecycleMock", "$type": "UserBaseInfo"}, "$type": "UserInfo"}, "$type": "RoomInfo"}
+[19:43:28 DBG (BililiveRecorder.Core.Api.Danmaku.DanmakuClient)] [987654321] 连接弹幕服务器 Wss 127.0.0.1:9 房间: 987654321 TokenLength: 20
+[19:43:28 DBG (BililiveRecorder.Core.Recording.StandardRecordTask)] [987654321] 设置画质 ["AVC:10000", "HEVC:10000"], 可用画质 ["AVC:10000"], 最终选择 AVC:10000
+[19:43:28 INF (BililiveRecorder.Core.Recording.StandardRecordTask)] [987654321] 连接直播服务器 127.0.0.1 录制画质 AVC:10000 (原画)
+[19:43:28 DBG (BililiveRecorder.Core.Recording.StandardRecordTask)] [987654321] 直播流地址 http://127.0.0.1:13581/synthetic.flv
+[19:43:28 DBG (BililiveRecorder.Core.Recording.StandardRecordTask)] [987654321] 指定直播服务器地址 127.0.0.1: 127.0.0.1, Allowed: Any, ["127.0.0.1"]
+[19:43:28 INF (BililiveRecorder.Core.Recording.StandardRecordTask)] [987654321] 开始接收直播流
+[19:43:28 DBG (BililiveRecorder.Core.Recording.StandardRecordTask)] [987654321] 修复逻辑输出 ["(OnMetaData,C): 收到了 onMetaData"]
+[19:43:30 INF (BililiveRecorder.Core.Recording.StandardRecordTask)] [987654321] 新建录制文件 C:\Users\kglpl\Desktop\BiliRecorder\project\prototypes\lifecycle\runs\2026-11-28T11-43-05-371Z\crash\output\987654321-LifecycleMock\录制-987654321-20261128-194329-985-Synthetic lifecycle stream.flv
+[19:43:30 WRN (BililiveRecorder.Core.Room)] [987654321] 连接弹幕服务器时出错
+System.Net.WebSockets.WebSocketException (0x80004005): Unable to connect to the remote server
+ ---> System.Net.Http.HttpRequestException: 由于目标计算机积极拒绝，无法连接。 (127.0.0.1:9)
+ ---> System.Net.Sockets.SocketException (10061): 由于目标计算机积极拒绝，无法连接。
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+   at System.Net.WebSockets.ClientWebSocket.ConnectAsyncCore(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken)
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuTransportWebSocket.ConnectAsync(String host, Int32 port, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuTransportWebSocket.cs:line 85
+   at BililiveRecorder.Core.Api.Danmaku.DanmakuClient.ConnectAsync(Int32 roomId, DanmakuTransportMode transportMode, String bindAddress, AllowedAddressFamily allowedAddressFamily, CancellationToken cancellationToken) in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Api\Danmaku\DanmakuClient.cs:line 100
+   at BililiveRecorder.Core.Room.<>c__DisplayClass106_0.<<StartDamakuConnection>b__0>d.MoveNext() in C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder-lifecycle\BililiveRecorder.Core\Room.cs:line 436

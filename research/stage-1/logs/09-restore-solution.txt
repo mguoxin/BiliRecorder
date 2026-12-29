@@ -1,0 +1,6 @@
+  正在确定要还原的项目…
+  已还原 C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder\BililiveRecorder.WPF\BililiveRecorder.WPF.csproj (用时 1.88 sec)。
+  已还原 C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder\test\BililiveRecorder.Flv.Tests\BililiveRecorder.Flv.Tests.csproj (用时 1.9 sec)。
+  已还原 C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder\test\BililiveRecorder.Web.Tests\BililiveRecorder.Web.Tests.csproj (用时 1.9 sec)。
+  已还原 C:\Users\kglpl\Desktop\BiliRecorder\project\BililiveRecorder\test\BililiveRecorder.Core.UnitTests\BililiveRecorder.Core.UnitTests.csproj (用时 1.9 sec)。
+  5 个项目(共 9 个)是最新的，无法还原。

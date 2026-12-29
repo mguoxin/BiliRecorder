@@ -1,0 +1,4 @@
+fatal: 'C:/Users/kglpl/Desktop/BiliRecorder/project/BililiveRecorder-npm-worktree' is not a working tree
+CLEANUP_EXIT_CODE=128
+## birecorder/stage-1
+## HEAD (no branch)

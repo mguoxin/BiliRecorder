@@ -1,0 +1,15 @@
+
+> birecorder-secure-gateway@0.1.0 test:unit
+> node --test test/file-index.test.mjs
+
+✔ indexes media and metadata without inventing checksum or duration (24.4431ms)
+✔ uses recent mtime as inferred recording state and old mtime as complete (10.1705ms)
+✔ enforces entry limit and reports truncation (12.0934ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 187.3233

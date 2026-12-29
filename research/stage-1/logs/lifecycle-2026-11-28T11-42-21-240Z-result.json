@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-11-28T11:42:21.242Z",
+  "workspace": "C:\\Users\\kglpl\\Desktop\\BiliRecorder",
+  "sourceWorktree": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\BililiveRecorder-lifecycle",
+  "runRoot": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\prototypes\\lifecycle\\runs\\2026-11-28T11-42-21-240Z",
+  "syntheticRoomId": 987654321,
+  "baseline": "a27640a33bcc35e09c76111c14e1d3627805e483",
+  "branch": "experiment/synthetic-stream",
+  "networkScope": "loopback only; no real Bilibili requests authorized or expected",
+  "commands": [
+    {
+      "command": "{\"file\":\"git\",\"args\":[\"-C\",\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\BililiveRecorder-lifecycle\",\"rev-parse\",\"HEAD\"]}",
+      "startedAt": "2026-11-28T11:42:21.243Z",
+      "finishedAt": "2026-11-28T11:42:21.291Z",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "log": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-42-21-240Z-baseline"
+    },
+    {
+      "command": "{\"file\":\"git\",\"args\":[\"-C\",\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\BililiveRecorder-lifecycle\",\"diff\",\"--\",\"BililiveRecorder.Core/Api/Http/HttpApiClient.cs\"]}",
+      "startedAt": "2026-11-28T11:42:21.292Z",
+      "finishedAt": "2026-11-28T11:42:21.343Z",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "log": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-42-21-240Z-patch-diff"
+    },
+    {
+      "command": "{\"file\":\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\experiments\\\\tools\\\\dotnet\\\\dotnet.exe\",\"args\":[\"restore\",\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\BililiveRecorder-lifecycle\\\\BililiveRecorder.Cli\\\\BililiveRecorder.Cli.csproj\",\"--packages\",\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\experiments\\\\.nuget\\\\packages\",\"--source\",\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\experiments\\\\.nuget\\\\packages\",\"--ignore-failed-sources\",\"-p:RuntimeIdentifiers=\"]}",
+      "startedAt": "2026-11-28T11:42:21.346Z",
+      "finishedAt": "2026-11-28T11:42:22.438Z",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "log": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-42-21-240Z-restore-cli"
+    },
+    {
+      "command": "{\"file\":\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\experiments\\\\tools\\\\dotnet\\\\dotnet.exe\",\"args\":[\"build\",\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\BililiveRecorder-lifecycle\\\\BililiveRecorder.Cli\\\\BililiveRecorder.Cli.csproj\",\"-c\",\"Release\",\"--no-restore\",\"-p:RuntimeIdentifiers=\"]}",
+      "startedAt": "2026-11-28T11:42:22.439Z",
+      "finishedAt": "2026-11-28T11:42:26.062Z",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "log": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-42-21-240Z-build-cli"
+    },
+    {
+      "command": "{\"file\":\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\experiments\\\\tools\\\\dotnet\\\\dotnet.exe\",\"args\":[\"restore\",\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\prototypes\\\\lifecycle\\\\CtrlSignal.csproj\",\"--packages\",\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\experiments\\\\.nuget\\\\packages\",\"--source\",\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\experiments\\\\.nuget\\\\packages\",\"--ignore-failed-sources\"]}",
+      "startedAt": "2026-11-28T11:42:26.063Z",
+      "finishedAt": "2026-11-28T11:42:26.900Z",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "log": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-42-21-240Z-restore-ctrl-signal"
+    },
+    {
+      "command": "{\"file\":\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\experiments\\\\tools\\\\dotnet\\\\dotnet.exe\",\"args\":[\"build\",\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\prototypes\\\\lifecycle\\\\CtrlSignal.csproj\",\"-c\",\"Release\",\"--no-restore\"]}",
+      "startedAt": "2026-11-28T11:42:26.901Z",
+      "finishedAt": "2026-11-28T11:42:27.791Z",
+      "exitCode": 1,
+      "signal": null,
+      "error": null,
+      "log": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-42-21-240Z-build-ctrl-signal"
+    }
+  ],
+  "processPids": [],
+  "checks": [
+    {
+      "id": "harness",
+      "status": "FAIL",
+      "details": "Error: Command failed (1): {\"file\":\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\experiments\\\\tools\\\\dotnet\\\\dotnet.exe\",\"args\":[\"build\",\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\prototypes\\\\lifecycle\\\\CtrlSignal.csproj\",\"-c\",\"Release\",\"--no-restore\"]}; see C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-42-21-240Z-build-ctrl-signal\n    at runToLog (C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\prototypes\\lifecycle\\run-lifecycle.js:90:34)\n    at C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\prototypes\\lifecycle\\run-lifecycle.js:500:5\n    at Object.<anonymous> (C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\prototypes\\lifecycle\\run-lifecycle.js:540:3)\n    at Module._compile (node:internal/modules/cjs/loader:1929:14)\n    at Object..js (node:internal/modules/cjs/loader:2060:10)\n    at Module.load (node:internal/modules/cjs/loader:1651:32)\n    at Module._load (node:internal/modules/cjs/loader:1443:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47",
+      "checkedAt": "2026-11-28T11:42:27.792Z"
+    }
+  ],
+  "overall": "FAIL",
+  "harnessError": "Error: Command failed (1): {\"file\":\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\experiments\\\\tools\\\\dotnet\\\\dotnet.exe\",\"args\":[\"build\",\"C:\\\\Users\\\\kglpl\\\\Desktop\\\\BiliRecorder\\\\project\\\\prototypes\\\\lifecycle\\\\CtrlSignal.csproj\",\"-c\",\"Release\",\"--no-restore\"]}; see C:\\Users\\kglpl\\Desktop\\BiliRecorder\\research\\stage-1\\logs\\lifecycle-2026-11-28T11-42-21-240Z-build-ctrl-signal\n    at runToLog (C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\prototypes\\lifecycle\\run-lifecycle.js:90:34)\n    at C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\prototypes\\lifecycle\\run-lifecycle.js:500:5\n    at Object.<anonymous> (C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\prototypes\\lifecycle\\run-lifecycle.js:540:3)\n    at Module._compile (node:internal/modules/cjs/loader:1929:14)\n    at Object..js (node:internal/modules/cjs/loader:2060:10)\n    at Module.load (node:internal/modules/cjs/loader:1651:32)\n    at Module._load (node:internal/modules/cjs/loader:1443:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47",
+  "finishedAt": "2026-11-28T11:42:27.794Z",
+  "summary": {
+    "pass": 0,
+    "fail": 1,
+    "blocked": 0,
+    "total": 1
+  }
+}

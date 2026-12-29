@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "suites": [
+    {
+      "name": "regular",
+      "status": "PASS",
+      "pages": 8,
+      "consoleErrors": [],
+      "exceptions": [],
+      "networkFailures": [],
+      "failedResponses": [],
+      "overflow": []
+    },
+    {
+      "name": "embedded",
+      "status": "PASS",
+      "pages": 10,
+      "consoleErrors": [],
+      "exceptions": [],
+      "networkFailures": [],
+      "failedResponses": [],
+      "overflow": []
+    }
+  ]
+}
+
+EXIT_CODE=0

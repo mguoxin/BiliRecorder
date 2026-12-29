@@ -1,0 +1,87 @@
+# Dependencies and caches
+node_modules/
+**/node_modules/
+**/.npm-cache/
+**/.nuget/
+**/.nuget-packages/
+**/.dotnet-home/
+**/.dotnet-cli-home/
+**/.venv/
+**/__pycache__/
+**/.pytest_cache/
+
+# Build output
+**/bin/
+**/obj/
+**/publish/
+**/dist/
+**/dist-*/
+**/.artifacts/
+**/.staging/
+**/build/
+**/out/
+
+# Local runtime and user data
+runtime/
+**/.runtime/
+**/.env
+**/.env.*
+!**/.env.example
+*.log
+*.tmp
+*.bak
+*.old
+
+# Secrets and credentials
+*.pem
+*.key
+*.pfx
+*.p12
+*.jks
+*.keystore
+**/cookies*
+**/credentials*
+**/secrets*
+**/gateway-control.json
+**/gateway-session.json
+**/settings.local.json
+**/appsettings.Local.json
+**/appsettings.Development.json
+
+# Test and development evidence
+research/**/logs/
+research/**/runtime/
+tests/**/runs/
+tests/**/results/
+tests/**/test-results/
+**/chrome-profile/
+**/ui-browser-profile/
+**/TestResults/
+
+# Installers and large media
+*.zip
+*.tar
+*.tar.gz
+*.7z
+*.msi
+*.exe
+*.dll
+*.pdb
+*.nupkg
+*.mp4
+*.flv
+*.mkv
+*.ts
+
+# IDE and OS files
+.vs/
+.idea/
+*.user
+*.suo
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Local release preparation output (keep source templates in docs/ instead)
+release-output/
+artifacts/

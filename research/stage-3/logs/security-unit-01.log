@@ -1,0 +1,43 @@
+
+> birecorder-secure-gateway@0.1.0 test:unit
+> node --test test/file-index.test.mjs test/security.test.mjs
+
+✔ indexes media and metadata without inventing checksum or duration (25.6794ms)
+✔ uses recent mtime as inferred recording state and old mtime as complete (8.3076ms)
+✔ enforces entry limit and reports truncation (12.3445ms)
+✖ credential redaction covers Bilibili fields, Bearer tokens, and invalid JSON fail-closed (2.5077ms)
+✔ instance lock uses nonce ownership and does not remove a replacement lock (1640.7267ms)
+✔ WebSocket decoder bounds empty fragment floods and frame rate (1.3457ms)
+✔ WebSocket close payload validation rejects invalid code, length, and UTF-8 (0.2128ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 6
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1821.9526
+
+✖ failing tests:
+
+test at test\security.test.mjs:19:1
+✖ credential redaction covers Bilibili fields, Bearer tokens, and invalid JSON fail-closed (2.5077ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Authorization: [redacted] [redacted]'
+  - 'Authorization: Bearer [redacted]'
+                    ^
+  
+      at TestContext.<anonymous> (file:///C:/Users/kglpl/Desktop/BiliRecorder/project/birecorder-gateway/test/security.test.mjs:24:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Authorization: [redacted] [redacted]',
+    expected: 'Authorization: Bearer [redacted]',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

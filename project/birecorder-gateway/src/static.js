@@ -103,28 +103,35 @@ export async function createStaticHandler({ staticRoot, origin, backendPort }) {
       handle = await fs.open(real, fs.constants.O_RDONLY | (fs.constants.O_NOFOLLOW || 0));
       const opened = await handle.stat();
       if (!opened.isFile() || opened.size > MAX_STATIC_FILE || !sameFile(opened, before)) throw new Error('file changed while opening');
-      const buffer = Buffer.alloc(MAX_STATIC_FILE + 1);
+      // Size the read buffer to the verified file size instead of allocating
+      // a fixed 5 MiB buffer for every small JS/CSS/icon request.
+      const buffer = Buffer.allocUnsafe(Math.min(opened.size, MAX_STATIC_FILE));
       let length = 0;
-      while (length <= MAX_STATIC_FILE) {
-        const { bytesRead: read } = await handle.read(buffer, length, MAX_STATIC_FILE + 1 - length, null);
+      while (length < buffer.length) {
+        const { bytesRead: read } = await handle.read(buffer, length, buffer.length - length, null);
         if (read === 0) break;
         length += read;
       }
-      if (length > MAX_STATIC_FILE) throw new Error('static file too large');
+      if (length !== opened.size) throw new Error('static file truncated while reading');
       let body = buffer.subarray(0, length);
       const after = await fs.stat(real);
       if (!sameFile(opened, after) || after.size !== opened.size || after.size > MAX_STATIC_FILE) throw new Error('file changed while reading');
-      if (path.extname(real).toLowerCase() === '.html') {
+      const ext = path.extname(real).toLowerCase();
+      if (ext === '.html') {
         let html = body.toString('utf8');
         // Official Vite output uses base "/"; the gateway exposes it below /ui/.
         html = html.replace(/<base\s+href=["']\/["']\s*\/?>/i, '<base href="/ui/">');
         if (backendPort) html = html.replaceAll(`http://127.0.0.1:${backendPort}`, origin);
         body = Buffer.from(injectBootstrap(html, nonce));
       }
+      const hashedAsset = officialAssetAlias || decoded.startsWith('/ui/assets/');
       res.writeHead(200, {
         ...headers,
-        'content-type': MIME[path.extname(real).toLowerCase()] || 'application/octet-stream',
+        'content-type': MIME[ext] || 'application/octet-stream',
         'content-length': body.length,
+        // HTML embeds a per-request CSP nonce and must never be cached;
+        // content-hashed Vite assets can be reused aggressively by WebView2.
+        'cache-control': ext === '.html' ? 'no-store' : hashedAsset ? 'public, max-age=31536000, immutable' : 'no-cache',
       });
       res.end(req.method === 'HEAD' ? undefined : body);
     } catch {

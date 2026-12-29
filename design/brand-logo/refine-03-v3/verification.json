@@ -1,0 +1,452 @@
+[
+  {
+    "file": "png/marks/A-1024.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "non_empty_bbox": true,
+    "pass": true
+  },
+  {
+    "file": "png/marks/A-128.png",
+    "size": [
+      128,
+      128
+    ],
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "non_empty_bbox": true,
+    "pass": true
+  },
+  {
+    "file": "png/marks/A-16.png",
+    "size": [
+      16,
+      16
+    ],
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "non_empty_bbox": true,
+    "pass": true
+  },
+  {
+    "file": "png/marks/A-24.png",
+    "size": [
+      24,
+      24
+    ],
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "non_empty_bbox": true,
+    "pass": true
+  },
+  {
+    "file": "png/marks/A-256.png",
+    "size": [
+      256,
+      256
+    ],
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "non_empty_bbox": true,
+    "pass": true
+  },
+  {
+    "file": "png/marks/A-32.png",
+    "size": [
+      32,
+      32
+    ],
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "non_empty_bbox": true,
+    "pass": true
+  },
+  {
+    "file": "png/marks/A-48.png",
+    "size": [
+      48,
+      48
+    ],
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "non_empty_bbox": true,
+    "pass": true
+  },
+  {
+    "file": "png/marks/A-64.png",
+    "size": [
+      64,
+      64
+    ],
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "non_empty_bbox": true,
+    "pass": true
+  },
+  {
+    "file": "png/marks/B-1024.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "non_empty_bbox": true,
+    "pass": true
+  },
+  {
+    "file": "png/marks/B-128.png",
+    "size": [
+      128,
+      128
+    ],
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "non_empty_bbox": true,
+    "pass": true
+  },
+  {
+    "file": "png/marks/B-16.png",
+    "size": [
+      16,
+      16
+    ],
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "non_empty_bbox": true,
+    "pass": true
+  },
+  {
+    "file": "png/marks/B-24.png",
+    "size": [
+      24,
+      24
+    ],
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "non_empty_bbox": true,
+    "pass": true
+  },
+  {
+    "file": "png/marks/B-256.png",
+    "size": [
+      256,
+      256
+    ],
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "non_empty_bbox": true,
+    "pass": true
+  },
+  {
+    "file": "png/marks/B-32.png",
+    "size": [
+      32,
+      32
+    ],
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "non_empty_bbox": true,
+    "pass": true
+  },
+  {
+    "file": "png/marks/B-48.png",
+    "size": [
+      48,
+      48
+    ],
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "non_empty_bbox": true,
+    "pass": true
+  },
+  {
+    "file": "png/marks/B-64.png",
+    "size": [
+      64,
+      64
+    ],
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "non_empty_bbox": true,
+    "pass": true
+  },
+  {
+    "file": "png/marks/C-1024.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "non_empty_bbox": true,
+    "pass": true
+  },
+  {
+    "file": "png/marks/C-128.png",
+    "size": [
+      128,
+      128
+    ],
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "non_empty_bbox": true,
+    "pass": true
+  },
+  {
+    "file": "png/marks/C-16.png",
+    "size": [
+      16,
+      16
+    ],
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "non_empty_bbox": true,
+    "pass": true
+  },
+  {
+    "file": "png/marks/C-24.png",
+    "size": [
+      24,
+      24
+    ],
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "non_empty_bbox": true,
+    "pass": true
+  },
+  {
+    "file": "png/marks/C-256.png",
+    "size": [
+      256,
+      256
+    ],
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "non_empty_bbox": true,
+    "pass": true
+  },
+  {
+    "file": "png/marks/C-32.png",
+    "size": [
+      32,
+      32
+    ],
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "non_empty_bbox": true,
+    "pass": true
+  },
+  {
+    "file": "png/marks/C-48.png",
+    "size": [
+      48,
+      48
+    ],
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "non_empty_bbox": true,
+    "pass": true
+  },
+  {
+    "file": "png/marks/C-64.png",
+    "size": [
+      64,
+      64
+    ],
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "non_empty_bbox": true,
+    "pass": true
+  },
+  {
+    "file": "png/lockups/A-lockup-dark-bg.png",
+    "size": [
+      1500,
+      440
+    ],
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "non_empty_bbox": true,
+    "pass": true
+  },
+  {
+    "file": "png/lockups/A-lockup-light-bg.png",
+    "size": [
+      1500,
+      440
+    ],
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "non_empty_bbox": true,
+    "pass": true
+  },
+  {
+    "file": "png/lockups/B-lockup-dark-bg.png",
+    "size": [
+      1500,
+      440
+    ],
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "non_empty_bbox": true,
+    "pass": true
+  },
+  {
+    "file": "png/lockups/B-lockup-light-bg.png",
+    "size": [
+      1500,
+      440
+    ],
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "non_empty_bbox": true,
+    "pass": true
+  },
+  {
+    "file": "png/lockups/C-lockup-dark-bg.png",
+    "size": [
+      1500,
+      440
+    ],
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "non_empty_bbox": true,
+    "pass": true
+  },
+  {
+    "file": "png/lockups/C-lockup-light-bg.png",
+    "size": [
+      1500,
+      440
+    ],
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "non_empty_bbox": true,
+    "pass": true
+  }
+]

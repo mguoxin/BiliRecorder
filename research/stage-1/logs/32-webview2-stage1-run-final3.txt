@@ -1,0 +1,7 @@
+2026-11-28T19:41:04.2691822+08:00 gateway-start {"pid":3208,"script":"C:\\Users\\kglpl\\Desktop\\BiliRecorder\\project\\prototypes\\security-gateway\\secure-gateway.mjs"}
+2026-11-28T19:41:04.5733008+08:00 session {"origin":"http://127.0.0.1:11157","gatewayPid":3208,"backendPid":5676}
+2026-11-28T19:41:04.8413626+08:00 webview-init {"success":false,"error":"\u65E0\u6CD5\u5728\u8BBE\u7F6E\u7EBF\u7A0B\u6A21\u5F0F\u540E\u5BF9\u5176\u52A0\u4EE5\u66F4\u6539\u3002 (0x80010106 (RPC_E_CHANGED_MODE))"}
+2026-11-28T19:41:04.8446994+08:00 self-test-error {"message":"\u65E0\u6CD5\u5728\u8BBE\u7F6E\u7EBF\u7A0B\u6A21\u5F0F\u540E\u5BF9\u5176\u52A0\u4EE5\u66F4\u6539\u3002 (0x80010106 (RPC_E_CHANGED_MODE))"}
+2026-11-28T19:41:14.9513890+08:00 shutdown-error {"message":"The operation has timed out."}
+2026-11-28T19:41:14.9518329+08:00 elapsed {"milliseconds":10728}
+Unhandled exception. 

@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "destination": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\artifacts\\github-release\\BiliRecorder",
+  "commit": "63b5150b1b771b0dc0e1ffc70b3734be4221d9d2",
+  "tree": "83631b6666467ccdcab49be96860ba232cf4a822",
+  "files": 1590,
+  "sourceZip": "C:\\Users\\kglpl\\Desktop\\BiliRecorder\\final-delivery\\BiliRecorder-0.5.1-source-setup.zip",
+  "sourceZipSha256": "48351591469414c5f5aa10e51545fda0a819e783b9898c23e8a84a9ac104089d"
+}

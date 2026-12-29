@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net8.0-windows</TargetFramework>
+    <TargetFramework>net10.0-windows</TargetFramework>
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
@@ -10,7 +10,7 @@
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
     <ApplicationIcon>../birecorder-brand/assets/app.ico</ApplicationIcon>
-    <Version>0.5.1</Version>
+    <Version>0.8.3</Version>
     <Description>BiliRecorder Chinese graphical setup for Windows.</Description>
     <SelfContained>true</SelfContained>
     <PublishSingleFile>true</PublishSingleFile>

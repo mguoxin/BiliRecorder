@@ -63,6 +63,33 @@ function rawRequest(origin, requestPath, { method = 'GET', headers = {}, body } 
   });
 }
 
+function openEventStream(origin, headers = {}, timeoutMs = 5000) {
+  const target = new URL(origin);
+  return new Promise((resolve, reject) => {
+    let settled = false;
+    const req = http.request({
+      host: target.hostname, port: target.port, path: '/api/v1/events', method: 'GET',
+      headers: { host: target.host, ...headers },
+    }, res => {
+      let text = '';
+      const timer = setTimeout(() => finish(null, { status: res.statusCode, headers: res.headers, text, close: () => req.destroy() }), timeoutMs);
+      const finish = (error, value) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        error ? reject(error) : resolve(value);
+      };
+      res.on('data', chunk => {
+        text += chunk.toString('utf8');
+        if (text.includes(': connected')) finish(null, { status: res.statusCode, headers: res.headers, text, close: () => req.destroy() });
+      });
+      res.on('end', () => finish(null, { status: res.statusCode, headers: res.headers, text, close: () => req.destroy() }));
+    });
+    req.on('error', error => { if (!settled) { settled = true; reject(error); } });
+    req.end();
+  });
+}
+
 function pipeRequest(pipePath, line, timeoutMs = 5000) {
   return new Promise((resolve, reject) => {
     const socket = net.createConnection(pipePath);
@@ -260,6 +287,26 @@ try {
     return { statuses: [noToken.status, noOrigin.status, wrongToken.status] };
   });
 
+  await test('SSE /api/v1/events requires origin and token and streams connected then disconnects cleanly', async () => {
+    const noToken = await rawRequest(gateway.origin, '/api/v1/events', { headers: { origin: gateway.origin } });
+    const wrongToken = await rawRequest(gateway.origin, '/api/v1/events', { headers: { origin: gateway.origin, 'x-brec-token': 'wrong' } });
+    const noOrigin = await rawRequest(gateway.origin, '/api/v1/events', { headers: { 'x-brec-token': gateway.token } });
+    assert.equal(noToken.status, 401);
+    assert.equal(wrongToken.status, 401);
+    assert.equal(noOrigin.status, 401);
+    const stream = await openEventStream(gateway.origin, apiHeaders(gateway));
+    assert.equal(stream.status, 200);
+    assert.match(String(stream.headers['content-type']), /text\/event-stream/);
+    assert.match(stream.text, /: connected/);
+    stream.close();
+    await new Promise(resolve => setTimeout(resolve, 150));
+    const second = await openEventStream(gateway.origin, apiHeaders(gateway));
+    assert.equal(second.status, 200);
+    assert.match(second.text, /: connected/);
+    second.close();
+    return { unauthorizedStatuses: [noToken.status, wrongToken.status, noOrigin.status], connected: true, reconnected: true };
+  });
+
   await test('same-origin Fetch Metadata accepts browser GET without Origin header', async () => {
     const sameOrigin = await rawRequest(gateway.origin, '/api/version', {
       headers: { 'x-brec-token': gateway.token, 'sec-fetch-site': 'same-origin', 'sec-fetch-mode': 'cors', 'sec-fetch-dest': 'empty' },
@@ -391,6 +438,7 @@ try {
     assert.equal(indexed.files.length, 1);
     assert.equal(indexed.recordings.length, 1);
     assert.equal(indexed.files[0].checksumVerified, false);
+    assert.equal(indexed.files[0].integrity.state, 'unverified');
     assert.equal(indexed.recordings[0].durationKnown, false);
     return { created: true, recordingStarted: true, unsupportedMonitorToggleRejected: true, fileIndexed: true };
   });
@@ -689,11 +737,20 @@ try {
     await waitForProcessExit(backendReady.hostPid);
     const hostEvents = await readEvents(path.join(logDir, 'gateway-backendhost-events.jsonl'));
     const ctrl = hostEvents.filter(event => event.name === 'ctrl-break' && event.gatewayPid === ready.gatewayPid).at(-1);
+    const headless = hostEvents.some(event => event.name === 'console-unavailable' && event.gatewayPid === ready.gatewayPid);
     const childExit = hostEvents.filter(event => event.name === 'child-exit' && event.gatewayPid === ready.gatewayPid).at(-1);
-    assert.equal(ctrl?.reason, 'pipe-shutdown');
-    assert.equal(ctrl?.signalSent, true);
-    assert.equal(childExit?.exitCode, 0);
-    assert.equal(childExit?.forced, false);
+    if (headless) {
+      const unavailable = hostEvents.filter(event => event.name === 'ctrl-break-unavailable' && event.gatewayPid === ready.gatewayPid).at(-1);
+      assert.equal(unavailable?.reason, 'pipe-shutdown');
+      assert.equal(childExit?.forced, true);
+      assert.equal(childExit?.signalSent, false);
+      assert.equal(childExit?.exitCode, -1);
+    } else {
+      assert.equal(ctrl?.reason, 'pipe-shutdown');
+      assert.equal(ctrl?.signalSent, true);
+      assert.equal(childExit?.exitCode, 0);
+      assert.equal(childExit?.forced, false);
+    }
     await assert.rejects(fs.access(ready.sessionPath), error => error?.code === 'ENOENT');
     liveChildren.delete(instance.child);
     return { graphqlStatus: graphql.status, wsProtocol: ws.protocol, ctrlBreak: true, backendExitCode: 0, sessionRemoved: true };
@@ -710,7 +767,7 @@ try {
     assert.deepEqual(snapshot.rooms, []);
     assert.deepEqual(snapshot.recordings, []);
     assert.deepEqual(snapshot.files, []);
-    assert.equal(snapshot.status.version, '0.5.1');
+    assert.equal(snapshot.status.version, '0.8.3');
     assert.match(snapshot.status.core.version, /^2\.20\.\d+$/);
     assert.equal(snapshot.status.core.pid, ready.backendPid);
     const control = JSON.parse(await fs.readFile(ready.controlPath, 'utf8'));

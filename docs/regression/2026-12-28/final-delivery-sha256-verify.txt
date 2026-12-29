@@ -1,0 +1,18 @@
+manifest=final-delivery\SHA256SUMS.txt
+entries=95
+verified=95
+failed=0
+KEY BiliRecorder-Setup-0.5.1.exe sha256=d62137cf12fdb2a1477d6ee6c6e0f526323d0857d3708d84400f91fa8c9cea9c size=386959257
+KEY BiliRecorder-0.5.1-win-x64.zip sha256=355c4ef4a8fc07f4fa13579cffc5e24b988cb137d2093f4c4ffcceed4c004804 size=224827851
+KEY BiliRecorder-0.5.1-win-x64.tar sha256=3880312963cf0ab72fe8d5ea7429108a61a68809c84357187796bb49b69e5f06 size=553328640
+KEY BiliRecorder-0.5.1-source.zip sha256=a59874645c8e97b85268fb2a1fdbb80f611b73067bca8d46c7a87d15bcd369a3 size=6927961
+KEY BiliRecorder-0.5.1-source-setup.zip sha256=48351591469414c5f5aa10e51545fda0a819e783b9898c23e8a84a9ac104089d size=21661875
+KEY BiliRecorder-0.5.1-licenses.zip sha256=a12a38b0e5974e09da6e5959ef8a4447c5a8872679e9df556e2d9e200eea60c7 size=17673486
+KEY FFmpeg-d59078794d80f5256d5def27e10bb5400a13195c.tar.gz sha256=0225d764da866fa9bb8412eebb64a1123fc870e50f949dac5a99ca47093baf68 size=17357668
+HISTORY 0.5.0-stable-candidate/BiliRecorder-0.5.0-win-x64.zip sha256=ecacca1334e76d0fa7c96dee418e81e9de4f0d299e860c8f1450b0fb31537473 size=223734889
+HISTORY BiliRecorder-0.5.1-licenses.pre-ffmpeg-hash-fix-20261201.zip sha256=bb09630edadb60a28cf83d18a0a2bf37de9ae1b4a0cbd43d2491fc8ab114b2fd size=17673481
+HISTORY BiliRecorder-0.5.1-licenses.pre-repro-fix-20261201.zip sha256=c5021ac002318a6244aa7036db8fd96ec1e06b0a63dd0f70ab03b7bf3e3f106e size=17673478
+HISTORY BiliRecorder-0.5.1-source-setup-1796043959837.zip sha256=e6414e564418f30da6c3c5a78ab2fcce7d57e0175f5b45900e54d94fa93032e1 size=3603370
+HISTORY BiliRecorder-0.5.1-source-setup-1796045989017.zip sha256=60365d35ba4f9daed469284120559717a4f594d2fcf869a8f751abd1586cfb09 size=3059127
+HISTORY BiliRecorder-0.5.1-source-setup-1796055147636.zip sha256=1db34af4d538dfc8723af6e6c205a17ffc53327178b50e596fbaf27beb90d1d5 size=3059025
+HISTORY BiliRecorder-0.5.1-source-setup-1796055802507.zip sha256=aebe389289a0e537355bdb4f71a68e3d3fb34833f617b92a533375d7d3480495 size=21661875
